@@ -1,0 +1,824 @@
+/*
+ * Colour and type tokens. Restyle the app by editing these two blocks.
+ * Orange marks what is selected or what acts; everything else stays neutral.
+ */
+:root {
+  --paper: #ffffff;
+  --stage: #e9ecee;
+  --line: #d8dde0;
+  --switch-off: #bcc4d0;
+  --ink: #1f262b;
+  --muted: #5c6870;
+  --icon: #7d8990;
+  --accent: #f26a1b;
+  --accent-soft: #fdeadc;
+  --on-accent: #ffffff;
+  --chip: #eef1f2;
+  --warning: #a3260d;
+  --radius: 3px;
+  --radius-sm: 2px;
+  --font: 'Barlow', system-ui, sans-serif;
+  --font-tight: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #1b2024;
+  --stage: #14181b;
+  --line: #2f383e;
+  --switch-off: #424b5c;
+  --ink: #eceff1;
+  --muted: #98a4ac;
+  --icon: #7f8b93;
+  --accent: #f26a1b;
+  --accent-soft: #3b2616;
+  --on-accent: #ffffff;
+  --chip: #262d32;
+  --warning: #ffb199;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ── Top bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brandmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.topbar h1 {
+  font-family: var(--font-tight);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+button.ghost {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+button.ghost:hover {
+  border-color: var(--accent);
+}
+
+/* ── Layout ── */
+.workspace {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  /* The row must be allowed to shrink, or long settings stretch the page
+     instead of scrolling inside the sidebar. */
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  overflow-y: auto;
+  padding: 0 24px 32px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+}
+
+/* ── Sections: flat, collapsible, separated by a rule ── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0 24px;
+}
+
+.panel.collapsed {
+  padding-bottom: 18px;
+}
+
+.panel + .panel {
+  border-top: 1px solid var(--line);
+}
+
+.panel h2 {
+  font-family: var(--font-tight);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.panel-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.panel-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  transition: transform 0.15s, stroke 0.15s;
+}
+
+.panel-toggle:hover .panel-chevron {
+  stroke: var(--accent);
+}
+
+.panel-toggle[aria-expanded='false'] .panel-chevron {
+  transform: rotate(-90deg);
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+/* ── Fields ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field label,
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.unit {
+  color: var(--muted);
+  font-size: 13px;
+  min-width: 22px;
+}
+
+input.number,
+input[type='text'],
+select,
+textarea {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+input.number {
+  border-radius: var(--radius-sm);
+}
+
+input.number:hover,
+input[type='text']:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--icon);
+}
+
+input.number {
+  width: 58px;
+  text-align: right;
+  padding: 2px 7px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='text'],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 11px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* A hint that follows a field belongs to it, so it sits closer than the next control. */
+.field + .hint {
+  margin-top: -10px;
+}
+
+.hint.strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hint.warning {
+  color: var(--warning);
+  font-weight: 500;
+}
+
+code {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0 5px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+/* ── Slider: crisp 4px track with square orange thumb ── */
+input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--line);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--line);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+}
+
+/* ── Segmented control: square divided buttons, orange when active ── */
+.segmented {
+  display: flex;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segmented button {
+  flex: 1;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0;
+  padding: 6px 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button:hover:not(.active) {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.segmented button.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ── Switch: square track with square thumb ── */
+.switch {
+  /* Anchors the visually hidden checkbox, so it cannot stretch the page. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.switch.disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch .track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--switch-off);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.switch .track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 1px;
+  background: #ffffff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked + .track {
+  background: var(--accent);
+}
+
+.switch input:checked + .track::after {
+  transform: translateX(16px);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sub-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+
+/* ── Shape picker: crisp square buttons with icon and name ── */
+.shape-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.shape-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 3px 6px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.shape-grid svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--icon);
+}
+
+.shape-grid span {
+  font-family: var(--font-tight);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--muted);
+  text-align: center;
+}
+
+.shape-grid button:hover {
+  border-color: var(--icon);
+  background: var(--chip);
+}
+
+.shape-grid button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.shape-grid button.active svg {
+  fill: var(--accent);
+}
+
+.shape-grid button.active span {
+  color: var(--accent);
+}
+
+/* ── Viewer ── */
+.viewer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.viewer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.viewer-canvas:active {
+  cursor: grabbing;
+}
+
+button.viewer-reset {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--paper);
+}
+
+/* Colour swatches for the model, top left of the preview. */
+.viewer-colours {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 5px 12px 5px 6px;
+}
+
+.viewer-colours label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.viewer-colours input[type='color'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.viewer-colours input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.viewer-colours input[type='color']::-webkit-color-swatch {
+  border: 0;
+  border-radius: 1px;
+}
+
+.viewer-colours input[type='color']::-moz-color-swatch {
+  border: 0;
+  border-radius: 1px;
+}
+
+.viewer-note,
+.viewer-fallback {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.viewer-fallback {
+  top: 40%;
+  max-width: 320px;
+  text-align: center;
+}
+
+/* ── Export bar ── */
+.export-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.export-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.export-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.segmented.format button {
+  padding: 6px 12px;
+}
+
+.dimensions {
+  white-space: nowrap;
+  font-family: var(--font-tight);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+button.primary {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+button.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-label svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button.primary .progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(31, 38, 43, 0.18);
+  transition: width 0.15s;
+}
+
+/* ── Small screens: preview on top, settings below ── */
+@media (max-width: 860px) {
+  .app {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  /* Sized so the logo and the name share one line beside the buttons on most
+     phones; on narrower ones the name wraps to two lines. */
+  .topbar h1 {
+    font-size: 17px;
+  }
+
+  .brandmark {
+    gap: 7px;
+  }
+
+  .logo {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  button.ghost {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .stage {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .viewer {
+    flex: none;
+    height: 34vh;
+    min-height: 200px;
+  }
+
+  .export-bar {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .dimensions {
+    font-size: 17px;
+  }
+
+  /* Two rows on a phone: the size, then the format choice with a full-width button. */
+  .export-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .triangles {
+    display: none;
+  }
+
+  .export-actions {
+    gap: 8px;
+  }
+
+  .export-actions button.primary {
+    flex: 1;
+  }
+
+  .segmented.format button {
+    padding: 6px 12px;
+  }
+
+  button.primary {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+
+  .sidebar {
+    overflow: visible;
+    padding: 0 16px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

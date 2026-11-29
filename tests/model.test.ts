@@ -1,0 +1,243 @@
+import { describe, expect, it } from 'vitest';
+import { modelToStl, toAsciiStl, toBinaryStl } from '../src/export/stl';
+import { bounds, distanceToBoundary, pointInPolygon } from '../src/geometry/polygon';
+import { countOpenEdges } from '../src/geometry/solid';
+import { batchScale, buildLabel, frameOf, placeText } from '../src/model/build';
+import { defaultSpec, sanitizeSpec, type LabelSpec, type TextMode } from '../src/model/spec';
+import { defaultParams, listShapes } from '../src/shapes/registry';
+import { loadFont } from './helpers';
+
+const font = loadFont('poppins');
+
+const specFor = (shapeId: string, patch: (s: LabelSpec) => void = () => {}): LabelSpec => {
+  const spec = defaultSpec();
+  spec.shape = { id: shapeId, params: defaultParams(shapeId) };
+  patch(spec);
+  return sanitizeSpec(spec);
+};
+
+const zRange = (tris: Float32Array) => {
+  let min = Infinity;
+  let max = -Infinity;
+  for (let i = 2; i < tris.length; i += 3) {
+    min = Math.min(min, tris[i]);
+    max = Math.max(max, tris[i]);
+  }
+  return { min, max };
+};
+
+describe('sanitizeSpec', () => {
+  it('returns defaults for junk', () => {
+    expect(sanitizeSpec(null)).toEqual(defaultSpec());
+    expect(sanitizeSpec('nope')).toEqual(defaultSpec());
+  });
+  it('clamps numbers and rejects unknown shapes, fonts and modes', () => {
+    const spec = sanitizeSpec(
+      { shape: { id: 'blob', params: { width: 9999 } }, thickness: -5, text: { font: 'comic', mode: 'hologram', size: '12' } },
+      ['poppins'],
+    );
+    expect(spec.shape.id).toBe('rectangle');
+    expect(spec.shape.params.width).toBe(200);
+    expect(spec.thickness).toBe(0.4);
+    expect(spec.text.font).toBe('poppins');
+    expect(spec.text.mode).toBe('raised');
+    expect(spec.text.size).toBe(12);
+  });
+  it('remembers the hole choice on shapes that cannot take one, and the model ignores it', () => {
+    const spec = sanitizeSpec({ shape: { id: 'stake' }, hole: { enabled: true } });
+    expect(spec.hole.enabled).toBe(true);
+    expect(frameOf(spec).hole).toBeNull();
+    expect(frameOf(spec).warnings).toEqual([]);
+  });
+  it('round-trips a valid spec unchanged', () => {
+    const spec = specFor('star', (s) => { s.hole.enabled = true; s.text.mode = 'engraved'; });
+    expect(sanitizeSpec(JSON.parse(JSON.stringify(spec)))).toEqual(spec);
+  });
+});
+
+describe('frame', () => {
+  it('puts the hole on the requested side and moves text away from it', () => {
+    const right = frameOf(specFor('rectangle', (s) => { s.hole.enabled = true; s.hole.anchor = 'right'; }));
+    expect(right.hole!.x).toBeGreaterThan(20);
+    expect(right.area!.cx).toBeLessThan(0);
+    const left = frameOf(specFor('rectangle', (s) => { s.hole.enabled = true; s.hole.anchor = 'left'; }));
+    expect(left.hole!.x).toBeLessThan(-20);
+    expect(left.area!.cx).toBeGreaterThan(0);
+  });
+  it('shrinks the text area by the border', () => {
+    const plain = frameOf(specFor('rectangle'));
+    const bordered = frameOf(specFor('rectangle', (s) => { s.border.enabled = true; s.border.width = 2; }));
+    expect(bordered.area!.w).toBeCloseTo(plain.area!.w - 4, 5);
+    expect(bordered.area!.h).toBeCloseTo(plain.area!.h - 4, 5);
+  });
+  it('warns instead of failing when a hole cannot fit', () => {
+    const spec = specFor('rectangle', (s) => { s.shape.params.height = 8; s.hole.enabled = true; s.hole.diameter = 8; });
+    const frame = frameOf(spec);
+    expect(frame.hole).toBeNull();
+    expect(frame.warnings).toHaveLength(1);
+  });
+});
+
+describe('every shape', () => {
+  for (const shape of listShapes()) {
+    it(`${shape.name}: text, hole and border all stay inside the outline`, () => {
+      const spec = specFor(shape.id, (s) => { s.hole.enabled = true; s.border.enabled = true; s.text.content = 'Basil | 2026'; });
+      const frame = frameOf(spec, font);
+      const b = bounds(frame.outline);
+      if (shape.holeAnchors.length) {
+        expect(frame.hole, 'hole placed').not.toBeNull();
+        expect(pointInPolygon(frame.hole!, frame.inner)).toBe(true);
+        expect(distanceToBoundary(frame.hole!, frame.inner)).toBeGreaterThanOrEqual(frame.hole!.r + 1.9);
+      }
+      if (!shape.wrap) expect(frame.area, 'text area found').not.toBeNull();
+      const placed = placeText(spec, frame, font, spec.text.content)!;
+      expect(placed, 'text placed').not.toBeNull();
+      for (const letter of placed.letters) {
+        for (const p of letter.outer) {
+          expect(pointInPolygon(p, frame.inner), `glyph point inside ${shape.id}`).toBe(true);
+          if (frame.hole) expect(Math.hypot(p.x - frame.hole.x, p.y - frame.hole.y)).toBeGreaterThan(frame.hole.r);
+        }
+      }
+      expect(b.w).toBeGreaterThan(0);
+    });
+
+    if (shape.holeAnchors.length > 1) {
+      it(`${shape.name}: every supported hole position places a valid hole and leaves room for text`, () => {
+        for (const anchor of shape.holeAnchors) {
+          const spec = specFor(shape.id, (s) => {
+            s.hole.enabled = true;
+            s.hole.anchor = anchor;
+            s.text.content = 'Sage';
+          });
+          const frame = frameOf(spec, font);
+          expect(frame.hole, `${shape.id} @ ${anchor}: hole placed`).not.toBeNull();
+          expect(pointInPolygon(frame.hole!, frame.inner), `${shape.id} @ ${anchor}: inside inner`).toBe(true);
+          expect(distanceToBoundary(frame.hole!, frame.inner), `${shape.id} @ ${anchor}: margin`).toBeGreaterThanOrEqual(frame.hole!.r + 1.9);
+          const placed = placeText(spec, frame, font, spec.text.content);
+          expect(placed, `${shape.id} @ ${anchor}: text placed`).not.toBeNull();
+          const model = buildLabel(spec, font);
+          expect(model.warnings, `${shape.id} @ ${anchor}: warnings`).toEqual([]);
+          for (const body of model.bodies) {
+            expect(countOpenEdges(body.triangles), `${shape.id} @ ${anchor}: ${body.name} open edges`).toBe(0);
+          }
+        }
+      });
+    }
+
+    for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
+      it(`${shape.name}: ${mode} model is a closed solid`, () => {
+        const spec = specFor(shape.id, (s) => { s.text.mode = mode; s.hole.enabled = true; s.border.enabled = true; s.text.content = 'Mint & Sage | 8'; });
+        const model = buildLabel(spec, font);
+        expect(model.warnings).toEqual([]);
+        expect(model.bodies.map((b) => b.name)).toEqual(mode === 'engraved' ? ['plate'] : ['plate', 'text']);
+        for (const body of model.bodies) {
+          expect(body.triangles.length % 9).toBe(0);
+          expect(body.triangles.every(Number.isFinite)).toBe(true);
+          expect(countOpenEdges(body.triangles), `${body.name} open edges`).toBe(0);
+        }
+        expect(zRange(model.bodies[0].triangles).min).toBe(0);
+      });
+    }
+  }
+});
+
+describe('buildLabel', () => {
+  it('raises text above the plate by the text height', () => {
+    const model = buildLabel(specFor('rectangle'), font);
+    expect(zRange(model.bodies[1].triangles).max).toBeCloseTo(3 + 1.2);
+    expect(model.size).toEqual({ x: 60, y: 20, z: expect.closeTo(4.2) });
+  });
+  it('keeps engraved and inlaid text flush with the top and leaves a floor', () => {
+    const engraved = buildLabel(specFor('rectangle', (s) => { s.text.mode = 'engraved'; s.text.height = 5; }), font);
+    expect(zRange(engraved.bodies[0].triangles).max).toBeCloseTo(3);
+    expect(engraved.overlay).not.toBeNull();
+    const inlay = buildLabel(specFor('rectangle', (s) => { s.text.mode = 'inlay'; s.text.height = 5; }), font);
+    const z = zRange(inlay.bodies[1].triangles);
+    expect(z.max).toBeCloseTo(3);
+    expect(z.min).toBeCloseTo(0.4);
+    expect(inlay.separateText).toBe(true);
+  });
+  it('builds just the plate with no font or no text', () => {
+    expect(buildLabel(specFor('circle'), null).bodies).toHaveLength(1);
+    expect(buildLabel(specFor('circle', (s) => { s.text.content = '  '; }), font).bodies).toHaveLength(1);
+  });
+  it('reports when text had to shrink', () => {
+    const model = buildLabel(specFor('rectangle', (s) => { s.text.content = 'A very long label that cannot fit'; }), font);
+    expect(model.textShrunk).toBe(true);
+    expect(model.textSize!).toBeLessThan(10);
+  });
+  it('mirrors the model when asked', () => {
+    const spec = specFor('rectangle', (s) => { s.text.content = 'L'; s.text.align = 'left'; });
+    const normal = buildLabel(spec, font).bodies[1].triangles;
+    const mirrored = buildLabel({ ...spec, mirror: true }, font).bodies[1].triangles;
+    const meanX = (t: Float32Array) => t.filter((_, i) => i % 3 === 0).reduce((a, b) => a + b, 0) / (t.length / 3);
+    expect(meanX(normal)).toBeLessThan(0);
+    expect(meanX(mirrored)).toBeCloseTo(-meanX(normal), 3);
+    expect(countOpenEdges(mirrored)).toBe(0);
+  });
+  it('puts the raised border in the text body when matchTextColour is enabled', () => {
+    for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
+      const samePlate = buildLabel(specFor('rectangle', (s) => { s.text.mode = mode; s.border.enabled = true; s.border.matchTextColour = false; }), font);
+      const matchText = buildLabel(specFor('rectangle', (s) => { s.text.mode = mode; s.border.enabled = true; s.border.matchTextColour = true; }), font);
+      expect(matchText.warnings).toEqual([]);
+      expect(matchText.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
+      expect(matchText.bodies[0].triangles.length).toBeLessThan(samePlate.bodies[0].triangles.length);
+      const baseTextTris = samePlate.bodies.find((b) => b.name === 'text')?.triangles.length ?? 0;
+      expect(matchText.bodies[1].triangles.length).toBeGreaterThan(baseTextTris);
+      for (const body of matchText.bodies) {
+        expect(countOpenEdges(body.triangles), `${mode} ${body.name}`).toBe(0);
+      }
+    }
+  });
+  it('stays closed when a font stores a straight stroke as a run of points', () => {
+    // Dancing Script does this in "/"; the run yields a zero-area triangle in
+    // the top face, which once came out facing the wrong way and left a gap.
+    const spec = specFor('rectangle', (s) => { s.shape.params.width = 200; s.shape.params.height = 60; s.text.mode = 'engraved'; s.text.content = '0123456789 // @&#%!?.,:;-+*/()'; });
+    expect(countOpenEdges(buildLabel(spec, loadFont('dancing-script')).bodies[0].triangles)).toBe(0);
+  });
+  it('works with every bundled font', async () => {
+    const { FONTS } = await import('../src/fonts/catalog');
+    for (const f of FONTS) {
+      for (const mode of ['raised', 'engraved'] as TextMode[]) {
+        for (const content of ['ABCDEFGHIJKLM // NOPQRSTUVWXYZ', 'abcdefghijklm // nopqrstuvwxyz', '0123456789 // @&#%!?.,:;-+*/()', 'ÆØÅæøå // ÄÖÜäöüéèñç €$£°']) {
+          const model = buildLabel(specFor('rectangle', (s) => { s.shape.params.width = 200; s.shape.params.height = 60; s.text.mode = mode; s.text.content = content; }), loadFont(f.id));
+          expect(model.warnings, `${f.id} ${content}`).toEqual([]);
+          for (const body of model.bodies) expect(countOpenEdges(body.triangles), `${f.id} ${mode} ${content}`).toBe(0);
+        }
+      }
+    }
+  }, 120_000);
+});
+
+describe('batchScale', () => {
+  it('finds the entry that needs the smallest text', () => {
+    const spec = specFor('rectangle');
+    const { scale, tightest } = batchScale(spec, font, ['Salt', 'Smoked paprika flakes', 'Dill']);
+    expect(tightest).toBe('Smoked paprika flakes');
+    expect(scale).toBeLessThan(1);
+    const salt = buildLabel(spec, font, { text: 'Salt', maxTextScale: scale });
+    expect(salt.textSize).toBeCloseTo(10 * scale);
+  });
+});
+
+describe('STL export', () => {
+  const model = buildLabel(specFor('rectangle'), font);
+  it('writes binary STL with the right size and triangle count', () => {
+    const data = toBinaryStl(model.bodies, 'solid test');
+    const count = model.bodies.reduce((n, b) => n + b.triangles.length / 9, 0);
+    expect(data.byteLength).toBe(84 + count * 50);
+    expect(new DataView(data.buffer).getUint32(80, true)).toBe(count);
+    expect(new TextDecoder().decode(data.slice(0, 5))).not.toBe('solid');
+  });
+  it('writes text STL with one named solid per body', () => {
+    const text = toAsciiStl(model.bodies);
+    expect(text.match(/^solid \w+$/gm)).toEqual(['solid plate', 'solid text']);
+    expect(text.match(/facet normal/g)!.length).toBe(model.bodies.reduce((n, b) => n + b.triangles.length / 9, 0));
+    expect(text).not.toMatch(/NaN|-0 /);
+  });
+  it('uses text STL only for inlaid text', () => {
+    expect(modelToStl(model).format).toBe('binary');
+    const inlay = buildLabel(specFor('rectangle', (s) => { s.text.mode = 'inlay'; }), font);
+    expect(modelToStl(inlay).format).toBe('text');
+  });
+});

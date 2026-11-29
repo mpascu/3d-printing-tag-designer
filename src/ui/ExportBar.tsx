@@ -1,0 +1,120 @@
+import { useState } from 'react';
+import { brand } from '../brand';
+import { downloadBatch, downloadModel, type ExportFormat, type ExportOptions, type ExportResult } from '../export/download';
+import { triangleCount } from '../export/stl';
+import { slugify } from '../model/text';
+import type { Preview } from '../state/hooks';
+import { useStore } from '../state/store';
+import { partColour } from '../viewer/palette';
+
+const mm = (v: number) => (Math.round(v * 10) / 10).toString();
+
+function fileSize(bytes: number): string {
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+const FORMATS: { value: ExportFormat; label: string; about: string }[] = [
+  { value: '3mf', label: '3MF', about: 'Keeps the plate and text as separate coloured parts, for multi-colour printing.' },
+  { value: 'stl', label: 'STL', about: 'A single mesh with no colour. Works with every slicer.' },
+];
+
+export function ExportBar({ preview }: { preview: Preview }) {
+  const { model, font, batch } = preview;
+  const format = useStore((s) => s.exportFormat);
+  const { setExportFormat } = useStore.getState();
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [result, setResult] = useState<ExportResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const many = batch !== null && batch.entries.length > 1;
+  const nothingToExport = batch !== null && batch.entries.length === 0;
+  const busy = progress !== null;
+  const disabled = busy || nothingToExport || font.loading;
+
+  const onDownload = async () => {
+    // Read the latest design and colours at click time rather than the deferred preview copy.
+    const { spec, theme, colours } = useStore.getState();
+    const options: ExportOptions = {
+      format,
+      application: brand.name,
+      colours: { plate: partColour(theme, 'plate', colours.plate), text: partColour(theme, 'text', colours.text) },
+    };
+    setError(null);
+    setResult(null);
+    try {
+      if (many && font.font) {
+        setProgress({ done: 0, total: batch.entries.length });
+        const archive = `${slugify(brand.shortName)}-${batch.entries.length}`;
+        setResult(await downloadBatch(spec, font.font, batch.entries, batch.scale, options, archive, (done, total) => setProgress({ done, total })));
+      } else {
+        setResult(await downloadModel(model, batch ? batch.entries[0] : spec.text.content, options));
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'The file could not be created.');
+    } finally {
+      setProgress(null);
+    }
+  };
+
+  const formatLabel = FORMATS.find((f) => f.value === format)!.label;
+
+  return (
+    <div className="export-bar">
+      <div className="export-info">
+        <p className="dimensions">
+          {mm(model.size.x)} × {mm(model.size.y)} × {mm(model.size.z)} mm
+        </p>
+        <p className="hint triangles">{triangleCount(model.bodies).toLocaleString()} triangles</p>
+        {model.warnings.map((w) => (
+          <p key={w} className="hint warning" role="status">
+            {w}
+          </p>
+        ))}
+        {nothingToExport && <p className="hint">Add at least one tag text to download a batch.</p>}
+        {error && (
+          <p className="hint warning" role="alert">
+            {error}
+          </p>
+        )}
+        {result && !error && (
+          <p className="hint" role="status">
+            Saved {result.filename}
+            {result.files > 1 ? ` with ${result.files} files` : ''} ({fileSize(result.bytes)}).
+          </p>
+        )}
+      </div>
+      <div className="export-actions">
+        <div className="segmented format" role="radiogroup" aria-label="File format">
+          {FORMATS.map((f) => (
+            <button
+              key={f.value}
+              type="button"
+              role="radio"
+              aria-checked={f.value === format}
+              title={f.about}
+              className={f.value === format ? 'active' : ''}
+              onClick={() => setExportFormat(f.value)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="primary" disabled={disabled} onClick={onDownload}>
+          {busy && <span className="progress" style={{ width: `${(progress.done / progress.total) * 100}%` }} aria-hidden="true" />}
+          <span className="primary-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+            </svg>
+            {busy ? (
+              `Building ${Math.min(progress.done + 1, progress.total)} of ${progress.total}…`
+            ) : many ? (
+              `Download ZIP (${batch.entries.length} tags)`
+            ) : (
+              `Download ${formatLabel}`
+            )}
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}
