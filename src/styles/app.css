@@ -124,19 +124,31 @@ textarea {
   flex-shrink: 0;
 }
 
-button.ghost {
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 6px 12px;
   font-size: 14px;
   font-weight: 600;
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 }
 
-button.ghost:hover {
+.ghost:hover {
   border-color: var(--accent);
+}
+
+.ghost svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
 /* ── Layout ── */

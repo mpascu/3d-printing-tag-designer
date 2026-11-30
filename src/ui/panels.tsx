@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { FONT_STYLES, FONTS } from '../fonts/catalog';
 import type { HoleAnchor } from '../geometry/fit';
 import { frameOf } from '../model/build';
@@ -11,6 +12,7 @@ import { NumberField, Section, Segmented, Switch } from './controls';
 const ICON = 32;
 
 export function ShapePanel() {
+  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const shape = useStore((s) => s.spec.shape);
   const thickness = useStore((s) => s.spec.thickness);
   const { setShape, setShapeParam, setThickness } = useStore.getState();
@@ -26,7 +28,10 @@ export function ShapePanel() {
             role="radio"
             aria-checked={s.id === shape.id}
             className={s.id === shape.id ? 'active' : ''}
-            onClick={() => setShape(s.id)}
+            onClick={() => {
+              setShape(s.id);
+              if (posthogEnabled) posthog.capture('shape_selected', { shape_id: s.id });
+            }}
           >
             <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
               <path d={shapeIcon(s.id, ICON)} />
@@ -71,6 +76,7 @@ const ALIGNS: { value: TextAlign; label: string }[] = [
 ];
 
 export function TextPanel({ preview }: { preview: Preview }) {
+  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const text = useStore((s) => s.spec.text);
   const batch = useStore((s) => s.batch);
   // On a full circle or oval, text is always centred, so the control is hidden.
@@ -89,7 +95,11 @@ export function TextPanel({ preview }: { preview: Preview }) {
           { value: 'single', label: 'One tag' },
           { value: 'batch', label: 'A batch' },
         ]}
-        onChange={(v) => setBatch({ enabled: v === 'batch' })}
+        onChange={(v) => {
+          const batchEnabled = v === 'batch';
+          setBatch({ enabled: batchEnabled });
+          if (posthogEnabled) posthog.capture('batch_mode_changed', { batch_enabled: batchEnabled });
+        }}
       />
       {batch.enabled ? (
         <div className="field">
@@ -134,7 +144,14 @@ export function TextPanel({ preview }: { preview: Preview }) {
 
       <div className="field">
         <label htmlFor="font">Font</label>
-        <select id="font" value={text.font} onChange={(e) => setText({ font: e.target.value })}>
+        <select
+          id="font"
+          value={text.font}
+          onChange={(e) => {
+            setText({ font: e.target.value });
+            if (posthogEnabled) posthog.capture('font_selected', { font_id: e.target.value });
+          }}
+        >
           {FONT_STYLES.map(({ style, label }) => (
             <optgroup key={style} label={label}>
               {FONTS.filter((f) => f.style === style).map((f) => (
@@ -163,7 +180,16 @@ export function TextPanel({ preview }: { preview: Preview }) {
             : undefined
         }
       />
-      <Segmented label="Style" value={text.mode} options={MODES} onChange={(v) => setText({ mode: v })} hint={MODE_HINT[text.mode]} />
+      <Segmented
+        label="Style"
+        value={text.mode}
+        options={MODES}
+        onChange={(v) => {
+          setText({ mode: v });
+          if (posthogEnabled) posthog.capture('text_style_selected', { text_style: v });
+        }}
+        hint={MODE_HINT[text.mode]}
+      />
       <NumberField label={HEIGHT_LABEL[text.mode]} value={text.height} {...LIMITS.textHeight} onChange={(v) => setText({ height: v })} />
       {alignable && <Segmented label="Align" value={text.align} options={ALIGNS} onChange={(v) => setText({ align: v })} />}
       {!wraps && (
@@ -180,6 +206,7 @@ const ANCHOR_LABEL: Record<HoleAnchor, string> = { left: 'Left', right: 'Right',
 const ANCHOR_ORDER: HoleAnchor[] = ['left', 'right', 'top', 'bottom'];
 
 export function ExtrasPanel() {
+  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const shapeId = useStore((s) => s.spec.shape.id);
   const hole = useStore((s) => s.spec.hole);
   const border = useStore((s) => s.spec.border);
@@ -196,11 +223,25 @@ export function ExtrasPanel() {
         label="Mounting hole"
         checked={hole.enabled && canHole}
         disabled={!canHole}
-        onChange={(v) => setHole({ enabled: v })}
+        onChange={(v) => {
+          setHole({ enabled: v });
+          if (posthogEnabled) posthog.capture('mounting_hole_toggled', { enabled: v });
+        }}
         hint={canHole ? undefined : `${def.name} tags have no room for a hole.`}
       />
       {hole.enabled && canHole && (
         <div className="sub-controls">
+          {!def.wrap && (
+            <Segmented
+              label="Hole style"
+              value={hole.style}
+              options={[
+                { value: 'inside', label: 'Inside the tag' },
+                { value: 'loop', label: 'Loop outside' },
+              ]}
+              onChange={(v) => setHole({ style: v })}
+            />
+          )}
           <NumberField label="Hole diameter" value={hole.diameter} {...LIMITS.holeDiameter} onChange={(v) => setHole({ diameter: v })} />
           {holeOptions.length > 1 && (
             <Segmented
@@ -217,7 +258,10 @@ export function ExtrasPanel() {
         label="Raised border"
         checked={border.enabled && canBorder}
         disabled={!canBorder}
-        onChange={(v) => setBorder({ enabled: v })}
+        onChange={(v) => {
+          setBorder({ enabled: v });
+          if (posthogEnabled) posthog.capture('raised_border_toggled', { enabled: v });
+        }}
         hint={canBorder ? undefined : `${def.name} tags are too narrow for a border.`}
       />
       {border.enabled && canBorder && (
@@ -231,7 +275,10 @@ export function ExtrasPanel() {
       <Switch
         label="Mirror for stamps"
         checked={mirror}
-        onChange={setMirror}
+        onChange={(v) => {
+          setMirror(v);
+          if (posthogEnabled) posthog.capture('stamp_mirror_toggled', { enabled: v });
+        }}
         hint="Flips the tag left to right, so a stamp made from it prints readable text."
       />
     </Section>

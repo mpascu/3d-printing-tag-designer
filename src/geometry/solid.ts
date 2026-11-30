@@ -1,5 +1,5 @@
 import { ShapeUtils, Vector2 } from 'three';
-import { orient, pointInPolygon, type Polygon, type Region } from './polygon';
+import { orient, pointInPolygon, signedArea, type Polygon, type Region } from './polygon';
 
 /**
  * Builds closed triangle meshes out of flat caps and vertical walls.
@@ -71,23 +71,35 @@ export class Mesh {
    */
   pocketedPlate(plate: Region, letters: Region[], floorZ: number, topZ: number): this {
     const counters = letters.flatMap((l) => l.holes).map((h) => orient(h, true));
-    // A glyph can sit inside another glyph's counter (the "a" inside "@").
-    const nestedIn = (letter: Region) => counters.findIndex((c) => pointInPolygon(letter.outer[0], c));
-    const topLevel = letters.filter((l) => nestedIn(l) === -1);
+    const areas = counters.map((c) => Math.abs(signedArea(c)));
+    // A glyph can sit inside another glyph's counter (the "a" inside "@"), and
+    // artwork can ring the whole face, so that everything else, the mounting
+    // hole included, sits inside its counter. Each belongs to the smallest
+    // counter around it.
+    const counterAround = (ring: Polygon) => {
+      let found = -1;
+      counters.forEach((c, i) => {
+        if (pointInPolygon(ring[0], c) && (found === -1 || areas[i] < areas[found])) found = i;
+      });
+      return found;
+    };
+    const letterHome = letters.map((l) => counterAround(l.outer));
+    const holeHome = plate.holes.map(counterAround);
+    const lettersIn = (index: number) => letters.filter((_, i) => letterHome[i] === index).map((l) => orient(l.outer, false));
+    const holesIn = (index: number) => plate.holes.filter((_, i) => holeHome[i] === index);
 
     this.cap(plate, 0, false);
     this.wall(plate.outer, 0, topZ);
     for (const hole of plate.holes) this.wall(hole, 0, topZ);
-    this.cap({ outer: plate.outer, holes: [...plate.holes, ...topLevel.map((l) => orient(l.outer, false))] }, topZ, true);
+    this.cap({ outer: plate.outer, holes: [...holesIn(-1), ...lettersIn(-1)] }, topZ, true);
 
     for (const letter of letters) {
       this.wall(orient(letter.outer, false), floorZ, topZ);
       this.cap(letter, floorZ, true);
     }
     counters.forEach((counter, index) => {
-      const inside = letters.filter((l) => nestedIn(l) === index).map((l) => orient(l.outer, false));
       this.wall(counter, floorZ, topZ);
-      this.cap({ outer: counter, holes: inside }, topZ, true);
+      this.cap({ outer: counter, holes: [...holesIn(index), ...lettersIn(index)] }, topZ, true);
     });
     return this;
   }

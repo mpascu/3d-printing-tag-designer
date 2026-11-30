@@ -1,4 +1,4 @@
-import { EndType, FillRule, inflatePaths, JoinType, union } from 'clipper2-ts';
+import { difference, EndType, FillRule, inflatePaths, intersect, JoinType, union } from 'clipper2-ts';
 import { clean, pointInPolygon, signedArea, type Polygon, type Region } from './polygon';
 
 // The clipping library works on whole numbers; 1 unit = 0.1 micron.
@@ -13,10 +13,13 @@ const fromGrid = (ring: { x: number; y: number }[]): Polygon => clean(ring.map((
  * letter as several overlapping strokes; this fuses them and resolves
  * self-crossings so the result can be extruded into a closed solid.
  */
-export function unionRegions(contours: Polygon[]): Region[] {
-  const rings = union(toGrid(contours), FillRule.NonZero)
-    .map(fromGrid)
-    .filter((ring) => ring.length >= 3);
+export function unionRegions(contours: Polygon[], evenOdd = false): Region[] {
+  return toRegions(union(toGrid(contours), evenOdd ? FillRule.EvenOdd : FillRule.NonZero));
+}
+
+/** Groups clipper output (outer rings counter-clockwise, holes clockwise) into regions. */
+function toRegions(paths: { x: number; y: number }[][]): Region[] {
+  const rings = paths.map(fromGrid).filter((ring) => ring.length >= 3);
   const regions: Region[] = rings
     .filter((ring) => signedArea(ring) > 0)
     .sort((a, b) => signedArea(a) - signedArea(b))
@@ -26,6 +29,50 @@ export function unionRegions(contours: Polygon[]): Region[] {
     regions.find((region) => pointInPolygon(hole[0], region.outer))?.holes.push(hole);
   }
   return regions;
+}
+
+/** The parts of `subject` (merged by the non-zero rule) that fall inside `clip`. */
+export function clipRegions(subject: Polygon[], clip: Polygon[]): Region[] {
+  const merged = union(toGrid(subject), FillRule.NonZero);
+  return toRegions(intersect(merged, union(toGrid(clip), FillRule.NonZero), FillRule.NonZero));
+}
+
+/**
+ * Joins `extra` onto `outline` and returns the single outer edge of the
+ * result, with any enclosed gaps filled. Null when the two do not touch.
+ */
+export function fuseOutline(outline: Polygon, extra: Polygon): Polygon | null {
+  const ccw = (ring: Polygon) => (signedArea(ring) > 0 ? ring : [...ring].reverse());
+  const outers = union(toGrid([ccw(outline), ccw(extra)]), FillRule.NonZero)
+    .map(fromGrid)
+    .filter((ring) => ring.length >= 3 && signedArea(ring) > 0);
+  return outers.length === 1 ? outers[0] : null;
+}
+
+/** `subject` (merged by the non-zero rule) with everything inside `cut` removed. */
+export function subtractRegions(subject: Polygon[], cut: Polygon[]): Region[] {
+  const ccw = (ring: Polygon) => (signedArea(ring) > 0 ? ring : [...ring].reverse());
+  return toRegions(difference(union(toGrid(subject), FillRule.NonZero), toGrid(cut.map(ccw)), FillRule.NonZero));
+}
+
+/**
+ * Thickens centre-lines into solid shapes `width` wide, with round joins and
+ * round ends. A closed line becomes a ring. The pieces may overlap; pass them
+ * through `unionRegions` or `clipRegions` to merge them.
+ */
+export function strokePaths(lines: { points: Polygon; closed: boolean }[], width: number): Polygon[] {
+  if (width <= 0) return [];
+  const ARC = 0.01 * SCALE;
+  const grow = (closed: boolean) =>
+    inflatePaths(
+      toGrid(lines.filter((line) => line.closed === closed && line.points.length >= 2).map((line) => line.points)),
+      (width / 2) * SCALE,
+      JoinType.Round,
+      closed ? EndType.Joined : EndType.Round,
+      2,
+      ARC,
+    );
+  return [...grow(true), ...grow(false)].map(fromGrid).filter((ring) => ring.length >= 3);
 }
 
 /**

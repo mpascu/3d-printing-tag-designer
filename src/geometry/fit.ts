@@ -1,6 +1,7 @@
-import { insetRegions } from './boolean';
+import { fuseOutline, insetRegions } from './boolean';
 import {
   bounds,
+  circlePolygon,
   distanceToBoundary,
   pointInPolygon,
   spansAtY,
@@ -181,6 +182,20 @@ export function findHoleCenter(poly: Polygon, anchor: HoleAnchor, r: number, gap
   const pick = pool[0] ?? candidates[0];
   return pointInPolygon(pick, poly) && distanceToBoundary(pick, poly) >= r + gap - 1e-2 ? pick : null;
 }
+
+/**
+ * Fuses a hanging loop onto the outside of an outline at the named edge: a
+ * ring with `rim` of material around a hole of radius `holeR`. The hole sits
+ * just clear of the original edge, so the ring overlaps the plate and holds.
+ * Null when the ring cannot be joined on.
+ */
+export function addLoop(outline: Polygon, anchor: HoleAnchor, holeR: number, rim: number): { outline: Polygon; hole: Pt } | null {
+  const hole = findLoopCentre([outline], anchor, holeR + LOOP_CLEARANCE);
+  const fused = fuseOutline(outline, circlePolygon(hole.x, hole.y, holeR + rim, 48));
+  return fused ? { outline: fused, hole } : null;
+}
+
+const LOOP_CLEARANCE = 0.5; // plate edge to the rim of the hole, mm
 
 /**
  * Finds where to hang a loop beside a group of shapes: starts outside them on

@@ -90,6 +90,31 @@ a set distance, fills everything inside, and hangs a loop off the side when a
 mounting hole is wanted. `hugOutline` in `src/geometry/boolean.ts` does the
 outlining and always returns a single piece.
 
+### Shapes with artwork
+
+A shape can carry its own decoration, raised (or inlaid, or engraved) together
+with the text and in the same colour. These are drawn as SVG files, one per
+design, in `src/shapes/artwork/`. The Christmas sweater is the first.
+
+To add one:
+
+1. Draw the artwork and save it as plain SVG. Everything in the file becomes
+   artwork, whether filled or stroked. Keep lines about 1 mm or wider at the
+   size it will be printed.
+2. Add a rectangle with `id="text"` where the name should go. It is not drawn.
+3. Wrap the file with `artworkShape` in `src/shapes/library/artwork.ts` and
+   list the result in `src/shapes/registry.ts`.
+
+The plate is worked out from the artwork: it follows the outer edge at a small
+margin, with everything inside filled. To draw the plate yourself instead, add
+a closed shape with `id="plate"`.
+
+The SVG reader (`src/shapes/svg.ts`) understands paths, rectangles, circles,
+ellipses, lines, polylines, polygons and groups, with `transform`, `fill`,
+`stroke` and `stroke-width`. It does not handle `<use>`, `<text>`, clipping,
+gradients or style sheets, so convert text and strokes with dashes to plain
+paths before saving.
+
 ## Adding AI features
 
 A tag is fully described by a `LabelSpec` (see `src/model/spec.ts`), which is

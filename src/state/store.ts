@@ -17,6 +17,9 @@ interface AppState {
   colours: { plate: string | null; text: string | null };
   exportFormat: ExportFormat;
 
+  /** The hole settings in use before a shape with its own hole preset replaced them. */
+  holeBeforePreset: Pick<LabelSpec['hole'], 'enabled' | 'style'> | null;
+
   setShape(id: string): void;
   setShapeParam(key: string, value: number): void;
   setThickness(value: number): void;
@@ -44,6 +47,7 @@ export const useStore = create<AppState>()(
     (set) => ({
       spec: defaultSpec(),
       shapeMemory: {},
+      holeBeforePreset: null,
       batch: { enabled: false, raw: '' },
       theme: 'light',
       colours: { plate: null, text: null },
@@ -56,7 +60,21 @@ export const useStore = create<AppState>()(
           const params = shapeMemory[id] ?? defaultParams(id);
           const anchors = getShape(id).holeAnchors;
           const anchor = anchors.includes(s.spec.hole.anchor) ? s.spec.hole.anchor : (anchors[0] ?? s.spec.hole.anchor);
-          return { shapeMemory, spec: clean({ ...s.spec, shape: { id, params }, hole: { ...s.spec.hole, anchor } }) };
+          let hole = { ...s.spec.hole, anchor };
+          let holeBeforePreset = s.holeBeforePreset;
+          // Leaving a shape that switched its own loop on: put the hole back as it was, unless the user changed it since.
+          const left = getShape(s.spec.shape.id).defaultHole;
+          if (left && holeBeforePreset) {
+            if (hole.enabled === left.enabled && hole.style === left.style) hole = { ...hole, ...holeBeforePreset };
+            holeBeforePreset = null;
+          }
+          // A shape made to hang switches its loop on the first time it is picked; after that the user's choice stands.
+          const preset = shapeMemory[id] ? undefined : getShape(id).defaultHole;
+          if (preset) {
+            holeBeforePreset = { enabled: hole.enabled, style: hole.style };
+            hole = { ...hole, ...preset };
+          }
+          return { shapeMemory, holeBeforePreset, spec: clean({ ...s.spec, shape: { id, params }, hole }) };
         }),
       setShapeParam: (key, value) =>
         set((s) => ({ spec: clean({ ...s.spec, shape: { ...s.spec.shape, params: { ...s.spec.shape.params, [key]: value } } }) })),
@@ -70,18 +88,21 @@ export const useStore = create<AppState>()(
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
+      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, holeBeforePreset: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
     }),
     {
       // Deliberately not derived from the product name, so a rename keeps saved work.
       name: 'tag-generator:v1',
-      partialize: ({ spec, shapeMemory, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, batch, theme, colours, exportFormat }),
+      partialize: ({ spec, shapeMemory, holeBeforePreset, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, batch, theme, colours, exportFormat }),
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<AppState>;
         return {
           ...current,
           spec: sanitizeSpec(s.spec, FONT_IDS),
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},
+          holeBeforePreset: s.holeBeforePreset
+            ? { enabled: s.holeBeforePreset.enabled === true, style: s.holeBeforePreset.style === 'loop' ? 'loop' : 'inside' }
+            : null,
           batch: {
             enabled: s.batch?.enabled === true,
             raw: typeof s.batch?.raw === 'string' ? s.batch.raw.slice(0, 20_000) : '',

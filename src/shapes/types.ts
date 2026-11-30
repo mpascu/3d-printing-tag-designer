@@ -1,5 +1,6 @@
 import type { HoleAnchor, TextArea } from '../geometry/fit';
-import type { Bounds, Circle, Polygon, Pt } from '../geometry/polygon';
+import type { Bounds, Circle, Polygon, Pt, Region } from '../geometry/polygon';
+import type { HoleStyle } from '../model/spec';
 
 /** One adjustable dimension of a shape. The UI builds its sliders from these. */
 export interface ShapeParam {
@@ -50,7 +51,7 @@ export interface WrapResult {
 export interface ShapeDefinition {
   id: string;
   name: string;
-  group: 'basic' | 'geometric' | 'symbols';
+  group: 'basic' | 'geometric' | 'symbols' | 'artwork';
   params: ShapeParam[];
   /** Shown under the shape's name in the picker. */
   hint?: string;
@@ -64,12 +65,20 @@ export interface ShapeDefinition {
    */
   wrap?(ctx: WrapContext): WrapResult | null;
   /**
+   * Decoration that is part of the shape and is made together with the text:
+   * same height, same mode, same colour. In the same coordinates as `outline`.
+   * `thinnest` is the narrowest line in it, in mm, for a printability warning.
+   */
+  artwork?(params: Record<string, number>): { regions: Region[]; thinnest: number };
+  /**
    * Where text goes. Return null to use the default, which is the largest
    * rectangle that fits inside the shape and clears the hole.
    */
   textArea?(ctx: TextAreaContext): TextArea | null;
   /** Edges a mounting hole can sit at; the first is the default. Empty = no hole. */
   holeAnchors: HoleAnchor[];
+  /** Hole settings applied the first time this shape is picked, for shapes meant to hang. */
+  defaultHole?: { enabled: boolean; style: HoleStyle };
   /** Set false for shapes too thin or spiky for a border. */
   border?: boolean;
 }

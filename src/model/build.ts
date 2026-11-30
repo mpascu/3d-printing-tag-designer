@@ -1,8 +1,8 @@
 import { textContours, type Typeface } from '../fonts/typeface';
-import { insetPolygon, unionRegions } from '../geometry/boolean';
-import { findHoleCenter, largestInscribedRect, type HoleAnchor, type TextArea } from '../geometry/fit';
+import { insetPolygon, subtractRegions, unionRegions } from '../geometry/boolean';
+import { addLoop, findHoleCenter, largestInscribedRect, type TextArea } from '../geometry/fit';
 import { layoutLines, type LineBox } from '../geometry/layout';
-import { bounds, circlePolygon, orient, type Circle, type Polygon, type Region } from '../geometry/polygon';
+import { bounds, circlePolygon, orient, type Circle, type Polygon, type Pt, type Region } from '../geometry/polygon';
 import { Mesh, mirrorX } from '../geometry/solid';
 import { getShape, outlineOf } from '../shapes/registry';
 import type { LabelSpec } from './spec';
@@ -41,6 +41,7 @@ const PAD_Y = 1; // minimum space above and below text, mm
 const MIN_FLOOR = 0.4; // plate left under engraved or inlaid text, mm
 const SINK = 0.2; // how far raised parts reach into the plate so they fuse
 const LINE_GAP = 0.25; // gap between lines, as a fraction of the text size
+const MIN_LINE = 0.8; // artwork lines thinner than this may not print, mm (two passes of a 0.4 mm nozzle)
 const TYPICAL_TEXT_ASPECT = 3; // a short word or two is about three times wider than tall
 
 /**
@@ -58,6 +59,11 @@ export interface Frame {
   face: Region;
   /** Where text may go. Null for text-wrapping shapes and when nothing fits. */
   area: TextArea | null;
+  /**
+   * How far the shape's own outline was moved to re-centre the tag after a
+   * hanging loop was added. Anything else the shape draws moves with it.
+   */
+  shift: Pt;
   /** Lettering already laid out, for shapes that wrap the text. */
   letters: Region[] | null;
   warnings: string[];
@@ -117,37 +123,67 @@ function fixedFrame(spec: LabelSpec): Frame {
   const def = getShape(spec.shape.id);
   const params = spec.shape.params;
   const warnings: string[] = [];
-  const outline = outlineOf(spec.shape.id, params);
+  const plain = outlineOf(spec.shape.id, params);
+  const wantsBorder = spec.border.enabled && def.border !== false;
+  const wantsHole = spec.hole.enabled && def.holeAnchors.length > 0;
+  const anchor = wantsHole ? (def.holeAnchors.includes(spec.hole.anchor) ? spec.hole.anchor : def.holeAnchors[0]) : null;
+  const r = spec.hole.diameter / 2;
+
+  // A loop is a ring fused to the outside, so it changes the outline itself.
+  let outline = plain;
+  let hole: Circle | null = null;
+  const looped = anchor !== null && spec.hole.style === 'loop';
+  if (looped) {
+    const loop = addLoop(plain, anchor, r, HOLE_EDGE_GAP + (wantsBorder ? spec.border.width : 0));
+    if (loop) {
+      outline = orient(loop.outline, true);
+      hole = { ...loop.hole, r };
+    } else {
+      warnings.push('A loop could not be attached to this shape, so it was left off.');
+    }
+  }
 
   let inner = outline;
+  // The face of the shape itself, without the loop: this is where text goes.
+  let plainInner = plain;
   let hasBorder = false;
-  if (spec.border.enabled && def.border !== false) {
+  if (wantsBorder) {
     const tidy = insetPolygon(outline, spec.border.width);
     if (tidy) {
       inner = tidy;
+      plainInner = insetPolygon(plain, spec.border.width) ?? plain;
       hasBorder = true;
     } else {
       warnings.push('The border is too wide for this shape, so it was left off.');
     }
   }
 
-  let hole: Circle | null = null;
-  let anchor: HoleAnchor | null = null;
-  if (spec.hole.enabled && def.holeAnchors.length > 0) {
-    anchor = def.holeAnchors.includes(spec.hole.anchor) ? spec.hole.anchor : def.holeAnchors[0];
-    const r = spec.hole.diameter / 2;
+  if (anchor !== null && !looped) {
     const centre = findHoleCenter(inner, anchor, r, HOLE_EDGE_GAP);
     if (centre) hole = { ...centre, r };
     else warnings.push('There is no room for a hole of this size, so it was left off.');
   }
 
-  const innerBounds = bounds(inner);
-  const keepOut = hole ? { ...hole, r: hole.r + HOLE_TEXT_GAP } : null;
-  const area =
-    def.textArea?.({ params, inner, innerBounds, hole: keepOut, holeAnchor: hole ? anchor : null }) ??
-    largestInscribedRect(inner, keepOut ? [keepOut] : [], { aspect: TYPICAL_TEXT_ASPECT, padX: spec.text.padding, padY: PAD_Y });
+  // A hole inside the plate takes room from the text; a loop does not.
+  const inside = hole && !looped ? hole : null;
+  const keepOut = inside ? { ...inside, r: inside.r + HOLE_TEXT_GAP } : null;
+  let area =
+    def.textArea?.({ params, inner: plainInner, innerBounds: bounds(plainInner), hole: keepOut, holeAnchor: inside ? anchor : null }) ??
+    largestInscribedRect(plainInner, keepOut ? [keepOut] : [], { aspect: TYPICAL_TEXT_ASPECT, padX: spec.text.padding, padY: PAD_Y });
 
-  return { outline, inner, hasBorder, hole, face: { outer: outline, holes: hole ? [holeRing(hole)] : [] }, area, letters: null, warnings };
+  // Centre the finished tag, loop included, on the origin.
+  let shift: Pt = { x: 0, y: 0 };
+  if (outline !== plain) {
+    const b = bounds(outline);
+    shift = { x: -b.cx, y: -b.cy };
+    const move = (ring: Polygon) => ring.map((p) => ({ x: p.x + shift.x, y: p.y + shift.y }));
+    outline = move(outline);
+    inner = hasBorder ? move(inner) : outline;
+    if (hole) hole = { ...hole, x: hole.x + shift.x, y: hole.y + shift.y };
+    if (area) area = { ...area, cx: area.cx + shift.x, cy: area.cy + shift.y };
+  }
+
+  return { outline, inner, hasBorder, hole, face: { outer: outline, holes: hole ? [holeRing(hole)] : [] }, area, shift, letters: null, warnings };
 }
 
 /** A frame drawn around the text, for shapes with a `wrap` function. */
@@ -155,7 +191,7 @@ function wrappedFrame(spec: LabelSpec, font: Typeface | null, text: string): Fra
   const def = getShape(spec.shape.id);
   const standIn = (warnings: string[]): Frame => {
     const outline = outlineOf(spec.shape.id, spec.shape.params);
-    return { outline, inner: outline, hasBorder: false, hole: null, face: { outer: outline, holes: [] }, area: null, letters: null, warnings };
+    return { outline, inner: outline, hasBorder: false, hole: null, face: { outer: outline, holes: [] }, area: null, shift: { x: 0, y: 0 }, letters: null, warnings };
   };
   if (!font) return standIn([]);
   const placed = setText(spec, font, text, null);
@@ -188,6 +224,7 @@ function wrappedFrame(spec: LabelSpec, font: Typeface | null, text: string): Fra
     hole,
     face: { outer: outline, holes: hole ? [holeRing(hole)] : [] },
     area: null,
+    shift: { x: 0, y: 0 },
     letters,
     warnings: [],
   };
@@ -267,9 +304,26 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
     return { plate, textMesh, overlay, top };
   };
 
+  // A shape's own artwork is made as part of the lettering, so it shares the
+  // text's height, mode and colour, and joins up with letters that touch it.
+  const def = getShape(spec.shape.id);
+  let raised = placed?.letters ?? [];
+  if (def.artwork) {
+    const art = def.artwork(spec.shape.params);
+    const { x, y } = frame.shift;
+    const ringsOf = (regions: Region[]) => regions.flatMap((region) => [region.outer, ...region.holes]);
+    // The artwork moves with the outline when a loop re-centred the tag; the letters are already in place.
+    const artRings = ringsOf(art.regions).map((ring) => (x || y ? ring.map((p) => ({ x: p.x + x, y: p.y + y })) : ring));
+    const rings = [...artRings, ...ringsOf(raised)];
+    // Keep the pattern clear of a hole through the plate, as text is. A loop's hole is already outside it.
+    const h = spec.hole.style === 'loop' ? null : frame.hole;
+    raised = h ? subtractRegions(rings, [circlePolygon(h.x, h.y, h.r + HOLE_TEXT_GAP, 40)]) : unionRegions(rings);
+    if (art.thinnest < MIN_LINE) warnings.push('Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.');
+  }
+
   let result: ReturnType<typeof build>;
   try {
-    result = build(placed?.letters ?? []);
+    result = build(raised);
   } catch {
     // A font glyph the triangulator cannot handle should not take the app down.
     warnings.push('This text could not be turned into a solid; showing the plate only.');

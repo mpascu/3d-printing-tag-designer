@@ -9,6 +9,8 @@ import { defaultParams, getShape, hasShape } from '../shapes/registry';
  */
 export type TextMode = 'raised' | 'inlay' | 'engraved';
 export type TextAlign = 'left' | 'center' | 'right';
+/** A hole through the plate itself, or through a ring fused to its edge. */
+export type HoleStyle = 'inside' | 'loop';
 
 export interface LabelSpec {
   version: 1;
@@ -30,7 +32,7 @@ export interface LabelSpec {
     /** Vertical nudge in mm; positive moves text up. */
     offsetY: number;
   };
-  hole: { enabled: boolean; diameter: number; anchor: HoleAnchor };
+  hole: { enabled: boolean; diameter: number; anchor: HoleAnchor; style: HoleStyle };
   border: { enabled: boolean; width: number; height: number; matchTextColour: boolean };
   /** Mirror left-to-right, for stamps that print a readable impression. */
   mirror: boolean;
@@ -73,7 +75,7 @@ export function defaultSpec(): LabelSpec {
       padding: LIMITS.padding.default,
       offsetY: LIMITS.offsetY.default,
     },
-    hole: { enabled: false, diameter: LIMITS.holeDiameter.default, anchor: 'right' },
+    hole: { enabled: false, diameter: LIMITS.holeDiameter.default, anchor: 'right', style: 'inside' },
     border: { enabled: false, width: LIMITS.borderWidth.default, height: LIMITS.borderHeight.default, matchTextColour: false },
     mirror: false,
   };
@@ -136,6 +138,7 @@ export function sanitizeSpec(input: unknown, knownFonts?: readonly string[]): La
       enabled: holeIn.enabled === true,
       diameter: clampTo(holeIn.diameter, LIMITS.holeDiameter),
       anchor: oneOf(holeIn.anchor, anchors, anchors[0] ?? 'top'),
+      style: oneOf(holeIn.style, ['inside', 'loop'] as const, 'inside'),
     },
     border: {
       enabled: borderIn.enabled === true,

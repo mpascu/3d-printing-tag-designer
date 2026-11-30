@@ -1,4 +1,5 @@
 import { clean, orient, toSvgPath, type Polygon } from '../geometry/polygon';
+import { sweater } from './library/artwork';
 import { circle, oval, rectangle } from './library/basic';
 import { contour } from './library/contour';
 import { arrow, burst, diamond, hexagon, octagon, pentagon, plus, star } from './library/geometric';
@@ -30,6 +31,7 @@ const SHAPES: ShapeDefinition[] = [
   house,
   bone,
   crescent,
+  sweater,
 ];
 
 const byId = new Map(SHAPES.map((s) => [s.id, s]));

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import posthog from 'posthog-js';
 import { brand } from '../brand';
 import { downloadBatch, downloadModel, type ExportFormat, type ExportOptions, type ExportResult } from '../export/download';
 import { triangleCount } from '../export/stl';
@@ -19,6 +20,7 @@ const FORMATS: { value: ExportFormat; label: string; about: string }[] = [
 ];
 
 export function ExportBar({ preview }: { preview: Preview }) {
+  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { model, font, batch } = preview;
   const format = useStore((s) => s.exportFormat);
   const { setExportFormat } = useStore.getState();
@@ -42,15 +44,37 @@ export function ExportBar({ preview }: { preview: Preview }) {
     setError(null);
     setResult(null);
     try {
+      let exported: ExportResult;
       if (many && font.font) {
         setProgress({ done: 0, total: batch.entries.length });
         const archive = `${slugify(brand.shortName)}-${batch.entries.length}`;
-        setResult(await downloadBatch(spec, font.font, batch.entries, batch.scale, options, archive, (done, total) => setProgress({ done, total })));
+        exported = await downloadBatch(spec, font.font, batch.entries, batch.scale, options, archive, (done, total) => setProgress({ done, total }));
       } else {
-        setResult(await downloadModel(model, batch ? batch.entries[0] : spec.text.content, options));
+        exported = await downloadModel(model, batch ? batch.entries[0] : spec.text.content, options);
+      }
+      setResult(exported);
+      if (posthogEnabled) {
+        posthog.capture('design_downloaded', {
+          format,
+          is_batch: many,
+          tag_count: batch?.entries.length ?? 1,
+          file_count: exported.files,
+          file_size_bytes: exported.bytes,
+        });
+        posthog.logger.info('design export completed', {
+          format,
+          is_batch: many,
+          tag_count: batch?.entries.length ?? 1,
+          file_count: exported.files,
+          file_size_bytes: exported.bytes,
+        });
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The file could not be created.');
+      if (posthogEnabled) {
+        posthog.capture('design_download_failed', { format, is_batch: many });
+        posthog.logger.warn('design export failed', { format, is_batch: many });
+      }
     } finally {
       setProgress(null);
     }
@@ -93,7 +117,10 @@ export function ExportBar({ preview }: { preview: Preview }) {
               aria-checked={f.value === format}
               title={f.about}
               className={f.value === format ? 'active' : ''}
-              onClick={() => setExportFormat(f.value)}
+              onClick={() => {
+                setExportFormat(f.value);
+                if (posthogEnabled) posthog.capture('export_format_selected', { format: f.value });
+              }}
             >
               {f.label}
             </button>

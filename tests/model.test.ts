@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { modelToStl, toAsciiStl, toBinaryStl } from '../src/export/stl';
-import { bounds, distanceToBoundary, pointInPolygon } from '../src/geometry/polygon';
+import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from '../src/geometry/polygon';
 import { countOpenEdges } from '../src/geometry/solid';
 import { batchScale, buildLabel, frameOf, placeText } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec, type TextMode } from '../src/model/spec';
-import { defaultParams, listShapes } from '../src/shapes/registry';
+import { defaultParams, getShape, listShapes } from '../src/shapes/registry';
 import { loadFont } from './helpers';
 
 const font = loadFont('poppins');
@@ -239,5 +239,66 @@ describe('STL export', () => {
     expect(modelToStl(model).format).toBe('binary');
     const inlay = buildLabel(specFor('rectangle', (s) => { s.text.mode = 'inlay'; }), font);
     expect(modelToStl(inlay).format).toBe('text');
+  });
+});
+
+describe('outside hanging loop', () => {
+  const looped = (shapeId: string, patch: (s: LabelSpec) => void = () => {}) =>
+    specFor(shapeId, (s) => {
+      s.hole.enabled = true;
+      s.hole.style = 'loop';
+      patch(s);
+    });
+
+  it('defaults a missing or unknown hole style to inside', () => {
+    const old = defaultSpec() as unknown as { hole: Record<string, unknown> };
+    delete old.hole.style;
+    expect(sanitizeSpec(old).hole.style).toBe('inside');
+    expect(sanitizeSpec({ hole: { style: 'sideways' } }).hole.style).toBe('inside');
+    expect(sanitizeSpec({ hole: { style: 'loop' } }).hole.style).toBe('loop');
+  });
+
+  it('makes the tag taller and leaves the whole face for text', () => {
+    const plain = specFor('rectangle');
+    const inside = specFor('rectangle', (s) => { s.hole.enabled = true; s.hole.anchor = 'top'; });
+    const loop = looped('rectangle', (s) => { s.hole.anchor = 'top'; });
+    const plainSize = buildLabel(plain, font).size;
+    expect(buildLabel(inside, font).size.y).toBeCloseTo(plainSize.y, 6);
+    const model = buildLabel(loop, font);
+    expect(model.size.y).toBeGreaterThan(plainSize.y + loop.hole.diameter);
+    expect(model.size.x).toBeCloseTo(plainSize.x, 6);
+    expect(model.warnings).toEqual([]);
+    // No room is taken from the text, unlike a hole inside the plate.
+    expect(frameOf(loop).area!.h).toBeCloseTo(frameOf(plain).area!.h, 6);
+    expect(frameOf(loop).area!.h).toBeGreaterThan(frameOf(inside).area!.h);
+  });
+
+  it('gives a simple, centred outline with a rimmed hole for every shape and anchor', () => {
+    for (const shape of listShapes().filter((s) => !s.wrap)) {
+      for (const anchor of shape.holeAnchors) {
+        const spec = looped(shape.id, (s) => { s.hole.anchor = anchor; });
+        const frame = frameOf(spec);
+        const label = `${shape.id}/${anchor}`;
+        expect(frame.warnings, label).toEqual([]);
+        expect(frame.hole, label).not.toBeNull();
+        expect(isSimple(frame.outline), label).toBe(true);
+        const b = bounds(frame.outline);
+        expect(Math.abs(b.cx), label).toBeLessThan(0.01);
+        expect(Math.abs(b.cy), label).toBeLessThan(0.01);
+        expect(pointInPolygon(frame.hole!, frame.outline), label).toBe(true);
+        expect(distanceToBoundary(frame.hole!, frame.outline), label).toBeGreaterThanOrEqual(frame.hole!.r + 1);
+        // The hole sits outside the plain shape, not in it.
+        const plain = frameOf(specFor(shape.id)).outline;
+        expect(signedArea(frame.outline), label).toBeGreaterThan(signedArea(plain) + 5);
+      }
+    }
+  });
+
+  it('builds closed solids with a loop, a border and text', () => {
+    for (const id of ['rectangle', 'star', 'heart', 'crescent']) {
+      const spec = looped(id, (s) => { s.border.enabled = true; s.hole.anchor = getShape(id).holeAnchors[0]; });
+      const model = buildLabel(spec, font);
+      for (const body of model.bodies) expect(countOpenEdges(body.triangles), id).toBe(0);
+    }
   });
 });
