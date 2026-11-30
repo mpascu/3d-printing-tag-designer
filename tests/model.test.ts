@@ -189,6 +189,26 @@ describe('buildLabel', () => {
       }
     }
   });
+  it('inlays 3dtag.app flat into the back of the plate as closed solids', () => {
+    for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
+      const model = buildLabel(specFor('rectangle', (s) => { s.text.mode = mode; s.backWatermark = true; }), font);
+      expect(model.warnings).toEqual([]);
+      expect(model.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
+      expect(model.separateText).toBe(true);
+      expect(zRange(model.bodies[1].triangles).min).toBeCloseTo(0);
+      for (const body of model.bodies) {
+        expect(countOpenEdges(body.triangles), `${mode} ${body.name}`).toBe(0);
+      }
+    }
+    const noFrontText = buildLabel(specFor('rectangle', (s) => { s.text.content = ''; s.text.font = 'roboto'; s.backWatermark = true; }), loadFont('roboto'), { backFont: font });
+    expect(noFrontText.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
+    expect(zRange(noFrontText.bodies[1].triangles)).toEqual({ min: 0, max: expect.closeTo(0.4) });
+    for (const body of noFrontText.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
+
+    const tooThin = buildLabel(specFor('rectangle', (s) => { s.thickness = 0.4; s.backWatermark = true; }), font);
+    expect(tooThin.warnings).toHaveLength(1);
+    expect(tooThin.bodies).toHaveLength(2);
+  });
   it('stays closed when a font stores a straight stroke as a run of points', () => {
     // Dancing Script does this in "/"; the run yields a zero-area triangle in
     // the top face, which once came out facing the wrong way and left a gap.

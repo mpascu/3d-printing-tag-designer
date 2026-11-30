@@ -1,3 +1,4 @@
+import { loadTypeface } from '../fonts/loader';
 import type { Typeface } from '../fonts/typeface';
 import { buildLabel, type LabelModel } from '../model/build';
 import type { LabelSpec } from '../model/spec';
@@ -66,12 +67,13 @@ export async function downloadBatch(
 ): Promise<ExportResult> {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
+  const backFont = spec.backWatermark ? (spec.text.font === 'poppins' ? font : await loadTypeface('poppins')) : null;
   const names = uniqueFilenames(entries, options.format);
   let triangles = 0;
   for (let i = 0; i < entries.length; i++) {
     onProgress(i, entries.length);
     await new Promise((resolve) => setTimeout(resolve));
-    const model = buildLabel(spec, font, { text: entries[i], maxTextScale: scale });
+    const model = buildLabel(spec, font, { text: entries[i], maxTextScale: scale, backFont });
     zip.file(names[i], await encode(model, entries[i], options));
     triangles += triangleCount(model.bodies);
   }

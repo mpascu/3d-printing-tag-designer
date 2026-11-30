@@ -13,6 +13,7 @@ export function App() {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const theme = useStore((s) => s.theme);
   const colours = useStore((s) => s.colours);
+  const shapeId = useStore((s) => s.spec.shape.id);
   const { toggleTheme, reset } = useStore.getState();
   const preview = usePreview();
 
@@ -80,8 +81,8 @@ export function App() {
             <Viewer
               model={preview.model}
               theme={theme}
-              plateColour={partColour(theme, 'plate', colours.plate)}
-              textColour={partColour(theme, 'text', colours.text)}
+              plateColour={partColour(theme, 'plate', colours.plate, shapeId)}
+              textColour={partColour(theme, 'text', colours.text, shapeId)}
             />
             {/* Engraved tags are a single part, so there is no text colour to pick. */}
             <ColourPickers showText={preview.model.bodies.some((body) => body.name === 'text')} />

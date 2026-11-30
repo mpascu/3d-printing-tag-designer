@@ -62,7 +62,7 @@ describe('3MF model', () => {
     expect(xml).toContain('xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02"');
     expect(xml.match(/<m:color color="[^"]+"\/>/g)).toEqual(['<m:color color="#333B41FF"/>', '<m:color color="#F26A1BFF"/>']);
     const objects = parseObjects(xml);
-    expect(objects.map((o) => [o.name, o.pindex])).toEqual([['Plate', 0], ['Text', 1]]);
+    expect(objects.map((o) => [o.name, o.pindex])).toEqual([['Base', 0], ['Text', 1]]);
     // Every triangle repeats its part's colour, for readers that ignore the object-level one.
     expect(objects.map((o) => [...o.triangleColours])).toEqual([[0], [1]]);
     expect(xml.match(/<component objectid="(\d+)"\/>/g)).toEqual(['<component objectid="2"/>', '<component objectid="3"/>']);
@@ -92,7 +92,7 @@ describe('3MF model', () => {
     const model = build((s) => { s.text.mode = 'engraved'; s.border.enabled = true; s.border.matchTextColour = true; });
     const xml = modelXml(model, options);
     const objects = parseObjects(xml);
-    expect(objects.map((o) => [o.name, o.pindex])).toEqual([['Plate', 0], ['Text', 1]]);
+    expect(objects.map((o) => [o.name, o.pindex])).toEqual([['Base', 0], ['Text', 1]]);
     expect(xml.match(/<m:color color="[^"]+"\/>/g)).toEqual(['<m:color color="#333B41FF"/>', '<m:color color="#F26A1BFF"/>']);
     for (const object of objects) {
       expect(unmatchedEdges(object.triangles), object.name).toBe(0);

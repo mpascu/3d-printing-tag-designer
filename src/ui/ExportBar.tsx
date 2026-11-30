@@ -39,7 +39,10 @@ export function ExportBar({ preview }: { preview: Preview }) {
     const options: ExportOptions = {
       format,
       application: brand.name,
-      colours: { plate: partColour(theme, 'plate', colours.plate), text: partColour(theme, 'text', colours.text) },
+      colours: {
+        plate: partColour(theme, 'plate', colours.plate, spec.shape.id),
+        text: partColour(theme, 'text', colours.text, spec.shape.id),
+      },
     };
     setError(null);
     setResult(null);

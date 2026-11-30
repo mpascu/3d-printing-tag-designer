@@ -36,6 +36,8 @@ export interface LabelSpec {
   border: { enabled: boolean; width: number; height: number; matchTextColour: boolean };
   /** Mirror left-to-right, for stamps that print a readable impression. */
   mirror: boolean;
+  /** Inlay "3dtag.app" flat into the underside of the plate in Poppins. */
+  backWatermark: boolean;
 }
 
 export interface Limit {
@@ -78,6 +80,7 @@ export function defaultSpec(): LabelSpec {
     hole: { enabled: false, diameter: LIMITS.holeDiameter.default, anchor: 'right', style: 'inside' },
     border: { enabled: false, width: LIMITS.borderWidth.default, height: LIMITS.borderHeight.default, matchTextColour: false },
     mirror: false,
+    backWatermark: false,
   };
 }
 
@@ -147,5 +150,6 @@ export function sanitizeSpec(input: unknown, knownFonts?: readonly string[]): La
       matchTextColour: borderIn.matchTextColour === true,
     },
     mirror: input.mirror === true,
+    backWatermark: input.backWatermark === true,
   };
 }

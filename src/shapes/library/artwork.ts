@@ -13,4 +13,5 @@ export const sweater = artworkShape({
   size: { min: 60, max: 150, default: 100 },
   holeAnchors: ['top'],
   defaultHole: { enabled: true, style: 'loop' },
+  defaultColours: { plate: '#c62828', text: '#ffffff' },
 });

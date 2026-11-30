@@ -65,11 +65,12 @@ export class Mesh {
   }
 
   /**
-   * A plate with letter-shaped pockets cut into its top face, as one closed
-   * mesh. `letters` are the regions to sink; the pocket floor sits at
-   * `floorZ`. Letter counters (the middle of an "o") stay at full height.
+   * One pocketed face of a plate (top or bottom). `letters` are the regions
+   * to sink inward from `faceZ` to `pocketZ`; `up` is true for the top face
+   * (`pocketZ < faceZ`) and false for the bottom face (`pocketZ > faceZ`).
+   * Letter counters (the middle of an "o") stay flush with `faceZ`.
    */
-  pocketedPlate(plate: Region, letters: Region[], floorZ: number, topZ: number): this {
+  private pocketFace(plate: Region, letters: Region[], faceZ: number, pocketZ: number, up: boolean) {
     const counters = letters.flatMap((l) => l.holes).map((h) => orient(h, true));
     const areas = counters.map((c) => Math.abs(signedArea(c)));
     // A glyph can sit inside another glyph's counter (the "a" inside "@"), and
@@ -87,20 +88,41 @@ export class Mesh {
     const holeHome = plate.holes.map(counterAround);
     const lettersIn = (index: number) => letters.filter((_, i) => letterHome[i] === index).map((l) => orient(l.outer, false));
     const holesIn = (index: number) => plate.holes.filter((_, i) => holeHome[i] === index);
+    const z0 = Math.min(faceZ, pocketZ);
+    const z1 = Math.max(faceZ, pocketZ);
 
-    this.cap(plate, 0, false);
-    this.wall(plate.outer, 0, topZ);
-    for (const hole of plate.holes) this.wall(hole, 0, topZ);
-    this.cap({ outer: plate.outer, holes: [...holesIn(-1), ...lettersIn(-1)] }, topZ, true);
-
+    this.cap({ outer: plate.outer, holes: [...holesIn(-1), ...lettersIn(-1)] }, faceZ, up);
     for (const letter of letters) {
-      this.wall(orient(letter.outer, false), floorZ, topZ);
-      this.cap(letter, floorZ, true);
+      this.wall(orient(letter.outer, false), z0, z1);
+      this.cap(letter, pocketZ, up);
     }
     counters.forEach((counter, index) => {
-      this.wall(counter, floorZ, topZ);
-      this.cap({ outer: counter, holes: [...holesIn(index), ...lettersIn(index)] }, topZ, true);
+      this.wall(counter, z0, z1);
+      this.cap({ outer: counter, holes: [...holesIn(index), ...lettersIn(index)] }, faceZ, up);
     });
+  }
+
+  /**
+   * A plate with letter-shaped pockets cut into its top face, bottom face, or
+   * both, as one closed mesh.
+   */
+  pocketedPlate(
+    plate: Region,
+    topLetters: Region[],
+    topFloorZ: number,
+    topZ: number,
+    bottomLetters: Region[] = [],
+    bottomCeilZ = 0,
+  ): this {
+    this.wall(plate.outer, 0, topZ);
+    for (const hole of plate.holes) this.wall(hole, 0, topZ);
+
+    if (topLetters.length > 0) this.pocketFace(plate, topLetters, topZ, topFloorZ, true);
+    else this.cap(plate, topZ, true);
+
+    if (bottomLetters.length > 0) this.pocketFace(plate, bottomLetters, 0, bottomCeilZ, false);
+    else this.cap(plate, 0, false);
+
     return this;
   }
 }

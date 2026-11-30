@@ -79,6 +79,8 @@ export interface ShapeDefinition {
   holeAnchors: HoleAnchor[];
   /** Hole settings applied the first time this shape is picked, for shapes meant to hang. */
   defaultHole?: { enabled: boolean; style: HoleStyle };
+  /** Default preview and 3MF colours for this shape when the user has not picked their own. */
+  defaultColours?: { plate: string; text: string };
   /** Set false for shapes too thin or spiky for a border. */
   border?: boolean;
 }

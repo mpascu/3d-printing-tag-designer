@@ -11,9 +11,13 @@ export interface FontState {
   error: string | null;
 }
 
-export function useTypeface(id: string): FontState {
-  const [state, setState] = useState<FontState & { id: string }>({ id, font: null, loading: true, error: null });
+export function useTypeface(id: string | null): FontState {
+  const [state, setState] = useState<FontState & { id: string | null }>({ id, font: null, loading: id !== null, error: null });
   useEffect(() => {
+    if (id === null) {
+      setState({ id: null, font: null, loading: false, error: null });
+      return;
+    }
     let live = true;
     setState((s) => ({ ...s, id, loading: true, error: null }));
     loadTypeface(id).then(
@@ -42,13 +46,16 @@ export function usePreview(): Preview {
   const spec = useDeferredValue(liveSpec);
   const raw = useDeferredValue(batchState.raw);
   const font = useTypeface(spec.text.font);
+  const needBackFont = spec.backWatermark && spec.text.font !== 'poppins';
+  const backFontState = useTypeface(needBackFont ? 'poppins' : null);
+  const backFont = needBackFont ? backFontState.font : font.font;
 
   return useMemo(() => {
-    if (!batchState.enabled) return { model: buildLabel(spec, font.font), font, batch: null };
+    if (!batchState.enabled) return { model: buildLabel(spec, font.font, { backFont }), font, batch: null };
     const { entries, truncated } = parseBatch(raw);
     const fit = font.font ? batchScale(spec, font.font, entries) : { scale: 1, tightest: null };
     // Show the entry that needs the smallest text; the rest will only look roomier.
-    const model = buildLabel(spec, font.font, { text: fit.tightest ?? entries[0] ?? '', maxTextScale: fit.scale });
+    const model = buildLabel(spec, font.font, { text: fit.tightest ?? entries[0] ?? '', maxTextScale: fit.scale, backFont });
     return { model, font, batch: { entries, truncated, ...fit } };
-  }, [spec, raw, batchState.enabled, font]);
+  }, [spec, raw, batchState.enabled, font, backFont]);
 }

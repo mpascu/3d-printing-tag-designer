@@ -14,7 +14,7 @@ export interface ThreeMfOptions {
   colours: { plate: string; text: string };
 }
 
-const PART_LABEL = { plate: 'Plate', text: 'Text' } as const;
+const PART_LABEL = { plate: 'Base', text: 'Text' } as const;
 const GRID = 1e4; // vertices closer than 0.1 micron are the same vertex
 
 /**

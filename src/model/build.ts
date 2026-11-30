@@ -33,6 +33,8 @@ export interface BuildOptions {
   text?: string;
   /** Cap on the text scale (batch export keeps all labels the same size). */
   maxTextScale?: number;
+  /** Poppins typeface for the optional back watermark; falls back to `font` when that is already Poppins. */
+  backFont?: Typeface | null;
 }
 
 const HOLE_EDGE_GAP = 2; // material between a hole and the edge, mm
@@ -43,6 +45,11 @@ const SINK = 0.2; // how far raised parts reach into the plate so they fuse
 const LINE_GAP = 0.25; // gap between lines, as a fraction of the text size
 const MIN_LINE = 0.8; // artwork lines thinner than this may not print, mm (two passes of a 0.4 mm nozzle)
 const TYPICAL_TEXT_ASPECT = 3; // a short word or two is about three times wider than tall
+const BACK_WATERMARK_TEXT = '3dtag.app';
+const BACK_WATERMARK_MAX_SIZE = 6; // max cap height in mm
+const BACK_WATERMARK_DEPTH = 0.4; // inlay depth on the underside, mm
+const BACK_WATERMARK_PAD_X = 2;
+const BACK_WATERMARK_PAD_Y = 1;
 
 /**
  * The plate a label is built on: its outline, hole, and where text goes.
@@ -256,6 +263,41 @@ export function placeText(spec: LabelSpec, frame: Frame, font: Typeface, text: s
 }
 
 /**
+ * Lays out "3dtag.app" centred on the underside of the plate, mirrored in X so
+ * it reads left-to-right when the tag is flipped over.
+ */
+function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): Region[] {
+  const holeKeepOut =
+    frame.hole && spec.hole.style !== 'loop' ? [{ ...frame.hole, r: frame.hole.r + HOLE_TEXT_GAP }] : [];
+  const area =
+    frame.area ??
+    largestInscribedRect(frame.outline, holeKeepOut, { aspect: 5, padX: BACK_WATERMARK_PAD_X, padY: BACK_WATERMARK_PAD_Y });
+  if (!area) return [];
+
+  const contours = textContours(font, BACK_WATERMARK_TEXT, BACK_WATERMARK_MAX_SIZE);
+  if (contours.length === 0) return [];
+  const b = bounds(contours.flat());
+  const layout = layoutLines({
+    lines: [{ minX: b.minX, minY: b.minY, w: b.w, h: b.h }],
+    gap: 0,
+    area,
+    padX: BACK_WATERMARK_PAD_X,
+    padY: BACK_WATERMARK_PAD_Y,
+    align: 'center',
+    offsetY: 0,
+  });
+  if (!layout) return [];
+
+  const { dx, dy } = layout.offsets[0];
+  const moved = contours.map((ring) => ring.map((p) => ({ x: p.x * layout.scale + dx, y: p.y * layout.scale + dy })));
+  const flipRing = (ring: Polygon) => ring.map((p) => ({ x: -p.x, y: p.y }));
+  return unionRegions(moved).map((region) => ({
+    outer: orient(flipRing(region.outer), true),
+    holes: region.holes.map((hole) => orient(flipRing(hole), false)),
+  }));
+}
+
+/**
  * Builds the printable model for a label. Without a font (still loading) or
  * without text, the result is just the plate.
  */
@@ -271,28 +313,49 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
     if (!placed && warnings.length === 0) warnings.push('There is no room for text on this shape with the current settings.');
   }
 
-  const build = (letters: Region[]) => {
+  const watermarkFont = spec.backWatermark ? (options.backFont ?? (spec.text.font === 'poppins' ? font : null)) : null;
+  let backLetters = watermarkFont ? placeBackWatermark(spec, frame, watermarkFont) : [];
+
+  const build = (letters: Region[], back: Region[]) => {
     const plate = new Mesh();
     const textMesh = new Mesh();
     let overlay: Float32Array | null = null;
     let top = t;
 
-    if (letters.length === 0 || spec.text.mode === 'raised') {
+    const frontPocketed = letters.length > 0 && spec.text.mode !== 'raised';
+    const frontFloorZ = frontPocketed ? t - (t > MIN_FLOOR + 0.1 ? Math.min(spec.text.height, t - MIN_FLOOR) : t / 2) : t;
+    const maxBackDepth = frontFloorZ - MIN_FLOOR;
+    const backDepth = back.length > 0 && maxBackDepth >= 0.2 ? Math.min(BACK_WATERMARK_DEPTH, maxBackDepth) : 0;
+
+    if (frontPocketed || backDepth > 0) {
+      plate.pocketedPlate(
+        frame.face,
+        frontPocketed ? letters : [],
+        frontFloorZ,
+        t,
+        backDepth > 0 ? back : [],
+        backDepth,
+      );
+      if (frontPocketed) {
+        if (spec.text.mode === 'inlay') {
+          for (const letter of letters) textMesh.prism(letter, frontFloorZ, t);
+        } else {
+          const floors = new Mesh();
+          for (const letter of letters) floors.cap(letter, frontFloorZ + 0.02, true);
+          overlay = floors.toArray();
+        }
+      }
+      if (backDepth > 0) {
+        for (const letter of back) textMesh.prism(letter, 0, backDepth);
+      }
+    } else {
       plate.prism(frame.face, 0, t);
+    }
+
+    if (letters.length > 0 && spec.text.mode === 'raised') {
       const sink = Math.min(SINK, t / 2);
       for (const letter of letters) textMesh.prism(letter, t - sink, t + spec.text.height);
-      if (letters.length) top = t + spec.text.height;
-    } else {
-      const depth = t > MIN_FLOOR + 0.1 ? Math.min(spec.text.height, t - MIN_FLOOR) : t / 2;
-      const floorZ = t - depth;
-      plate.pocketedPlate(frame.face, letters, floorZ, t);
-      if (spec.text.mode === 'inlay') {
-        for (const letter of letters) textMesh.prism(letter, floorZ, t);
-      } else {
-        const floors = new Mesh();
-        for (const letter of letters) floors.cap(letter, floorZ + 0.02, true);
-        overlay = floors.toArray();
-      }
+      top = t + spec.text.height;
     }
 
     if (frame.hasBorder) {
@@ -301,7 +364,7 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
       target.prism(ring, t - Math.min(SINK, t / 2), t + spec.border.height);
       top = Math.max(top, t + spec.border.height);
     }
-    return { plate, textMesh, overlay, top };
+    return { plate, textMesh, overlay, top, hasBackInlay: backDepth > 0 };
   };
 
   // A shape's own artwork is made as part of the lettering, so it shares the
@@ -323,12 +386,17 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
 
   let result: ReturnType<typeof build>;
   try {
-    result = build(raised);
+    result = build(raised, backLetters);
   } catch {
     // A font glyph the triangulator cannot handle should not take the app down.
     warnings.push('This text could not be turned into a solid; showing the plate only.');
     placed = null;
-    result = build([]);
+    backLetters = [];
+    result = build([], []);
+  }
+
+  if (backLetters.length > 0 && !result.hasBackInlay) {
+    warnings.push('The plate is too thin for a back inlay, so it was left off.');
   }
 
   const flip = (tris: Float32Array) => (spec.mirror ? mirrorX(tris) : tris);
@@ -338,7 +406,7 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
   const b = bounds(frame.outline);
   return {
     bodies,
-    separateText: spec.text.mode === 'inlay' && bodies.length > 1,
+    separateText: (spec.text.mode === 'inlay' || result.hasBackInlay) && bodies.length > 1,
     overlay: result.overlay ? flip(result.overlay) : null,
     size: { x: b.w, y: b.h, z: result.top },
     textSize: placed ? spec.text.size * placed.scale : null,

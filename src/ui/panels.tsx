@@ -211,7 +211,8 @@ export function ExtrasPanel() {
   const hole = useStore((s) => s.spec.hole);
   const border = useStore((s) => s.spec.border);
   const mirror = useStore((s) => s.spec.mirror);
-  const { setHole, setBorder, setMirror } = useStore.getState();
+  const backWatermark = useStore((s) => s.spec.backWatermark);
+  const { setHole, setBorder, setMirror, setBackWatermark } = useStore.getState();
   const def = getShape(shapeId);
   const canHole = def.holeAnchors.length > 0;
   const canBorder = def.border !== false;
@@ -280,6 +281,16 @@ export function ExtrasPanel() {
           if (posthogEnabled) posthog.capture('stamp_mirror_toggled', { enabled: v });
         }}
         hint="Flips the tag left to right, so a stamp made from it prints readable text."
+      />
+
+      <Switch
+        label="3dtag.app on back"
+        checked={backWatermark}
+        onChange={(v) => {
+          setBackWatermark(v);
+          if (posthogEnabled) posthog.capture('back_watermark_toggled', { enabled: v });
+        }}
+        hint="Inlays the website name flat into the underside of the plate."
       />
     </Section>
   );

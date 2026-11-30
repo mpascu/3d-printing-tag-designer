@@ -28,6 +28,7 @@ export interface ArtworkOptions {
   margin?: number;
   holeAnchors: HoleAnchor[];
   defaultHole?: ShapeDefinition['defaultHole'];
+  defaultColours?: ShapeDefinition['defaultColours'];
 }
 
 /** The drawing at its own scale, y up, centred on the plate. */
@@ -120,6 +121,7 @@ export function artworkShape(options: ArtworkOptions): ShapeDefinition {
     },
     holeAnchors: options.holeAnchors,
     defaultHole: options.defaultHole,
+    defaultColours: options.defaultColours,
     border: false,
   };
 }

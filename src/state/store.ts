@@ -27,6 +27,7 @@ interface AppState {
   setHole(patch: Partial<LabelSpec['hole']>): void;
   setBorder(patch: Partial<LabelSpec['border']>): void;
   setMirror(value: boolean): void;
+  setBackWatermark(value: boolean): void;
   setBatch(patch: Partial<AppState['batch']>): void;
   /** Replaces the whole spec, e.g. from an import or a generated design. */
   loadSpec(input: unknown): void;
@@ -83,6 +84,7 @@ export const useStore = create<AppState>()(
       setHole: (patch) => set((s) => ({ spec: clean({ ...s.spec, hole: { ...s.spec.hole, ...patch } }) })),
       setBorder: (patch) => set((s) => ({ spec: clean({ ...s.spec, border: { ...s.spec.border, ...patch } }) })),
       setMirror: (value) => set((s) => ({ spec: { ...s.spec, mirror: value } })),
+      setBackWatermark: (value) => set((s) => ({ spec: { ...s.spec, backWatermark: value } })),
       setBatch: (patch) => set((s) => ({ batch: { ...s.batch, ...patch } })),
       loadSpec: (input) => set({ spec: sanitizeSpec(input, FONT_IDS) }),
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
