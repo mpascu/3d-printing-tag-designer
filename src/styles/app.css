@@ -1,20 +1,34 @@
 /*
- * Colour and type tokens. Restyle the app by editing these two blocks.
- * Orange marks what is selected or what acts; everything else stays neutral.
+ * Colour and type tokens.
+ *
+ * The brand colours are not written here: they come from the "palette"
+ * in brand.config.json and reach the page as --brand-primary, --brand-highlight,
+ * --brand-secondary, --brand-neutral, --brand-tint and --brand-background. Change them there and
+ * the stylesheet, the logo and the 3D preview all follow.
+ *
+ * Primary (light) or highlight (dark) marks what is selected or what acts,
+ * the download button carries the full gradient, and everything else stays
+ * in neutrals.
  */
 :root {
   --paper: #ffffff;
-  --stage: #e9ecee;
-  --line: #d8dde0;
-  --switch-off: #bcc4d0;
-  --ink: #1f262b;
-  --muted: #5c6870;
-  --icon: #7d8990;
-  --accent: #1f58b5;
-  --accent-soft: #609eec;
-  --on-accent: #ffffff;
-  --chip: #eef1f2;
+  --stage: var(--brand-background);
+  --line: #d8dcde;
+  --switch-off: #b7c1c0;
+  --ink: #2a3032;
+  --muted: #566163;
+  --icon: #7b8789;
+  /* Fills, borders and focus rings. Deepened a step so a pale primary still shows on white. */
+  --accent: color-mix(in oklab, var(--brand-primary) 78%, black);
+  /* Accent-coloured text, deepened further so small labels stay readable on white. */
+  --accent-ink: color-mix(in oklab, var(--brand-primary) 58%, black);
+  --accent-soft: var(--brand-tint);
+  --chip: #f1f3f4;
   --warning: #a3260d;
+  /* The download button: the palette as one sweep, with dark lettering on top. */
+  --cta: linear-gradient(105deg, var(--brand-primary) 0%, var(--brand-highlight) 52%, var(--brand-secondary) 112%);
+  --on-cta: #0d1f1b;
+  --gutter: 24px;
   --radius: 3px;
   --radius-sm: 2px;
   --font: 'Barlow', system-ui, sans-serif;
@@ -23,17 +37,17 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #1b2024;
-  --stage: #14181b;
-  --line: #2f383e;
-  --switch-off: #424b5c;
-  --ink: #eceff1;
-  --muted: #98a4ac;
-  --icon: #7f8b93;
-  --accent: #f26a1b;
-  --accent-soft: #3b2616;
-  --on-accent: #ffffff;
-  --chip: #262d32;
+  --paper: #1f2425;
+  --stage: #171b1c;
+  --line: #353d3f;
+  --switch-off: var(--brand-neutral);
+  --ink: var(--brand-tint);
+  --muted: #9fb0a8;
+  --icon: #80908c;
+  --accent: var(--brand-highlight);
+  --accent-ink: var(--brand-highlight);
+  --accent-soft: color-mix(in srgb, var(--brand-highlight) 16%, var(--paper));
+  --chip: #283031;
   --warning: #ffb199;
   color-scheme: dark;
 }
@@ -89,7 +103,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 24px;
+  padding: 14px var(--gutter);
   border-bottom: 1px solid var(--line);
 }
 
@@ -142,6 +156,7 @@ textarea {
 
 .ghost:hover {
   border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ghost svg {
@@ -165,7 +180,7 @@ textarea {
 
 .sidebar {
   overflow-y: auto;
-  padding: 0 24px 32px;
+  padding: 0 0 32px;
 }
 
 .stage {
@@ -180,7 +195,9 @@ textarea {
 .panel {
   display: flex;
   flex-direction: column;
-  padding: 18px 0 24px;
+  /* The gutter sits on the panel, not the sidebar, so the rule between
+     sections runs the full width of the column. */
+  padding: 18px var(--gutter) 24px;
 }
 
 .panel.collapsed {
@@ -339,7 +356,7 @@ code {
   font-weight: 600;
 }
 
-/* ── Slider: crisp 4px track with square orange thumb ── */
+/* ── Slider: crisp 4px track with a square accent thumb ── */
 input[type='range'] {
   appearance: none;
   -webkit-appearance: none;
@@ -382,7 +399,7 @@ input[type='range']::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* ── Segmented control: square divided buttons, orange when active ── */
+/* ── Segmented control: square divided buttons, tinted and underlined when active ── */
 .segmented {
   display: flex;
   background: var(--paper);
@@ -415,8 +432,9 @@ input[type='range']::-moz-range-thumb {
 }
 
 .segmented button.active {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 /* ── Switch: square track with square thumb ── */
@@ -463,7 +481,7 @@ input[type='range']::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 1px;
-  background: #ffffff;
+  background: var(--paper);
   transition: transform 0.15s;
 }
 
@@ -535,11 +553,11 @@ input[type='range']::-moz-range-thumb {
 }
 
 .shape-grid button.active svg {
-  fill: var(--accent);
+  fill: var(--accent-ink);
 }
 
 .shape-grid button.active span {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ── Viewer ── */
@@ -644,7 +662,7 @@ button.viewer-reset {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 14px 24px;
+  padding: 14px var(--gutter);
   border-top: 1px solid var(--line);
 }
 
@@ -679,18 +697,61 @@ button.primary {
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--cta);
+  color: var(--on-cta);
   border: 0;
   border-radius: var(--radius);
   padding: 12px 22px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: filter 0.15s;
+}
+
+/* The reflex: a band of light that crosses the button every few seconds,
+   and once more, faster, when the pointer arrives. */
+button.primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6) 50%, transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: reflex 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+button.primary:hover::after {
+  animation: reflex-once 0.7s ease-out;
+}
+
+button.primary:disabled::after {
+  display: none;
+}
+
+@keyframes reflex {
+  0%,
+  72% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(300%) skewX(-18deg);
+  }
+}
+
+@keyframes reflex-once {
+  from {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(300%) skewX(-18deg);
+  }
 }
 
 button.primary:hover:not(:disabled) {
-  filter: brightness(1.06);
+  filter: brightness(1.05) saturate(1.08);
 }
 
 button.primary:disabled {
@@ -718,22 +779,23 @@ button.primary:disabled {
 button.primary .progress {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(31, 38, 43, 0.18);
+  background: rgba(13, 31, 27, 0.2);
   transition: width 0.15s;
 }
 
 /* ── Small screens: preview on top, settings below ── */
 @media (max-width: 860px) {
+  :root {
+    --gutter: 16px;
+  }
+
   .app {
     height: auto;
     min-height: 100%;
   }
 
   .topbar {
-    padding: 12px 16px;
-  }
-
-  .topbar {
+    padding: 12px var(--gutter);
     gap: 10px;
   }
 
@@ -788,7 +850,7 @@ button.primary .progress {
   }
 
   .export-bar {
-    padding: 10px 16px;
+    padding: 10px var(--gutter);
     gap: 8px;
   }
 
@@ -825,12 +887,15 @@ button.primary .progress {
 
   .sidebar {
     overflow: visible;
-    padding: 0 16px 32px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  button.primary::after {
+    animation: none !important;
   }
 }

@@ -3,6 +3,7 @@ import { insetPolygon, subtractRegions, unionRegions } from '../geometry/boolean
 import { addLoop, findHoleCenter, largestInscribedRect, type TextArea } from '../geometry/fit';
 import { layoutLines, type LineBox } from '../geometry/layout';
 import { bounds, circlePolygon, orient, type Circle, type Polygon, type Pt, type Region } from '../geometry/polygon';
+import { qrMatrix, qrRegions } from '../geometry/qr';
 import { Mesh, mirrorX } from '../geometry/solid';
 import { getShape, outlineOf } from '../shapes/registry';
 import type { LabelSpec } from './spec';
@@ -50,6 +51,14 @@ const BACK_WATERMARK_MAX_SIZE = 6; // max cap height in mm
 const BACK_WATERMARK_DEPTH = 0.4; // inlay depth on the underside, mm
 const BACK_WATERMARK_PAD_X = 2;
 const BACK_WATERMARK_PAD_Y = 1;
+const BACK_WATERMARK_MIN_HEIGHT = 2.5; // the text may be squeezed this far to make room for the QR code, mm
+const BACK_WATERMARK_SHARE = 0.25; // of the height, for the text under the QR code
+const BACK_QR_TEXT = 'HTTPS://3DTAG.APP'; // upper case packs into the smallest QR code
+const BACK_QR_MIN_MODULE = 0.8; // smallest printable QR square, mm (two passes of a 0.4 mm nozzle)
+const BACK_QR_MAX_SIZE = 30; // mm
+const BACK_QR_QUIET = 2; // clear modules kept around the QR code
+const BACK_QR_ASPECT = 0.8; // the QR code with its line of text is a little taller than wide
+const BACK_QR_WARNING = 'This tag is too small for the QR code on the back, so only the text was added.';
 
 /**
  * The plate a label is built on: its outline, hole, and where text goes.
@@ -262,39 +271,93 @@ export function placeText(spec: LabelSpec, frame: Frame, font: Typeface, text: s
   return frame.area ? setText(spec, font, text, frame.area, maxScale) : null;
 }
 
+interface BackStack {
+  /** Size of one QR module, mm. */
+  module: number;
+  qr: { cx: number; cy: number; size: number };
+  text: TextArea;
+}
+
 /**
- * Lays out "3dtag.app" centred on the underside of the plate, mirrored in X so
- * it reads left-to-right when the tag is flipped over.
+ * Splits an area into a QR code with a line of text under it. `textBox` is
+ * the text at its largest; `n` is the QR code's module count. Null when the
+ * QR code would have to be too fine to print.
  */
-function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): Region[] {
+function stackBack(area: TextArea, textBox: LineBox, n: number): BackStack | null {
+  // Inside a round area, keep to the rectangle that fits within the ellipse.
+  const fit = area.round ? Math.SQRT1_2 : 1;
+  const availW = (area.w - BACK_WATERMARK_PAD_X * 2) * fit;
+  const availH = (area.h - BACK_WATERMARK_PAD_Y * 2) * fit;
+  // The QR code's share of the height includes the clear margin above and below it.
+  const withQuiet = (n + BACK_QR_QUIET * 2) / n;
+  const minSpan = BACK_QR_MIN_MODULE * n * withQuiet;
+  if (availW < minSpan) return null;
+
+  const natural = textBox.h * Math.min(1, availW / textBox.w);
+  let textH = Math.min(natural, availH * BACK_WATERMARK_SHARE);
+  if (availH - textH < minSpan) textH = availH - minSpan;
+  if (textH < Math.min(BACK_WATERMARK_MIN_HEIGHT, natural)) return null;
+
+  const span = Math.min(availW, availH - textH, BACK_QR_MAX_SIZE * withQuiet);
+  const size = span / withQuiet;
+  const module = size / n;
+  const top = area.cy + (span + textH) / 2;
+  return {
+    module,
+    qr: { cx: area.cx, cy: top - BACK_QR_QUIET * module - size / 2, size },
+    text: { cx: area.cx, cy: top - span - textH / 2, w: availW, h: textH },
+  };
+}
+
+/**
+ * Lays out the back of the plate: a QR code for the site with "3dtag.app"
+ * under it, or the text alone (with a warning) when the QR code does not fit.
+ * Everything is mirrored in X so it reads correctly when the tag is flipped over.
+ */
+function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): { regions: Region[]; warning: string | null } {
+  const contours = textContours(font, BACK_WATERMARK_TEXT, BACK_WATERMARK_MAX_SIZE);
+  if (contours.length === 0) return { regions: [], warning: null };
+  const b = bounds(contours.flat());
+  const textBox: LineBox = { minX: b.minX, minY: b.minY, w: b.w, h: b.h };
+
   const holeKeepOut =
     frame.hole && spec.hole.style !== 'loop' ? [{ ...frame.hole, r: frame.hole.r + HOLE_TEXT_GAP }] : [];
-  const area =
-    frame.area ??
-    largestInscribedRect(frame.outline, holeKeepOut, { aspect: 5, padX: BACK_WATERMARK_PAD_X, padY: BACK_WATERMARK_PAD_Y });
-  if (!area) return [];
+  const freeRect = (aspect: number) =>
+    largestInscribedRect(frame.outline, holeKeepOut, { aspect, padX: BACK_WATERMARK_PAD_X, padY: BACK_WATERMARK_PAD_Y });
 
-  const contours = textContours(font, BACK_WATERMARK_TEXT, BACK_WATERMARK_MAX_SIZE);
-  if (contours.length === 0) return [];
-  const b = bounds(contours.flat());
+  // The QR code goes wherever it can be largest: the text area, or the best squarish spot on the plate.
+  const modules = qrMatrix(BACK_QR_TEXT);
+  let stack: BackStack | null = null;
+  if (modules) {
+    for (const area of [frame.area, freeRect(BACK_QR_ASPECT)]) {
+      const candidate = area && stackBack(area, textBox, modules.length);
+      if (candidate && candidate.module > (stack?.module ?? 0)) stack = candidate;
+    }
+  }
+
+  const area = stack ? stack.text : (frame.area ?? freeRect(5));
+  if (!area) return { regions: [], warning: null };
   const layout = layoutLines({
-    lines: [{ minX: b.minX, minY: b.minY, w: b.w, h: b.h }],
+    lines: [textBox],
     gap: 0,
     area,
-    padX: BACK_WATERMARK_PAD_X,
-    padY: BACK_WATERMARK_PAD_Y,
+    padX: stack ? 0 : BACK_WATERMARK_PAD_X,
+    padY: stack ? 0 : BACK_WATERMARK_PAD_Y,
     align: 'center',
     offsetY: 0,
   });
-  if (!layout) return [];
+  if (!layout) return { regions: [], warning: null };
 
   const { dx, dy } = layout.offsets[0];
   const moved = contours.map((ring) => ring.map((p) => ({ x: p.x * layout.scale + dx, y: p.y * layout.scale + dy })));
-  const flipRing = (ring: Polygon) => ring.map((p) => ({ x: -p.x, y: p.y }));
-  return unionRegions(moved).map((region) => ({
+  const flat = [...unionRegions(moved), ...(stack && modules ? qrRegions(modules, stack.qr) : [])];
+  // Mirrored about the middle of its own spot, so it stays clear of an off-centre hole.
+  const flipRing = (ring: Polygon) => ring.map((p) => ({ x: 2 * area.cx - p.x, y: p.y }));
+  const regions = flat.map((region) => ({
     outer: orient(flipRing(region.outer), true),
     holes: region.holes.map((hole) => orient(flipRing(hole), false)),
   }));
+  return { regions, warning: stack ? null : BACK_QR_WARNING };
 }
 
 /**
@@ -314,7 +377,8 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
   }
 
   const watermarkFont = spec.backWatermark ? (options.backFont ?? (spec.text.font === 'poppins' ? font : null)) : null;
-  let backLetters = watermarkFont ? placeBackWatermark(spec, frame, watermarkFont) : [];
+  const backMark = watermarkFont ? placeBackWatermark(spec, frame, watermarkFont) : null;
+  let backLetters = backMark?.regions ?? [];
 
   const build = (letters: Region[], back: Region[]) => {
     const plate = new Mesh();
@@ -397,6 +461,8 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
 
   if (backLetters.length > 0 && !result.hasBackInlay) {
     warnings.push('The plate is too thin for a back inlay, so it was left off.');
+  } else if (result.hasBackInlay && backMark?.warning) {
+    warnings.push(backMark.warning);
   }
 
   const flip = (tris: Float32Array) => (spec.mirror ? mirrorX(tris) : tris);

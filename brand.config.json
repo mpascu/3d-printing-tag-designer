@@ -2,5 +2,13 @@
   "name": "3D Tag Designer",
   "shortName": "Tag Generator",
   "tagline": "Design a printable tag, preview it in 3D, download the 3MF/STL.",
-  "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files."
+  "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files.",
+  "palette": {
+    "primary": "#FF932E",
+    "highlight": "#FF9F1A",
+    "secondary": "#F35512",
+    "neutral": "#435356",
+    "tint": "#FFAC4D",
+    "background": "#ECEEEF"
+  }
 }

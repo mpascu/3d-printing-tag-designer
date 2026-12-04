@@ -17,6 +17,15 @@ export function unionRegions(contours: Polygon[], evenOdd = false): Region[] {
   return toRegions(union(toGrid(contours), evenOdd ? FillRule.EvenOdd : FillRule.NonZero));
 }
 
+/**
+ * Merges contours, then pulls every edge of the result inward by `distance`,
+ * keeping corners square. Parts that only touched at a point come apart.
+ */
+export function shrinkRegions(contours: Polygon[], distance: number): Region[] {
+  const merged = union(toGrid(contours), FillRule.NonZero);
+  return toRegions(inflatePaths(merged, -distance * SCALE, JoinType.Miter, EndType.Polygon, 4));
+}
+
 /** Groups clipper output (outer rings counter-clockwise, holes clockwise) into regions. */
 function toRegions(paths: { x: number; y: number }[][]): Region[] {
   const rings = paths.map(fromGrid).filter((ring) => ring.length >= 3);

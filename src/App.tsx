@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import posthog from 'posthog-js';
-import { brand } from './brand';
+import { brand, logoDataUri } from './brand';
 import { usePreview } from './state/hooks';
 import { useStore } from './state/store';
 import { ColourPickers } from './ui/ColourPickers';
@@ -26,7 +26,7 @@ export function App() {
       <header className="topbar">
         <div className="brandmark">
           {/* The same drawing as the browser tab icon, so the two always match. */}
-          <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={40} height={40} />
+          <img className="logo" src={logoDataUri()} alt="" width={40} height={40} />
           <div>
             <h1>{brand.name}</h1>
             <p className="tagline">{brand.tagline}</p>

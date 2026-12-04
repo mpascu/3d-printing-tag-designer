@@ -1,7 +1,9 @@
-# 3D Tag Designer [3dtag.app](https://3dtag.app/)
+# 3D Tag Designer - try it at: [3dtag.app](https://3dtag.app/)
 
 Design a 3D printable tag in the browser: pick a shape, type the text, preview
 it in 3D, and download it as 3MF (two colours) or STL. Everything runs client-side; there is no backend.
+
+![3D Tag Designer demo](docs/demo.gif)
 
 ## Run it
 

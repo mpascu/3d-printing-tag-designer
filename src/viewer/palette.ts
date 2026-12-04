@@ -1,10 +1,13 @@
+import { brand } from '../brand';
 import { getShape } from '../shapes/registry';
 import type { Theme } from '../state/store';
 
-/** Preview colours per theme. The base and text contrast so lettering reads at a glance. */
+const { neutral, highlight, background } = brand.palette;
+
+/** Preview colours per theme, taken from the brand palette. The base and text contrast so lettering reads at a glance. */
 export const PALETTE: Record<Theme, { background: string; plate: string; text: string; grid: string; gridMajor: string }> = {
-  light: { background: '#e9ecee', plate: '#333b41', text: '#f26a1b', grid: '#d6dbde', gridMajor: '#bcc4c9' },
-  dark: { background: '#14181b', plate: '#4a555d', text: '#ff7d33', grid: '#20272c', gridMajor: '#2f3940' },
+  light: { background, plate: neutral, text: highlight, grid: '#dadde0', gridMajor: '#c1c6ca' },
+  dark: { background: '#171b1c', plate: '#515b5d', text: highlight, grid: '#22292a', gridMajor: '#313a3b' },
 };
 
 export type ModelPart = 'plate' | 'text';

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- A label tag, tilted, with its tie hole at the pointed end. -->
-  <g transform="translate(-2.2 2.5) rotate(-38 16 16)">
-    <path fill="#f26a1b" fill-rule="evenodd" d="M12.2 8H25.5A2.5 2.5 0 0 1 28 10.5V21.5A2.5 2.5 0 0 1 25.5 24H12.2a2.5 2.5 0 0 1-1.6-.58L3.9 17.92a2.5 2.5 0 0 1 0-3.84L10.6 8.58A2.5 2.5 0 0 1 12.2 8ZM10.8 13.9a2.1 2.1 0 1 0 0 4.2a2.1 2.1 0 0 0 0-4.2Z"/>
-    <path fill="none" stroke="#1f262b" stroke-width="2.2" stroke-linecap="round" d="M16.5 13.3h7.3M16.5 18.7h4.6"/>
-  </g>
-</svg>

@@ -189,9 +189,11 @@ describe('buildLabel', () => {
       }
     }
   });
-  it('inlays 3dtag.app flat into the back of the plate as closed solids', () => {
+  it('inlays a QR code over 3dtag.app flat into the back of the plate as closed solids', () => {
+    const tall = (patch: (s: LabelSpec) => void = () => {}) =>
+      specFor('rectangle', (s) => { s.shape.params.height = 30; s.backWatermark = true; patch(s); });
     for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
-      const model = buildLabel(specFor('rectangle', (s) => { s.text.mode = mode; s.backWatermark = true; }), font);
+      const model = buildLabel(tall((s) => { s.text.mode = mode; }), font);
       expect(model.warnings).toEqual([]);
       expect(model.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
       expect(model.separateText).toBe(true);
@@ -200,14 +202,60 @@ describe('buildLabel', () => {
         expect(countOpenEdges(body.triangles), `${mode} ${body.name}`).toBe(0);
       }
     }
-    const noFrontText = buildLabel(specFor('rectangle', (s) => { s.text.content = ''; s.text.font = 'roboto'; s.backWatermark = true; }), loadFont('roboto'), { backFont: font });
+    const noFrontText = buildLabel(tall((s) => { s.text.content = ''; s.text.font = 'roboto'; }), loadFont('roboto'), { backFont: font });
     expect(noFrontText.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
     expect(zRange(noFrontText.bodies[1].triangles)).toEqual({ min: 0, max: expect.closeTo(0.4) });
     for (const body of noFrontText.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
+    // Back inlay: QR code on top, text under it, both inside the plate with room to spare.
+    const back = noFrontText.bodies[1].triangles;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < back.length; i += 3) {
+      minX = Math.min(minX, back[i]); maxX = Math.max(maxX, back[i]);
+      minY = Math.min(minY, back[i + 1]); maxY = Math.max(maxY, back[i + 1]);
+    }
+    expect(minY).toBeGreaterThanOrEqual(-14);
+    expect(maxY).toBeLessThanOrEqual(14 - 2 * 0.8);
+    expect(maxY - minY).toBeGreaterThan(21 * 0.8);
+    expect(minX + maxX).toBeCloseTo(0, 1);
+  });
+  it('leaves the QR code off a tag that is too small for it, and says so', () => {
+    const model = buildLabel(specFor('rectangle', (s) => { s.backWatermark = true; }), font);
+    expect(model.warnings).toEqual(['This tag is too small for the QR code on the back, so only the text was added.']);
+    expect(model.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
+    for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
 
     const tooThin = buildLabel(specFor('rectangle', (s) => { s.thickness = 0.4; s.backWatermark = true; }), font);
     expect(tooThin.warnings).toHaveLength(1);
+    expect(tooThin.warnings[0]).toMatch(/too thin/);
     expect(tooThin.bodies).toHaveLength(2);
+  });
+  it('keeps the back inlay clear of a hole and inside every kind of shape', () => {
+    for (const anchor of ['left', 'right'] as const) {
+      const spec = specFor('rectangle', (s) => {
+        s.shape.params.height = 30; s.text.content = ''; s.backWatermark = true;
+        s.hole.enabled = true; s.hole.anchor = anchor;
+      });
+      const model = buildLabel(spec, font);
+      expect(model.warnings).toEqual([]);
+      const hole = frameOf(spec).hole!;
+      const back = model.bodies[1].triangles;
+      for (let i = 0; i < back.length; i += 3) {
+        expect(Math.hypot(back[i] - hole.x, back[i + 1] - hole.y)).toBeGreaterThan(hole.r + 0.9);
+      }
+      for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
+    }
+    for (const def of listShapes()) {
+      const spec = specFor(def.id, (s) => { s.backWatermark = true; s.text.mode = 'inlay'; });
+      const model = buildLabel(spec, font);
+      const outline = frameOf(spec, font).outline;
+      for (const body of model.bodies) expect(countOpenEdges(body.triangles), `${def.id} ${body.name}`).toBe(0);
+      // Text-only front, so anything at z = 0 in the text body is the back inlay.
+      const text = model.bodies.find((b) => b.name === 'text')?.triangles ?? new Float32Array();
+      for (let i = 0; i < text.length; i += 3) {
+        if (text[i + 2] > 1e-6 || spec.mirror) continue;
+        expect(pointInPolygon({ x: text[i], y: text[i + 1] }, outline), def.id).toBe(true);
+      }
+    }
   });
   it('stays closed when a font stores a straight stroke as a run of points', () => {
     // Dancing Script does this in "/"; the run yields a zero-area triangle in
