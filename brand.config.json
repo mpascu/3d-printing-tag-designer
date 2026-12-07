@@ -4,11 +4,11 @@
   "tagline": "Design a printable tag, preview it in 3D, download the 3MF/STL.",
   "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files.",
   "palette": {
-    "primary": "#FF932E",
-    "highlight": "#FF9F1A",
-    "secondary": "#F35512",
-    "neutral": "#435356",
-    "tint": "#FFAC4D",
+    "primary": "#7CC6FE",
+    "highlight": "#0FF4C6",
+    "secondary": "#2E933C",
+    "neutral": "#464F51",
+    "tint": "#E2FADB",
     "background": "#ECEEEF"
   }
 }

@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import posthog from 'posthog-js';
 import { brand, logoDataUri } from './brand';
 import { usePreview } from './state/hooks';
+import { usePalette } from './state/palette';
 import { useStore } from './state/store';
 import { ColourPickers } from './ui/ColourPickers';
 import { ExportBar } from './ui/ExportBar';
@@ -9,9 +10,14 @@ import { ExtrasPanel, ShapePanel, TextPanel } from './ui/panels';
 import { partColour } from './viewer/palette';
 import { Viewer } from './viewer/Viewer';
 
+/** A floating window for trying palette colours out. Development only: a production build leaves it out. */
+const PaletteTool = import.meta.env.DEV ? lazy(() => import('./dev/PaletteTool')) : null;
+
 export function App() {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const theme = useStore((s) => s.theme);
+  // Fixed outside development, where the palette tool can change it live.
+  const palette = usePalette((s) => s.palette);
   const colours = useStore((s) => s.colours);
   const shapeId = useStore((s) => s.spec.shape.id);
   const { toggleTheme, reset } = useStore.getState();
@@ -26,7 +32,7 @@ export function App() {
       <header className="topbar">
         <div className="brandmark">
           {/* The same drawing as the browser tab icon, so the two always match. */}
-          <img className="logo" src={logoDataUri()} alt="" width={40} height={40} />
+          <img className="logo" src={logoDataUri(palette)} alt="" width={40} height={40} />
           <div>
             <h1>{brand.name}</h1>
             <p className="tagline">{brand.tagline}</p>
@@ -95,6 +101,11 @@ export function App() {
           <ExportBar preview={preview} />
         </section>
       </main>
+      {PaletteTool && (
+        <Suspense fallback={null}>
+          <PaletteTool />
+        </Suspense>
+      )}
     </div>
   );
 }

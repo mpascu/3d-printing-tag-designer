@@ -21,7 +21,8 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { LabelModel } from '../model/build';
 import type { Theme } from '../state/store';
-import { PALETTE } from './palette';
+import { usePalette } from '../state/palette';
+import { previewColours } from './palette';
 
 interface Stage {
   renderer: WebGLRenderer;
@@ -168,11 +169,12 @@ export function Viewer({ model, theme, plateColour, textColour }: Props) {
     };
   }, []);
 
-  // Colours follow the theme.
+  // Colours follow the theme and the palette.
+  const palette = usePalette((s) => s.palette);
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    const colours = PALETTE[theme];
+    const colours = previewColours(theme);
     stage.scene.background = new Color(colours.background);
     stage.materials.plate.color.set(plateColour);
     stage.materials.text.color.set(textColour);
@@ -185,7 +187,7 @@ export function Viewer({ model, theme, plateColour, textColour }: Props) {
     stage.grid = new GridHelper(400, 40, colours.gridMajor, colours.grid);
     stage.grid.position.y = -0.03;
     stage.scene.add(stage.grid);
-  }, [theme, plateColour, textColour, failed]);
+  }, [theme, palette, plateColour, textColour, failed]);
 
   // Swap in the new meshes whenever the model changes.
   useEffect(() => {

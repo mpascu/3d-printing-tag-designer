@@ -25,8 +25,8 @@ export function paletteCss(): string {
 }
 
 /** The logo: a label tag, tilted, with its tie hole at the pointed end, filled with the brand gradient. */
-export function logoSvg(): string {
-  const { primary, highlight, secondary, neutral } = brand.palette;
+export function logoSvg(palette: typeof brand.palette = brand.palette): string {
+  const { primary, highlight, secondary, neutral } = palette;
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
     '<defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="3" y1="16" x2="28" y2="16">' +
@@ -40,6 +40,6 @@ export function logoSvg(): string {
 }
 
 /** The logo as a data URI, usable as an image source or as the browser tab icon. */
-export function logoDataUri(): string {
-  return `data:image/svg+xml,${encodeURIComponent(logoSvg())}`;
+export function logoDataUri(palette: typeof brand.palette = brand.palette): string {
+  return `data:image/svg+xml,${encodeURIComponent(logoSvg(palette))}`;
 }
