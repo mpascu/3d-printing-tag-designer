@@ -205,6 +205,8 @@ textarea {
 }
 
 .panel-toggle {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -525,13 +527,15 @@ input[type='range']::-moz-range-thumb {
   border-left: 2px solid var(--line);
 }
 
-/* ── Shape categories: 4-column tab strip ── */
+/* ── Shape categories: full-width 4-column tab strip connected to header ── */
 .shape-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: -16px calc(-1 * var(--gutter)) 0;
   background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -542,9 +546,9 @@ input[type='range']::-moz-range-thumb {
   border: 0;
   border-right: 1px solid var(--line);
   background: transparent;
-  padding: 7px 4px;
+  padding: 12px 6px;
   font-family: var(--font-tight);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
