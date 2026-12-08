@@ -48,7 +48,7 @@ function createStage(canvas: HTMLCanvasElement): Stage {
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.1;
-  controls.maxPolarAngle = Math.PI * 0.495; // stay above the build plate
+  controls.maxPolarAngle = Math.PI;
 
   scene.add(new AmbientLight(0xffffff, 0.55), new HemisphereLight(0xffffff, 0x8a8a8a, 0.7));
   const key = new DirectionalLight(0xffffff, 2.2);

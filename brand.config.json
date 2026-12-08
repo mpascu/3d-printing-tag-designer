@@ -5,18 +5,18 @@
   "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files.",
   "palette": {
     "light": {
-      "primary": "#0E7490",
+      "primary": "#85CED1",
       "secondary": "#1B8249",
       "text": "#2A3032",
       "surface": "#FFFFFF",
-      "background": "#ECEEEF"
+      "background": "#DEDEDE"
     },
     "dark": {
-      "primary": "#7CC6FE",
+      "primary": "#85CED1",
       "secondary": "#0FF4C6",
       "text": "#E2FADB",
       "surface": "#1F2425",
-      "background": "#171B1C"
+      "background": "#DEDEDE"
     }
   }
 }

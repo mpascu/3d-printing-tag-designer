@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
 import { FONT_STYLES, FONTS } from '../fonts/catalog';
 import type { HoleAnchor } from '../geometry/fit';
@@ -11,49 +12,140 @@ import { NumberField, Section, Segmented, Switch } from './controls';
 
 const ICON = 32;
 
+type ShapeCategory = 'geometric' | 'labels' | 'objects' | 'ai';
+
+const SHAPE_CATEGORIES: { id: ShapeCategory; label: string }[] = [
+  { id: 'geometric', label: 'Geometric' },
+  { id: 'labels', label: 'Labels' },
+  { id: 'objects', label: 'Objects' },
+  { id: 'ai', label: 'AI Generated' },
+];
+
+const LABEL_SHAPE_IDS = new Set(['contour', 'tag', 'stake']);
+
+function categoryOfShape(id: string): Exclude<ShapeCategory, 'ai'> {
+  if (LABEL_SHAPE_IDS.has(id)) return 'labels';
+  const group = getShape(id).group;
+  if (group === 'basic' || group === 'geometric') return 'geometric';
+  return 'objects';
+}
+
 export function ShapePanel() {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const shape = useStore((s) => s.spec.shape);
   const thickness = useStore((s) => s.spec.thickness);
   const { setShape, setShapeParam, setThickness } = useStore.getState();
   const def = getShape(shape.id);
+  const [category, setCategory] = useState<ShapeCategory>(() => categoryOfShape(shape.id));
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiNotice, setAiNotice] = useState(false);
+
+  useEffect(() => {
+    setCategory(categoryOfShape(shape.id));
+  }, [shape.id]);
+
+  const shapesInCategory =
+    category === 'ai' ? [] : listShapes().filter((s) => categoryOfShape(s.id) === category);
 
   return (
-    <Section title="Shape">
-      <div className="shape-grid" role="radiogroup" aria-label="Shape">
-        {listShapes().map((s) => (
+    <Section title="Shape" step={1}>
+      <div className="shape-tabs" role="tablist" aria-label="Shape category">
+        {SHAPE_CATEGORIES.map((cat) => (
           <button
-            key={s.id}
+            key={cat.id}
             type="button"
-            role="radio"
-            aria-checked={s.id === shape.id}
-            className={s.id === shape.id ? 'active' : ''}
-            onClick={() => {
-              setShape(s.id);
-              if (posthogEnabled) posthog.capture('shape_selected', { shape_id: s.id });
-            }}
+            role="tab"
+            aria-selected={category === cat.id}
+            className={category === cat.id ? 'active' : ''}
+            onClick={() => setCategory(cat.id)}
           >
-            <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
-              <path d={shapeIcon(s.id, ICON)} />
-            </svg>
-            <span>{s.name}</span>
+            {cat.label}
           </button>
         ))}
       </div>
-      {def.hint && <p className="hint">{def.hint}</p>}
-      {def.params.map((p) => (
-        <NumberField
-          key={`${shape.id}:${p.key}`}
-          label={p.label}
-          value={shape.params[p.key]}
-          min={p.min}
-          max={p.max}
-          step={p.step}
-          unit={p.unit ?? 'mm'}
-          onChange={(v) => setShapeParam(p.key, v)}
-        />
-      ))}
-      <NumberField label="Thickness" value={thickness} {...LIMITS.thickness} onChange={setThickness} />
+
+      {category === 'ai' ? (
+        <div className="ai-shape-panel" role="tabpanel" aria-label="AI Generated">
+          <div className="field">
+            <label htmlFor="ai-shape-prompt">2D SVG prompt</label>
+            <textarea
+              id="ai-shape-prompt"
+              rows={3}
+              value={aiPrompt}
+              placeholder="e.g. A minimalist cat silhouette with pointed ears and a curled tail"
+              onChange={(e) => {
+                setAiPrompt(e.target.value);
+                if (aiNotice) setAiNotice(false);
+              }}
+            />
+            <button
+              type="button"
+              className="ai-generate-btn"
+              onClick={() => setAiNotice(true)}
+            >
+              Generate 2D SVG
+            </button>
+            {aiNotice && (
+              <p className="hint" role="status">
+                AI shape generation is not implemented yet.
+              </p>
+            )}
+          </div>
+
+          <div className="field">
+            <span className="field-label">SVG preview</span>
+            <div className="ai-svg-preview" role="region" aria-label="SVG previewer">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="6" width="36" height="36" rx="4" />
+                <path d="M15 31l7-8 5 6 4-4 6 6" />
+                <circle cx="18" cy="17" r="2.5" />
+              </svg>
+              <span>2D SVG preview will appear here</span>
+            </div>
+          </div>
+
+          <button type="button" className="ai-save-btn" disabled>
+            Save SVG design
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="shape-grid" role="radiogroup" aria-label="Shape">
+            {shapesInCategory.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                role="radio"
+                aria-checked={s.id === shape.id}
+                className={s.id === shape.id ? 'active' : ''}
+                onClick={() => {
+                  setShape(s.id);
+                  if (posthogEnabled) posthog.capture('shape_selected', { shape_id: s.id });
+                }}
+              >
+                <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
+                  <path d={shapeIcon(s.id, ICON)} />
+                </svg>
+                <span>{s.name}</span>
+              </button>
+            ))}
+          </div>
+          {def.hint && <p className="hint">{def.hint}</p>}
+          {def.params.map((p) => (
+            <NumberField
+              key={`${shape.id}:${p.key}`}
+              label={p.label}
+              value={shape.params[p.key]}
+              min={p.min}
+              max={p.max}
+              step={p.step}
+              unit={p.unit ?? 'mm'}
+              onChange={(v) => setShapeParam(p.key, v)}
+            />
+          ))}
+          <NumberField label="Thickness" value={thickness} {...LIMITS.thickness} onChange={setThickness} />
+        </>
+      )}
     </Section>
   );
 }
@@ -87,7 +179,7 @@ export function TextPanel({ preview }: { preview: Preview }) {
   const info = preview.batch;
 
   return (
-    <Section title="Text">
+    <Section title="Text" step={2}>
       <Segmented
         label="Make"
         value={batch.enabled ? 'batch' : 'single'}
@@ -219,7 +311,7 @@ export function ExtrasPanel() {
   const holeOptions = ANCHOR_ORDER.filter((a) => def.holeAnchors.includes(a)).map((a) => ({ value: a, label: ANCHOR_LABEL[a] }));
 
   return (
-    <Section title="Extras">
+    <Section title="Extras" step={3}>
       <Switch
         label="Mounting hole"
         checked={hole.enabled && canHole}

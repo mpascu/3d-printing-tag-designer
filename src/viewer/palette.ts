@@ -19,13 +19,14 @@ function mixHex(a: string, b: string, ratio: number): string {
 
 /** Preview colours for a theme, taken from that theme's brand palette. */
 export function previewColours(theme: Theme): { background: string; plate: string; text: string; grid: string; gridMajor: string } {
-  const { primary, text, background } = currentPalette()[theme];
+  const { primary, background } = currentPalette()[theme];
+  const gridInk = contrastInk(background);
   return {
     background,
     plate: primary,
     text: contrastInk(primary),
-    grid: mixHex(background, text, 0.07),
-    gridMajor: mixHex(background, text, 0.16),
+    grid: mixHex(background, gridInk, 0.08),
+    gridMajor: mixHex(background, gridInk, 0.18),
   };
 }
 
