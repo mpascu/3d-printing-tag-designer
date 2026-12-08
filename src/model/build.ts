@@ -42,7 +42,6 @@ const HOLE_EDGE_GAP = 2; // material between a hole and the edge, mm
 const HOLE_TEXT_GAP = 1; // clear space between a hole and text, mm
 const PAD_Y = 1; // minimum space above and below text, mm
 const MIN_FLOOR = 0.4; // plate left under engraved or inlaid text, mm
-const SINK = 0.2; // how far raised parts reach into the plate so they fuse
 const LINE_GAP = 0.25; // gap between lines, as a fraction of the text size
 const MIN_LINE = 0.8; // artwork lines thinner than this may not print, mm (two passes of a 0.4 mm nozzle)
 const TYPICAL_TEXT_ASPECT = 3; // a short word or two is about three times wider than tall
@@ -416,16 +415,18 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
       plate.prism(frame.face, 0, t);
     }
 
+    // Raised parts stand exactly on the plate's top face. They must not reach
+    // into it: in a 3MF the plate and text are separate parts, and slicers give
+    // any overlap to the text, so the top base layer(s) would print the pattern.
     if (letters.length > 0 && spec.text.mode === 'raised') {
-      const sink = Math.min(SINK, t / 2);
-      for (const letter of letters) textMesh.prism(letter, t - sink, t + spec.text.height);
+      for (const letter of letters) textMesh.prism(letter, t, t + spec.text.height);
       top = t + spec.text.height;
     }
 
     if (frame.hasBorder) {
       const ring: Region = { outer: frame.outline, holes: [orient(frame.inner, false)] };
       const target = spec.border.matchTextColour ? textMesh : plate;
-      target.prism(ring, t - Math.min(SINK, t / 2), t + spec.border.height);
+      target.prism(ring, t, t + spec.border.height);
       top = Math.max(top, t + spec.border.height);
     }
     return { plate, textMesh, overlay, top, hasBackInlay: backDepth > 0 };

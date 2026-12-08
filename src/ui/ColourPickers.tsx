@@ -1,3 +1,4 @@
+import { usePalette } from '../state/palette';
 import { useStore } from '../state/store';
 import { partColour, type ModelPart } from '../viewer/palette';
 
@@ -12,6 +13,7 @@ const PARTS: { part: ModelPart; label: string }[] = [
  */
 export function ColourPickers({ showText }: { showText: boolean }) {
   const theme = useStore((s) => s.theme);
+  usePalette((s) => s.palette);
   const colours = useStore((s) => s.colours);
   const shapeId = useStore((s) => s.spec.shape.id);
   const { setColour } = useStore.getState();

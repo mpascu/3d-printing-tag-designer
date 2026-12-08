@@ -1,33 +1,27 @@
 /*
  * Colour and type tokens.
  *
- * The brand colours are not written here: they come from the "palette"
- * in brand.config.json and reach the page as --brand-primary, --brand-highlight,
- * --brand-secondary, --brand-neutral, --brand-tint and --brand-background. Change them there and
- * the stylesheet, the logo and the 3D preview all follow.
- *
- * Primary (light) or highlight (dark) marks what is selected or what acts,
- * the download button carries the full gradient, and everything else stays
- * in neutrals.
+ * The brand colours are not written here: they come from "palette.light" and
+ * "palette.dark" in brand.config.json and reach the page as --brand-primary,
+ * --brand-secondary, --brand-text, --brand-surface, --brand-background and
+ * --brand-on-cta. Every role maps to the exact same places in both themes.
  */
 :root {
-  --paper: #ffffff;
+  --paper: var(--brand-surface);
   --stage: var(--brand-background);
-  --line: #d8dcde;
-  --switch-off: #b7c1c0;
-  --ink: #2a3032;
-  --muted: #566163;
-  --icon: #7b8789;
-  /* Fills, borders and focus rings. Deepened a step so a pale primary still shows on white. */
-  --accent: color-mix(in oklab, var(--brand-primary) 78%, black);
-  /* Accent-coloured text, deepened further so small labels stay readable on white. */
-  --accent-ink: color-mix(in oklab, var(--brand-primary) 58%, black);
-  --accent-soft: var(--brand-tint);
-  --chip: #f1f3f4;
+  --ink: var(--brand-text);
+  --muted: color-mix(in srgb, var(--brand-text) 70%, var(--brand-surface));
+  --icon: color-mix(in srgb, var(--brand-text) 54%, var(--brand-surface));
+  --line: color-mix(in srgb, var(--brand-surface) 85%, var(--brand-text));
+  --chip: color-mix(in srgb, var(--brand-surface) 93%, var(--brand-text));
+  --switch-off: color-mix(in srgb, var(--brand-surface) 74%, var(--brand-text));
+  --accent: var(--brand-primary);
+  --accent-ink: var(--brand-primary);
+  --accent-soft: color-mix(in srgb, var(--brand-primary) 14%, var(--brand-surface));
   --warning: #a3260d;
-  /* The download button: the palette as one sweep, with dark lettering on top. */
-  --cta: linear-gradient(105deg, var(--brand-primary) 0%, var(--brand-highlight) 52%, var(--brand-secondary) 112%);
-  --on-cta: #0d1f1b;
+  /* The download button: primary sweeping into secondary, with auto-contrasting lettering. */
+  --cta: linear-gradient(105deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  --on-cta: var(--brand-on-cta);
   --gutter: 24px;
   --radius: 3px;
   --radius-sm: 2px;
@@ -37,17 +31,6 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #1f2425;
-  --stage: #171b1c;
-  --line: #353d3f;
-  --switch-off: var(--brand-neutral);
-  --ink: var(--brand-tint);
-  --muted: #9fb0a8;
-  --icon: #80908c;
-  --accent: var(--brand-highlight);
-  --accent-ink: var(--brand-highlight);
-  --accent-soft: color-mix(in srgb, var(--brand-highlight) 16%, var(--paper));
-  --chip: #283031;
   --warning: #ffb199;
   color-scheme: dark;
 }
@@ -779,7 +762,7 @@ button.primary:disabled {
 button.primary .progress {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(13, 31, 27, 0.2);
+  background: color-mix(in srgb, var(--on-cta) 20%, transparent);
   transition: width 0.15s;
 }
 

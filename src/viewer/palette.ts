@@ -1,13 +1,32 @@
+import { contrastInk } from '../brand';
 import { getShape } from '../shapes/registry';
 import { currentPalette } from '../state/palette';
 import type { Theme } from '../state/store';
 
-/** Preview colours for a theme, taken from the brand palette. The base and text contrast so lettering reads at a glance. */
+/** Linearly mixes two #rrggbb colours, with ratio = 0 returning a and 1 returning b. */
+function mixHex(a: string, b: string, ratio: number): string {
+  const na = parseInt(a.slice(1), 16);
+  const nb = parseInt(b.slice(1), 16);
+  const mix = (shift: number) => {
+    const ca = (na >> shift) & 255;
+    const cb = (nb >> shift) & 255;
+    return Math.round(ca + (cb - ca) * ratio)
+      .toString(16)
+      .padStart(2, '0');
+  };
+  return `#${mix(16)}${mix(8)}${mix(0)}`;
+}
+
+/** Preview colours for a theme, taken from that theme's brand palette. */
 export function previewColours(theme: Theme): { background: string; plate: string; text: string; grid: string; gridMajor: string } {
-  const { neutral, highlight, background } = currentPalette();
-  return theme === 'light'
-    ? { background, plate: neutral, text: highlight, grid: '#dadde0', gridMajor: '#c1c6ca' }
-    : { background: '#171b1c', plate: '#515b5d', text: highlight, grid: '#22292a', gridMajor: '#313a3b' };
+  const { primary, text, background } = currentPalette()[theme];
+  return {
+    background,
+    plate: primary,
+    text: contrastInk(primary),
+    grid: mixHex(background, text, 0.07),
+    gridMajor: mixHex(background, text, 0.16),
+  };
 }
 
 export type ModelPart = 'plate' | 'text';

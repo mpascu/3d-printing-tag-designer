@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { brand } from '../brand';
+import { brand, type BrandPalette, type PaletteRole, type ThemePalette } from '../brand';
 
-export type Palette = typeof brand.palette;
-export type PaletteRole = keyof Palette;
+export type Palette = BrandPalette;
+export type { PaletteRole, ThemePalette };
 
 /**
  * The palette the app is showing right now. It starts as the one in

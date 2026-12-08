@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { brand, logoDataUri } from '../brand';
-import { usePalette, type Palette, type PaletteRole } from '../state/palette';
+import { brand, paletteCss, type PaletteRole, type ThemePalette } from '../brand';
+import { usePalette, type Palette } from '../state/palette';
+import { useStore, type Theme } from '../state/store';
 import './palette-tool.css';
 
 /**
@@ -12,31 +13,59 @@ import './palette-tool.css';
  */
 
 const STORAGE_KEY = 'tag-generator:dev-palette';
-const ROLES = Object.keys(brand.palette) as PaletteRole[];
+const STYLE_ID = 'dev-palette';
+const THEMES: Theme[] = ['light', 'dark'];
+const ROLES: { role: PaletteRole; hint: string }[] = [
+  { role: 'primary', hint: 'Accents, controls, gradient start' },
+  { role: 'secondary', hint: 'Download & logo gradient end' },
+  { role: 'text', hint: 'Headings, labels & icons' },
+  { role: 'surface', hint: 'Sidebar, header & inputs' },
+  { role: 'background', hint: '3D preview backdrop' },
+];
 const HEX = /^#[0-9a-f]{6}$/i;
+
+function loadTheme(saved: unknown, fallback: ThemePalette): ThemePalette {
+  const result = { ...fallback };
+  if (!saved || typeof saved !== 'object') return result;
+  const record = saved as Partial<Record<PaletteRole, unknown>>;
+  for (const { role } of ROLES) {
+    const colour = record[role];
+    if (typeof colour === 'string' && HEX.test(colour)) result[role] = colour;
+  }
+  return result;
+}
 
 function loadSaved(): Palette {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as Partial<Palette>;
-    const palette = { ...brand.palette };
-    for (const role of ROLES) {
-      const colour = saved[role];
-      if (typeof colour === 'string' && HEX.test(colour)) palette[role] = colour;
-    }
-    return palette;
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as Partial<Record<Theme, unknown>>;
+    return {
+      light: loadTheme(saved.light, brand.palette.light),
+      dark: loadTheme(saved.dark, brand.palette.dark),
+    };
   } catch {
     return brand.palette;
   }
 }
 
-/** Pushes a palette to everything outside React: the stylesheet's variables and the browser tab icon. */
+/** Pushes both theme palettes into the page stylesheet using the same rules as index.html. */
 function applyToPage(palette: Palette) {
-  for (const role of ROLES) document.documentElement.style.setProperty(`--brand-${role}`, palette[role]);
-  document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute('href', logoDataUri(palette));
+  let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
+  if (!style) {
+    style = document.createElement('style');
+    style.id = STYLE_ID;
+    document.head.appendChild(style);
+  }
+  style.textContent = paletteCss(palette);
+}
+
+function formatThemeJson(themePalette: ThemePalette): string {
+  return ROLES.map(({ role }) => `      "${role}": "${themePalette[role].toUpperCase()}"`).join(',\n');
 }
 
 export default function PaletteTool() {
   const palette = usePalette((s) => s.palette);
+  const theme = useStore((s) => s.theme);
+  const { toggleTheme } = useStore.getState();
   const [open, setOpen] = useState(true);
   const [copied, setCopied] = useState(false);
   // Hex fields hold what is being typed, which may not be a full colour yet.
@@ -52,8 +81,21 @@ export default function PaletteTool() {
     applyToPage(palette);
   }, [palette]);
 
+  useEffect(() => {
+    setDrafts({});
+  }, [theme]);
+
+  const active = palette[theme];
+
+  const selectTheme = (nextTheme: Theme) => {
+    if (nextTheme !== theme) toggleTheme();
+  };
+
   const change = (role: PaletteRole, colour: string) => {
-    const next = { ...palette, [role]: colour };
+    const next: Palette = {
+      ...palette,
+      [theme]: { ...palette[theme], [role]: colour },
+    };
     usePalette.setState({ palette: next });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -73,8 +115,12 @@ export default function PaletteTool() {
   };
 
   const copy = async () => {
-    const lines = ROLES.map((role) => `    "${role}": "${palette[role].toUpperCase()}"`).join(',\n');
-    await navigator.clipboard.writeText(`"palette": {\n${lines}\n  }`);
+    const json =
+      `"palette": {\n` +
+      `    "light": {\n${formatThemeJson(palette.light)}\n    },\n` +
+      `    "dark": {\n${formatThemeJson(palette.dark)}\n    }\n` +
+      `  }`;
+    await navigator.clipboard.writeText(json);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -90,7 +136,9 @@ export default function PaletteTool() {
     if (d) setOffset({ x: d.x + e.clientX - d.startX, y: d.y + e.clientY - d.startY });
   };
 
-  const changed = ROLES.some((role) => palette[role].toLowerCase() !== brand.palette[role].toLowerCase());
+  const changed = THEMES.some((t) =>
+    ROLES.some(({ role }) => palette[t][role].toLowerCase() !== brand.palette[t][role].toLowerCase()),
+  );
 
   return (
     <aside className="palette-tool" style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }} aria-label="Palette tool (development only)">
@@ -109,17 +157,41 @@ export default function PaletteTool() {
       </div>
       {open && (
         <div className="palette-tool-body">
-          {ROLES.map((role) => (
-            <label key={role} className="palette-tool-row">
-              <input type="color" value={palette[role].toLowerCase()} onChange={(e) => { setDrafts({ ...drafts, [role]: undefined }); change(role, e.target.value); }} />
-              <span>{role}</span>
+          <div className="segmented palette-tool-themes" role="tablist" aria-label="Theme palette">
+            {THEMES.map((t) => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={theme === t}
+                className={theme === t ? 'active' : ''}
+                onClick={() => selectTheme(t)}
+              >
+                {t === 'light' ? 'Light' : 'Dark'}
+              </button>
+            ))}
+          </div>
+          {ROLES.map(({ role, hint }) => (
+            <label key={role} className="palette-tool-row" title={hint}>
+              <input
+                type="color"
+                value={active[role].toLowerCase()}
+                onChange={(e) => {
+                  setDrafts({ ...drafts, [role]: undefined });
+                  change(role, e.target.value);
+                }}
+              />
+              <span className="palette-tool-label">
+                <span>{role}</span>
+                <span className="palette-tool-hint">{hint}</span>
+              </span>
               <input
                 type="text"
                 className="palette-tool-hex"
-                value={drafts[role] ?? palette[role].toUpperCase()}
+                value={drafts[role] ?? active[role].toUpperCase()}
                 spellCheck={false}
                 maxLength={7}
-                aria-label={`${role} hex value`}
+                aria-label={`${theme} ${role} hex value`}
                 onChange={(e) => {
                   const typed = e.target.value.trim();
                   const colour = typed.startsWith('#') ? typed : `#${typed}`;

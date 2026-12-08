@@ -18,6 +18,7 @@ export function App() {
   const theme = useStore((s) => s.theme);
   // Fixed outside development, where the palette tool can change it live.
   const palette = usePalette((s) => s.palette);
+  const themePalette = palette[theme];
   const colours = useStore((s) => s.colours);
   const shapeId = useStore((s) => s.spec.shape.id);
   const { toggleTheme, reset } = useStore.getState();
@@ -27,12 +28,16 @@ export function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  useEffect(() => {
+    document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute('href', logoDataUri(themePalette));
+  }, [themePalette]);
+
   return (
     <div className="app">
       <header className="topbar">
         <div className="brandmark">
           {/* The same drawing as the browser tab icon, so the two always match. */}
-          <img className="logo" src={logoDataUri(palette)} alt="" width={40} height={40} />
+          <img className="logo" src={logoDataUri(themePalette)} alt="" width={40} height={40} />
           <div>
             <h1>{brand.name}</h1>
             <p className="tagline">{brand.tagline}</p>

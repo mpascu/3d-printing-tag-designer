@@ -152,6 +152,22 @@ describe('Christmas sweater', () => {
     for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
   });
 
+  it('raises the pattern from the top of the plate, so no base layer takes its shape', () => {
+    // A 3MF keeps the plate and the pattern as separate parts; where they overlap the
+    // slicer prints the pattern, which showed as a partial pattern in the top base layer.
+    const zs = (model: ReturnType<typeof buildLabel>, name: string) => {
+      const t = model.bodies.find((b) => b.name === name)!.triangles;
+      const found = new Set<number>();
+      for (let i = 2; i < t.length; i += 3) found.add(Math.round(t[i] * 1000) / 1000);
+      return [...found].sort((a, b) => a - b);
+    };
+    for (const [thickness, height] of [[1.6, 0.4], [5, 0.4]]) {
+      const model = buildLabel(sweaterSpec((s) => { s.text.mode = 'raised'; s.thickness = thickness; s.text.height = height; }), font);
+      expect(zs(model, 'plate')).toEqual([0, thickness]);
+      expect(zs(model, 'text')).toEqual([thickness, thickness + height]);
+    }
+  });
+
   it('fits long names by shrinking them', () => {
     const model = buildLabel(sweaterSpec((s) => { s.text.content = 'Maximiliano'; }), font);
     expect(model.textShrunk).toBe(true);
