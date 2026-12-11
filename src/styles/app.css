@@ -162,6 +162,25 @@ textarea {
   justify-content: center;
 }
 
+/* ── Notice: something the user should know, such as why a file was not opened ── */
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--chip);
+  color: var(--warning);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.notice .ghost {
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
 /* ── Layout ── */
 .workspace {
   display: grid;
@@ -527,10 +546,11 @@ input[type='range']::-moz-range-thumb {
   border-left: 2px solid var(--line);
 }
 
-/* ── Shape categories: full-width 4-column tab strip connected to header ── */
+/* ── Shape categories: full-width tab strip connected to header, one equal column per tab ── */
 .shape-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   margin: -16px calc(-1 * var(--gutter)) 0;
   background: var(--paper);
   border: 0;
@@ -965,6 +985,11 @@ button.primary .progress {
   button.ghost {
     padding: 5px 10px;
     font-size: 13px;
+  }
+
+  /* The file buttons keep their icons; there is no room for the words. */
+  .ghost-label {
+    display: none;
   }
 
   .workspace {

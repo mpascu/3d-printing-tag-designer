@@ -1,23 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import posthog from 'posthog-js';
+import { connected } from '../backend/mode';
 import { FONT_STYLES, FONTS } from '../fonts/catalog';
 import type { HoleAnchor } from '../geometry/fit';
 import { frameOf } from '../model/build';
 import { LIMITS, MAX_TEXT_LENGTH, type TextAlign, type TextMode } from '../model/spec';
 import { BATCH_LIMIT } from '../model/text';
-import { getShape, listShapes, shapeIcon } from '../shapes/registry';
+import { customShapesVersion, getShape, listCustomShapes, listShapes, shapeIcon, subscribeCustomShapes } from '../shapes/registry';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { NumberField, Section, Segmented, Switch } from './controls';
 
 const ICON = 32;
 
-type ShapeCategory = 'geometric' | 'labels' | 'objects' | 'ai';
+type ShapeCategory = 'geometric' | 'labels' | 'objects' | 'custom' | 'ai';
 
 const SHAPE_CATEGORIES: { id: ShapeCategory; label: string }[] = [
   { id: 'geometric', label: 'Geometric' },
   { id: 'labels', label: 'Labels' },
   { id: 'objects', label: 'Objects' },
+  { id: 'custom', label: 'My shapes' },
   { id: 'ai', label: 'AI Generated' },
 ];
 
@@ -27,6 +29,7 @@ function categoryOfShape(id: string): Exclude<ShapeCategory, 'ai'> {
   if (LABEL_SHAPE_IDS.has(id)) return 'labels';
   const group = getShape(id).group;
   if (group === 'basic' || group === 'geometric') return 'geometric';
+  if (group === 'custom') return 'custom';
   return 'objects';
 }
 
@@ -44,13 +47,19 @@ export function ShapePanel() {
     setCategory(categoryOfShape(shape.id));
   }, [shape.id]);
 
+  // Redrawn when a custom shape is added or removed, which the design itself does not show.
+  useSyncExternalStore(subscribeCustomShapes, customShapesVersion);
+  const customShapes = listCustomShapes();
+  // The AI tab needs a backend, and the custom tab something to show.
+  const categories = SHAPE_CATEGORIES.filter((cat) => (cat.id !== 'ai' || connected) && (cat.id !== 'custom' || customShapes.length > 0));
+
   const shapesInCategory =
-    category === 'ai' ? [] : listShapes().filter((s) => categoryOfShape(s.id) === category);
+    category === 'ai' ? [] : category === 'custom' ? customShapes : listShapes().filter((s) => categoryOfShape(s.id) === category);
 
   return (
     <Section title="Shape" step={1}>
       <div className="shape-tabs" role="tablist" aria-label="Shape category">
-        {SHAPE_CATEGORIES.map((cat) => (
+        {categories.map((cat) => (
           <button
             key={cat.id}
             type="button"

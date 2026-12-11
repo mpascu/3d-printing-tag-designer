@@ -4,7 +4,7 @@ import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from
 import { countOpenEdges } from '../src/geometry/solid';
 import { batchScale, buildLabel, frameOf, placeText } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec, type TextMode } from '../src/model/spec';
-import { defaultParams, getShape, listShapes } from '../src/shapes/registry';
+import { defaultParams, getShape, listShapes, registerArtwork, unregisterArtwork } from '../src/shapes/registry';
 import { loadFont } from './helpers';
 
 const font = loadFont('poppins');
@@ -136,6 +136,40 @@ describe('every shape', () => {
           expect(countOpenEdges(body.triangles), `${body.name} open edges`).toBe(0);
         }
         expect(zRange(model.bodies[0].triangles).min).toBe(0);
+      });
+    }
+  }
+});
+
+describe('a custom shape', () => {
+  // A frame, a dot and a marked name area, as a design file would bring them.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20">
+  <rect x="0.5" y="0.5" width="39" height="19" fill="none" stroke="#000" stroke-width="1"/>
+  <circle cx="8" cy="5" r="2"/>
+  <rect id="text" x="14" y="10" width="20" height="6"/>
+</svg>`;
+
+  for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
+    for (const style of ['inside', 'loop'] as const) {
+      it(`${mode} model with a hole ${style === 'loop' ? 'in a loop' : 'inside'} is a closed solid`, () => {
+        const id = registerArtwork({ id: 'model-test', svg, name: 'Sample', size: { min: 20, max: 200, default: 84 }, holeAnchors: ['top'] });
+        try {
+          const spec = specFor(id, (s) => { s.text.mode = mode; s.text.content = 'Mint'; s.hole.enabled = true; s.hole.style = style; });
+          expect(spec.shape).toEqual({ id: 'art:model-test', params: { size: 84 } });
+          const model = buildLabel(spec, font);
+          expect(model.warnings).toEqual([]);
+          expect(model.textSize).not.toBeNull();
+          expect(model.bodies.map((b) => b.name)).toEqual(mode === 'engraved' ? ['plate'] : ['plate', 'text']);
+          for (const body of model.bodies) {
+            expect(body.triangles.length % 9).toBe(0);
+            expect(body.triangles.every(Number.isFinite)).toBe(true);
+            expect(countOpenEdges(body.triangles), `${body.name} open edges`).toBe(0);
+          }
+          expect(zRange(model.bodies[0].triangles).min).toBe(0);
+          expect(model.size.x).toBeCloseTo(84, 1);
+        } finally {
+          unregisterArtwork(id);
+        }
       });
     }
   }

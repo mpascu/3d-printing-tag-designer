@@ -1,5 +1,6 @@
 import type { HoleAnchor } from '../geometry/fit';
 import { defaultParams, getShape, hasShape } from '../shapes/registry';
+import type { ShapeDefinition } from '../shapes/types';
 
 /**
  * LabelSpec is the complete description of one tag. It is plain JSON on
@@ -100,14 +101,17 @@ function oneOf<T extends string>(value: unknown, options: readonly T[], fallback
  * Turns untrusted input into a valid spec: unknown shapes and fonts fall back
  * to defaults, numbers are clamped to their limits, and anything missing is
  * filled in. `knownFonts` is passed in so this module stays UI-free.
+ * `extraShape` is accepted as the spec's shape without being in the registry,
+ * for a design that brings its own artwork.
  */
-export function sanitizeSpec(input: unknown, knownFonts?: readonly string[]): LabelSpec {
+export function sanitizeSpec(input: unknown, knownFonts?: readonly string[], extraShape?: ShapeDefinition): LabelSpec {
   const base = defaultSpec();
   if (!isRecord(input)) return base;
 
   const shapeIn = isRecord(input.shape) ? input.shape : {};
-  const shapeId = typeof shapeIn.id === 'string' && hasShape(shapeIn.id) ? shapeIn.id : DEFAULT_SHAPE;
-  const def = getShape(shapeId);
+  const brought = extraShape !== undefined && shapeIn.id === extraShape.id;
+  const shapeId = typeof shapeIn.id === 'string' && (brought || hasShape(shapeIn.id)) ? shapeIn.id : DEFAULT_SHAPE;
+  const def = (brought && extraShape) || getShape(shapeId);
   const paramsIn = isRecord(shapeIn.params) ? shapeIn.params : {};
   const params: Record<string, number> = {};
   for (const p of def.params) {

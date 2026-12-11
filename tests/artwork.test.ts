@@ -3,7 +3,7 @@ import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from
 import { countOpenEdges } from '../src/geometry/solid';
 import { buildLabel } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec } from '../src/model/spec';
-import { artworkShape } from '../src/shapes/artwork';
+import { artworkShape, checkArtwork, cleanArtworkRecord } from '../src/shapes/artwork';
 import { defaultParams, getShape } from '../src/shapes/registry';
 import { loadFont } from './helpers';
 
@@ -76,6 +76,44 @@ describe('artworkShape', () => {
 
   it('says so when a file has no artwork', () => {
     expect(() => artworkShape({ id: 'x', name: 'X', svg: '<svg viewBox="0 0 1 1"></svg>', size: { min: 1, max: 2, default: 1 }, holeAnchors: [] }).outline({ size: 1 })).toThrow(/no artwork/i);
+  });
+});
+
+describe('checkArtwork', () => {
+  it('accepts a drawing a shape can be made from', () => {
+    expect(checkArtwork(SAMPLE)).toEqual({ ok: true });
+  });
+
+  it('turns away a file over 200 KB', () => {
+    const padded = SAMPLE.replace('</svg>', `<!--${'x'.repeat(200 * 1024)}--></svg>`);
+    expect(checkArtwork(padded)).toMatchObject({ ok: false, problem: 'too-large', message: expect.stringMatching(/too large/) });
+  });
+
+  it('turns away a file with nothing to draw', () => {
+    for (const svg of ['<svg viewBox="0 0 1 1"></svg>', '<svg viewBox="0 0 9 9"><rect id="text" width="5" height="2"/></svg>', 'not an svg', '']) {
+      expect(checkArtwork(svg)).toMatchObject({ ok: false, problem: 'empty', message: expect.stringMatching(/no artwork/) });
+    }
+    expect(checkArtwork(undefined)).toMatchObject({ ok: false, problem: 'empty' });
+  });
+
+  it('turns away a drawing with more than 50,000 points, without working through it', () => {
+    // 4,000 curves of 16 points each, in under 60 KB.
+    const detailed = `<svg viewBox="0 0 10 10"><path d="M0 0${'c1 0 1 1 0 1'.repeat(4000)}z"/></svg>`;
+    const started = performance.now();
+    expect(checkArtwork(detailed)).toMatchObject({ ok: false, problem: 'too-detailed', message: expect.stringMatching(/too detailed/) });
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+});
+
+describe('cleanArtworkRecord', () => {
+  it('fills in what is missing and keeps the width range in order', () => {
+    expect(cleanArtworkRecord({ svg: SAMPLE })).toMatchObject({ name: 'Custom shape', size: { min: 30, max: 150, default: 80 }, holeAnchors: ['top'] });
+    expect(cleanArtworkRecord({ svg: SAMPLE, size: { min: 500, max: 40, default: -3 }, holeAnchors: ['left', 'sideways'] })).toMatchObject({
+      size: { min: 300, max: 300, default: 300 },
+      holeAnchors: ['left'],
+    });
+    expect(cleanArtworkRecord({ id: 'abc' })).toBeNull();
+    expect(cleanArtworkRecord(null)).toBeNull();
   });
 });
 

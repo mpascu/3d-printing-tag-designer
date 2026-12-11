@@ -1,6 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { bounds, isSimple, signedArea } from '../src/geometry/polygon';
-import { defaultParams, listShapes, outlineOf, shapeIcon } from '../src/shapes/registry';
+import type { ArtworkRecord } from '../src/shapes/artwork';
+import {
+  artworkOf,
+  defaultParams,
+  getShape,
+  hasShape,
+  listCustomShapes,
+  listShapes,
+  outlineOf,
+  registerArtwork,
+  shapeIcon,
+  unregisterArtwork,
+} from '../src/shapes/registry';
+import { parseSvg } from '../src/shapes/svg';
 
 describe('shape library', () => {
   it('has unique ids', () => {
@@ -34,4 +47,79 @@ describe('shape library', () => {
       });
     });
   }
+});
+
+describe('custom shapes', () => {
+  const SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20">
+  <rect x="0.5" y="0.5" width="39" height="19" fill="none" stroke="#000" stroke-width="1"/>
+  <circle cx="8" cy="5" r="2"/>
+</svg>`;
+  const record = (id: string, svg = SAMPLE): ArtworkRecord => ({ id, svg, name: 'Sample', size: { min: 20, max: 200, default: 84 }, holeAnchors: ['top'] });
+
+  afterEach(() => listCustomShapes().forEach((shape) => unregisterArtwork(shape.id)));
+
+  it('resolves a registered art: id like any other shape', () => {
+    const id = registerArtwork(record('one'));
+    expect(id).toBe('art:one');
+    expect(hasShape(id)).toBe(true);
+    expect(getShape(id)).toMatchObject({ id, name: 'Sample', group: 'custom', holeAnchors: ['top'] });
+    expect(defaultParams(id)).toEqual({ size: 84 });
+    expect(listCustomShapes().map((shape) => shape.id)).toEqual([id]);
+    expect(listShapes().some((shape) => shape.id === id)).toBe(false);
+    expect(artworkOf(id)).toEqual(record('one'));
+
+    const outline = outlineOf(id, defaultParams(id));
+    expect(signedArea(outline)).toBeGreaterThan(0);
+    expect(isSimple(outline)).toBe(true);
+    expect(bounds(outline).w).toBeCloseTo(84, 1);
+    expect(shapeIcon(id)).toMatch(/^M[\d. -]+L.*Z$/);
+  });
+
+  it('falls back to the rectangle for an art: id that is not registered', () => {
+    expect(hasShape('art:nobody')).toBe(false);
+    expect(getShape('art:nobody').id).toBe('rectangle');
+    const id = registerArtwork(record('two'));
+    unregisterArtwork(id);
+    expect(hasShape(id)).toBe(false);
+    expect(getShape(id).id).toBe('rectangle');
+    expect(listCustomShapes()).toEqual([]);
+  });
+
+  it('files different artwork that arrives under a taken id under its own name', () => {
+    const first = registerArtwork(record('same'));
+    const other = SAMPLE.replace('r="2"', 'r="3"');
+    const second = registerArtwork(record('same', other));
+    expect(second).not.toBe(first);
+    expect(second).toMatch(/^art:[0-9a-f]{16}$/);
+    expect(artworkOf(first)?.svg).toBe(SAMPLE);
+    expect(artworkOf(second)?.svg).toBe(other);
+    // The same artwork again is the same shape.
+    expect(registerArtwork(record('same'))).toBe(first);
+  });
+
+  it('does not make a shape of artwork that cannot be used', () => {
+    const id = registerArtwork(record('empty', '<svg viewBox="0 0 1 1"></svg>'));
+    expect(hasShape(id)).toBe(false);
+    expect(getShape(id).id).toBe('rectangle');
+    expect(listCustomShapes()).toEqual([]);
+  });
+
+  it('draws only the drawing elements of artwork that carries a script', () => {
+    const hostile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20" onload="alert(1)">
+  <script>alert(2)</script>
+  <script><![CDATA[ <rect x="0" y="0" width="400" height="400"/> ]]></script>
+  <foreignObject width="40" height="20"><rect x="0" y="0" width="400" height="400"/></foreignObject>
+  <rect x="0.5" y="0.5" width="39" height="19" fill="none" stroke="#000" stroke-width="1" onclick="alert(3)"/>
+  <circle cx="8" cy="5" r="2" onload="alert(4)"/>
+  <image href="https://example.com/track.png" width="40" height="20"/>
+</svg>`;
+    expect(parseSvg(hostile).items).toHaveLength(2);
+    const id = registerArtwork(record('hostile', hostile));
+    expect(hasShape(id)).toBe(true);
+    const clean = registerArtwork(record('clean'));
+    // The same plate and the same two pieces of artwork as the drawing without the extras.
+    expect(outlineOf(id, { size: 84 })).toEqual(outlineOf(clean, { size: 84 }));
+    expect(getShape(id).artwork!({ size: 84 }).regions).toEqual(getShape(clean).artwork!({ size: 84 }).regions);
+    expect(shapeIcon(id)).not.toMatch(/script|alert|href/);
+  });
 });

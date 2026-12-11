@@ -2,8 +2,10 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { FONT_IDS } from '../fonts/catalog';
 import type { ExportFormat } from '../export/download';
+import { hexColour, parseDocument, type ParsedDocument } from '../model/document';
 import { defaultSpec, sanitizeSpec, type LabelSpec } from '../model/spec';
-import { defaultParams, getShape } from '../shapes/registry';
+import { keepArtwork, touchArtwork } from '../shapes/custom';
+import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, registerArtwork, unregisterArtwork } from '../shapes/registry';
 
 export type Theme = 'light' | 'dark';
 
@@ -19,6 +21,8 @@ interface AppState {
 
   /** The hole settings in use before a shape with its own hole preset replaced them. */
   holeBeforePreset: Pick<LabelSpec['hole'], 'enabled' | 'style'> | null;
+  /** Something the user should be told, such as why a file could not be opened. Not saved. */
+  notice: string | null;
 
   setShape(id: string): void;
   setShapeParam(key: string, value: number): void;
@@ -31,6 +35,12 @@ interface AppState {
   setBatch(patch: Partial<AppState['batch']>): void;
   /** Replaces the whole spec, e.g. from an import or a generated design. */
   loadSpec(input: unknown): void;
+  /**
+   * Replaces the design with a design document, such as the contents of a
+   * design file. The input is untrusted. Nothing changes when it is refused.
+   */
+  loadDocument(input: unknown): ParsedDocument;
+  setNotice(notice: string | null): void;
   setColour(part: 'plate' | 'text', value: string): void;
   setExportFormat(format: ExportFormat): void;
   toggleTheme(): void;
@@ -39,9 +49,7 @@ interface AppState {
 
 const clean = (spec: LabelSpec) => sanitizeSpec(spec, FONT_IDS);
 
-/** A six-digit hex colour, or null for anything else. */
-const hexColour = (value: unknown): string | null =>
-  typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : null;
+export const SHAPE_MISSING_NOTICE = 'The custom shape this design used is no longer stored in this browser, so it is shown with the default shape.';
 
 export const useStore = create<AppState>()(
   persist(
@@ -49,6 +57,7 @@ export const useStore = create<AppState>()(
       spec: defaultSpec(),
       shapeMemory: {},
       holeBeforePreset: null,
+      notice: null,
       batch: { enabled: false, raw: '' },
       theme: 'light',
       colours: { plate: null, text: null },
@@ -57,6 +66,8 @@ export const useStore = create<AppState>()(
       setShape: (id) =>
         set((s) => {
           if (id === s.spec.shape.id) return s;
+          const artwork = artworkOf(id);
+          if (artwork) touchArtwork(artwork.id);
           const shapeMemory = { ...s.shapeMemory, [s.spec.shape.id]: s.spec.shape.params };
           const params = shapeMemory[id] ?? defaultParams(id);
           const anchors = getShape(id).holeAnchors;
@@ -87,10 +98,27 @@ export const useStore = create<AppState>()(
       setBackWatermark: (value) => set((s) => ({ spec: { ...s.spec, backWatermark: value } })),
       setBatch: (patch) => set((s) => ({ batch: { ...s.batch, ...patch } })),
       loadSpec: (input) => set({ spec: sanitizeSpec(input, FONT_IDS) }),
+      loadDocument: (input) => {
+        const parsed = parseDocument(input, FONT_IDS);
+        if (!parsed.ok) return parsed;
+        const { colours, artwork } = parsed.document;
+        let { spec } = parsed.document;
+        if (artwork) {
+          // The shape may be filed under another id than the file gave it; the design follows it there.
+          const id = registerArtwork(artwork);
+          const kept = artworkOf(id) ?? artwork;
+          for (const dropped of keepArtwork(kept, kept.id)) unregisterArtwork(customShapeId(dropped));
+          spec = clean({ ...spec, shape: { ...spec.shape, id } });
+        }
+        // A batch would show its own texts in place of the one that was just opened.
+        set((s) => ({ spec, colours, holeBeforePreset: null, batch: { ...s.batch, enabled: false }, notice: parsed.shapeMissing ? SHAPE_MISSING_NOTICE : null }));
+        return parsed;
+      },
+      setNotice: (notice) => set({ notice }),
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, holeBeforePreset: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
+      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, holeBeforePreset: null, notice: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
     }),
     {
       // Deliberately not derived from the product name, so a rename keeps saved work.
@@ -98,9 +126,12 @@ export const useStore = create<AppState>()(
       partialize: ({ spec, shapeMemory, holeBeforePreset, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, batch, theme, colours, exportFormat }),
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<AppState>;
+        const spec = sanitizeSpec(s.spec, FONT_IDS);
+        const savedShape: unknown = s.spec?.shape?.id;
         return {
           ...current,
-          spec: sanitizeSpec(s.spec, FONT_IDS),
+          spec,
+          notice: typeof savedShape === 'string' && isCustomShapeId(savedShape) && spec.shape.id !== savedShape ? SHAPE_MISSING_NOTICE : null,
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},
           holeBeforePreset: s.holeBeforePreset
             ? { enabled: s.holeBeforePreset.enabled === true, style: s.holeBeforePreset.style === 'loop' ? 'loop' : 'inside' }

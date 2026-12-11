@@ -5,6 +5,7 @@ import { usePreview } from './state/hooks';
 import { usePalette } from './state/palette';
 import { useStore } from './state/store';
 import { ColourPickers } from './ui/ColourPickers';
+import { DesignFile } from './ui/DesignFile';
 import { ExportBar } from './ui/ExportBar';
 import { ExtrasPanel, ShapePanel, TextPanel } from './ui/panels';
 import { partColour } from './viewer/palette';
@@ -21,7 +22,8 @@ export function App() {
   const themePalette = palette[theme];
   const colours = useStore((s) => s.colours);
   const shapeId = useStore((s) => s.spec.shape.id);
-  const { toggleTheme, reset } = useStore.getState();
+  const notice = useStore((s) => s.notice);
+  const { toggleTheme, reset, setNotice } = useStore.getState();
   const preview = usePreview();
 
   useEffect(() => {
@@ -44,6 +46,7 @@ export function App() {
           </div>
         </div>
         <div className="topbar-actions">
+          <DesignFile />
           <button
             type="button"
             className="ghost"
@@ -91,6 +94,15 @@ export function App() {
           </a>
         </div>
       </header>
+
+      {notice && (
+        <div className="notice" role="alert">
+          <p>{notice}</p>
+          <button type="button" className="ghost" onClick={() => setNotice(null)}>
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <main className="workspace">
         <aside className="sidebar" aria-label="Tag settings">

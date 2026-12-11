@@ -1,6 +1,7 @@
 import { loadTypeface } from '../fonts/loader';
 import type { Typeface } from '../fonts/typeface';
 import { buildLabel, type LabelModel } from '../model/build';
+import type { DesignDocument } from '../model/document';
 import type { LabelSpec } from '../model/spec';
 import { slugify, uniqueFilenames } from '../model/text';
 import { modelToStl, triangleCount } from './stl';
@@ -50,6 +51,14 @@ export async function downloadModel(model: LabelModel, text: string, options: Ex
   const filename = `${slugify(text)}.${options.format}`;
   save(filename, blob);
   return { filename, files: 1, triangles: triangleCount(model.bodies), bytes: blob.size };
+}
+
+/** Saves a design document as a .json file named after the tag's text. */
+export function downloadDesign(design: DesignDocument): ExportResult {
+  const blob = new Blob([JSON.stringify(design, null, 2)], { type: 'application/json' });
+  const filename = `${slugify(design.spec.text.content)}.json`;
+  save(filename, blob);
+  return { filename, files: 1, triangles: 0, bytes: blob.size };
 }
 
 /**

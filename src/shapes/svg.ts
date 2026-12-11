@@ -289,7 +289,7 @@ interface Paint {
 
 const DRAWN = new Set(['path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon']);
 /** Containers whose contents are definitions or not geometry, and are skipped whole. */
-const SKIPPED = new Set(['defs', 'clipPath', 'mask', 'pattern', 'symbol', 'marker', 'text', 'style', 'title', 'desc', 'metadata']);
+const SKIPPED = new Set(['defs', 'clipPath', 'mask', 'pattern', 'symbol', 'marker', 'text', 'style', 'title', 'desc', 'metadata', 'script', 'foreignObject']);
 
 export function parseSvg(source: string): SvgDoc {
   const text = source.replace(/<!--[\s\S]*?-->/g, '').replace(/<\?[\s\S]*?\?>/g, '');

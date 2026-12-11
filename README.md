@@ -1,7 +1,9 @@
 # 3D Tag Designer - try it at: [3dtag.app](https://3dtag.app/)
 
 Design a 3D printable tag in the browser: pick a shape, type the text, preview
-it in 3D, and download it as 3MF (two colours) or STL. Everything runs client-side; there is no backend.
+it in 3D, and download it as 3MF (two colours) or STL. A design can be saved to
+a file and opened again later. Built as it comes, everything runs client-side
+and there is no backend; see [Static and connected modes](#static-and-connected-modes).
 
 ![3D Tag Designer demo](docs/demo.gif)
 
@@ -15,6 +17,35 @@ npm run build      # type-check and build to dist/
 ```
 
 Requires Node 20.19 or newer.
+
+## Static and connected modes
+
+The mode is decided when the app is built.
+
+- **Static** is the default. With no `VITE_API_URL`, the app runs entirely in
+  the browser: it talks to no backend, and nothing that would need one is
+  shown or downloaded. Every editing, preview, design file and export feature
+  works.
+- **Connected** is a build with `VITE_API_URL` set to the address of a
+  backend. It shows the features that need one; for now that is only the
+  "AI Generated" tab, which does not generate anything yet.
+
+`src/backend/mode.ts` is the one place that says which mode a build is in.
+See [`.env.example`](.env.example) for the setting.
+
+## Design files
+
+"Save file" in the top bar downloads the current design as a `.json` file, and
+"Open file" loads one back in place of the current design. Both happen in the
+browser, with no network. A design file holds one tag: its settings, the two
+colours picked for it and, when its shape is a custom one, the artwork that
+shape is made from, so the file is complete on its own. A batch list is not
+saved in it.
+
+A file is treated as untrusted when it is opened. Its settings go through
+`sanitizeSpec`, its artwork through `checkArtwork`, and a file that is not a
+design file, is over 1 MB, or needs a newer version of the app is refused with
+a message and the current design is left alone. See `src/model/document.ts`.
 
 ## Renaming the product
 
@@ -30,6 +61,7 @@ brand.config.json     product name and copy
 public/fonts/         typeface files (see the README there)
 src/
   model/spec.ts       LabelSpec: the JSON description of one tag, its limits, and sanitizeSpec
+  model/document.ts   design documents: a tag, its colours and any custom artwork, as one JSON file
   model/text.ts       text syntax ("|", "//"), batch lists, file names
   model/build.ts      LabelSpec + font -> printable solids
   shapes/             the shape library and its registry
@@ -37,6 +69,7 @@ src/
   fonts/              font catalogue, loader, glyph outline parser
   export/             3MF and STL writers, downloads
   state/              app state (zustand) and the preview hook
+  backend/            which mode the build is in; code that talks to a backend belongs here
   viewer/             three.js preview
   ui/                 panels and controls
 tests/                vitest suites
@@ -116,6 +149,24 @@ ellipses, lines, polylines, polygons and groups, with `transform`, `fill`,
 `stroke` and `stroke-width`. It does not handle `<use>`, `<text>`, clipping,
 gradients or style sheets, so convert text and strokes with dashes to plain
 paths before saving.
+
+### Custom shapes
+
+A shape can also be added while the app is running, from artwork that arrives
+from outside it. Today that is the artwork inside a design file. Such a shape
+has an id starting with `art:`, is listed under "My shapes" in the picker, and
+otherwise behaves like the artwork shapes above. `registerArtwork` in
+`src/shapes/registry.ts` adds one.
+
+- The artwork is checked before it becomes a shape (`checkArtwork` in
+  `src/shapes/artwork.ts`): at most 200 KB, something to draw, a plate that can
+  be cut around it, and no more than 50,000 points.
+- It is never put into the page as markup. Icons and previews are drawn from
+  the outlines the app works out, so a script or a link in the file does nothing.
+- The browser keeps the last 20 artworks used, up to 2 MB
+  (`src/shapes/custom.ts`), so a design that uses one is still there after a
+  reload. If the artwork is gone, the design opens with the default shape and
+  says so.
 
 ## Adding AI features
 

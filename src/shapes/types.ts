@@ -51,7 +51,8 @@ export interface WrapResult {
 export interface ShapeDefinition {
   id: string;
   name: string;
-  group: 'basic' | 'geometric' | 'symbols' | 'artwork';
+  /** 'custom' shapes are added while the app is running, from artwork that came from outside it. */
+  group: 'basic' | 'geometric' | 'symbols' | 'artwork' | 'custom';
   params: ShapeParam[];
   /** Shown under the shape's name in the picker. */
   hint?: string;

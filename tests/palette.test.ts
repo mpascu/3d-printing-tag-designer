@@ -20,8 +20,10 @@ describe('theme palettes', () => {
     expect(css).toContain(`:root[data-theme='dark']{--brand-primary:${brand.palette.dark.primary}`);
     expect(css).toContain(`--brand-secondary:${brand.palette.dark.secondary}`);
     expect(css).toContain(`--brand-text:${brand.palette.dark.text}`);
-    expect(css).toContain('--brand-on-cta:#FFFFFF');
-    expect(css).toContain('--brand-on-cta:#0D1F1B');
+    // Each theme's own block carries the ink that reads on that theme's accent colours.
+    const [light, dark] = css.split(":root[data-theme='dark']");
+    expect(light).toContain(`--brand-on-cta:${contrastInk(brand.palette.light.primary, brand.palette.light.secondary)}`);
+    expect(dark).toContain(`--brand-on-cta:${contrastInk(brand.palette.dark.primary, brand.palette.dark.secondary)}`);
   });
 
   it('uses each theme palette in logoSvg and previewColours consistently', () => {
