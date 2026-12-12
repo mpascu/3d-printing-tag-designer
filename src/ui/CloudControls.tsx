@@ -1,6 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import posthog from 'posthog-js';
 import {
+  clearClaimTicket,
+  getCurrentUser,
+  hasPendingAuthState,
+  inspectAuthRedirectError,
+  isCurrentSessionAnonymous,
+  onAuthChange,
+  readClaimTicket,
+  refreshSession,
+  saveClaimTicket,
+  signInWithGoogle,
+  signOut,
+  type AuthUser,
+} from '../backend/auth';
+import {
+  claimAccount,
+  createClaimTicket,
+  deleteAccount,
   deleteDesign,
   getDesign,
   getSharedDesign,
@@ -16,6 +33,7 @@ import { downloadDesign } from '../export/download';
 import { toDocument, type DesignDocument } from '../model/document';
 import { defaultSpec } from '../model/spec';
 import { useStore } from '../state/store';
+import { AuthModal, type AuthModalMode } from './AuthModal';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -30,14 +48,26 @@ function errorMessage(err: unknown, fallback: string): string {
   return err instanceof Error && err.message ? err.message : fallback;
 }
 
+function accountLabel(user: AuthUser): string {
+  return user.name || user.email || 'Account';
+}
+
 /**
  * Connected-mode controls: Save, My designs (open, rename, delete, share,
- * download), and opening `?d=<shareId>` links. Loaded lazily only when
- * `VITE_API_URL` is configured, so static builds never include it or Supabase.
+ * download), opening `?d=<shareId>` links, and account sign-in / registration
+ * pop-up + account menu. Loaded lazily only when `VITE_API_URL` is configured,
+ * so static builds never include it or Supabase.
  */
 export default function CloudControls() {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { loadDocument, setDesignId, setNotice } = useStore.getState();
+
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(null);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
 
   const [saving, setSaving] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
@@ -56,6 +86,92 @@ export default function CloudControls() {
 
   const [pendingShare, setPendingShare] = useState<DesignDocument | null>(null);
   const handledShare = useRef(false);
+  const authSubscribed = useRef(false);
+  const claiming = useRef<Promise<void> | null>(null);
+
+  /** Consumes any stored anonymous claim ticket once a permanent account is signed in. */
+  const finishPendingClaim = useCallback((): Promise<void> => {
+    if (claiming.current) return claiming.current;
+    const ticket = readClaimTicket();
+    if (!ticket) return Promise.resolve();
+    const run = (async () => {
+      try {
+        const { claimedDesigns } = await claimAccount(ticket);
+        clearClaimTicket();
+        if (claimedDesigns > 0 && posthogEnabled) {
+          posthog.capture('account_merged', { claimed_designs: claimedDesigns });
+        }
+      } catch {
+        // Clear expired or already-used tickets so we don't retry them on every reload.
+        clearClaimTicket();
+      } finally {
+        claiming.current = null;
+      }
+    })();
+    claiming.current = run;
+    return run;
+  }, [posthogEnabled]);
+
+  const attachAuthListener = useCallback(() => {
+    if (authSubscribed.current) return;
+    authSubscribed.current = true;
+    onAuthChange((event, nextUser) => {
+      setUser(nextUser);
+      if (event === 'PASSWORD_RECOVERY') {
+        setAuthModalMode('reset');
+        return;
+      }
+      if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && nextUser && !nextUser.anonymous) {
+        void finishPendingClaim();
+      }
+    });
+  }, [finishPendingClaim]);
+
+  // Initialize auth state on startup ONLY if a session already exists or we just returned from an auth redirect/email link.
+  useEffect(() => {
+    if (!hasPendingAuthState()) return;
+    const outcome = inspectAuthRedirectError();
+    attachAuthListener();
+
+    void (async () => {
+      if (outcome.kind === 'identity-already-exists') {
+        // linkIdentity failed because this Google account already exists: keep anonymous work via claim ticket and sign in.
+        try {
+          if (await isCurrentSessionAnonymous()) {
+            if (!readClaimTicket()) saveClaimTicket(await createClaimTicket());
+          }
+          await signInWithGoogle({ forceSignIn: true });
+        } catch (err) {
+          setNotice(errorMessage(err, 'Could not complete Google sign-in. Please try again.'));
+        }
+        return;
+      }
+      if (outcome.kind === 'cancelled') {
+        setNotice('Sign-in was cancelled.');
+        setUser(await getCurrentUser());
+        return;
+      }
+      if (outcome.kind === 'error') {
+        setNotice(outcome.message);
+        setUser(await getCurrentUser());
+        return;
+      }
+
+      // Check existing session; refresh once if returning from a linkIdentity OAuth callback so is_anonymous updates.
+      const hadAuthParams = /(?:code=|access_token=|type=)/.test(`${window.location.search}&${window.location.hash}`);
+      let current = await getCurrentUser();
+      if (hadAuthParams && current) {
+        current = await refreshSession();
+        if (current && !current.anonymous && posthogEnabled) {
+          posthog.capture('user_signed_in', { provider: current.provider ?? 'google' });
+        }
+      }
+      setUser(current);
+      if (current && !current.anonymous) {
+        await finishPendingClaim();
+      }
+    })();
+  }, [attachAuthListener, finishPendingClaim, posthogEnabled, setNotice]);
 
   // Check for a `?d=<shareId>` link once on startup.
   useEffect(() => {
@@ -82,20 +198,33 @@ export default function CloudControls() {
     })();
   }, [loadDocument, setNotice]);
 
-  // Close dialogs with Escape.
+  // Close dialogs and account menu with Escape or outside click.
   useEffect(() => {
-    if (!dialogOpen && !pendingShare) return;
+    if (!dialogOpen && !pendingShare && !authModalMode && !deleteAccountOpen && !accountMenuOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (pendingShare) setPendingShare(null);
+      if (deleteAccountOpen && !deletingAccount) setDeleteAccountOpen(false);
+      else if (authModalMode) setAuthModalMode(null);
+      else if (pendingShare) setPendingShare(null);
       else if (dialogOpen) setDialogOpen(false);
+      else if (accountMenuOpen) setAccountMenuOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (accountMenuOpen && accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [dialogOpen, pendingShare]);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [dialogOpen, pendingShare, authModalMode, deleteAccountOpen, deletingAccount, accountMenuOpen]);
 
   const onSave = async () => {
     if (saving) return;
+    attachAuthListener();
     const { spec, colours, designId } = useStore.getState();
     const doc = toDocument(spec, colours);
     const isNew = designId === null;
@@ -125,6 +254,8 @@ export default function CloudControls() {
     setLoadingList(true);
     setListError(null);
     try {
+      // If a sign-in merge is still running, wait for it so newly merged designs appear immediately.
+      if (claiming.current) await claiming.current;
       setDesigns(await listDesigns());
     } catch (err) {
       setListError(errorMessage(err, 'Could not load your saved designs. Please try again.'));
@@ -261,6 +392,44 @@ export default function CloudControls() {
     setPendingShare(null);
   };
 
+  const onSignedIn = async (signedInUser: AuthUser, provider: 'google' | 'email') => {
+    setUser(signedInUser);
+    await finishPendingClaim();
+    if (posthogEnabled) posthog.capture('user_signed_in', { provider });
+  };
+
+  const onSignOut = async () => {
+    setAccountMenuOpen(false);
+    setDialogOpen(false);
+    setDesignId(null);
+    setDesigns([]);
+    await signOut();
+    setUser(null);
+    if (posthogEnabled) posthog.capture('user_signed_out');
+  };
+
+  const onDeleteAccountConfirm = async () => {
+    setDeletingAccount(true);
+    setNotice(null);
+    try {
+      await deleteAccount();
+      await signOut();
+      setUser(null);
+      setDesigns([]);
+      setDesignId(null);
+      setDeleteAccountOpen(false);
+      setAccountMenuOpen(false);
+      setDialogOpen(false);
+      if (posthogEnabled) posthog.capture('account_deleted');
+    } catch (err) {
+      setNotice(errorMessage(err, 'Could not delete your account. Please try again.'));
+    } finally {
+      setDeletingAccount(false);
+    }
+  };
+
+  const isSignedIn = user !== null && !user.anonymous;
+
   return (
     <>
       <button type="button" className="ghost" disabled={saving} onClick={() => void onSave()} aria-label="Save design" title="Save design">
@@ -275,6 +444,102 @@ export default function CloudControls() {
         </svg>
         <span className="ghost-label">My designs</span>
       </button>
+
+      {isSignedIn ? (
+        <div className="account-menu-wrap" ref={accountMenuRef}>
+          <button
+            type="button"
+            className="ghost account-btn"
+            aria-haspopup="menu"
+            aria-expanded={accountMenuOpen}
+            onClick={() => setAccountMenuOpen((open) => !open)}
+            title={user.email ?? accountLabel(user)}
+          >
+            <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="5.5" r="2.5" />
+              <path d="M3 13.5c.6-2.5 2.5-3.8 5-3.8s4.4 1.3 5 3.8" />
+            </svg>
+            <span className="ghost-label account-name">{accountLabel(user)}</span>
+          </button>
+          {accountMenuOpen && (
+            <div className="account-menu" role="menu" aria-label="Account">
+              <div className="account-menu-header">
+                <span className="account-menu-name">{accountLabel(user)}</span>
+                {user.name && user.email && <span className="hint">{user.email}</span>}
+              </div>
+              <p className="hint account-privacy">Your email and saved designs are stored in the US. You can delete your account at any time.</p>
+              <button type="button" role="menuitem" className="ghost" onClick={() => void onSignOut()}>
+                Sign out
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="ghost danger"
+                onClick={() => {
+                  setAccountMenuOpen(false);
+                  setDeleteAccountOpen(true);
+                }}
+              >
+                Delete account
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="ghost"
+          onClick={() => {
+            attachAuthListener();
+            setAuthModalMode('signin');
+          }}
+          aria-label="Sign in"
+          title="Sign in"
+        >
+          <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="5.5" r="2.5" />
+            <path d="M3 13.5c.6-2.5 2.5-3.8 5-3.8s4.4 1.3 5 3.8" />
+          </svg>
+          <span className="ghost-label">Sign in</span>
+        </button>
+      )}
+
+      {authModalMode && (
+        <AuthModal
+          mode={authModalMode}
+          onModeChange={setAuthModalMode}
+          onClose={() => setAuthModalMode(null)}
+          onSignedIn={onSignedIn}
+          onPasswordUpdated={() => setNotice('Your password has been updated.')}
+        />
+      )}
+
+      {deleteAccountOpen && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !deletingAccount) setDeleteAccountOpen(false);
+          }}
+        >
+          <div className="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+            <div className="modal-header">
+              <h2 id="delete-account-title">Delete account?</h2>
+            </div>
+            <div className="modal-body">
+              <p>This permanently deletes your account, all of your saved designs, custom artwork, and share links. This cannot be undone.</p>
+              <div className="modal-footer">
+                <button type="button" className="ghost" disabled={deletingAccount} onClick={() => setDeleteAccountOpen(false)}>
+                  Cancel
+                </button>
+                <button type="button" className="ghost danger" disabled={deletingAccount} onClick={() => void onDeleteAccountConfirm()}>
+                  {deletingAccount ? 'Deleting…' : 'Delete account'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {dialogOpen && (
         <div

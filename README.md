@@ -28,8 +28,13 @@ The mode is decided when the app is built.
   works.
 - **Connected** is a build with `VITE_API_URL`, `VITE_SUPABASE_URL` and
   `VITE_SUPABASE_PUBLISHABLE_KEY` set. It enables saving designs, sharing them
-  by link (`?d=<id>`), and the "AI Generated" tab. Everything that works in
-  static mode keeps working if the backend cannot be reached.
+  by link (`?d=<id>`), signing in with Google or email and password, and the
+  "AI Generated" tab. Everything that works in static mode keeps working if the
+  backend cannot be reached.
+
+  For signed-in users, your email address (and Google display name, if used)
+  and your saved designs are stored in the US. You can delete your account and
+  everything in it at any time from the account menu.
 
 `src/backend/mode.ts` is the one place that says which mode a build is in.
 Code that talks to the backend or Supabase is loaded on demand only in

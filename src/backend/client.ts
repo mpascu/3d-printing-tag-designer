@@ -1,5 +1,5 @@
 import type { DesignDocument } from '../model/document';
-import { ensureSession, getAccessToken, renewAnonymousSession } from './auth';
+import { ensureSession, getAccessToken, isCurrentSessionAnonymous, renewAnonymousSession } from './auth';
 
 export interface DesignSummary {
   id: string;
@@ -82,7 +82,7 @@ async function request<T>(
 
   let response = await send(token);
   // If an anonymous session expired or was cleaned up on the server, start a fresh one and retry once.
-  if (options.auth && response.status === 401) {
+  if (options.auth && response.status === 401 && (await isCurrentSessionAnonymous())) {
     try {
       token = await renewAnonymousSession();
       response = await send(token);
@@ -172,6 +172,35 @@ export async function getSharedDesign(shareId: string): Promise<DesignDocument> 
     fallback: 'Could not load this shared design. Please try again.',
   });
   return data.document;
+}
+
+/** Requests a 1-hour merge ticket for the current anonymous session. */
+export async function createClaimTicket(): Promise<string> {
+  const data = await request<{ ticket: string }>('/api/account/claim-ticket', {
+    method: 'POST',
+    auth: true,
+    fallback: 'Could not prepare your saved designs for sign-in.',
+  });
+  return data.ticket;
+}
+
+/** Merges an anonymous session's saved designs and artwork into the currently signed-in account. */
+export function claimAccount(ticket: string): Promise<{ claimedDesigns: number }> {
+  return request<{ claimedDesigns: number }>('/api/account/claim', {
+    method: 'POST',
+    body: { ticket },
+    auth: true,
+    fallback: 'Could not merge your previously saved designs.',
+  });
+}
+
+/** Permanently deletes the signed-in user's account and all of their saved designs, artwork and share links. */
+export function deleteAccount(): Promise<void> {
+  return request<void>('/api/account', {
+    method: 'DELETE',
+    auth: true,
+    fallback: 'Could not delete your account. Please try again.',
+  });
 }
 
 export function shareUrl(shareId: string): string {
