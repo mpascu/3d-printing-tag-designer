@@ -1,0 +1,481 @@
+import { useEffect, useRef, useState } from 'react';
+import posthog from 'posthog-js';
+import {
+  deleteDesign,
+  getDesign,
+  getSharedDesign,
+  listDesigns,
+  renameDesign,
+  saveDesign,
+  shareDesign,
+  shareUrl,
+  unshareDesign,
+  type DesignSummary,
+} from '../backend/client';
+import { downloadDesign } from '../export/download';
+import { toDocument, type DesignDocument } from '../model/document';
+import { defaultSpec } from '../model/spec';
+import { useStore } from '../state/store';
+
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+function isDraftEdited(): boolean {
+  const { spec, colours, batch } = useStore.getState();
+  if (colours.plate !== null || colours.text !== null) return true;
+  if (batch.enabled && batch.raw.trim().length > 0) return true;
+  return JSON.stringify(spec) !== JSON.stringify(defaultSpec());
+}
+
+function errorMessage(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback;
+}
+
+/**
+ * Connected-mode controls: Save, My designs (open, rename, delete, share,
+ * download), and opening `?d=<shareId>` links. Loaded lazily only when
+ * `VITE_API_URL` is configured, so static builds never include it or Supabase.
+ */
+export default function CloudControls() {
+  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
+  const { loadDocument, setDesignId, setNotice } = useStore.getState();
+
+  const [saving, setSaving] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [designs, setDesigns] = useState<DesignSummary[]>([]);
+  const [loadingList, setLoadingList] = useState(false);
+  const [listError, setListError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [sharingId, setSharingId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const [pendingShare, setPendingShare] = useState<DesignDocument | null>(null);
+  const handledShare = useRef(false);
+
+  // Check for a `?d=<shareId>` link once on startup.
+  useEffect(() => {
+    if (handledShare.current) return;
+    const url = new URL(window.location.href);
+    const shareId = url.searchParams.get('d')?.trim();
+    if (!shareId) return;
+    handledShare.current = true;
+    url.searchParams.delete('d');
+    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+
+    void (async () => {
+      try {
+        const doc = await getSharedDesign(shareId);
+        if (isDraftEdited()) {
+          setPendingShare(doc);
+        } else {
+          const opened = loadDocument(doc);
+          if (!opened.ok) setNotice(opened.message);
+        }
+      } catch (err) {
+        setNotice(errorMessage(err, 'This shared design could not be found.'));
+      }
+    })();
+  }, [loadDocument, setNotice]);
+
+  // Close dialogs with Escape.
+  useEffect(() => {
+    if (!dialogOpen && !pendingShare) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (pendingShare) setPendingShare(null);
+      else if (dialogOpen) setDialogOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [dialogOpen, pendingShare]);
+
+  const onSave = async () => {
+    if (saving) return;
+    const { spec, colours, designId } = useStore.getState();
+    const doc = toDocument(spec, colours);
+    const isNew = designId === null;
+    setSaving(true);
+    setSavedFlash(false);
+    setNotice(null);
+    try {
+      const saved = await saveDesign(doc, designId);
+      const now = useStore.getState();
+      // Do not overwrite designId if the user started over or opened another design while saving.
+      if (now.designId === designId && (designId !== null || now.spec.shape.id === spec.shape.id)) {
+        setDesignId(saved.id);
+      }
+      setSavedFlash(true);
+      setTimeout(() => setSavedFlash(false), 2000);
+      if (posthogEnabled) {
+        posthog.capture('design_saved', { is_new: isNew, shape_id: spec.shape.id, has_artwork: doc.artwork !== undefined });
+      }
+    } catch (err) {
+      setNotice(errorMessage(err, 'The design could not be saved. Please try again.'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const refreshList = async () => {
+    setLoadingList(true);
+    setListError(null);
+    try {
+      setDesigns(await listDesigns());
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not load your saved designs. Please try again.'));
+    } finally {
+      setLoadingList(false);
+    }
+  };
+
+  const onOpenList = () => {
+    setDialogOpen(true);
+    setRenamingId(null);
+    setDeletingId(null);
+    setSharingId(null);
+    setCopiedId(null);
+    void refreshList();
+  };
+
+  const onOpenDesign = async (id: string) => {
+    setBusyId(id);
+    setListError(null);
+    try {
+      const saved = await getDesign(id);
+      const opened = loadDocument(saved.document, { designId: saved.id });
+      if (!opened.ok) {
+        setListError(opened.message);
+        return;
+      }
+      setDialogOpen(false);
+      if (posthogEnabled) {
+        posthog.capture('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
+      }
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not open this design. Please try again.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const onRenameSubmit = async (id: string) => {
+    const trimmed = renameDraft.trim();
+    if (!trimmed) return;
+    setBusyId(id);
+    setListError(null);
+    try {
+      const updated = await renameDesign(id, trimmed);
+      setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, name: updated.name, updatedAt: updated.updatedAt } : d)));
+      setRenamingId(null);
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not rename this design. Please try again.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const onDeleteConfirm = async (id: string) => {
+    setBusyId(id);
+    setListError(null);
+    try {
+      await deleteDesign(id);
+      setDesigns((prev) => prev.filter((d) => d.id !== id));
+      setDeletingId(null);
+      if (sharingId === id) setSharingId(null);
+      if (useStore.getState().designId === id) setDesignId(null);
+      if (posthogEnabled) posthog.capture('design_deleted');
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not delete this design. Please try again.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const onDownloadDesign = async (id: string) => {
+    setBusyId(id);
+    setListError(null);
+    try {
+      const saved = await getDesign(id);
+      downloadDesign(saved.document);
+      if (posthogEnabled) {
+        posthog.capture('saved_design_downloaded', {
+          shape_id: saved.document.spec.shape.id,
+          has_artwork: saved.document.artwork !== undefined,
+        });
+      }
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not download this design. Please try again.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const onCreateShare = async (id: string) => {
+    setBusyId(id);
+    setListError(null);
+    try {
+      const shareId = await shareDesign(id);
+      setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, shareId } : d)));
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not create a share link. Please try again.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const onStopSharing = async (id: string) => {
+    setBusyId(id);
+    setListError(null);
+    try {
+      await unshareDesign(id);
+      setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, shareId: null } : d)));
+      setSharingId(null);
+      setCopiedId(null);
+    } catch (err) {
+      setListError(errorMessage(err, 'Could not stop sharing this design. Please try again.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const onCopyLink = async (id: string, shareId: string) => {
+    const link = shareUrl(shareId);
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
+    } catch {
+      setListError('Copy the link from the box below.');
+    }
+  };
+
+  const onAcceptShared = () => {
+    if (!pendingShare) return;
+    const opened = loadDocument(pendingShare);
+    if (!opened.ok) setNotice(opened.message);
+    setPendingShare(null);
+  };
+
+  return (
+    <>
+      <button type="button" className="ghost" disabled={saving} onClick={() => void onSave()} aria-label="Save design" title="Save design">
+        <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.57A4 4 0 0 0 4.3 5.6 2.7 2.7 0 0 0 4.5 12.5Z" />
+        </svg>
+        <span className="ghost-label">{saving ? 'Saving…' : savedFlash ? 'Saved' : 'Save'}</span>
+      </button>
+      <button type="button" className="ghost" onClick={onOpenList} aria-label="My designs" title="My designs">
+        <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7.5" />
+        </svg>
+        <span className="ghost-label">My designs</span>
+      </button>
+
+      {dialogOpen && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDialogOpen(false);
+          }}
+        >
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="my-designs-title">
+            <div className="modal-header">
+              <h2 id="my-designs-title">My designs</h2>
+              <button type="button" className="ghost" onClick={() => setDialogOpen(false)}>
+                Close
+              </button>
+            </div>
+            <div className="modal-body">
+              {listError && (
+                <div className="modal-error" role="alert">
+                  <span>{listError}</span>
+                  <button type="button" className="ghost" onClick={() => void refreshList()}>
+                    Retry
+                  </button>
+                </div>
+              )}
+              {loadingList ? (
+                <p className="hint" role="status">
+                  Loading saved designs…
+                </p>
+              ) : designs.length === 0 ? (
+                <p className="hint">No saved designs yet. Use Save in the top bar to keep your current design.</p>
+              ) : (
+                <ul className="design-list">
+                  {designs.map((d) => {
+                    const busy = busyId === d.id;
+                    const isRenaming = renamingId === d.id;
+                    const isDeleting = deletingId === d.id;
+                    const isSharing = sharingId === d.id;
+                    return (
+                      <li key={d.id} className="design-item">
+                        <div className="design-row">
+                          <div className="design-meta">
+                            {isRenaming ? (
+                              <form
+                                className="design-rename-form"
+                                onSubmit={(e) => {
+                                  e.preventDefault();
+                                  void onRenameSubmit(d.id);
+                                }}
+                              >
+                                <input
+                                  type="text"
+                                  value={renameDraft}
+                                  maxLength={80}
+                                  aria-label="Design name"
+                                  autoFocus
+                                  onChange={(e) => setRenameDraft(e.target.value)}
+                                />
+                                <button type="submit" className="ghost" disabled={busy || !renameDraft.trim()}>
+                                  Save name
+                                </button>
+                                <button type="button" className="ghost" onClick={() => setRenamingId(null)}>
+                                  Cancel
+                                </button>
+                              </form>
+                            ) : (
+                              <>
+                                <div className="design-title-row">
+                                  <span className="design-name">{d.name}</span>
+                                  {d.shareId && <span className="design-badge">Shared</span>}
+                                </div>
+                                <span className="hint">{dateFormat.format(new Date(d.updatedAt))}</span>
+                              </>
+                            )}
+                          </div>
+                          {!isRenaming && (
+                            <div className="design-actions">
+                              <button type="button" className="ghost" disabled={busy} onClick={() => void onOpenDesign(d.id)}>
+                                Open
+                              </button>
+                              <button
+                                type="button"
+                                className="ghost"
+                                disabled={busy}
+                                onClick={() => {
+                                  setRenamingId(d.id);
+                                  setRenameDraft(d.name);
+                                  setDeletingId(null);
+                                  setSharingId(null);
+                                }}
+                              >
+                                Rename
+                              </button>
+                              <button
+                                type="button"
+                                className="ghost"
+                                disabled={busy}
+                                onClick={() => {
+                                  setSharingId(isSharing ? null : d.id);
+                                  setDeletingId(null);
+                                  setRenamingId(null);
+                                }}
+                              >
+                                {d.shareId ? 'Share link' : 'Share'}
+                              </button>
+                              <button type="button" className="ghost" disabled={busy} onClick={() => void onDownloadDesign(d.id)}>
+                                Download
+                              </button>
+                              <button
+                                type="button"
+                                className="ghost danger"
+                                disabled={busy}
+                                onClick={() => {
+                                  setDeletingId(isDeleting ? null : d.id);
+                                  setSharingId(null);
+                                  setRenamingId(null);
+                                }}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        {isDeleting && (
+                          <div className="design-subpanel" role="region" aria-label="Confirm delete">
+                            <p className="hint warning">Delete “{d.name}” permanently? This cannot be undone.</p>
+                            <div className="design-actions">
+                              <button type="button" className="ghost danger" disabled={busy} onClick={() => void onDeleteConfirm(d.id)}>
+                                Confirm delete
+                              </button>
+                              <button type="button" className="ghost" disabled={busy} onClick={() => setDeletingId(null)}>
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        {isSharing && (
+                          <div className="design-subpanel" role="region" aria-label="Share design">
+                            <p className="hint">Anyone with the link can see this design, including its text.</p>
+                            {d.shareId ? (
+                              <div className="design-share-row">
+                                <input
+                                  type="text"
+                                  readOnly
+                                  value={shareUrl(d.shareId)}
+                                  aria-label="Share link"
+                                  onFocus={(e) => e.currentTarget.select()}
+                                />
+                                <button type="button" className="ghost" onClick={() => void onCopyLink(d.id, d.shareId!)}>
+                                  {copiedId === d.id ? 'Copied' : 'Copy link'}
+                                </button>
+                                <button type="button" className="ghost danger" disabled={busy} onClick={() => void onStopSharing(d.id)}>
+                                  Stop sharing
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="design-actions">
+                                <button type="button" className="ghost" disabled={busy} onClick={() => void onCreateShare(d.id)}>
+                                  Create share link
+                                </button>
+                                <button type="button" className="ghost" disabled={busy} onClick={() => setSharingId(null)}>
+                                  Cancel
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingShare && (
+        <div className="modal-backdrop" role="presentation">
+          <div className="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="share-confirm-title">
+            <div className="modal-header">
+              <h2 id="share-confirm-title">Open shared design?</h2>
+            </div>
+            <div className="modal-body">
+              <p>
+                Opening “{pendingShare.name || pendingShare.spec.text.content || 'this shared design'}” will replace your current draft.
+              </p>
+              <div className="modal-footer">
+                <button type="button" className="ghost" onClick={() => setPendingShare(null)}>
+                  Keep my draft
+                </button>
+                <button type="button" className="primary" onClick={onAcceptShared}>
+                  Replace draft
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

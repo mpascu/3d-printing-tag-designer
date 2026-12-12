@@ -78,6 +78,28 @@ describe('opening a design document', () => {
     useStore.getState().setNotice(null);
     expect(useStore.getState().notice).toBeNull();
   });
+
+  it('tracks designId across save, open, file import and Start over', () => {
+    expect(useStore.getState().designId).toBeNull();
+    useStore.getState().setDesignId('design-1');
+    expect(useStore.getState().designId).toBe('design-1');
+
+    // Importing a file clears designId so saving later creates a new saved design.
+    useStore.getState().loadDocument(fileWith());
+    expect(useStore.getState().designId).toBeNull();
+
+    // Opening a saved design sets its designId.
+    useStore.getState().loadDocument(fileWith(), { designId: 'design-2' });
+    expect(useStore.getState().designId).toBe('design-2');
+
+    // A refused document leaves designId untouched.
+    expect(useStore.getState().loadDocument({ bad: true }).ok).toBe(false);
+    expect(useStore.getState().designId).toBe('design-2');
+
+    // Start over clears designId.
+    useStore.getState().reset();
+    expect(useStore.getState().designId).toBeNull();
+  });
 });
 
 describe('shapes that switch a hanging loop on', () => {

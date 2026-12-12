@@ -21,6 +21,8 @@ interface AppState {
 
   /** The hole settings in use before a shape with its own hole preset replaced them. */
   holeBeforePreset: Pick<LabelSpec['hole'], 'enabled' | 'style'> | null;
+  /** The backend id of the currently open saved design, or null for an unsaved draft. */
+  designId: string | null;
   /** Something the user should be told, such as why a file could not be opened. Not saved. */
   notice: string | null;
 
@@ -38,8 +40,10 @@ interface AppState {
   /**
    * Replaces the design with a design document, such as the contents of a
    * design file. The input is untrusted. Nothing changes when it is refused.
+   * Clears `designId` unless one is given (e.g. when opening a saved design).
    */
-  loadDocument(input: unknown): ParsedDocument;
+  loadDocument(input: unknown, options?: { designId?: string | null }): ParsedDocument;
+  setDesignId(id: string | null): void;
   setNotice(notice: string | null): void;
   setColour(part: 'plate' | 'text', value: string): void;
   setExportFormat(format: ExportFormat): void;
@@ -57,6 +61,7 @@ export const useStore = create<AppState>()(
       spec: defaultSpec(),
       shapeMemory: {},
       holeBeforePreset: null,
+      designId: null,
       notice: null,
       batch: { enabled: false, raw: '' },
       theme: 'light',
@@ -98,7 +103,7 @@ export const useStore = create<AppState>()(
       setBackWatermark: (value) => set((s) => ({ spec: { ...s.spec, backWatermark: value } })),
       setBatch: (patch) => set((s) => ({ batch: { ...s.batch, ...patch } })),
       loadSpec: (input) => set({ spec: sanitizeSpec(input, FONT_IDS) }),
-      loadDocument: (input) => {
+      loadDocument: (input, options) => {
         const parsed = parseDocument(input, FONT_IDS);
         if (!parsed.ok) return parsed;
         const { colours, artwork } = parsed.document;
@@ -111,19 +116,27 @@ export const useStore = create<AppState>()(
           spec = clean({ ...spec, shape: { ...spec.shape, id } });
         }
         // A batch would show its own texts in place of the one that was just opened.
-        set((s) => ({ spec, colours, holeBeforePreset: null, batch: { ...s.batch, enabled: false }, notice: parsed.shapeMissing ? SHAPE_MISSING_NOTICE : null }));
+        set((s) => ({
+          spec,
+          colours,
+          designId: options?.designId ?? null,
+          holeBeforePreset: null,
+          batch: { ...s.batch, enabled: false },
+          notice: parsed.shapeMissing ? SHAPE_MISSING_NOTICE : null,
+        }));
         return parsed;
       },
+      setDesignId: (designId) => set({ designId }),
       setNotice: (notice) => set({ notice }),
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, holeBeforePreset: null, notice: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
+      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, holeBeforePreset: null, designId: null, notice: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
     }),
     {
       // Deliberately not derived from the product name, so a rename keeps saved work.
       name: 'tag-generator:v1',
-      partialize: ({ spec, shapeMemory, holeBeforePreset, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, batch, theme, colours, exportFormat }),
+      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<AppState>;
         const spec = sanitizeSpec(s.spec, FONT_IDS);
@@ -131,6 +144,7 @@ export const useStore = create<AppState>()(
         return {
           ...current,
           spec,
+          designId: typeof s.designId === 'string' && s.designId.length > 0 && s.designId.length <= 64 ? s.designId : null,
           notice: typeof savedShape === 'string' && isCustomShapeId(savedShape) && spec.shape.id !== savedShape ? SHAPE_MISSING_NOTICE : null,
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},
           holeBeforePreset: s.holeBeforePreset

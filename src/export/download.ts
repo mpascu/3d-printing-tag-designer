@@ -56,7 +56,7 @@ export async function downloadModel(model: LabelModel, text: string, options: Ex
 /** Saves a design document as a .json file named after the tag's text. */
 export function downloadDesign(design: DesignDocument): ExportResult {
   const blob = new Blob([JSON.stringify(design, null, 2)], { type: 'application/json' });
-  const filename = `${slugify(design.spec.text.content)}.json`;
+  const filename = `${slugify(design.name ?? design.spec.text.content)}.json`;
   save(filename, blob);
   return { filename, files: 1, triangles: 0, bytes: blob.size };
 }

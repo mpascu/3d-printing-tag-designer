@@ -26,12 +26,15 @@ The mode is decided when the app is built.
   the browser: it talks to no backend, and nothing that would need one is
   shown or downloaded. Every editing, preview, design file and export feature
   works.
-- **Connected** is a build with `VITE_API_URL` set to the address of a
-  backend. It shows the features that need one; for now that is only the
-  "AI Generated" tab, which does not generate anything yet.
+- **Connected** is a build with `VITE_API_URL`, `VITE_SUPABASE_URL` and
+  `VITE_SUPABASE_PUBLISHABLE_KEY` set. It enables saving designs, sharing them
+  by link (`?d=<id>`), and the "AI Generated" tab. Everything that works in
+  static mode keeps working if the backend cannot be reached.
 
 `src/backend/mode.ts` is the one place that says which mode a build is in.
-See [`.env.example`](.env.example) for the setting.
+Code that talks to the backend or Supabase is loaded on demand only in
+connected builds, so static builds do not include it. See
+[`.env.example`](.env.example) for the settings.
 
 ## Design files
 

@@ -13,6 +13,8 @@ import { Viewer } from './viewer/Viewer';
 
 /** A floating window for trying palette colours out. Development only: a production build leaves it out. */
 const PaletteTool = import.meta.env.DEV ? lazy(() => import('./dev/PaletteTool')) : null;
+/** Connected-mode controls (Save, My designs, share links). Static builds leave them out. */
+const CloudControls = import.meta.env.VITE_API_URL ? lazy(() => import('./ui/CloudControls')) : null;
 
 export function App() {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
@@ -46,6 +48,11 @@ export function App() {
           </div>
         </div>
         <div className="topbar-actions">
+          {CloudControls && (
+            <Suspense fallback={null}>
+              <CloudControls />
+            </Suspense>
+          )}
           <DesignFile />
           <button
             type="button"

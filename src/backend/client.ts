@@ -1,0 +1,183 @@
+import type { DesignDocument } from '../model/document';
+import { ensureSession, getAccessToken, renewAnonymousSession } from './auth';
+
+export interface DesignSummary {
+  id: string;
+  name: string;
+  shapeId: string;
+  shareId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SavedDesign {
+  id: string;
+  name: string;
+  shareId: string | null;
+  createdAt: string;
+  updatedAt: string;
+  document: DesignDocument;
+}
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly code: string,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+const baseUrl = () => (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
+
+function networkError(fallback: string): ApiError {
+  return new ApiError(fallback, 'network', 0);
+}
+
+async function parseError(response: Response, fallback: string): Promise<ApiError> {
+  try {
+    const body = (await response.json()) as { error?: unknown; message?: unknown };
+    if (typeof body.message === 'string' && body.message.trim()) {
+      return new ApiError(body.message, typeof body.error === 'string' ? body.error : 'api-error', response.status);
+    }
+  } catch {
+    // Non-JSON response, such as a proxy error page.
+  }
+  return new ApiError(fallback, 'api-error', response.status);
+}
+
+async function request<T>(
+  path: string,
+  options: { method?: string; body?: unknown; auth?: boolean; fallback?: string } = {},
+): Promise<T> {
+  const api = baseUrl();
+  if (!api) throw networkError('No backend is configured.');
+  const fallback = options.fallback ?? 'Could not reach the server. Please try again.';
+
+  const send = async (token: string | null) => {
+    try {
+      return await fetch(`${api}${path}`, {
+        method: options.method ?? 'GET',
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      });
+    } catch {
+      throw networkError(fallback);
+    }
+  };
+
+  let token: string | null = null;
+  if (options.auth) {
+    try {
+      token = await ensureSession();
+    } catch (err) {
+      throw networkError(err instanceof Error ? err.message : fallback);
+    }
+  }
+
+  let response = await send(token);
+  // If an anonymous session expired or was cleaned up on the server, start a fresh one and retry once.
+  if (options.auth && response.status === 401) {
+    try {
+      token = await renewAnonymousSession();
+      response = await send(token);
+    } catch {
+      throw await parseError(response, fallback);
+    }
+  }
+
+  if (!response.ok) throw await parseError(response, fallback);
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+/** Lists saved designs if this browser already has an identity; returns empty without creating one. */
+export async function listDesigns(): Promise<DesignSummary[]> {
+  const existing = await getAccessToken();
+  if (!existing) return [];
+  const data = await request<{ designs: DesignSummary[] }>('/api/designs', {
+    auth: true,
+    fallback: 'Could not load your saved designs. Please try again.',
+  });
+  return data.designs;
+}
+
+export function getDesign(id: string): Promise<SavedDesign> {
+  return request<SavedDesign>(`/api/designs/${encodeURIComponent(id)}`, {
+    auth: true,
+    fallback: 'Could not open this design. Please try again.',
+  });
+}
+
+export function saveDesign(document: DesignDocument, id: string | null): Promise<SavedDesign> {
+  if (id) {
+    return request<SavedDesign>(`/api/designs/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: document,
+      auth: true,
+      fallback: 'The design could not be saved. Please try again.',
+    });
+  }
+  return request<SavedDesign>('/api/designs', {
+    method: 'POST',
+    body: document,
+    auth: true,
+    fallback: 'The design could not be saved. Please try again.',
+  });
+}
+
+export function renameDesign(id: string, name: string): Promise<SavedDesign> {
+  return request<SavedDesign>(`/api/designs/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: { name },
+    auth: true,
+    fallback: 'Could not rename this design. Please try again.',
+  });
+}
+
+export function deleteDesign(id: string): Promise<void> {
+  return request<void>(`/api/designs/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    auth: true,
+    fallback: 'Could not delete this design. Please try again.',
+  });
+}
+
+export async function shareDesign(id: string): Promise<string> {
+  const data = await request<{ shareId: string }>(`/api/designs/${encodeURIComponent(id)}/share`, {
+    method: 'POST',
+    auth: true,
+    fallback: 'Could not create a share link. Please try again.',
+  });
+  return data.shareId;
+}
+
+export function unshareDesign(id: string): Promise<void> {
+  return request<void>(`/api/designs/${encodeURIComponent(id)}/share`, {
+    method: 'DELETE',
+    auth: true,
+    fallback: 'Could not stop sharing this design. Please try again.',
+  });
+}
+
+/** Loads a shared design by its link identifier, with no identity required. */
+export async function getSharedDesign(shareId: string): Promise<DesignDocument> {
+  const data = await request<{ document: DesignDocument }>(`/api/shared/${encodeURIComponent(shareId)}`, {
+    auth: false,
+    fallback: 'Could not load this shared design. Please try again.',
+  });
+  return data.document;
+}
+
+export function shareUrl(shareId: string): string {
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('d', shareId);
+  return url.toString();
+}
