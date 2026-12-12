@@ -6,8 +6,8 @@
   "palette": {
     "light": {
       "primary": "#85CED1",
-      "secondary": "#1B8249",
-      "text": "#2A3032",
+      "secondary": "#0FF4C6",
+      "text": "#000000",
       "surface": "#FFFFFF",
       "background": "#DEDEDE"
     },

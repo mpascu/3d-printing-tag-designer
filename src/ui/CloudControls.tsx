@@ -467,7 +467,7 @@ export default function CloudControls() {
                 <span className="account-menu-name">{accountLabel(user)}</span>
                 {user.name && user.email && <span className="hint">{user.email}</span>}
               </div>
-              <p className="hint account-privacy">Your email and saved designs are stored in the US. You can delete your account at any time.</p>
+              <p className="hint account-privacy">You can delete your account and stored designs at any time</p>
               <button type="button" role="menuitem" className="ghost" onClick={() => void onSignOut()}>
                 Sign out
               </button>

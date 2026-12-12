@@ -1,7 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import posthog from 'posthog-js';
 import { connected } from '../backend/mode';
-import { FONT_STYLES, FONTS } from '../fonts/catalog';
 import type { HoleAnchor } from '../geometry/fit';
 import { frameOf } from '../model/build';
 import { LIMITS, MAX_TEXT_LENGTH, type TextAlign, type TextMode } from '../model/spec';
@@ -10,6 +9,7 @@ import { customShapesVersion, getShape, listCustomShapes, listShapes, shapeIcon,
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { NumberField, Section, Segmented, Switch } from './controls';
+import { FontPicker } from './FontPicker';
 
 const ICON = 32;
 
@@ -245,24 +245,15 @@ export function TextPanel({ preview }: { preview: Preview }) {
 
       <div className="field">
         <label htmlFor="font">Font</label>
-        <select
+        <FontPicker
           id="font"
           value={text.font}
-          onChange={(e) => {
-            setText({ font: e.target.value });
-            if (posthogEnabled) posthog.capture('font_selected', { font_id: e.target.value });
+          activeFont={preview.font.font}
+          onChange={(fontId) => {
+            setText({ font: fontId });
+            if (posthogEnabled) posthog.capture('font_selected', { font_id: fontId });
           }}
-        >
-          {FONT_STYLES.map(({ style, label }) => (
-            <optgroup key={style} label={label}>
-              {FONTS.filter((f) => f.style === style).map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
+        />
         {preview.font.error && (
           <p className="hint warning" role="alert">
             {preview.font.error}

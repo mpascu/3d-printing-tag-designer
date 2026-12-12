@@ -6,3 +6,9 @@ interface ImportMetaEnv {
   /** Supabase publishable key, for sign-in in connected builds. */
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
 }
+
+declare module 'virtual:font-previews' {
+  import type { FontPreview } from './fonts/preview';
+  const previews: Record<string, FontPreview>;
+  export default previews;
+}
