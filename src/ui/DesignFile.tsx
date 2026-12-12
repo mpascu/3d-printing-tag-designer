@@ -44,17 +44,17 @@ export function DesignFile() {
 
   return (
     <>
-      <button type="button" className="ghost" onClick={() => picker.current?.click()} aria-label="Open design file" title="Open design file">
+      <button type="button" className="ghost" onClick={() => picker.current?.click()} aria-label="Import design file" title="Import design file">
         <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M1.5 12.5v-9h4l1.5 2h6.5v7ZM1.5 12.5l2-5h11l-1.5 5" />
         </svg>
-        <span className="ghost-label">Open file</span>
+        <span className="ghost-label">Import file</span>
       </button>
-      <button type="button" className="ghost" onClick={onSave} aria-label="Save design file" title="Save design file">
+      <button type="button" className="ghost" onClick={onSave} aria-label="Export design file" title="Export design file">
         <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M2.5 2.5h8.5l2.5 2.5v8.5h-11ZM5 2.5v3.5h5v-3.5M5 13.5v-4h6v4" />
         </svg>
-        <span className="ghost-label">Save file</span>
+        <span className="ghost-label">Export file</span>
       </button>
       <input
         ref={picker}

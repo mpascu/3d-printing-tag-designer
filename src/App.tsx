@@ -1,15 +1,17 @@
 import { lazy, Suspense, useEffect } from 'react';
 import posthog from 'posthog-js';
 import { brand, logoDataUri } from './brand';
+import { triangleCount } from './export/stl';
 import { usePreview } from './state/hooks';
 import { usePalette } from './state/palette';
 import { useStore } from './state/store';
 import { ColourPickers } from './ui/ColourPickers';
-import { DesignFile } from './ui/DesignFile';
 import { ExportBar } from './ui/ExportBar';
 import { ExtrasPanel, ShapePanel, TextPanel } from './ui/panels';
 import { partColour } from './viewer/palette';
 import { Viewer } from './viewer/Viewer';
+
+const mm = (v: number) => (Math.round(v * 10) / 10).toString();
 
 /** A floating window for trying palette colours out. Development only: a production build leaves it out. */
 const PaletteTool = import.meta.env.DEV ? lazy(() => import('./dev/PaletteTool')) : null;
@@ -53,7 +55,6 @@ export function App() {
               <CloudControls />
             </Suspense>
           )}
-          <DesignFile />
           <button
             type="button"
             className="ghost"
@@ -126,7 +127,15 @@ export function App() {
               textColour={partColour(theme, 'text', colours.text, shapeId)}
             />
             {/* Engraved tags are a single part, so there is no text colour to pick. */}
-            <ColourPickers showText={preview.model.bodies.some((body) => body.name === 'text')} />
+            <div className="viewer-hud">
+              <ColourPickers showText={preview.model.bodies.some((body) => body.name === 'text')} />
+              <div className="viewer-stats" aria-label="Model dimensions">
+                <span className="dimensions">
+                  {mm(preview.model.size.x)} × {mm(preview.model.size.y)} × {mm(preview.model.size.z)} mm
+                </span>
+                <span className="hint triangles">{triangleCount(preview.model.bodies).toLocaleString()} triangles</span>
+              </div>
+            </div>
             {preview.font.loading && (
               <p className="viewer-note" role="status">
                 Loading font…

@@ -38,8 +38,8 @@ connected builds, so static builds do not include it. See
 
 ## Design files
 
-"Save file" in the top bar downloads the current design as a `.json` file, and
-"Open file" loads one back in place of the current design. Both happen in the
+"Export file" in the footer downloads the current design as a `.json` file, and
+"Import file" loads one back in place of the current design. Both happen in the
 browser, with no network. A design file holds one tag: its settings, the two
 colours picked for it and, when its shape is a custom one, the artwork that
 shape is made from, so the file is complete on its own. A batch list is not

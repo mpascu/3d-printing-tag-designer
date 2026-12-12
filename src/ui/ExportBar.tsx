@@ -2,13 +2,11 @@ import { useState } from 'react';
 import posthog from 'posthog-js';
 import { brand } from '../brand';
 import { downloadBatch, downloadModel, type ExportFormat, type ExportOptions, type ExportResult } from '../export/download';
-import { triangleCount } from '../export/stl';
 import { slugify } from '../model/text';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { partColour } from '../viewer/palette';
-
-const mm = (v: number) => (Math.round(v * 10) / 10).toString();
+import { DesignFile } from './DesignFile';
 
 function fileSize(bytes: number): string {
   return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -87,27 +85,30 @@ export function ExportBar({ preview }: { preview: Preview }) {
 
   return (
     <div className="export-bar">
-      <div className="export-info">
-        <p className="dimensions">
-          {mm(model.size.x)} × {mm(model.size.y)} × {mm(model.size.z)} mm
-        </p>
-        <p className="hint triangles">{triangleCount(model.bodies).toLocaleString()} triangles</p>
-        {model.warnings.map((w) => (
-          <p key={w} className="hint warning" role="status">
-            {w}
-          </p>
-        ))}
-        {nothingToExport && <p className="hint">Add at least one tag text to download a batch.</p>}
-        {error && (
-          <p className="hint warning" role="alert">
-            {error}
-          </p>
-        )}
-        {result && !error && (
-          <p className="hint" role="status">
-            Saved {result.filename}
-            {result.files > 1 ? ` with ${result.files} files` : ''} ({fileSize(result.bytes)}).
-          </p>
+      <div className="export-left">
+        <div className="export-file-actions">
+          <DesignFile />
+        </div>
+        {(model.warnings.length > 0 || nothingToExport || error || result) && (
+          <div className="export-info">
+            {model.warnings.map((w) => (
+              <p key={w} className="hint warning" role="status">
+                {w}
+              </p>
+            ))}
+            {nothingToExport && <p className="hint">Add at least one tag text to download a batch.</p>}
+            {error && (
+              <p className="hint warning" role="alert">
+                {error}
+              </p>
+            )}
+            {result && !error && (
+              <p className="hint" role="status">
+                Saved {result.filename}
+                {result.files > 1 ? ` with ${result.files} files` : ''} ({fileSize(result.bytes)}).
+              </p>
+            )}
+          </div>
         )}
       </div>
       <div className="export-actions">

@@ -925,17 +925,41 @@ button.viewer-reset {
   background: var(--paper);
 }
 
-/* Colour swatches for the model, top left of the preview. */
-.viewer-colours {
+/* Colour swatches and model dimensions, top left of the preview. */
+.viewer-hud {
   position: absolute;
   top: 14px;
   left: 14px;
+  right: 112px;
   display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.viewer-hud > * {
+  pointer-events: auto;
+}
+
+.viewer-colours {
+  display: flex;
+  align-items: center;
   gap: 14px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 5px 12px 5px 6px;
+}
+
+.viewer-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 5px 12px;
 }
 
 .viewer-colours label {
@@ -1003,6 +1027,21 @@ button.viewer-reset {
   border-top: 1px solid var(--line);
 }
 
+.export-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.export-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .export-info {
   min-width: 0;
   display: flex;
@@ -1024,7 +1063,7 @@ button.viewer-reset {
 .dimensions {
   white-space: nowrap;
   font-family: var(--font-tight);
-  font-size: 21px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -1197,7 +1236,7 @@ button.primary .progress {
   }
 
   .dimensions {
-    font-size: 17px;
+    font-size: 13.5px;
   }
 
   /* Two rows on a phone: the size, then the format choice with a full-width button. */
