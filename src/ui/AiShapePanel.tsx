@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
 import {
   ApiError,
+  deleteGeneratedArtwork,
   generateArtwork,
   getQuota,
   keepGeneratedArtwork,
@@ -62,6 +63,7 @@ export default function AiShapePanel() {
   const [prompt, setPrompt] = useState('');
   const [generating, setGenerating] = useState(false);
   const [savingKeep, setSavingKeep] = useState(false);
+  const [removingId, setRemovingId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'warning' } | null>(null);
 
   const [quota, setQuota] = useState<QuotaStatus | null>(null);
@@ -185,6 +187,26 @@ export default function AiShapePanel() {
     if (message) setMessage(null);
   };
 
+  const onRemoveHistory = async (item: GeneratedArtwork) => {
+    setRemovingId(item.id);
+    setMessage(null);
+    try {
+      await deleteGeneratedArtwork(item.id);
+      setHistoryList((prev) => prev.filter((x) => x.id !== item.id));
+      if (current?.artwork.id === item.id) {
+        setCurrent(null);
+      }
+      const sid = customShapeId(item.id);
+      if (!item.kept && useStore.getState().spec.shape.id !== sid) {
+        unregisterArtwork(sid);
+      }
+    } catch (err) {
+      setMessage({ text: err instanceof Error ? err.message : 'Could not delete this generated shape.', tone: 'warning' });
+    } finally {
+      setRemovingId(null);
+    }
+  };
+
   const disabledBySwitch = quota !== null && !quota.enabled;
 
   return (
@@ -280,6 +302,16 @@ export default function AiShapePanel() {
                     <span>{item.name}</span>
                   </button>
                   {item.kept && <span className="ai-saved-badge">Saved</span>}
+                  <button
+                    type="button"
+                    className="ai-kept-remove"
+                    disabled={removingId === item.id}
+                    aria-label={`Delete ${item.name}`}
+                    title="Delete from generated AI shapes"
+                    onClick={() => void onRemoveHistory(item)}
+                  >
+                    ×
+                  </button>
                 </li>
               );
             })}

@@ -24,13 +24,13 @@ import {
   getSharedDesign,
   listDesigns,
   listGeneratedArtworks,
+  listKeptArtworks,
   renameDesign,
   saveDesign,
   shareDesign,
   shareUrl,
   unshareDesign,
   type DesignSummary,
-  type GeneratedArtwork,
 } from '../backend/client';
 import { downloadDesign } from '../export/download';
 import { toDocument, type DesignDocument } from '../model/document';
@@ -59,19 +59,23 @@ function accountLabel(user: AuthUser): string {
 }
 
 /** Keeps "My shapes" in sync with backend AI shapes: only kept ones are listed and cached locally. */
-function syncAiArtworks(items: GeneratedArtwork[]): void {
+async function syncAllAiArtworks(): Promise<void> {
+  const [keptItems, historyItems] = await Promise.all([listKeptArtworks(), listGeneratedArtworks()]);
   const currentShapeId = useStore.getState().spec.shape.id;
   const pinned = currentShapeId.startsWith('art:') ? currentShapeId.slice(4) : null;
-  for (const item of items) {
+  const keptIds = new Set(keptItems.map((item) => item.id));
+
+  for (const item of historyItems) {
+    if (keptIds.has(item.id)) continue;
     const record = { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
-    if (item.kept) {
-      const shapeId = registerArtwork(record, { listed: true });
-      const kept = artworkOf(shapeId) ?? record;
-      for (const dropped of keepArtworkLocally(kept, pinned)) unregisterArtwork(customShapeId(dropped));
-    } else {
-      forgetArtwork(item.id);
-      registerArtwork(record, { listed: false });
-    }
+    forgetArtwork(item.id);
+    registerArtwork(record, { listed: false });
+  }
+  for (const item of keptItems) {
+    const record = { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
+    const shapeId = registerArtwork(record, { listed: true });
+    const kept = artworkOf(shapeId) ?? record;
+    for (const dropped of keepArtworkLocally(kept, pinned)) unregisterArtwork(customShapeId(dropped));
   }
 }
 
@@ -145,7 +149,7 @@ export default function CloudControls() {
         return;
       }
       if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && nextUser && !nextUser.anonymous) {
-        void finishPendingClaim().then(() => listGeneratedArtworks().then(syncAiArtworks).catch(() => {}));
+        void finishPendingClaim().then(() => syncAllAiArtworks().catch(() => {}));
       }
     });
   }, [finishPendingClaim]);
@@ -192,7 +196,7 @@ export default function CloudControls() {
       setUser(current);
       if (current && !current.anonymous) {
         await finishPendingClaim();
-        void listGeneratedArtworks().then(syncAiArtworks).catch(() => {});
+        void syncAllAiArtworks().catch(() => {});
       }
     })();
   }, [attachAuthListener, finishPendingClaim, posthogEnabled, setNotice]);
@@ -204,11 +208,9 @@ export default function CloudControls() {
       .catch(() => {
         // Offline / backend down: cached library shapes stay active in the picker.
       });
-    void listGeneratedArtworks()
-      .then(syncAiArtworks)
-      .catch(() => {
-        // Offline / backend down: cached shapes stay active in the picker.
-      });
+    void syncAllAiArtworks().catch(() => {
+      // Offline / backend down: cached shapes stay active in the picker.
+    });
   }, []);
 
   // Check for a `?d=<shareId>` link once on startup.

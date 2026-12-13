@@ -304,6 +304,14 @@ export async function unkeepGeneratedArtwork(id: string): Promise<GeneratedArtwo
   return data.artwork;
 }
 
+export function deleteGeneratedArtwork(id: string): Promise<void> {
+  return request<void>(`/api/artworks/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    auth: true,
+    fallback: 'Could not delete this generated shape. Please try again.',
+  });
+}
+
 /** Fetches published library shapes from the backend with no identity required. */
 export async function getPublicLibrary(): Promise<LibraryShapeRecord[]> {
   const data = await request<{ shapes: LibraryShapeRecord[] }>('/api/library', {
