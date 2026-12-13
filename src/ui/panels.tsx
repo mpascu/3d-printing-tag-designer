@@ -65,13 +65,14 @@ export function ShapePanel() {
   const customShapes = listCustomShapes();
   // The AI tab needs a backend, and the custom tab something to show.
   const categories = SHAPE_CATEGORIES.filter((cat) => (cat.id !== 'ai' || connected) && (cat.id !== 'custom' || customShapes.length > 0));
+  const activeCategory: ShapeCategory = category === 'custom' && customShapes.length === 0 ? 'geometric' : category;
 
   const shapesInCategory =
-    category === 'ai'
+    activeCategory === 'ai'
       ? []
-      : category === 'custom'
+      : activeCategory === 'custom'
         ? customShapes
-        : [...listShapes().filter((s) => categoryOfShape(s.id) === category), ...listLibraryShapes(category)];
+        : [...listShapes().filter((s) => categoryOfShape(s.id) === activeCategory), ...listLibraryShapes(activeCategory)];
 
   return (
     <Section title="Shape" step={1}>
@@ -81,8 +82,8 @@ export function ShapePanel() {
             key={cat.id}
             type="button"
             role="tab"
-            aria-selected={category === cat.id}
-            className={category === cat.id ? 'active' : ''}
+            aria-selected={activeCategory === cat.id}
+            className={activeCategory === cat.id ? 'active' : ''}
             onClick={() => setCategory(cat.id)}
           >
             {cat.label}
@@ -90,7 +91,7 @@ export function ShapePanel() {
         ))}
       </div>
 
-      {category === 'ai' && AiShapePanel ? (
+      {activeCategory === 'ai' && AiShapePanel ? (
         <Suspense fallback={<p className="hint">Loading…</p>}>
           <AiShapePanel />
         </Suspense>

@@ -51,6 +51,8 @@ interface CustomShape {
   def: ShapeDefinition;
   /** Set once the drawing has been read and found usable. */
   checked: boolean;
+  /** Whether this shape appears in the "My shapes" picker tab. */
+  listed: boolean;
 }
 
 const custom = new Map<string, CustomShape>();
@@ -110,12 +112,21 @@ function usable(id: string): CustomShape | undefined {
  * Adds a custom shape and returns its id. If different artwork is already
  * registered under the same id, the new one is filed under a name taken from
  * its own drawing instead, so one design file cannot replace another's shape.
+ * Pass `{ listed: false }` to keep the shape usable without listing it in "My shapes".
  */
-export function registerArtwork(record: ArtworkRecord): string {
+export function registerArtwork(record: ArtworkRecord, options?: { listed?: boolean }): string {
+  const listed = options?.listed ?? true;
   const taken = custom.get(customShapeId(record.id));
-  const filed = taken && taken.record.svg !== record.svg ? { ...record, id: artworkId(record.svg) } : record;
+  if (taken && taken.record.svg === record.svg) {
+    if (taken.listed !== listed) {
+      taken.listed = listed;
+      customChanged(taken.def.id);
+    }
+    return taken.def.id;
+  }
+  const filed = taken ? { ...record, id: artworkId(record.svg) } : record;
   const def = customShape(filed);
-  custom.set(def.id, { record: filed, def, checked: false });
+  custom.set(def.id, { record: filed, def, checked: false, listed });
   customChanged(def.id);
   return def.id;
 }
@@ -189,8 +200,9 @@ export function libraryCategoryOf(id: string): LibraryCategory | null {
   return library.get(id)?.record.category ?? null;
 }
 
-/** The custom shapes that can be used, oldest first. */
-export const listCustomShapes = (): ShapeDefinition[] => [...custom.keys()].flatMap((id) => usable(id)?.def ?? []);
+/** The custom shapes shown in "My shapes" that can be used, oldest first. */
+export const listCustomShapes = (): ShapeDefinition[] =>
+  [...custom.entries()].flatMap(([id, entry]) => (entry.listed ? (usable(id)?.def ?? []) : []));
 
 /** The artwork a custom or library shape was made from (so design files stay self-contained). */
 export const artworkOf = (id: string): ArtworkRecord | undefined => usable(id)?.record ?? usableLibrary(id)?.artwork;

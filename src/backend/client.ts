@@ -275,6 +275,17 @@ export async function listKeptArtworks(): Promise<GeneratedArtwork[]> {
   return data.artworks;
 }
 
+/** Lists all historic generated AI shapes for this user if this browser already has an identity. */
+export async function listGeneratedArtworks(): Promise<GeneratedArtwork[]> {
+  const existing = await getAccessToken();
+  if (!existing) return [];
+  const data = await request<{ artworks: GeneratedArtwork[] }>('/api/artworks?all=true', {
+    auth: true,
+    fallback: 'Could not load your generated AI shapes.',
+  });
+  return data.artworks;
+}
+
 export async function keepGeneratedArtwork(id: string): Promise<GeneratedArtwork> {
   const data = await request<{ artwork: GeneratedArtwork }>(`/api/artworks/${encodeURIComponent(id)}/keep`, {
     method: 'POST',

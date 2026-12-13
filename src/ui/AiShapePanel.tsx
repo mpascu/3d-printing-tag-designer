@@ -1,23 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import posthog from 'posthog-js';
 import {
   ApiError,
   generateArtwork,
   getQuota,
   keepGeneratedArtwork,
-  listKeptArtworks,
+  listGeneratedArtworks,
   unkeepGeneratedArtwork,
   type GeneratedArtwork,
   type QuotaStatus,
 } from '../backend/client';
-import { bounds, type Polygon } from '../geometry/polygon';
-import { keepArtwork as keepArtworkLocally } from '../shapes/custom';
+import { forgetArtwork, keepArtwork as keepArtworkLocally } from '../shapes/custom';
 import {
   artworkOf,
   customShapeId,
-  defaultParams,
-  getShape,
-  outlineOf,
   registerArtwork,
   shapeIcon,
   unregisterArtwork,
@@ -26,45 +22,24 @@ import { useStore } from '../state/store';
 
 const MIN_PROMPT = 3;
 const MAX_PROMPT = 300;
-const PREVIEW_W = 200;
-const PREVIEW_H = 124;
-const PREVIEW_PAD = 10;
 
-/**
- * Turns computed plate and artwork polygons into safe SVG path data in one
- * shared box. Generated SVG markup is never inserted into the page.
- */
-function previewPaths(shapeId: string): { plate: string; artwork: string } | null {
-  try {
-    const params = defaultParams(shapeId);
-    const plate = outlineOf(shapeId, params);
-    const art = getShape(shapeId).artwork?.(params).regions ?? [];
-    const b = bounds(plate);
-    if (b.w <= 0 || b.h <= 0) return null;
-    const k = Math.min((PREVIEW_W - PREVIEW_PAD * 2) / b.w, (PREVIEW_H - PREVIEW_PAD * 2) / b.h);
-    const ringToD = (ring: Polygon) =>
-      ring
-        .map((p, i) => {
-          const x = PREVIEW_W / 2 + (p.x - b.cx) * k;
-          const y = PREVIEW_H / 2 - (p.y - b.cy) * k;
-          return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-        })
-        .join('') + 'Z';
-    const artD = art.flatMap((r) => [ringToD(r.outer), ...r.holes.map(ringToD)]).join(' ');
-    return { plate: ringToD(plate), artwork: artD };
-  } catch {
-    return null;
-  }
+function toRecord(item: GeneratedArtwork) {
+  return { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
 }
 
-function registerAndCache(item: GeneratedArtwork): string {
-  const record = { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
-  const shapeId = registerArtwork(record);
-  const kept = artworkOf(shapeId) ?? record;
-  const currentShapeId = useStore.getState().spec.shape.id;
-  const pinned = currentShapeId.startsWith('art:') ? currentShapeId.slice(4) : null;
-  for (const dropped of keepArtworkLocally(kept, pinned)) unregisterArtwork(customShapeId(dropped));
-  return shapeId;
+/** Registers a generated shape according to its saved status: only saved shapes appear in "My shapes". */
+function syncArtwork(item: GeneratedArtwork): string {
+  const record = toRecord(item);
+  if (item.kept) {
+    const shapeId = registerArtwork(record, { listed: true });
+    const kept = artworkOf(shapeId) ?? record;
+    const currentShapeId = useStore.getState().spec.shape.id;
+    const pinned = currentShapeId.startsWith('art:') ? currentShapeId.slice(4) : null;
+    for (const dropped of keepArtworkLocally(kept, pinned)) unregisterArtwork(customShapeId(dropped));
+    return shapeId;
+  }
+  forgetArtwork(item.id);
+  return registerArtwork(record, { listed: false });
 }
 
 function formatReset(iso: string): string {
@@ -87,12 +62,11 @@ export default function AiShapePanel() {
   const [prompt, setPrompt] = useState('');
   const [generating, setGenerating] = useState(false);
   const [savingKeep, setSavingKeep] = useState(false);
-  const [removingId, setRemovingId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'warning' } | null>(null);
 
   const [quota, setQuota] = useState<QuotaStatus | null>(null);
   const [current, setCurrent] = useState<{ artwork: GeneratedArtwork; shapeId: string } | null>(null);
-  const [keptList, setKeptList] = useState<GeneratedArtwork[]>([]);
+  const [historyList, setHistoryList] = useState<GeneratedArtwork[]>([]);
 
   useEffect(() => {
     let live = true;
@@ -103,11 +77,14 @@ export default function AiShapePanel() {
       .catch(() => {
         // Offline / backend unreachable; user will see a clear message if they try to generate.
       });
-    void listKeptArtworks()
+    void listGeneratedArtworks()
       .then((items) => {
         if (!live) return;
-        for (const item of items) registerArtwork({ id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors });
-        setKeptList(items);
+        for (const item of items) syncArtwork(item);
+        setHistoryList(items);
+        const selected = useStore.getState().spec.shape.id;
+        const active = items.find((item) => customShapeId(item.id) === selected);
+        if (active) setCurrent((prev) => prev ?? { artwork: active, shapeId: selected });
       })
       .catch(() => {
         // Ignore list failures on initial load.
@@ -117,7 +94,20 @@ export default function AiShapePanel() {
     };
   }, []);
 
-  const paths = useMemo(() => (current ? previewPaths(current.shapeId) : null), [current]);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const rawSvg = current?.artwork.svg ?? null;
+
+  useEffect(() => {
+    if (!rawSvg) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([rawSvg], { type: 'image/svg+xml' }));
+    setPreviewUrl(url);
+    return () => {
+      URL.revokeObjectURL(url);
+    };
+  }, [rawSvg]);
 
   const onGenerate = async () => {
     const trimmed = prompt.trim();
@@ -133,9 +123,10 @@ export default function AiShapePanel() {
 
     try {
       const { artwork, quota: nextQuota } = await generateArtwork(trimmed);
-      const shapeId = registerAndCache(artwork);
+      const shapeId = syncArtwork(artwork);
       setShape(shapeId);
       setCurrent({ artwork, shapeId });
+      setHistoryList((prev) => [artwork, ...prev.filter((item) => item.id !== artwork.id)]);
       setQuota(nextQuota);
       if (posthogEnabled) posthog.capture('ai_generation_succeeded', { artwork_id: artwork.id });
     } catch (err) {
@@ -159,42 +150,39 @@ export default function AiShapePanel() {
     }
   };
 
-  const onKeep = async () => {
-    if (!current || current.artwork.kept || savingKeep) return;
+  const onToggleKeep = async () => {
+    if (!current || savingKeep) return;
     setSavingKeep(true);
     setMessage(null);
     try {
-      const saved = await keepGeneratedArtwork(current.artwork.id);
-      setCurrent({ artwork: saved, shapeId: current.shapeId });
-      setKeptList((prev) => [saved, ...prev.filter((item) => item.id !== saved.id)]);
-      setMessage({ text: 'Saved to your AI shapes.', tone: 'info' });
+      if (current.artwork.kept) {
+        const removed = await unkeepGeneratedArtwork(current.artwork.id);
+        const shapeId = syncArtwork(removed);
+        setCurrent({ artwork: removed, shapeId });
+        setHistoryList((prev) => prev.map((item) => (item.id === removed.id ? removed : item)));
+        setMessage({ text: 'Removed from My shapes.', tone: 'info' });
+      } else {
+        const saved = await keepGeneratedArtwork(current.artwork.id);
+        const shapeId = syncArtwork(saved);
+        setCurrent({ artwork: saved, shapeId });
+        setHistoryList((prev) => prev.map((item) => (item.id === saved.id ? saved : item)));
+        setMessage({ text: 'Saved to My shapes.', tone: 'info' });
+      }
     } catch (err) {
-      setMessage({ text: err instanceof Error ? err.message : 'Could not save this shape.', tone: 'warning' });
+      setMessage({
+        text: err instanceof Error ? err.message : current.artwork.kept ? 'Could not remove this shape.' : 'Could not save this shape.',
+        tone: 'warning',
+      });
     } finally {
       setSavingKeep(false);
     }
   };
 
-  const onSelectKept = (item: GeneratedArtwork) => {
-    const shapeId = registerAndCache(item);
+  const onSelectHistory = (item: GeneratedArtwork) => {
+    const shapeId = syncArtwork(item);
     setShape(shapeId);
     setCurrent({ artwork: item, shapeId });
-  };
-
-  const onRemoveKept = async (item: GeneratedArtwork) => {
-    setRemovingId(item.id);
-    setMessage(null);
-    try {
-      await unkeepGeneratedArtwork(item.id);
-      setKeptList((prev) => prev.filter((x) => x.id !== item.id));
-      if (current?.artwork.id === item.id) {
-        setCurrent({ ...current, artwork: { ...current.artwork, kept: false } });
-      }
-    } catch (err) {
-      setMessage({ text: err instanceof Error ? err.message : 'Could not remove this shape.', tone: 'warning' });
-    } finally {
-      setRemovingId(null);
-    }
+    if (message) setMessage(null);
   };
 
   const disabledBySwitch = quota !== null && !quota.enabled;
@@ -246,11 +234,8 @@ export default function AiShapePanel() {
       <div className="field">
         <span className="field-label">SVG preview</span>
         <div className="ai-svg-preview" role="region" aria-label="SVG previewer">
-          {paths ? (
-            <svg className="ai-preview-drawn" viewBox={`0 0 ${PREVIEW_W} ${PREVIEW_H}`} aria-label={current?.artwork.name ?? 'Generated shape preview'}>
-              <path className="ai-preview-plate" d={paths.plate} />
-              <path className="ai-preview-art" d={paths.artwork} fillRule="evenodd" />
-            </svg>
+          {previewUrl ? (
+            <img className="ai-preview-drawn" src={previewUrl} alt={current?.artwork.name ?? 'Generated shape preview'} />
           ) : (
             <>
               <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -267,37 +252,34 @@ export default function AiShapePanel() {
       <button
         type="button"
         className="ai-save-btn"
-        disabled={!current || current.artwork.kept || savingKeep}
-        onClick={() => void onKeep()}
+        disabled={!current || savingKeep}
+        onClick={() => void onToggleKeep()}
       >
-        {current?.artwork.kept ? 'Saved to AI shapes' : savingKeep ? 'Saving…' : 'Save SVG design'}
+        {savingKeep
+          ? current?.artwork.kept
+            ? 'Removing…'
+            : 'Saving…'
+          : current?.artwork.kept
+            ? 'Remove from My shapes'
+            : 'Save SVG design'}
       </button>
 
-      {keptList.length > 0 && (
+      {historyList.length > 0 && (
         <div className="field">
-          <span className="field-label">Saved AI shapes</span>
+          <span className="field-label">Generated AI shapes</span>
           <ul className="ai-kept-list">
-            {keptList.map((item) => {
+            {historyList.map((item) => {
               const sid = customShapeId(item.id);
               const isSelected = activeShapeId === sid;
               return (
                 <li key={item.id} className={`ai-kept-item${isSelected ? ' active' : ''}`}>
-                  <button type="button" className="ai-kept-select" onClick={() => onSelectKept(item)} title={item.prompt ?? item.name}>
+                  <button type="button" className="ai-kept-select" onClick={() => onSelectHistory(item)} title={item.prompt ?? item.name}>
                     <svg viewBox="0 0 32 32" aria-hidden="true">
                       <path d={shapeIcon(sid, 32)} />
                     </svg>
                     <span>{item.name}</span>
                   </button>
-                  <button
-                    type="button"
-                    className="ai-kept-remove"
-                    disabled={removingId === item.id}
-                    aria-label={`Remove ${item.name}`}
-                    title="Remove from saved AI shapes"
-                    onClick={() => void onRemoveKept(item)}
-                  >
-                    ×
-                  </button>
+                  {item.kept && <span className="ai-saved-badge">Saved</span>}
                 </li>
               );
             })}

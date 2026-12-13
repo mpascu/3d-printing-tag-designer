@@ -97,6 +97,24 @@ describe('custom shapes', () => {
     expect(registerArtwork(record('same'))).toBe(first);
   });
 
+  it('supports unlisted custom shapes that stay usable without appearing in listCustomShapes', () => {
+    const id = registerArtwork(record('unlisted'), { listed: false });
+    expect(hasShape(id)).toBe(true);
+    expect(getShape(id).id).toBe(id);
+    expect(artworkOf(id)).toEqual(record('unlisted'));
+    expect(listCustomShapes()).toEqual([]);
+
+    // Promoting to listed adds it to listCustomShapes under the same id.
+    expect(registerArtwork(record('unlisted'), { listed: true })).toBe(id);
+    expect(listCustomShapes().map((shape) => shape.id)).toEqual([id]);
+
+    // Demoting back hides it again without breaking resolution.
+    expect(registerArtwork(record('unlisted'), { listed: false })).toBe(id);
+    expect(hasShape(id)).toBe(true);
+    expect(listCustomShapes()).toEqual([]);
+    unregisterArtwork(id);
+  });
+
   it('does not make a shape of artwork that cannot be used', () => {
     const id = registerArtwork(record('empty', '<svg viewBox="0 0 1 1"></svg>'));
     expect(hasShape(id)).toBe(false);

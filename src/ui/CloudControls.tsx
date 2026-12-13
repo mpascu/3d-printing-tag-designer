@@ -23,17 +23,20 @@ import {
   getPublicLibrary,
   getSharedDesign,
   listDesigns,
+  listGeneratedArtworks,
   renameDesign,
   saveDesign,
   shareDesign,
   shareUrl,
   unshareDesign,
   type DesignSummary,
+  type GeneratedArtwork,
 } from '../backend/client';
 import { downloadDesign } from '../export/download';
 import { toDocument, type DesignDocument } from '../model/document';
 import { defaultSpec } from '../model/spec';
-import { setLibraryShapes } from '../shapes/registry';
+import { forgetArtwork, keepArtwork as keepArtworkLocally } from '../shapes/custom';
+import { artworkOf, customShapeId, registerArtwork, setLibraryShapes, unregisterArtwork } from '../shapes/registry';
 import { useStore } from '../state/store';
 import { AuthModal, type AuthModalMode } from './AuthModal';
 import { DesignPreview } from './DesignPreview';
@@ -53,6 +56,23 @@ function errorMessage(err: unknown, fallback: string): string {
 
 function accountLabel(user: AuthUser): string {
   return user.name || user.email || 'Account';
+}
+
+/** Keeps "My shapes" in sync with backend AI shapes: only kept ones are listed and cached locally. */
+function syncAiArtworks(items: GeneratedArtwork[]): void {
+  const currentShapeId = useStore.getState().spec.shape.id;
+  const pinned = currentShapeId.startsWith('art:') ? currentShapeId.slice(4) : null;
+  for (const item of items) {
+    const record = { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
+    if (item.kept) {
+      const shapeId = registerArtwork(record, { listed: true });
+      const kept = artworkOf(shapeId) ?? record;
+      for (const dropped of keepArtworkLocally(kept, pinned)) unregisterArtwork(customShapeId(dropped));
+    } else {
+      forgetArtwork(item.id);
+      registerArtwork(record, { listed: false });
+    }
+  }
 }
 
 /**
@@ -125,7 +145,7 @@ export default function CloudControls() {
         return;
       }
       if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && nextUser && !nextUser.anonymous) {
-        void finishPendingClaim();
+        void finishPendingClaim().then(() => listGeneratedArtworks().then(syncAiArtworks).catch(() => {}));
       }
     });
   }, [finishPendingClaim]);
@@ -172,16 +192,22 @@ export default function CloudControls() {
       setUser(current);
       if (current && !current.anonymous) {
         await finishPendingClaim();
+        void listGeneratedArtworks().then(syncAiArtworks).catch(() => {});
       }
     })();
   }, [attachAuthListener, finishPendingClaim, posthogEnabled, setNotice]);
 
-  // Fetch published library shapes once at startup in connected mode (no identity required).
+  // Fetch published library shapes and sync any saved AI shapes once at startup in connected mode.
   useEffect(() => {
     void getPublicLibrary()
       .then((shapes) => setLibraryShapes(shapes))
       .catch(() => {
         // Offline / backend down: cached library shapes stay active in the picker.
+      });
+    void listGeneratedArtworks()
+      .then(syncAiArtworks)
+      .catch(() => {
+        // Offline / backend down: cached shapes stay active in the picker.
       });
   }, []);
 

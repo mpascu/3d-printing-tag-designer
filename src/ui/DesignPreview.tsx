@@ -40,7 +40,7 @@ export function DesignPreview({ design }: { design: DesignSummary }) {
       const extraShape = design.artwork ? customShape(design.artwork) : undefined;
       let specIn = design.spec;
       if (extraShape && !hasShape(extraShape.id)) {
-        tempId = registerArtwork(design.artwork!);
+        tempId = registerArtwork(design.artwork!, { listed: false });
         specIn = { ...design.spec, shape: { ...design.spec.shape, id: tempId } };
       }
 
