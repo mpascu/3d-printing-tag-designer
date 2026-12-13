@@ -176,17 +176,17 @@ otherwise behaves like the artwork shapes above. `registerArtwork` in
   reload. If the artwork is gone, the design opens with the default shape and
   says so.
 
-## Adding AI features
+## AI shape generation
 
-A tag is fully described by a `LabelSpec` (see `src/model/spec.ts`), which is
-plain JSON. That is the integration point: have the model return a `LabelSpec`
-(or part of one), then call `useStore.getState().loadSpec(result)`.
-`loadSpec` runs the input through `sanitizeSpec`, which clamps numbers to their
-limits and replaces unknown shapes, fonts and options with defaults, so
-malformed output cannot break the app.
+In connected builds (`VITE_API_URL` configured), the **AI Generated** tab turns
+a short description (3 to 300 characters) into a custom artwork shape via the
+backend. Generated shapes are validated on both client and server, previewed
+purely from computed outlines (raw SVG markup is never inserted into the page),
+and can be kept across sessions or exported in a design file.
 
-Calls to a model need an API key, which must not ship in browser code. Put the
-call behind a small server endpoint when you add it.
+A tag's full settings remain a plain JSON `LabelSpec` (`src/model/spec.ts`)
+passed through `sanitizeSpec`, so static builds continue to work entirely in
+the browser with no AI tab and no backend code downloaded.
 
 ## Adding a font
 

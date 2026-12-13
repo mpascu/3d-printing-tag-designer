@@ -296,6 +296,51 @@ textarea {
   flex-wrap: wrap;
 }
 
+.design-thumb-btn {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--stage);
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.design-thumb-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.design-thumb {
+  width: 96px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.design-thumb-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.design-thumb-plate {
+  stroke: rgba(0, 0, 0, 0.18);
+  stroke-width: 0.8;
+}
+
+.design-thumb-text {
+  font-family: var(--font-tight);
+}
+
+.design-thumb-fallback {
+  width: 42px;
+  height: 42px;
+  fill: var(--icon);
+}
+
 .design-meta {
   display: flex;
   flex-direction: column;
@@ -1118,6 +1163,98 @@ input[type='range']::-moz-range-thumb {
 .ai-save-btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+.ai-generate-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ai-svg-preview svg.ai-preview-drawn {
+  width: 100%;
+  height: 124px;
+  stroke: none;
+}
+
+.ai-preview-plate {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.ai-preview-art {
+  fill: var(--ink);
+}
+
+.ai-kept-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-kept-item {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.ai-kept-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ai-kept-select {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-kept-select svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: var(--icon);
+}
+
+.ai-kept-item.active .ai-kept-select svg {
+  fill: var(--accent-ink);
+}
+
+.ai-kept-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-kept-remove {
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ai-kept-remove:hover:not(:disabled) {
+  color: var(--warning);
 }
 
 /* ── Shape picker: crisp square buttons with icon and name ── */

@@ -20,6 +20,7 @@ import {
   deleteAccount,
   deleteDesign,
   getDesign,
+  getPublicLibrary,
   getSharedDesign,
   listDesigns,
   renameDesign,
@@ -32,8 +33,10 @@ import {
 import { downloadDesign } from '../export/download';
 import { toDocument, type DesignDocument } from '../model/document';
 import { defaultSpec } from '../model/spec';
+import { setLibraryShapes } from '../shapes/registry';
 import { useStore } from '../state/store';
 import { AuthModal, type AuthModalMode } from './AuthModal';
+import { DesignPreview } from './DesignPreview';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -173,6 +176,15 @@ export default function CloudControls() {
     })();
   }, [attachAuthListener, finishPendingClaim, posthogEnabled, setNotice]);
 
+  // Fetch published library shapes once at startup in connected mode (no identity required).
+  useEffect(() => {
+    void getPublicLibrary()
+      .then((shapes) => setLibraryShapes(shapes))
+      .catch(() => {
+        // Offline / backend down: cached library shapes stay active in the picker.
+      });
+  }, []);
+
   // Check for a `?d=<shareId>` link once on startup.
   useEffect(() => {
     if (handledShare.current) return;
@@ -282,6 +294,9 @@ export default function CloudControls() {
       if (!opened.ok) {
         setListError(opened.message);
         return;
+      }
+      if (saved.artworkRemoved) {
+        setNotice('The shape this design used was removed, so it is shown with the default shape.');
       }
       setDialogOpen(false);
       if (posthogEnabled) {
@@ -581,6 +596,16 @@ export default function CloudControls() {
                     return (
                       <li key={d.id} className="design-item">
                         <div className="design-row">
+                          <button
+                            type="button"
+                            className="design-thumb-btn"
+                            disabled={busy}
+                            title={`Open ${d.name}`}
+                            aria-label={`Open ${d.name}`}
+                            onClick={() => void onOpenDesign(d.id)}
+                          >
+                            <DesignPreview design={d} />
+                          </button>
                           <div className="design-meta">
                             {isRenaming ? (
                               <form

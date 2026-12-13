@@ -1,17 +1,28 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
 import posthog from 'posthog-js';
 import { connected } from '../backend/mode';
 import type { HoleAnchor } from '../geometry/fit';
 import { frameOf } from '../model/build';
 import { LIMITS, MAX_TEXT_LENGTH, type TextAlign, type TextMode } from '../model/spec';
 import { BATCH_LIMIT } from '../model/text';
-import { customShapesVersion, getShape, listCustomShapes, listShapes, shapeIcon, subscribeCustomShapes } from '../shapes/registry';
+import {
+  customShapesVersion,
+  getShape,
+  libraryCategoryOf,
+  listCustomShapes,
+  listLibraryShapes,
+  listShapes,
+  shapeIcon,
+  subscribeCustomShapes,
+} from '../shapes/registry';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { NumberField, Section, Segmented, Switch } from './controls';
 import { FontPicker } from './FontPicker';
 
 const ICON = 32;
+/** Connected-mode AI shape generator panel. Static builds leave it out. */
+const AiShapePanel = import.meta.env.VITE_API_URL ? lazy(() => import('./AiShapePanel')) : null;
 
 type ShapeCategory = 'geometric' | 'labels' | 'objects' | 'custom' | 'ai';
 
@@ -26,6 +37,8 @@ const SHAPE_CATEGORIES: { id: ShapeCategory; label: string }[] = [
 const LABEL_SHAPE_IDS = new Set(['contour', 'tag', 'stake']);
 
 function categoryOfShape(id: string): Exclude<ShapeCategory, 'ai'> {
+  const libCat = libraryCategoryOf(id);
+  if (libCat) return libCat;
   if (LABEL_SHAPE_IDS.has(id)) return 'labels';
   const group = getShape(id).group;
   if (group === 'basic' || group === 'geometric') return 'geometric';
@@ -40,11 +53,11 @@ export function ShapePanel() {
   const { setShape, setShapeParam, setThickness } = useStore.getState();
   const def = getShape(shape.id);
   const [category, setCategory] = useState<ShapeCategory>(() => categoryOfShape(shape.id));
-  const [aiPrompt, setAiPrompt] = useState('');
-  const [aiNotice, setAiNotice] = useState(false);
 
   useEffect(() => {
-    setCategory(categoryOfShape(shape.id));
+    const next = categoryOfShape(shape.id);
+    // Keep the user on the AI tab right after generating or picking a saved AI shape.
+    setCategory((cur) => (cur === 'ai' && next === 'custom' ? 'ai' : next));
   }, [shape.id]);
 
   // Redrawn when a custom shape is added or removed, which the design itself does not show.
@@ -54,7 +67,11 @@ export function ShapePanel() {
   const categories = SHAPE_CATEGORIES.filter((cat) => (cat.id !== 'ai' || connected) && (cat.id !== 'custom' || customShapes.length > 0));
 
   const shapesInCategory =
-    category === 'ai' ? [] : category === 'custom' ? customShapes : listShapes().filter((s) => categoryOfShape(s.id) === category);
+    category === 'ai'
+      ? []
+      : category === 'custom'
+        ? customShapes
+        : [...listShapes().filter((s) => categoryOfShape(s.id) === category), ...listLibraryShapes(category)];
 
   return (
     <Section title="Shape" step={1}>
@@ -73,50 +90,10 @@ export function ShapePanel() {
         ))}
       </div>
 
-      {category === 'ai' ? (
-        <div className="ai-shape-panel" role="tabpanel" aria-label="AI Generated">
-          <div className="field">
-            <label htmlFor="ai-shape-prompt">2D SVG prompt</label>
-            <textarea
-              id="ai-shape-prompt"
-              rows={3}
-              value={aiPrompt}
-              placeholder="e.g. A minimalist cat silhouette with pointed ears and a curled tail"
-              onChange={(e) => {
-                setAiPrompt(e.target.value);
-                if (aiNotice) setAiNotice(false);
-              }}
-            />
-            <button
-              type="button"
-              className="ai-generate-btn"
-              onClick={() => setAiNotice(true)}
-            >
-              Generate 2D SVG
-            </button>
-            {aiNotice && (
-              <p className="hint" role="status">
-                AI shape generation is not implemented yet.
-              </p>
-            )}
-          </div>
-
-          <div className="field">
-            <span className="field-label">SVG preview</span>
-            <div className="ai-svg-preview" role="region" aria-label="SVG previewer">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <rect x="6" y="6" width="36" height="36" rx="4" />
-                <path d="M15 31l7-8 5 6 4-4 6 6" />
-                <circle cx="18" cy="17" r="2.5" />
-              </svg>
-              <span>2D SVG preview will appear here</span>
-            </div>
-          </div>
-
-          <button type="button" className="ai-save-btn" disabled>
-            Save SVG design
-          </button>
-        </div>
+      {category === 'ai' && AiShapePanel ? (
+        <Suspense fallback={<p className="hint">Loading…</p>}>
+          <AiShapePanel />
+        </Suspense>
       ) : (
         <>
           <div className="shape-grid" role="radiogroup" aria-label="Shape">

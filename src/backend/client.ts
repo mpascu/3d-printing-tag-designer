@@ -1,4 +1,7 @@
-import type { DesignDocument } from '../model/document';
+import type { DesignColours, DesignDocument } from '../model/document';
+import type { LabelSpec } from '../model/spec';
+import type { ArtworkRecord } from '../shapes/artwork';
+import type { LibraryShapeRecord } from '../shapes/libraryCache';
 import { ensureSession, getAccessToken, isCurrentSessionAnonymous, renewAnonymousSession } from './auth';
 
 export interface DesignSummary {
@@ -8,6 +11,10 @@ export interface DesignSummary {
   shareId: string | null;
   createdAt: string;
   updatedAt: string;
+  spec?: LabelSpec;
+  colours?: DesignColours;
+  artwork?: ArtworkRecord;
+  artworkRemoved?: boolean;
 }
 
 export interface SavedDesign {
@@ -17,6 +24,8 @@ export interface SavedDesign {
   createdAt: string;
   updatedAt: string;
   document: DesignDocument;
+  /** True when the custom artwork this design used was hidden or deleted. */
+  artworkRemoved?: boolean;
 }
 
 export class ApiError extends Error {
@@ -24,10 +33,30 @@ export class ApiError extends Error {
     message: string,
     readonly code: string,
     readonly status: number,
+    readonly resetAt?: string,
   ) {
     super(message);
     this.name = 'ApiError';
   }
+}
+
+export interface QuotaStatus {
+  enabled: boolean;
+  limit: number;
+  used: number;
+  remaining: number;
+  resetAt: string;
+}
+
+export interface GeneratedArtwork {
+  id: string;
+  name: string;
+  prompt: string | null;
+  svg: string;
+  size: { min: number; max: number; default: number };
+  holeAnchors: ('top' | 'bottom' | 'left' | 'right')[];
+  kept: boolean;
+  createdAt: string;
 }
 
 const baseUrl = () => (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
@@ -38,9 +67,14 @@ function networkError(fallback: string): ApiError {
 
 async function parseError(response: Response, fallback: string): Promise<ApiError> {
   try {
-    const body = (await response.json()) as { error?: unknown; message?: unknown };
+    const body = (await response.json()) as { error?: unknown; message?: unknown; resetAt?: unknown };
     if (typeof body.message === 'string' && body.message.trim()) {
-      return new ApiError(body.message, typeof body.error === 'string' ? body.error : 'api-error', response.status);
+      return new ApiError(
+        body.message,
+        typeof body.error === 'string' ? body.error : 'api-error',
+        response.status,
+        typeof body.resetAt === 'string' ? body.resetAt : undefined,
+      );
     }
   } catch {
     // Non-JSON response, such as a proxy error page.
@@ -201,6 +235,71 @@ export function deleteAccount(): Promise<void> {
     auth: true,
     fallback: 'Could not delete your account. Please try again.',
   });
+}
+
+/** Reads the current day's AI generation allowance without creating an anonymous session. */
+export async function getQuota(): Promise<QuotaStatus> {
+  const token = await getAccessToken();
+  const api = baseUrl();
+  if (!api) throw networkError('No backend is configured.');
+  let response: Response;
+  try {
+    response = await fetch(`${api}/api/quota`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    });
+  } catch {
+    throw networkError('Could not reach the server to check generation availability.');
+  }
+  if (!response.ok) throw await parseError(response, 'Could not check generation availability.');
+  return (await response.json()) as QuotaStatus;
+}
+
+/** Generates a 2D SVG shape from a short prompt via the backend. */
+export function generateArtwork(prompt: string): Promise<{ artwork: GeneratedArtwork; quota: QuotaStatus }> {
+  return request<{ artwork: GeneratedArtwork; quota: QuotaStatus }>('/api/artworks/generate', {
+    method: 'POST',
+    body: { prompt },
+    auth: true,
+    fallback: 'Could not generate a shape right now. Please try again.',
+  });
+}
+
+/** Lists the user's kept AI shapes if this browser already has an identity; returns empty without creating one. */
+export async function listKeptArtworks(): Promise<GeneratedArtwork[]> {
+  const existing = await getAccessToken();
+  if (!existing) return [];
+  const data = await request<{ artworks: GeneratedArtwork[] }>('/api/artworks', {
+    auth: true,
+    fallback: 'Could not load your saved AI shapes.',
+  });
+  return data.artworks;
+}
+
+export async function keepGeneratedArtwork(id: string): Promise<GeneratedArtwork> {
+  const data = await request<{ artwork: GeneratedArtwork }>(`/api/artworks/${encodeURIComponent(id)}/keep`, {
+    method: 'POST',
+    auth: true,
+    fallback: 'Could not save this AI shape. Please try again.',
+  });
+  return data.artwork;
+}
+
+export async function unkeepGeneratedArtwork(id: string): Promise<GeneratedArtwork> {
+  const data = await request<{ artwork: GeneratedArtwork }>(`/api/artworks/${encodeURIComponent(id)}/keep`, {
+    method: 'DELETE',
+    auth: true,
+    fallback: 'Could not remove this AI shape. Please try again.',
+  });
+  return data.artwork;
+}
+
+/** Fetches published library shapes from the backend with no identity required. */
+export async function getPublicLibrary(): Promise<LibraryShapeRecord[]> {
+  const data = await request<{ shapes: LibraryShapeRecord[] }>('/api/library', {
+    auth: false,
+    fallback: 'Could not load library shapes.',
+  });
+  return data.shapes;
 }
 
 export function shareUrl(shareId: string): string {
