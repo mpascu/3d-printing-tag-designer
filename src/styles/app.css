@@ -13,10 +13,19 @@
   --muted: color-mix(in srgb, var(--brand-text) 70%, var(--brand-surface));
   --icon: color-mix(in srgb, var(--brand-text) 54%, var(--brand-surface));
   --line: color-mix(in srgb, var(--brand-surface) 85%, var(--brand-text));
+  /* The edge of something you can type in or press: a step firmer than a divider. */
+  --field-line: color-mix(in srgb, var(--brand-surface) 74%, var(--brand-text));
   --chip: color-mix(in srgb, var(--brand-surface) 93%, var(--brand-text));
-  --switch-off: color-mix(in srgb, var(--brand-surface) 74%, var(--brand-text));
+  --switch-off: color-mix(in srgb, var(--brand-surface) 52%, var(--brand-text));
   --accent: var(--brand-primary);
-  --accent-ink: var(--brand-primary);
+  /* The brand colour is too pale to read as lettering or a thin line on a light
+     surface, so text and control marks use a deepened cut of the same hue. */
+  --accent-ink: color-mix(in srgb, var(--brand-primary) 42%, var(--brand-text));
+  --accent-strong: var(--accent-ink);
+  --on-stage: color-mix(in srgb, #000 62%, var(--brand-background));
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 16px -8px rgba(0, 0, 0, 0.22);
+  --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.08), 0 16px 36px -12px rgba(0, 0, 0, 0.32);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --accent-soft: color-mix(in srgb, var(--brand-primary) 14%, var(--brand-surface));
   /* Lighter tinted section headers in light mode while keeping --brand-primary intact. */
   --panel-head-bg: color-mix(in srgb, var(--brand-primary) 24%, var(--brand-surface));
@@ -35,11 +44,20 @@
   color-scheme: light;
 }
 
+@supports (color: oklch(from white l c h)) {
+  :root {
+    --accent-ink: oklch(from var(--brand-primary) 0.45 calc(c * 1.25) h);
+  }
+}
+
 :root[data-theme='dark'] {
   --panel-head-bg: var(--accent);
   --panel-head-ink: var(--on-cta);
   --panel-head-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 35%, transparent);
   --warning: #ffb199;
+  /* On the dark surface the brand colour itself reads well. */
+  --accent-ink: var(--brand-primary);
+  --accent-strong: var(--brand-primary);
   color-scheme: dark;
 }
 
@@ -61,6 +79,7 @@ body {
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -78,8 +97,29 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-primary) 45%, var(--brand-surface));
+  color: var(--ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--switch-off) transparent;
+}
+
+input,
+textarea {
+  caret-color: var(--accent-strong);
+  accent-color: var(--accent-strong);
+}
+
+::placeholder {
+  color: var(--icon);
+  opacity: 1;
 }
 
 .app {
@@ -105,6 +145,10 @@ textarea {
   min-width: 0;
 }
 
+.brandmark > div {
+  min-width: 0;
+}
+
 .logo {
   width: 40px;
   height: 40px;
@@ -116,11 +160,15 @@ textarea {
   font-size: 23px;
   font-weight: 700;
   line-height: 1.15;
+  letter-spacing: -0.005em;
 }
 
 .tagline {
   color: var(--muted);
   font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .topbar-actions {
@@ -134,20 +182,33 @@ textarea {
   align-items: center;
   gap: 6px;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius);
+  min-height: 34px;
   padding: 6px 12px;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.3;
   color: inherit;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.1s;
 }
 
-.ghost:hover {
-  border-color: var(--accent);
+.ghost:hover:not(:disabled) {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
   color: var(--accent-ink);
+}
+
+.ghost:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ghost:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .ghost svg {
@@ -166,6 +227,7 @@ textarea {
 }
 
 .ghost.icon-only {
+  min-width: 34px;
   padding: 6px 8px;
   justify-content: center;
 }
@@ -193,8 +255,9 @@ textarea {
   color: var(--warning);
 }
 
-.ghost.danger:hover {
+.ghost.danger:hover:not(:disabled) {
   border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 9%, var(--paper));
   color: var(--warning);
 }
 
@@ -208,6 +271,20 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  animation: backdrop-in 0.2s ease-out;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
 }
 
 .modal {
@@ -219,7 +296,8 @@ textarea {
   max-height: min(80vh, 680px);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-pop);
+  animation: modal-in 0.28s var(--ease-out);
 }
 
 .modal-compact {
@@ -251,9 +329,17 @@ textarea {
 
 .modal-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
   margin-top: 8px;
+}
+
+/* A dialog's answer is a quieter size than the download button it borrows its colour from. */
+.modal-footer button.primary {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 14px;
 }
 
 .modal-error {
@@ -308,7 +394,7 @@ textarea {
 }
 
 .design-thumb-btn:hover:not(:disabled) {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   transform: translateY(-1px);
 }
 
@@ -433,7 +519,7 @@ textarea {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-pop);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -513,6 +599,7 @@ textarea {
   font-size: 13.5px;
   cursor: pointer;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .auth-link:hover {
@@ -681,12 +768,23 @@ input[type='password'],
 select,
 textarea {
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius);
+  transition: border-color 0.15s;
 }
 
 input.number {
   border-radius: var(--radius-sm);
+}
+
+input.number:focus-visible,
+input[type='text']:focus-visible,
+input[type='email']:focus-visible,
+input[type='password']:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--accent-strong);
+  outline-offset: 0;
 }
 
 input.number:hover,
@@ -701,7 +799,7 @@ textarea:hover {
 input.number {
   width: 58px;
   text-align: right;
-  padding: 2px 7px;
+  padding: 3px 7px;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -718,6 +816,7 @@ textarea {
 textarea {
   resize: vertical;
   min-height: 84px;
+  line-height: 1.45;
 }
 
 /* ── Font picker: each font drawn in its own bundled typeface ── */
@@ -746,7 +845,7 @@ textarea {
   gap: 10px;
   padding: 7px 11px;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius);
   color: var(--ink);
   text-align: left;
@@ -759,7 +858,7 @@ textarea {
 }
 
 .font-picker-trigger[aria-expanded='true'] {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
 }
 
 .font-picker-chevron {
@@ -790,7 +889,7 @@ textarea {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-pop);
 }
 
 .font-picker-group + .font-picker-group {
@@ -909,48 +1008,57 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: var(--line);
+  background: var(--field-line);
 }
 
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  margin-top: -5px;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
   border-radius: 999px;
-  background: var(--accent);
-  border: none;
+  background: var(--accent-strong);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--accent-strong);
   cursor: pointer;
+  transition: transform 0.15s var(--ease-out);
+}
+
+input[type='range']:hover::-webkit-slider-thumb,
+input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.15);
 }
 
 input[type='range']::-moz-range-track {
   height: 4px;
   border-radius: 999px;
-  background: var(--line);
+  background: var(--field-line);
 }
 
 input[type='range']::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
-  background: var(--accent);
-  border: none;
+  background: var(--accent-strong);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--accent-strong);
   cursor: pointer;
 }
 
-/* ── Segmented control: square divided buttons, tinted and underlined when active ── */
+/* ── Segmented control: divided buttons, the chosen one filled with the brand tint ── */
 .segmented {
   display: flex;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius);
   overflow: hidden;
 }
 
 .segmented button {
   flex: 1;
+  min-height: 32px;
   border: 0;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--field-line);
   background: transparent;
   border-radius: 0;
   padding: 6px 8px;
@@ -971,9 +1079,12 @@ input[type='range']::-moz-range-thumb {
 }
 
 .segmented button.active {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  background: var(--panel-head-bg);
+  color: var(--panel-head-ink);
+}
+
+.segmented button:focus-visible {
+  outline-offset: -2px;
 }
 
 /* ── Switch: square track with square thumb ── */
@@ -986,6 +1097,7 @@ input[type='range']::-moz-range-thumb {
   gap: 10px;
   cursor: pointer;
   user-select: none;
+  min-height: 24px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -1021,11 +1133,12 @@ input[type='range']::-moz-range-thumb {
   height: 14px;
   border-radius: 999px;
   background: var(--paper);
-  transition: transform 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s var(--ease-out);
 }
 
 .switch input:checked + .track {
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
 .switch input:checked + .track::after {
@@ -1033,7 +1146,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .switch input:focus-visible + .track {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
 
@@ -1088,7 +1201,11 @@ input[type='range']::-moz-range-thumb {
 .shape-tabs button.active {
   background: var(--accent-soft);
   color: var(--accent-ink);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent-strong);
+}
+
+.shape-tabs button:focus-visible {
+  outline-offset: -2px;
 }
 
 /* ── AI Generated shape design ── */
@@ -1114,12 +1231,12 @@ input[type='range']::-moz-range-thumb {
 
 .ai-generate-btn {
   background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 45%, var(--line));
   color: var(--accent-ink);
 }
 
-.ai-generate-btn:hover {
-  border-color: var(--accent);
+.ai-generate-btn:hover:not(:disabled) {
+  border-color: var(--accent-strong);
   background: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-surface));
 }
 
@@ -1131,10 +1248,10 @@ input[type='range']::-moz-range-thumb {
   gap: 8px;
   min-height: 136px;
   padding: 16px;
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--field-line);
   border-radius: var(--radius);
   background: var(--stage);
-  color: var(--muted);
+  color: var(--on-stage);
   font-size: 13px;
   text-align: center;
 }
@@ -1143,7 +1260,7 @@ input[type='range']::-moz-range-thumb {
   width: 40px;
   height: 40px;
   fill: none;
-  stroke: var(--icon);
+  stroke: var(--on-stage);
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1151,12 +1268,13 @@ input[type='range']::-moz-range-thumb {
 
 .ai-save-btn {
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   color: var(--ink);
 }
 
 .ai-save-btn:hover:not(:disabled) {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
   color: var(--accent-ink);
 }
 
@@ -1196,7 +1314,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .ai-kept-item.active {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   background: var(--accent-soft);
 }
 
@@ -1249,14 +1367,31 @@ input[type='range']::-moz-range-thumb {
   border-left: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
   padding: 6px 10px;
-  font-size: 16px;
-  line-height: 1;
   cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.ai-kept-remove svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
 .ai-kept-remove:hover:not(:disabled) {
   color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 9%, var(--paper));
+}
+
+.ai-kept-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 /* ── Shape picker: crisp square buttons with icon and name ── */
@@ -1277,7 +1412,11 @@ input[type='range']::-moz-range-thumb {
   border-radius: var(--radius);
   padding: 8px 3px 6px;
   cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
+  transition: border-color 0.12s, background 0.12s, transform 0.1s;
+}
+
+.shape-grid button:active {
+  transform: scale(0.97);
 }
 
 .shape-grid svg {
@@ -1301,8 +1440,9 @@ input[type='range']::-moz-range-thumb {
 }
 
 .shape-grid button.active {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-strong);
 }
 
 .shape-grid button.active svg {
@@ -1339,6 +1479,7 @@ button.viewer-reset {
   top: 14px;
   right: 14px;
   background: var(--paper);
+  box-shadow: var(--shadow-float);
 }
 
 /* Colour swatches and model dimensions, top left of the preview. */
@@ -1366,6 +1507,7 @@ button.viewer-reset {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 5px 12px 5px 6px;
+  box-shadow: var(--shadow-float);
 }
 
 .viewer-stats {
@@ -1376,6 +1518,7 @@ button.viewer-reset {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 5px 12px;
+  box-shadow: var(--shadow-float);
 }
 
 .viewer-colours label {
@@ -1393,10 +1536,15 @@ button.viewer-reset {
   width: 24px;
   height: 24px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius-sm);
   background: none;
   cursor: pointer;
+  transition: transform 0.15s var(--ease-out);
+}
+
+.viewer-colours input[type='color']:hover {
+  transform: scale(1.1);
 }
 
 .viewer-colours input[type='color']::-webkit-color-swatch-wrapper {
@@ -1425,6 +1573,7 @@ button.viewer-reset {
   padding: 6px 14px;
   font-size: 14px;
   font-weight: 500;
+  box-shadow: var(--shadow-float);
 }
 
 .viewer-fallback {
@@ -1441,6 +1590,7 @@ button.viewer-reset {
   gap: 20px;
   padding: 14px var(--gutter);
   border-top: 1px solid var(--line);
+  container-type: inline-size;
 }
 
 .export-left {
@@ -1456,6 +1606,29 @@ button.viewer-reset {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+/* Holds Save design and My designs in connected builds; its buttons sit in the same row. */
+.export-cloud-actions {
+  display: contents;
+}
+
+.export-file-actions .ghost {
+  min-width: 34px;
+  justify-content: center;
+}
+
+/* As the footer narrows, the file buttons drop to icons first, then the saving ones. */
+@container (max-width: 1060px) {
+  .export-file-actions > .ghost .ghost-label {
+    display: none;
+  }
+}
+
+@container (max-width: 760px) {
+  .export-file-actions .ghost-label {
+    display: none;
+  }
 }
 
 .export-info {
@@ -1497,7 +1670,12 @@ button.primary {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: filter 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 6px 14px -8px color-mix(in srgb, var(--brand-primary) 80%, #000);
+  transition: filter 0.15s, transform 0.1s;
+}
+
+button.primary:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 /* The reflex: a band of light that crosses the button every few seconds,
@@ -1597,6 +1775,51 @@ button.primary .progress {
     font-size: 17px;
   }
 
+  /* Fingers need more to aim at than a pointer does. */
+  .ghost {
+    min-height: 36px;
+  }
+
+  .ghost.icon-only,
+  .topbar-actions .ghost {
+    min-width: 36px;
+    justify-content: center;
+  }
+
+  .segmented button {
+    min-height: 38px;
+  }
+
+  input.number {
+    min-height: 32px;
+    font-size: 16px;
+  }
+
+  /* 16px stops phone browsers zooming the page when a box is tapped. */
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  textarea {
+    font-size: 16px;
+  }
+
+  input[type='range'] {
+    height: 28px;
+  }
+
+  .switch {
+    min-height: 32px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: 88dvh;
+  }
+
   .brandmark {
     gap: 7px;
   }
@@ -1617,6 +1840,10 @@ button.primary .progress {
   button.ghost {
     padding: 5px 10px;
     font-size: 13px;
+  }
+
+  .topbar-actions .ghost {
+    padding: 5px 8px;
   }
 
   /* The file buttons keep their icons; there is no room for the words. */
@@ -1690,6 +1917,11 @@ button.primary .progress {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  .modal,
+  .modal-backdrop {
+    animation: none !important;
   }
 
   button.primary::after {

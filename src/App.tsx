@@ -27,7 +27,7 @@ export function App() {
   const colours = useStore((s) => s.colours);
   const shapeId = useStore((s) => s.spec.shape.id);
   const notice = useStore((s) => s.notice);
-  const { toggleTheme, reset, setNotice } = useStore.getState();
+  const { toggleTheme, setNotice } = useStore.getState();
   const preview = usePreview();
 
   useEffect(() => {
@@ -55,16 +55,6 @@ export function App() {
               <CloudControls />
             </Suspense>
           )}
-          <button
-            type="button"
-            className="ghost"
-            onClick={() => {
-              reset();
-              if (posthogEnabled) posthog.capture('design_reset');
-            }}
-          >
-            Start over
-          </button>
           <button
             type="button"
             className="ghost icon-only"

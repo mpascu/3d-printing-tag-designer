@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import posthog from 'posthog-js';
 import {
   clearClaimTicket,
@@ -98,6 +99,21 @@ export default function CloudControls() {
 
   const [saving, setSaving] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
+  /** Set while asking whether to replace the saved copy; says if the shape differs from it. */
+  const [saveConfirm, setSaveConfirm] = useState<{ shapeChanged: boolean } | null>(null);
+  /** The shape the saved copy had when it was last saved or opened here, when known. */
+  const savedShapeId = useRef<string | null>(null);
+  /** Where the footer keeps Save design and My designs (see ExportBar). */
+  const [footerSlot, setFooterSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setFooterSlot(document.getElementById('cloud-actions-slot')), []);
+  useEffect(() => {
+    if (!saveConfirm) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSaveConfirm(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [saveConfirm]);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [designs, setDesigns] = useState<DesignSummary[]>([]);
@@ -262,10 +278,23 @@ export default function CloudControls() {
     };
   }, [dialogOpen, pendingShare, authModalMode, deleteAccountOpen, deletingAccount, accountMenuOpen]);
 
-  const onSave = async () => {
+  /** A design that already has a saved copy asks first: saving would replace that copy. */
+  const onSave = () => {
     if (saving) return;
+    const { spec, designId } = useStore.getState();
+    if (designId !== null) {
+      setSaveConfirm({ shapeChanged: savedShapeId.current !== null && savedShapeId.current !== spec.shape.id });
+      return;
+    }
+    void performSave(false);
+  };
+
+  const performSave = async (asNew: boolean) => {
+    if (saving) return;
+    setSaveConfirm(null);
     attachAuthListener();
-    const { spec, colours, designId } = useStore.getState();
+    const { spec, colours, designId: currentId } = useStore.getState();
+    const designId = asNew ? null : currentId;
     const doc = toDocument(spec, colours);
     const isNew = designId === null;
     setSaving(true);
@@ -275,8 +304,9 @@ export default function CloudControls() {
       const saved = await saveDesign(doc, designId);
       const now = useStore.getState();
       // Do not overwrite designId if the user started over or opened another design while saving.
-      if (now.designId === designId && (designId !== null || now.spec.shape.id === spec.shape.id)) {
+      if (now.designId === currentId && (designId !== null || now.spec.shape.id === spec.shape.id)) {
         setDesignId(saved.id);
+        savedShapeId.current = spec.shape.id;
       }
       setSavedFlash(true);
       setTimeout(() => setSavedFlash(false), 2000);
@@ -326,6 +356,7 @@ export default function CloudControls() {
       if (saved.artworkRemoved) {
         setNotice('The shape this design used was removed, so it is shown with the default shape.');
       }
+      savedShapeId.current = opened.document.spec.shape.id;
       setDialogOpen(false);
       if (posthogEnabled) {
         posthog.capture('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
@@ -475,18 +506,59 @@ export default function CloudControls() {
 
   return (
     <>
-      <button type="button" className="ghost" disabled={saving} onClick={() => void onSave()} aria-label="Save design" title="Save design">
-        <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.57A4 4 0 0 0 4.3 5.6 2.7 2.7 0 0 0 4.5 12.5Z" />
-        </svg>
-        <span className="ghost-label">{saving ? 'Saving…' : savedFlash ? 'Saved' : 'Save'}</span>
-      </button>
-      <button type="button" className="ghost" onClick={onOpenList} aria-label="My designs" title="My designs">
-        <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7.5" />
-        </svg>
-        <span className="ghost-label">My designs</span>
-      </button>
+      {/* Save design and My designs live in the footer, beside the file buttons. */}
+      {footerSlot &&
+        createPortal(
+          <>
+            <button type="button" className="ghost" disabled={saving} onClick={onSave} aria-label="Save design" title="Save design">
+              <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.57A4 4 0 0 0 4.3 5.6 2.7 2.7 0 0 0 4.5 12.5Z" />
+              </svg>
+              <span className="ghost-label">{saving ? 'Saving…' : savedFlash ? 'Saved' : 'Save design'}</span>
+            </button>
+            <button type="button" className="ghost" onClick={onOpenList} aria-label="My designs" title="My designs">
+              <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7.5" />
+              </svg>
+              <span className="ghost-label">My designs</span>
+            </button>
+          </>,
+          footerSlot,
+        )}
+
+      {saveConfirm && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSaveConfirm(null);
+          }}
+        >
+          <div className="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="save-confirm-title">
+            <div className="modal-header">
+              <h2 id="save-confirm-title">Replace the saved design?</h2>
+            </div>
+            <div className="modal-body">
+              <p>
+                {saveConfirm.shapeChanged
+                  ? 'The shape has changed since this design was last saved. Saving replaces the saved copy with the new shape.'
+                  : 'This design has been saved before. Saving replaces the saved copy with what you see now.'}
+              </p>
+              <div className="modal-footer">
+                <button type="button" className="ghost" onClick={() => setSaveConfirm(null)}>
+                  Cancel
+                </button>
+                <button type="button" className="ghost" onClick={() => void performSave(true)}>
+                  Save as new design
+                </button>
+                <button type="button" className="primary" onClick={() => void performSave(false)}>
+                  Replace saved design
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {isSignedIn ? (
         <div className="account-menu-wrap" ref={accountMenuRef}>

@@ -21,7 +21,7 @@ export function ExportBar({ preview }: { preview: Preview }) {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { model, font, batch } = preview;
   const format = useStore((s) => s.exportFormat);
-  const { setExportFormat } = useStore.getState();
+  const { setExportFormat, reset } = useStore.getState();
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [result, setResult] = useState<ExportResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,7 +87,25 @@ export function ExportBar({ preview }: { preview: Preview }) {
     <div className="export-bar">
       <div className="export-left">
         <div className="export-file-actions">
+          {/* Connected builds put Save design and My designs here (see CloudControls). */}
+          {import.meta.env.VITE_API_URL && <div id="cloud-actions-slot" className="export-cloud-actions" />}
           <DesignFile />
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => {
+              reset();
+              if (posthogEnabled) posthog.capture('design_reset');
+            }}
+            aria-label="Start over"
+            title="Start over"
+          >
+            <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.6 8a5.4 5.4 0 1 0 1.6-3.8L2.5 5.9" />
+              <path d="M2.5 2.6v3.3h3.3" />
+            </svg>
+            <span className="ghost-label">Start over</span>
+          </button>
         </div>
         {(model.warnings.length > 0 || nothingToExport || error || result) && (
           <div className="export-info">
