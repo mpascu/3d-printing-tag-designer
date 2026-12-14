@@ -254,11 +254,19 @@ export async function getQuota(): Promise<QuotaStatus> {
   return (await response.json()) as QuotaStatus;
 }
 
+export type ArtworkStyle = 'bold' | 'line' | 'detailed';
+
+export interface GenerateChoices {
+  style: ArtworkStyle;
+  /** Whether the shape should leave a clear area for the tag's text. */
+  textRoom: boolean;
+}
+
 /** Generates a 2D SVG shape from a short prompt via the backend. */
-export function generateArtwork(prompt: string): Promise<{ artwork: GeneratedArtwork; quota: QuotaStatus }> {
+export function generateArtwork(prompt: string, choices: GenerateChoices): Promise<{ artwork: GeneratedArtwork; quota: QuotaStatus }> {
   return request<{ artwork: GeneratedArtwork; quota: QuotaStatus }>('/api/artworks/generate', {
     method: 'POST',
-    body: { prompt },
+    body: { prompt, style: choices.style, textRoom: choices.textRoom },
     auth: true,
     fallback: 'Could not generate a shape right now. Please try again.',
   });

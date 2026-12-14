@@ -1,6 +1,6 @@
 import { clipRegions, hugOutline, insetRegions, strokePaths, unionRegions } from '../geometry/boolean';
 import type { HoleAnchor, TextArea } from '../geometry/fit';
-import { bounds, orient, signedArea, type Polygon, type Pt, type Region } from '../geometry/polygon';
+import { bounds, orient, pointInPolygon, signedArea, type Polygon, type Pt, type Region } from '../geometry/polygon';
 import { parseSvg } from './svg';
 import type { ShapeDefinition } from './types';
 
@@ -142,6 +142,31 @@ export function checkArtwork(svg: unknown, margin = DEFAULT_MARGIN): ArtworkChec
     if (err instanceof ArtworkError) return { ok: false, problem: err.problem, message: err.message };
     return { ok: false, problem: 'no-plate', message: NO_PLATE };
   }
+}
+
+/**
+ * Where a drawing's marked name area sits: 'inside' when the whole rectangle
+ * is on the plate, 'outside' when any of it hangs over the edge, and 'none'
+ * when the drawing marks no name area or cannot be read.
+ */
+export function artworkTextSlot(svg: string, margin = DEFAULT_MARGIN): 'inside' | 'outside' | 'none' {
+  let unit: UnitArtwork;
+  try {
+    unit = readArtwork(svg, margin, MAX_ARTWORK_POINTS);
+  } catch {
+    return 'none';
+  }
+  const t = unit.text;
+  if (!t || t.w <= 0 || t.h <= 0) return 'none';
+  // Corners, edge midpoints and quarter points: enough to catch a plate that dips into the rectangle.
+  const steps = [-0.5, -0.25, 0, 0.25, 0.5];
+  for (const fx of steps) {
+    for (const fy of steps) {
+      if (Math.abs(fx) !== 0.5 && Math.abs(fy) !== 0.5 && (fx !== 0 || fy !== 0)) continue;
+      if (!pointInPolygon({ x: t.cx + fx * t.w, y: t.cy + fy * t.h }, unit.plate)) return 'outside';
+    }
+  }
+  return 'inside';
 }
 
 const ANCHORS: readonly HoleAnchor[] = ['top', 'bottom', 'left', 'right'];

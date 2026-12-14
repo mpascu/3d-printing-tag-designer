@@ -8,6 +8,7 @@ import {
   keepGeneratedArtwork,
   listGeneratedArtworks,
   unkeepGeneratedArtwork,
+  type ArtworkStyle,
   type GeneratedArtwork,
   type QuotaStatus,
 } from '../backend/client';
@@ -20,9 +21,16 @@ import {
   unregisterArtwork,
 } from '../shapes/registry';
 import { useStore } from '../state/store';
+import { Segmented, Switch } from './controls';
 
 const MIN_PROMPT = 3;
 const MAX_PROMPT = 300;
+
+const STYLES: { value: ArtworkStyle; label: string }[] = [
+  { value: 'bold', label: 'Bold' },
+  { value: 'line', label: 'Line art' },
+  { value: 'detailed', label: 'Detailed' },
+];
 
 function toRecord(item: GeneratedArtwork) {
   return { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
@@ -61,6 +69,8 @@ export default function AiShapePanel() {
   const { setShape } = useStore.getState();
 
   const [prompt, setPrompt] = useState('');
+  const [style, setStyle] = useState<ArtworkStyle>('line');
+  const [textRoom, setTextRoom] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [savingKeep, setSavingKeep] = useState(false);
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -121,10 +131,10 @@ export default function AiShapePanel() {
 
     setGenerating(true);
     setMessage(null);
-    if (posthogEnabled) posthog.capture('ai_generation_requested', { prompt_length: trimmed.length });
+    if (posthogEnabled) posthog.capture('ai_generation_requested', { prompt_length: trimmed.length, style, text_room: textRoom });
 
     try {
-      const { artwork, quota: nextQuota } = await generateArtwork(trimmed);
+      const { artwork, quota: nextQuota } = await generateArtwork(trimmed, { style, textRoom });
       const shapeId = syncArtwork(artwork);
       setShape(shapeId);
       setCurrent({ artwork, shapeId });
@@ -225,6 +235,12 @@ export default function AiShapePanel() {
             if (message) setMessage(null);
           }}
         />
+      </div>
+
+      <Segmented<ArtworkStyle> label="Style" value={style} options={STYLES} onChange={setStyle} disabled={generating || disabledBySwitch} />
+      <Switch label="Leave room for text" checked={textRoom} onChange={setTextRoom} disabled={generating || disabledBySwitch} />
+
+      <div className="field">
         <button
           type="button"
           className="ai-generate-btn"
@@ -233,6 +249,12 @@ export default function AiShapePanel() {
         >
           {generating ? 'Generating…' : 'Generate 2D SVG'}
         </button>
+
+        {generating && (
+          <p className="hint" role="status">
+            This can take a minute or more.
+          </p>
+        )}
 
         {disabledBySwitch ? (
           <p className="hint warning" role="status">

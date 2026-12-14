@@ -3,7 +3,7 @@ import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from
 import { countOpenEdges } from '../src/geometry/solid';
 import { buildLabel } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec } from '../src/model/spec';
-import { artworkShape, checkArtwork, cleanArtworkRecord } from '../src/shapes/artwork';
+import { artworkShape, artworkTextSlot, checkArtwork, cleanArtworkRecord } from '../src/shapes/artwork';
 import { defaultParams, getShape } from '../src/shapes/registry';
 import { loadFont } from './helpers';
 
@@ -225,5 +225,28 @@ describe('artwork fill rules', () => {
     const { regions } = frame.artwork!({ size: 22 });
     expect(regions).toHaveLength(1);
     expect(regions[0].holes).toHaveLength(1);
+  });
+});
+
+describe('artworkTextSlot', () => {
+  const frame = (slot: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20">
+  <rect x="0.5" y="0.5" width="39" height="19" fill="none" stroke="#000" stroke-width="1"/>${slot}
+</svg>`;
+
+  it('finds a name area that lies on the plate', () => {
+    expect(artworkTextSlot(SAMPLE)).toBe('inside');
+  });
+
+  it('notices a name area that hangs over the edge', () => {
+    expect(artworkTextSlot(frame('<rect id="text" x="30" y="10" width="20" height="6"/>'))).toBe('outside');
+  });
+
+  it('notices a name area that is off the plate altogether', () => {
+    expect(artworkTextSlot(frame('<rect id="text" x="60" y="40" width="20" height="6"/>'))).toBe('outside');
+  });
+
+  it('reports a drawing with no name area, or one that cannot be read', () => {
+    expect(artworkTextSlot(frame(''))).toBe('none');
+    expect(artworkTextSlot('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>')).toBe('none');
   });
 });

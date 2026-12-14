@@ -180,7 +180,8 @@ otherwise behaves like the artwork shapes above. `registerArtwork` in
 
 In connected builds (`VITE_API_URL` configured), the **AI Generated** tab turns
 a short description (3 to 300 characters) into a custom artwork shape via the
-backend. Generated shapes are validated on both client and server, previewed
+backend. A style (Bold, Line art or Detailed) and a "Leave room for text"
+switch are sent with the description. Generated shapes are validated on both client and server, previewed
 purely from computed outlines (raw SVG markup is never inserted into the page),
 and can be kept across sessions or exported in a design file.
 

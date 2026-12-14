@@ -69,9 +69,10 @@ interface SegmentedProps<T extends string> {
   options: { value: T; label: string }[];
   onChange(value: T): void;
   hint?: string;
+  disabled?: boolean;
 }
 
-export function Segmented<T extends string>({ label, value, options, onChange, hint }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, value, options, onChange, hint, disabled }: SegmentedProps<T>) {
   return (
     <div className="field">
       <div className="field-head">
@@ -85,6 +86,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, h
             role="radio"
             aria-checked={option.value === value}
             className={option.value === value ? 'active' : ''}
+            disabled={disabled}
             onClick={() => onChange(option.value)}
           >
             {option.label}
