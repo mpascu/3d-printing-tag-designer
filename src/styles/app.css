@@ -232,6 +232,79 @@ textarea {
   justify-content: center;
 }
 
+/* The header and footer buttons are a size up from the ones inside dialogs. Phones keep their own compact sizes. */
+@media (min-width: 861px) {
+  .topbar-actions .ghost,
+  .export-file-actions .ghost {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  .topbar-actions .ghost svg,
+  .export-file-actions .ghost svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .topbar-actions .ghost.icon-only {
+    min-width: 40px;
+    padding: 8px 10px;
+  }
+
+  .export-file-actions .ghost {
+    min-width: 40px;
+  }
+
+  .topbar-actions .account-menu .ghost {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+/* Sign in: the one green button, so it is easy to find. */
+.ghost.signin-btn {
+  --signin: #15803d;
+  background: var(--signin);
+  border-color: var(--signin);
+  color: #fff;
+}
+
+.ghost.signin-btn:hover:not(:disabled) {
+  --signin: #116932;
+  background: var(--signin);
+  border-color: var(--signin);
+  color: #fff;
+}
+
+.account-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* With a profile picture, the picture fills the button's height and its left edge is the button's own. */
+.ghost.account-btn:has(.account-avatar) {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .account-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* The name is hidden here, so the button is just the picture. */
+  .ghost.account-btn:has(.account-avatar) {
+    padding-right: 0;
+  }
+}
+
 /* ── Notice: something the user should know, such as why a file was not opened ── */
 .notice {
   display: flex;
@@ -404,6 +477,13 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 320px;
+}
+
+/* Tilted back and turned a little to the side, like the opening view of the 3D viewer. */
+.design-thumb svg {
+  transform: scale(0.92) rotateX(30deg) rotateZ(12deg);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
 }
 
 .design-thumb-svg {
@@ -1213,6 +1293,42 @@ input[type='range']::-moz-range-thumb {
   outline-offset: -2px;
 }
 
+/* The AI tab keeps the plain tab look, with a sparkle icon and the download button's reflex in the primary colour. */
+.shape-tabs button.tab-ai {
+  position: relative;
+  overflow: hidden;
+  gap: 5px;
+}
+
+.shape-tabs button.tab-ai > * {
+  position: relative;
+  z-index: 1;
+}
+
+.shape-tabs button.tab-ai svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.shape-tabs button.tab-ai::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--brand-primary) 55%, transparent) 50%, transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: reflex 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.shape-tabs button.tab-ai:hover::after {
+  animation: reflex-once 0.7s ease-out;
+}
+
 /* ── AI Generated shape design ── */
 .ai-shape-panel {
   display: flex;
@@ -1291,6 +1407,43 @@ input[type='range']::-moz-range-thumb {
 .ai-generate-btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+/* Waiting for the AI: a spinner beside the label, and a soft band of light passing through the button. */
+.ai-generate-btn.is-loading {
+  position: relative;
+  overflow: hidden;
+  gap: 8px;
+  cursor: progress;
+  opacity: 1;
+}
+
+.ai-generate-btn.is-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent-strong) 28%, transparent) 50%, transparent);
+  animation: reflex-once 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ai-spinner {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ai-spin 0.8s linear infinite;
+}
+
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ai-svg-preview img.ai-preview-drawn {
@@ -1456,6 +1609,58 @@ input[type='range']::-moz-range-thumb {
 
 .shape-grid button.active span {
   color: var(--accent-ink);
+}
+
+/* A "My shapes" tile: the shape button with a small delete button in its corner. */
+.shape-tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.shape-tile > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.shape-grid .shape-delete {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.7;
+  transition: color 0.15s, background 0.15s, opacity 0.15s;
+}
+
+.shape-grid .shape-delete svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.shape-grid .shape-delete:hover:not(:disabled),
+.shape-grid .shape-delete:focus-visible {
+  opacity: 1;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, var(--paper));
+}
+
+.shape-grid .shape-delete:active {
+  transform: none;
+}
+
+.shape-grid .shape-delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
 
 /* ── Viewer ── */
@@ -1929,7 +2134,13 @@ button.primary .progress {
     animation: none !important;
   }
 
-  button.primary::after {
+  button.primary::after,
+  .shape-tabs button.tab-ai::after {
     animation: none !important;
+  }
+
+  /* The spinner alone says the button is working. */
+  .ai-generate-btn.is-loading::after {
+    display: none;
   }
 }

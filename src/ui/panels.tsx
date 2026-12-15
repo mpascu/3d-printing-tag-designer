@@ -5,16 +5,21 @@ import type { HoleAnchor } from '../geometry/fit';
 import { frameOf } from '../model/build';
 import { LIMITS, MAX_TEXT_LENGTH, type TextAlign, type TextMode } from '../model/spec';
 import { BATCH_LIMIT } from '../model/text';
+import { forgetArtwork } from '../shapes/custom';
 import {
+  artworkOf,
   customShapesVersion,
   getShape,
   libraryCategoryOf,
   listCustomShapes,
   listLibraryShapes,
   listShapes,
+  registerArtwork,
   shapeIcon,
   subscribeCustomShapes,
+  unregisterArtwork,
 } from '../shapes/registry';
+import type { ShapeDefinition } from '../shapes/types';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { NumberField, Section, Segmented, Switch } from './controls';
@@ -28,10 +33,10 @@ type ShapeCategory = 'geometric' | 'labels' | 'objects' | 'custom' | 'ai';
 
 const SHAPE_CATEGORIES: { id: ShapeCategory; label: string }[] = [
   { id: 'geometric', label: 'Geometric' },
-  { id: 'labels', label: 'Labels' },
+  { id: 'labels', label: 'Text Labels' },
   { id: 'objects', label: 'Objects' },
   { id: 'custom', label: 'My shapes' },
-  { id: 'ai', label: 'AI Generated' },
+  { id: 'ai', label: 'AI Creator' },
 ];
 
 const LABEL_SHAPE_IDS = new Set(['contour', 'tag', 'stake']);
@@ -67,6 +72,37 @@ export function ShapePanel() {
   const categories = SHAPE_CATEGORIES.filter((cat) => (cat.id !== 'ai' || connected) && (cat.id !== 'custom' || customShapes.length > 0));
   const activeCategory: ShapeCategory = category === 'custom' && customShapes.length === 0 ? 'geometric' : category;
 
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  /**
+   * Takes a shape out of "My shapes". A saved AI shape is un-saved on the
+   * backend, or the next sync would list it again; it stays under "AI Creator".
+   * The design on screen keeps a shape it is using until another one is picked.
+   */
+  const onDeleteCustom = async (s: ShapeDefinition) => {
+    const record = artworkOf(s.id);
+    if (!record || deletingId) return;
+    setDeletingId(s.id);
+    setDeleteError(null);
+    try {
+      let generated = false;
+      if (connected) {
+        const { listKeptArtworks, unkeepGeneratedArtwork } = await import('../backend/client');
+        generated = (await listKeptArtworks()).some((item) => item.id === record.id);
+        if (generated) await unkeepGeneratedArtwork(record.id);
+      }
+      forgetArtwork(record.id);
+      if (generated || useStore.getState().spec.shape.id === s.id) registerArtwork(record, { listed: false });
+      else unregisterArtwork(s.id);
+      if (posthogEnabled) posthog.capture('custom_shape_deleted', { generated });
+    } catch (err) {
+      setDeleteError(err instanceof Error && err.message ? err.message : 'Could not delete this shape. Please try again.');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   const shapesInCategory =
     activeCategory === 'ai'
       ? []
@@ -83,10 +119,15 @@ export function ShapePanel() {
             type="button"
             role="tab"
             aria-selected={activeCategory === cat.id}
-            className={activeCategory === cat.id ? 'active' : ''}
+            className={[cat.id === 'ai' ? 'tab-ai' : '', activeCategory === cat.id ? 'active' : ''].filter(Boolean).join(' ')}
             onClick={() => setCategory(cat.id)}
           >
-            {cat.label}
+            {cat.id === 'ai' && (
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M6.5 1.5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7L1.5 6.5l3.7-1.3ZM12.5 9l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z" />
+              </svg>
+            )}
+            <span>{cat.label}</span>
           </button>
         ))}
       </div>
@@ -98,25 +139,50 @@ export function ShapePanel() {
       ) : (
         <>
           <div className="shape-grid" role="radiogroup" aria-label="Shape">
-            {shapesInCategory.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                role="radio"
-                aria-checked={s.id === shape.id}
-                className={s.id === shape.id ? 'active' : ''}
-                onClick={() => {
-                  setShape(s.id);
-                  if (posthogEnabled) posthog.capture('shape_selected', { shape_id: s.id });
-                }}
-              >
-                <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
-                  <path d={shapeIcon(s.id, ICON)} />
-                </svg>
-                <span>{s.name}</span>
-              </button>
-            ))}
+            {shapesInCategory.map((s) => {
+              const tile = (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={s.id === shape.id}
+                  className={s.id === shape.id ? 'active' : ''}
+                  onClick={() => {
+                    setShape(s.id);
+                    if (posthogEnabled) posthog.capture('shape_selected', { shape_id: s.id });
+                  }}
+                >
+                  <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
+                    <path d={shapeIcon(s.id, ICON)} />
+                  </svg>
+                  <span>{s.name}</span>
+                </button>
+              );
+              if (activeCategory !== 'custom') return tile;
+              return (
+                <div key={s.id} className="shape-tile">
+                  {tile}
+                  <button
+                    type="button"
+                    className="shape-delete"
+                    disabled={deletingId !== null}
+                    aria-label={`Delete ${s.name}`}
+                    title="Delete from My shapes"
+                    onClick={() => void onDeleteCustom(s)}
+                  >
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 4l8 8M12 4l-8 8" />
+                    </svg>
+                  </button>
+                </div>
+              );
+            })}
           </div>
+          {activeCategory === 'custom' && deleteError && (
+            <p className="hint warning" role="alert">
+              {deleteError}
+            </p>
+          )}
           {def.hint && <p className="hint">{def.hint}</p>}
           {def.params.map((p) => (
             <NumberField

@@ -86,7 +86,8 @@ function createStage(canvas: HTMLCanvasElement): Stage {
     frame(size, keepAngle) {
       const longest = Math.max(size.x, size.y, 10);
       const target = new Vector3(0, size.z / 2, 0);
-      const direction = keepAngle ? camera.position.clone().sub(controls.target).normalize() : new Vector3(0, 0.82, 0.57);
+      // The opening view looks down from the front and a little from the right, so the tag's thickness shows.
+      const direction = keepAngle ? camera.position.clone().sub(controls.target).normalize() : new Vector3(0.28, 0.82, 0.57).normalize();
       // Far enough that the longest side fits both the vertical and horizontal field of view.
       const fit = longest / 2 / Math.tan((camera.fov * Math.PI) / 360) / Math.min(1, camera.aspect);
       camera.position.copy(target).addScaledVector(direction, fit * 1.35);

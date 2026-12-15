@@ -70,7 +70,7 @@ export default function AiShapePanel() {
 
   const [prompt, setPrompt] = useState('');
   const [style, setStyle] = useState<ArtworkStyle>('line');
-  const [textRoom, setTextRoom] = useState(true);
+  const [textRoom, setTextRoom] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [savingKeep, setSavingKeep] = useState(false);
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -220,7 +220,7 @@ export default function AiShapePanel() {
   const disabledBySwitch = quota !== null && !quota.enabled;
 
   return (
-    <div className="ai-shape-panel" role="tabpanel" aria-label="AI Generated">
+    <div className="ai-shape-panel" role="tabpanel" aria-label="AI Creator">
       <div className="field">
         <label htmlFor="ai-shape-prompt">2D SVG prompt</label>
         <textarea
@@ -243,11 +243,13 @@ export default function AiShapePanel() {
       <div className="field">
         <button
           type="button"
-          className="ai-generate-btn"
+          className={`ai-generate-btn${generating ? ' is-loading' : ''}`}
           disabled={generating || disabledBySwitch}
+          aria-busy={generating}
           onClick={() => void onGenerate()}
         >
-          {generating ? 'Generating…' : 'Generate 2D SVG'}
+          {generating && <span className="ai-spinner" aria-hidden="true" />}
+          <span>{generating ? 'Generating…' : 'Generate 2D SVG'}</span>
         </button>
 
         {generating && (

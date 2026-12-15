@@ -29,7 +29,7 @@ The mode is decided when the app is built.
 - **Connected** is a build with `VITE_API_URL`, `VITE_SUPABASE_URL` and
   `VITE_SUPABASE_PUBLISHABLE_KEY` set. It enables saving designs, sharing them
   by link (`?d=<id>`), signing in with Google or email and password, and the
-  "AI Generated" tab. Everything that works in static mode keeps working if the
+  "AI Creator" tab. Everything that works in static mode keeps working if the
   backend cannot be reached.
 
   For signed-in users, your email address (and Google display name, if used)
@@ -178,7 +178,7 @@ otherwise behaves like the artwork shapes above. `registerArtwork` in
 
 ## AI shape generation
 
-In connected builds (`VITE_API_URL` configured), the **AI Generated** tab turns
+In connected builds (`VITE_API_URL` configured), the **AI Creator** tab turns
 a short description (3 to 300 characters) into a custom artwork shape via the
 backend. A style (Bold, Line art or Detailed) and a "Leave room for text"
 switch are sent with the description. Generated shapes are validated on both client and server, previewed

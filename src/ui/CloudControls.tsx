@@ -105,6 +105,8 @@ export default function CloudControls() {
   const savedShapeId = useRef<string | null>(null);
   /** Where the footer keeps Save design and My designs (see ExportBar). */
   const [footerSlot, setFooterSlot] = useState<HTMLElement | null>(null);
+  /** A profile picture that failed to load; the plain icon is shown in its place. */
+  const [brokenAvatar, setBrokenAvatar] = useState<string | null>(null);
   useEffect(() => setFooterSlot(document.getElementById('cloud-actions-slot')), []);
   useEffect(() => {
     if (!saveConfirm) return;
@@ -570,10 +572,20 @@ export default function CloudControls() {
             onClick={() => setAccountMenuOpen((open) => !open)}
             title={user.email ?? accountLabel(user)}
           >
-            <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="5.5" r="2.5" />
-              <path d="M3 13.5c.6-2.5 2.5-3.8 5-3.8s4.4 1.3 5 3.8" />
-            </svg>
+            {user.avatarUrl && brokenAvatar !== user.avatarUrl ? (
+              <img
+                className="account-avatar"
+                src={user.avatarUrl}
+                alt=""
+                referrerPolicy="no-referrer"
+                onError={() => setBrokenAvatar(user.avatarUrl)}
+              />
+            ) : (
+              <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="5.5" r="2.5" />
+                <path d="M3 13.5c.6-2.5 2.5-3.8 5-3.8s4.4 1.3 5 3.8" />
+              </svg>
+            )}
             <span className="ghost-label account-name">{accountLabel(user)}</span>
           </button>
           {accountMenuOpen && (
@@ -603,7 +615,7 @@ export default function CloudControls() {
       ) : (
         <button
           type="button"
-          className="ghost"
+          className="ghost signin-btn"
           onClick={() => {
             attachAuthListener();
             setAuthModalMode('signin');

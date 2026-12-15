@@ -13,6 +13,8 @@ export interface AuthUser {
   anonymous: boolean;
   email: string | null;
   name: string | null;
+  /** Profile picture from the sign-in provider (Google supplies one), if any. */
+  avatarUrl: string | null;
   provider: 'google' | 'email' | null;
 }
 
@@ -56,6 +58,8 @@ function toAuthUser(user: User | null | undefined): AuthUser | null {
     (typeof meta.full_name === 'string' && meta.full_name.trim()) ||
     (typeof meta.name === 'string' && meta.name.trim()) ||
     null;
+  const rawAvatar = typeof meta.avatar_url === 'string' ? meta.avatar_url : typeof meta.picture === 'string' ? meta.picture : '';
+  const avatarUrl = rawAvatar.trim().startsWith('https://') ? rawAvatar.trim() : null;
   const rawProvider = user.app_metadata?.provider;
   const provider: AuthUser['provider'] =
     rawProvider === 'google' ? 'google' : rawProvider === 'email' ? 'email' : null;
@@ -64,6 +68,7 @@ function toAuthUser(user: User | null | undefined): AuthUser | null {
     anonymous: user.is_anonymous === true,
     email: user.email ?? null,
     name,
+    avatarUrl,
     provider,
   };
 }
