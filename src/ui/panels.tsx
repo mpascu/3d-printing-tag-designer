@@ -22,7 +22,7 @@ import {
 import type { ShapeDefinition } from '../shapes/types';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
-import { NumberField, Section, Segmented, Switch } from './controls';
+import { collapseSections, NumberField, Section, Segmented, Switch } from './controls';
 import { FontPicker } from './FontPicker';
 
 const ICON = 32;
@@ -120,7 +120,11 @@ export function ShapePanel() {
             role="tab"
             aria-selected={activeCategory === cat.id}
             className={[cat.id === 'ai' ? 'tab-ai' : '', activeCategory === cat.id ? 'active' : ''].filter(Boolean).join(' ')}
-            onClick={() => setCategory(cat.id)}
+            onClick={() => {
+              setCategory(cat.id);
+              // The AI creator needs the room: the panels below it step aside.
+              if (cat.id === 'ai') collapseSections('details');
+            }}
           >
             {cat.id === 'ai' && (
               <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -232,7 +236,7 @@ export function TextPanel({ preview }: { preview: Preview }) {
   const info = preview.batch;
 
   return (
-    <Section title="Text" step={2}>
+    <Section title="Text" step={2} collapseGroup="details">
       <Segmented
         label="Make"
         value={batch.enabled ? 'batch' : 'single'}
@@ -355,7 +359,7 @@ export function ExtrasPanel() {
   const holeOptions = ANCHOR_ORDER.filter((a) => def.holeAnchors.includes(a)).map((a) => ({ value: a, label: ANCHOR_LABEL[a] }));
 
   return (
-    <Section title="Extras" step={3}>
+    <Section title="Extras" step={3} collapseGroup="details">
       <Switch
         label="Mounting hole"
         checked={hole.enabled && canHole}

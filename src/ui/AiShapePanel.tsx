@@ -66,7 +66,7 @@ function formatReset(iso: string): string {
 export default function AiShapePanel() {
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const activeShapeId = useStore((s) => s.spec.shape.id);
-  const { setShape } = useStore.getState();
+  const { setShape, setText, setBatch } = useStore.getState();
 
   const [prompt, setPrompt] = useState('');
   const [style, setStyle] = useState<ArtworkStyle>('line');
@@ -137,6 +137,11 @@ export default function AiShapePanel() {
       const { artwork, quota: nextQuota } = await generateArtwork(trimmed, { style, textRoom });
       const shapeId = syncArtwork(artwork);
       setShape(shapeId);
+      // A shape drawn without room for text is shown without any.
+      if (!textRoom) {
+        setBatch({ enabled: false });
+        setText({ content: '' });
+      }
       setCurrent({ artwork, shapeId });
       setHistoryList((prev) => [artwork, ...prev.filter((item) => item.id !== artwork.id)]);
       setQuota(nextQuota);
@@ -243,13 +248,21 @@ export default function AiShapePanel() {
       <div className="field">
         <button
           type="button"
-          className={`ai-generate-btn${generating ? ' is-loading' : ''}`}
+          className={`primary ai-generate-btn${generating ? ' is-loading' : ''}`}
           disabled={generating || disabledBySwitch}
           aria-busy={generating}
           onClick={() => void onGenerate()}
         >
-          {generating && <span className="ai-spinner" aria-hidden="true" />}
-          <span>{generating ? 'Generating…' : 'Generate 2D SVG'}</span>
+          <span className="primary-label">
+            {generating ? (
+              <span className="ai-spinner" aria-hidden="true" />
+            ) : (
+              <svg className="ai-generate-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M6.5 1.5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7L1.5 6.5l3.7-1.3ZM12.5 9l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z" />
+              </svg>
+            )}
+            {generating ? 'Generating…' : 'Generate 2D SVG'}
+          </span>
         </button>
 
         {generating && (

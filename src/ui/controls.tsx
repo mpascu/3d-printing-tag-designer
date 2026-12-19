@@ -119,18 +119,38 @@ export function Switch({ label, checked, onChange, hint, disabled }: SwitchProps
   );
 }
 
+const collapseListeners = new Set<(group: string) => void>();
+
+/** Closes every open section that belongs to `group`. The user can open them again as usual. */
+export function collapseSections(group: string): void {
+  collapseListeners.forEach((listener) => listener(group));
+}
+
 export function Section({
   title,
   step,
   defaultOpen = true,
+  collapseGroup,
   children,
 }: {
   title: string;
   step?: number;
   defaultOpen?: boolean;
+  /** Sections sharing a group can be closed together with `collapseSections`. */
+  collapseGroup?: string;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  useEffect(() => {
+    if (!collapseGroup) return;
+    const listener = (group: string) => {
+      if (group === collapseGroup) setOpen(false);
+    };
+    collapseListeners.add(listener);
+    return () => {
+      collapseListeners.delete(listener);
+    };
+  }, [collapseGroup]);
   return (
     <section className={`panel${open ? '' : ' collapsed'}`}>
       <h2>

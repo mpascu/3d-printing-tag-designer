@@ -1350,17 +1350,6 @@ input[type='range']::-moz-range-thumb {
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
-.ai-generate-btn {
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent-strong) 45%, var(--line));
-  color: var(--accent-ink);
-}
-
-.ai-generate-btn:hover:not(:disabled) {
-  border-color: var(--accent-strong);
-  background: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-surface));
-}
-
 .ai-svg-preview {
   display: flex;
   flex-direction: column;
@@ -1404,30 +1393,21 @@ input[type='range']::-moz-range-thumb {
   opacity: 0.55;
 }
 
-.ai-generate-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
+/* The generate button is a download-style primary button (see button.primary). Its sparkle is filled, not stroked. */
+.primary-label svg.ai-generate-icon {
+  fill: currentColor;
+  stroke: none;
 }
 
-/* Waiting for the AI: a spinner beside the label, and a soft band of light passing through the button. */
-.ai-generate-btn.is-loading {
-  position: relative;
-  overflow: hidden;
-  gap: 8px;
+/* Waiting for the AI: a spinner in place of the sparkle, and the reflex passing through without pause. */
+button.primary.ai-generate-btn.is-loading {
   cursor: progress;
-  opacity: 1;
+  opacity: 0.9;
 }
 
-.ai-generate-btn.is-loading::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 40%;
-  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent-strong) 28%, transparent) 50%, transparent);
+button.primary.ai-generate-btn.is-loading::after {
+  display: block;
   animation: reflex-once 1.4s ease-in-out infinite;
-  pointer-events: none;
 }
 
 .ai-spinner {
@@ -2140,7 +2120,7 @@ button.primary .progress {
   }
 
   /* The spinner alone says the button is working. */
-  .ai-generate-btn.is-loading::after {
+  button.primary.ai-generate-btn.is-loading::after {
     display: none;
   }
 }
