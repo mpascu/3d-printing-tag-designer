@@ -1,7 +1,6 @@
-import { contrastInk } from '../brand';
+import { contrastInk, type Theme } from '../brand';
 import { getShape } from '../shapes/registry';
 import { currentPalette } from '../state/palette';
-import type { Theme } from '../state/store';
 
 /** Linearly mixes two #rrggbb colours, with ratio = 0 returning a and 1 returning b. */
 function mixHex(a: string, b: string, ratio: number): string {

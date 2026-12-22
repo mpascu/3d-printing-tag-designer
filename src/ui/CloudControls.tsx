@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
 import {
   clearClaimTicket,
@@ -34,29 +35,26 @@ import {
   type DesignSummary,
 } from '../backend/client';
 import { downloadDesign } from '../export/download';
+import { formatDate } from '../i18n/format';
+import { documentProblemText } from '../i18n/text';
 import { toDocument, type DesignDocument } from '../model/document';
-import { defaultSpec } from '../model/spec';
 import { forgetArtwork, keepArtwork as keepArtworkLocally } from '../shapes/custom';
 import { artworkOf, customShapeId, registerArtwork, setLibraryShapes, unregisterArtwork } from '../shapes/registry';
+import { isFreshSpec } from '../state/fresh';
 import { useStore } from '../state/store';
 import { AuthModal, type AuthModalMode } from './AuthModal';
 import { DesignPreview } from './DesignPreview';
-
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+import { Dialog } from './Dialog';
 
 function isDraftEdited(): boolean {
-  const { spec, colours, batch } = useStore.getState();
+  const { spec, seed, colours, batch } = useStore.getState();
   if (colours.plate !== null || colours.text !== null) return true;
   if (batch.enabled && batch.raw.trim().length > 0) return true;
-  return JSON.stringify(spec) !== JSON.stringify(defaultSpec());
+  return !isFreshSpec(spec, seed);
 }
 
 function errorMessage(err: unknown, fallback: string): string {
   return err instanceof Error && err.message ? err.message : fallback;
-}
-
-function accountLabel(user: AuthUser): string {
-  return user.name || user.email || 'Account';
 }
 
 /** Keeps "My shapes" in sync with backend AI shapes: only kept ones are listed and cached locally. */
@@ -87,6 +85,8 @@ async function syncAllAiArtworks(): Promise<void> {
  * so static builds never include it or Supabase.
  */
 export default function CloudControls() {
+  const { t } = useTranslation();
+  const accountLabel = (account: AuthUser) => account.name || account.email || t('account.fallbackName');
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { loadDocument, setDesignId, setNotice } = useStore.getState();
 
@@ -96,6 +96,7 @@ export default function CloudControls() {
   const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
+  const accountButtonRef = useRef<HTMLButtonElement>(null);
 
   const [saving, setSaving] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
@@ -187,12 +188,12 @@ export default function CloudControls() {
           }
           await signInWithGoogle({ forceSignIn: true });
         } catch (err) {
-          setNotice(errorMessage(err, 'Could not complete Google sign-in. Please try again.'));
+          setNotice(errorMessage(err, t('errors.auth.googleFailed')));
         }
         return;
       }
       if (outcome.kind === 'cancelled') {
-        setNotice('Sign-in was cancelled.');
+        setNotice(t('errors.auth.cancelled'));
         setUser(await getCurrentUser());
         return;
       }
@@ -248,10 +249,10 @@ export default function CloudControls() {
           setPendingShare(doc);
         } else {
           const opened = loadDocument(doc);
-          if (!opened.ok) setNotice(opened.message);
+          if (!opened.ok) setNotice(documentProblemText(t, opened));
         }
       } catch (err) {
-        setNotice(errorMessage(err, 'This shared design could not be found.'));
+        setNotice(errorMessage(err, t('share.notFound')));
       }
     })();
   }, [loadDocument, setNotice]);
@@ -265,7 +266,11 @@ export default function CloudControls() {
       else if (authModalMode) setAuthModalMode(null);
       else if (pendingShare) setPendingShare(null);
       else if (dialogOpen) setDialogOpen(false);
-      else if (accountMenuOpen) setAccountMenuOpen(false);
+      else if (accountMenuOpen) {
+        setAccountMenuOpen(false);
+        // Back to the button that opened the menu, so the keyboard carries on from there.
+        accountButtonRef.current?.focus();
+      }
     };
     const onPointerDown = (e: MouseEvent) => {
       if (accountMenuOpen && accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
@@ -316,7 +321,7 @@ export default function CloudControls() {
         posthog.capture('design_saved', { is_new: isNew, shape_id: spec.shape.id, has_artwork: doc.artwork !== undefined });
       }
     } catch (err) {
-      setNotice(errorMessage(err, 'The design could not be saved. Please try again.'));
+      setNotice(errorMessage(err, t('errors.save')));
     } finally {
       setSaving(false);
     }
@@ -330,7 +335,7 @@ export default function CloudControls() {
       if (claiming.current) await claiming.current;
       setDesigns(await listDesigns());
     } catch (err) {
-      setListError(errorMessage(err, 'Could not load your saved designs. Please try again.'));
+      setListError(errorMessage(err, t('errors.loadDesigns')));
     } finally {
       setLoadingList(false);
     }
@@ -352,11 +357,11 @@ export default function CloudControls() {
       const saved = await getDesign(id);
       const opened = loadDocument(saved.document, { designId: saved.id });
       if (!opened.ok) {
-        setListError(opened.message);
+        setListError(documentProblemText(t, opened));
         return;
       }
       if (saved.artworkRemoved) {
-        setNotice('The shape this design used was removed, so it is shown with the default shape.');
+        setNotice(t('designs.artworkRemoved'));
       }
       savedShapeId.current = opened.document.spec.shape.id;
       setDialogOpen(false);
@@ -364,7 +369,7 @@ export default function CloudControls() {
         posthog.capture('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
       }
     } catch (err) {
-      setListError(errorMessage(err, 'Could not open this design. Please try again.'));
+      setListError(errorMessage(err, t('errors.openDesign')));
     } finally {
       setBusyId(null);
     }
@@ -380,7 +385,7 @@ export default function CloudControls() {
       setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, name: updated.name, updatedAt: updated.updatedAt } : d)));
       setRenamingId(null);
     } catch (err) {
-      setListError(errorMessage(err, 'Could not rename this design. Please try again.'));
+      setListError(errorMessage(err, t('errors.rename')));
     } finally {
       setBusyId(null);
     }
@@ -397,7 +402,7 @@ export default function CloudControls() {
       if (useStore.getState().designId === id) setDesignId(null);
       if (posthogEnabled) posthog.capture('design_deleted');
     } catch (err) {
-      setListError(errorMessage(err, 'Could not delete this design. Please try again.'));
+      setListError(errorMessage(err, t('errors.deleteDesign')));
     } finally {
       setBusyId(null);
     }
@@ -416,7 +421,7 @@ export default function CloudControls() {
         });
       }
     } catch (err) {
-      setListError(errorMessage(err, 'Could not download this design. Please try again.'));
+      setListError(errorMessage(err, t('errors.downloadDesign')));
     } finally {
       setBusyId(null);
     }
@@ -429,7 +434,7 @@ export default function CloudControls() {
       const shareId = await shareDesign(id);
       setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, shareId } : d)));
     } catch (err) {
-      setListError(errorMessage(err, 'Could not create a share link. Please try again.'));
+      setListError(errorMessage(err, t('errors.share')));
     } finally {
       setBusyId(null);
     }
@@ -444,7 +449,7 @@ export default function CloudControls() {
       setSharingId(null);
       setCopiedId(null);
     } catch (err) {
-      setListError(errorMessage(err, 'Could not stop sharing this design. Please try again.'));
+      setListError(errorMessage(err, t('errors.unshare')));
     } finally {
       setBusyId(null);
     }
@@ -457,14 +462,14 @@ export default function CloudControls() {
       setCopiedId(id);
       setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
     } catch {
-      setListError('Copy the link from the box below.');
+      setListError(t('share.copyManually'));
     }
   };
 
   const onAcceptShared = () => {
     if (!pendingShare) return;
     const opened = loadDocument(pendingShare);
-    if (!opened.ok) setNotice(opened.message);
+    if (!opened.ok) setNotice(documentProblemText(t, opened));
     setPendingShare(null);
   };
 
@@ -498,7 +503,7 @@ export default function CloudControls() {
       setDialogOpen(false);
       if (posthogEnabled) posthog.capture('account_deleted');
     } catch (err) {
-      setNotice(errorMessage(err, 'Could not delete your account. Please try again.'));
+      setNotice(errorMessage(err, t('errors.deleteAccount')));
     } finally {
       setDeletingAccount(false);
     }
@@ -512,59 +517,48 @@ export default function CloudControls() {
       {footerSlot &&
         createPortal(
           <>
-            <button type="button" className="ghost" disabled={saving} onClick={onSave} aria-label="Save design" title="Save design">
+            <button type="button" className="ghost" disabled={saving} onClick={onSave} aria-label={t('designs.save')} title={t('designs.save')}>
               <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.57A4 4 0 0 0 4.3 5.6 2.7 2.7 0 0 0 4.5 12.5Z" />
               </svg>
-              <span className="ghost-label">{saving ? 'Saving…' : savedFlash ? 'Saved' : 'Save design'}</span>
+              <span className="ghost-label">{saving ? t('designs.saving') : savedFlash ? t('designs.saved') : t('designs.save')}</span>
             </button>
-            <button type="button" className="ghost" onClick={onOpenList} aria-label="My designs" title="My designs">
+            <button type="button" className="ghost" onClick={onOpenList} aria-label={t('designs.mine')} title={t('designs.mine')}>
               <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7.5" />
               </svg>
-              <span className="ghost-label">My designs</span>
+              <span className="ghost-label">{t('designs.mine')}</span>
             </button>
           </>,
           footerSlot,
         )}
 
       {saveConfirm && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSaveConfirm(null);
-          }}
-        >
-          <div className="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="save-confirm-title">
-            <div className="modal-header">
-              <h2 id="save-confirm-title">Replace the saved design?</h2>
-            </div>
-            <div className="modal-body">
-              <p>
-                {saveConfirm.shapeChanged
-                  ? 'The shape has changed since this design was last saved. Saving replaces the saved copy with the new shape.'
-                  : 'This design has been saved before. Saving replaces the saved copy with what you see now.'}
-              </p>
-              <div className="modal-footer">
-                <button type="button" className="ghost" onClick={() => setSaveConfirm(null)}>
-                  Cancel
-                </button>
-                <button type="button" className="ghost" onClick={() => void performSave(true)}>
-                  Save as new design
-                </button>
-                <button type="button" className="primary" onClick={() => void performSave(false)}>
-                  Replace saved design
-                </button>
-              </div>
+        <Dialog labelledBy="save-confirm-title" className="modal-compact" onDismiss={() => setSaveConfirm(null)}>
+          <div className="modal-header">
+            <h2 id="save-confirm-title">{t('designs.replaceTitle')}</h2>
+          </div>
+          <div className="modal-body">
+            <p>{saveConfirm.shapeChanged ? t('designs.replaceShapeChanged') : t('designs.replaceSame')}</p>
+            <div className="modal-footer">
+              <button type="button" className="ghost" onClick={() => setSaveConfirm(null)}>
+                {t('common.cancel')}
+              </button>
+              <button type="button" className="ghost" onClick={() => void performSave(true)}>
+                {t('designs.saveAsNew')}
+              </button>
+              <button type="button" className="primary" onClick={() => void performSave(false)}>
+                {t('designs.replace')}
+              </button>
             </div>
           </div>
-        </div>
+        </Dialog>
       )}
 
       {isSignedIn ? (
         <div className="account-menu-wrap" ref={accountMenuRef}>
           <button
+            ref={accountButtonRef}
             type="button"
             className="ghost account-btn"
             aria-haspopup="menu"
@@ -589,14 +583,14 @@ export default function CloudControls() {
             <span className="ghost-label account-name">{accountLabel(user)}</span>
           </button>
           {accountMenuOpen && (
-            <div className="account-menu" role="menu" aria-label="Account">
+            <div className="account-menu" role="menu" aria-label={t('account.menuLabel')}>
               <div className="account-menu-header">
                 <span className="account-menu-name">{accountLabel(user)}</span>
                 {user.name && user.email && <span className="hint">{user.email}</span>}
               </div>
-              <p className="hint account-privacy">You can delete your account and stored designs at any time</p>
+              <p className="hint account-privacy">{t('auth.deleteAnytime')}</p>
               <button type="button" role="menuitem" className="ghost" onClick={() => void onSignOut()}>
-                Sign out
+                {t('account.signOut')}
               </button>
               <button
                 type="button"
@@ -607,7 +601,7 @@ export default function CloudControls() {
                   setDeleteAccountOpen(true);
                 }}
               >
-                Delete account
+                {t('account.delete')}
               </button>
             </div>
           )}
@@ -620,14 +614,14 @@ export default function CloudControls() {
             attachAuthListener();
             setAuthModalMode('signin');
           }}
-          aria-label="Sign in"
-          title="Sign in"
+          aria-label={t('auth.titles.signin')}
+          title={t('auth.titles.signin')}
         >
           <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
             <circle cx="8" cy="5.5" r="2.5" />
             <path d="M3 13.5c.6-2.5 2.5-3.8 5-3.8s4.4 1.3 5 3.8" />
           </svg>
-          <span className="ghost-label">Sign in</span>
+          <span className="ghost-label">{t('auth.titles.signin')}</span>
         </button>
       )}
 
@@ -637,246 +631,230 @@ export default function CloudControls() {
           onModeChange={setAuthModalMode}
           onClose={() => setAuthModalMode(null)}
           onSignedIn={onSignedIn}
-          onPasswordUpdated={() => setNotice('Your password has been updated.')}
+          onPasswordUpdated={() => setNotice(t('auth.passwordUpdated'))}
         />
       )}
 
       {deleteAccountOpen && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && !deletingAccount) setDeleteAccountOpen(false);
-          }}
-        >
-          <div className="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
-            <div className="modal-header">
-              <h2 id="delete-account-title">Delete account?</h2>
-            </div>
-            <div className="modal-body">
-              <p>This permanently deletes your account, all of your saved designs, custom artwork, and share links. This cannot be undone.</p>
-              <div className="modal-footer">
-                <button type="button" className="ghost" disabled={deletingAccount} onClick={() => setDeleteAccountOpen(false)}>
-                  Cancel
-                </button>
-                <button type="button" className="ghost danger" disabled={deletingAccount} onClick={() => void onDeleteAccountConfirm()}>
-                  {deletingAccount ? 'Deleting…' : 'Delete account'}
-                </button>
-              </div>
+        <Dialog labelledBy="delete-account-title" className="modal-compact" onDismiss={deletingAccount ? undefined : () => setDeleteAccountOpen(false)}>
+          <div className="modal-header">
+            <h2 id="delete-account-title">{t('account.deleteTitle')}</h2>
+          </div>
+          <div className="modal-body">
+            <p>{t('account.deleteBody')}</p>
+            <div className="modal-footer">
+              <button type="button" className="ghost" disabled={deletingAccount} onClick={() => setDeleteAccountOpen(false)}>
+                {t('common.cancel')}
+              </button>
+              <button type="button" className="ghost danger" disabled={deletingAccount} onClick={() => void onDeleteAccountConfirm()}>
+                {deletingAccount ? t('account.deleting') : t('account.delete')}
+              </button>
             </div>
           </div>
-        </div>
+        </Dialog>
       )}
 
       {dialogOpen && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setDialogOpen(false);
-          }}
-        >
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="my-designs-title">
-            <div className="modal-header">
-              <h2 id="my-designs-title">My designs</h2>
-              <button type="button" className="ghost" onClick={() => setDialogOpen(false)}>
-                Close
-              </button>
-            </div>
-            <div className="modal-body">
-              {listError && (
-                <div className="modal-error" role="alert">
-                  <span>{listError}</span>
-                  <button type="button" className="ghost" onClick={() => void refreshList()}>
-                    Retry
-                  </button>
-                </div>
-              )}
-              {loadingList ? (
-                <p className="hint" role="status">
-                  Loading saved designs…
-                </p>
-              ) : designs.length === 0 ? (
-                <p className="hint">No saved designs yet. Use Save in the top bar to keep your current design.</p>
-              ) : (
-                <ul className="design-list">
-                  {designs.map((d) => {
-                    const busy = busyId === d.id;
-                    const isRenaming = renamingId === d.id;
-                    const isDeleting = deletingId === d.id;
-                    const isSharing = sharingId === d.id;
-                    return (
-                      <li key={d.id} className="design-item">
-                        <div className="design-row">
-                          <button
-                            type="button"
-                            className="design-thumb-btn"
-                            disabled={busy}
-                            title={`Open ${d.name}`}
-                            aria-label={`Open ${d.name}`}
-                            onClick={() => void onOpenDesign(d.id)}
-                          >
-                            <DesignPreview design={d} />
-                          </button>
-                          <div className="design-meta">
-                            {isRenaming ? (
-                              <form
-                                className="design-rename-form"
-                                onSubmit={(e) => {
-                                  e.preventDefault();
-                                  void onRenameSubmit(d.id);
-                                }}
-                              >
-                                <input
-                                  type="text"
-                                  value={renameDraft}
-                                  maxLength={80}
-                                  aria-label="Design name"
-                                  autoFocus
-                                  onChange={(e) => setRenameDraft(e.target.value)}
-                                />
-                                <button type="submit" className="ghost" disabled={busy || !renameDraft.trim()}>
-                                  Save name
-                                </button>
-                                <button type="button" className="ghost" onClick={() => setRenamingId(null)}>
-                                  Cancel
-                                </button>
-                              </form>
-                            ) : (
-                              <>
-                                <div className="design-title-row">
-                                  <span className="design-name">{d.name}</span>
-                                  {d.shareId && <span className="design-badge">Shared</span>}
-                                </div>
-                                <span className="hint">{dateFormat.format(new Date(d.updatedAt))}</span>
-                              </>
-                            )}
+        <Dialog labelledBy="my-designs-title" onDismiss={() => setDialogOpen(false)}>
+          <div className="modal-header">
+            <h2 id="my-designs-title">{t('designs.mine')}</h2>
+            <button type="button" className="ghost" onClick={() => setDialogOpen(false)}>
+              {t('common.close')}
+            </button>
+          </div>
+          <div className="modal-body">
+            {listError && (
+              <div className="modal-error" role="alert">
+                <span>{listError}</span>
+                <button type="button" className="ghost" onClick={() => void refreshList()}>
+                  {t('designs.retry')}
+                </button>
+              </div>
+            )}
+            {loadingList ? (
+              <p className="hint" role="status">
+                {t('designs.loading')}
+              </p>
+            ) : designs.length === 0 ? (
+              <p className="hint">{t('designs.empty')}</p>
+            ) : (
+              <ul className="design-list">
+                {designs.map((d) => {
+                  const busy = busyId === d.id;
+                  const isRenaming = renamingId === d.id;
+                  const isDeleting = deletingId === d.id;
+                  const isSharing = sharingId === d.id;
+                  return (
+                    <li key={d.id} className="design-item">
+                      <div className="design-row">
+                        <button
+                          type="button"
+                          className="design-thumb-btn"
+                          disabled={busy}
+                          title={t('designs.openNamed', { name: d.name })}
+                          aria-label={t('designs.openNamed', { name: d.name })}
+                          onClick={() => void onOpenDesign(d.id)}
+                        >
+                          <DesignPreview design={d} />
+                        </button>
+                        <div className="design-meta">
+                          {isRenaming ? (
+                            <form
+                              className="design-rename-form"
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                void onRenameSubmit(d.id);
+                              }}
+                            >
+                              <input
+                                type="text"
+                                value={renameDraft}
+                                maxLength={80}
+                                aria-label={t('designs.nameLabel')}
+                                autoFocus
+                                onChange={(e) => setRenameDraft(e.target.value)}
+                              />
+                              <button type="submit" className="ghost" disabled={busy || !renameDraft.trim()}>
+                                {t('designs.saveName')}
+                              </button>
+                              <button type="button" className="ghost" onClick={() => setRenamingId(null)}>
+                                {t('common.cancel')}
+                              </button>
+                            </form>
+                          ) : (
+                            <>
+                              <div className="design-title-row">
+                                <span className="design-name">{d.name}</span>
+                                {d.shareId && <span className="design-badge">{t('designs.shared')}</span>}
+                              </div>
+                              <span className="hint">{formatDate(d.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                            </>
+                          )}
+                        </div>
+                        {!isRenaming && (
+                          <div className="design-actions">
+                            <button type="button" className="ghost" disabled={busy} onClick={() => void onOpenDesign(d.id)}>
+                              {t('designs.open')}
+                            </button>
+                            <button
+                              type="button"
+                              className="ghost"
+                              disabled={busy}
+                              onClick={() => {
+                                setRenamingId(d.id);
+                                setRenameDraft(d.name);
+                                setDeletingId(null);
+                                setSharingId(null);
+                              }}
+                            >
+                              {t('designs.rename')}
+                            </button>
+                            <button
+                              type="button"
+                              className="ghost"
+                              disabled={busy}
+                              onClick={() => {
+                                setSharingId(isSharing ? null : d.id);
+                                setDeletingId(null);
+                                setRenamingId(null);
+                              }}
+                            >
+                              {d.shareId ? t('share.link') : t('share.share')}
+                            </button>
+                            <button type="button" className="ghost" disabled={busy} onClick={() => void onDownloadDesign(d.id)}>
+                              {t('designs.download')}
+                            </button>
+                            <button
+                              type="button"
+                              className="ghost danger"
+                              disabled={busy}
+                              onClick={() => {
+                                setDeletingId(isDeleting ? null : d.id);
+                                setSharingId(null);
+                                setRenamingId(null);
+                              }}
+                            >
+                              {t('designs.delete')}
+                            </button>
                           </div>
-                          {!isRenaming && (
+                        )}
+                      </div>
+
+                      {isDeleting && (
+                        <div className="design-subpanel" role="region" aria-label={t('designs.confirmDeleteLabel')}>
+                          <p className="hint warning">{t('designs.confirmDelete', { name: d.name })}</p>
+                          <div className="design-actions">
+                            <button type="button" className="ghost danger" disabled={busy} onClick={() => void onDeleteConfirm(d.id)}>
+                              {t('designs.confirmDeleteLabel')}
+                            </button>
+                            <button type="button" className="ghost" disabled={busy} onClick={() => setDeletingId(null)}>
+                              {t('common.cancel')}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {isSharing && (
+                        <div className="design-subpanel" role="region" aria-label={t('share.label')}>
+                          <p className="hint">{t('share.warning')}</p>
+                          {d.shareId ? (
+                            <div className="design-share-row">
+                              <input
+                                type="text"
+                                readOnly
+                                value={shareUrl(d.shareId)}
+                                aria-label={t('share.link')}
+                                onFocus={(e) => e.currentTarget.select()}
+                              />
+                              <button type="button" className="ghost" onClick={() => void onCopyLink(d.id, d.shareId!)}>
+                                {copiedId === d.id ? t('share.copied') : t('share.copy')}
+                              </button>
+                              <button type="button" className="ghost danger" disabled={busy} onClick={() => void onStopSharing(d.id)}>
+                                {t('share.stop')}
+                              </button>
+                            </div>
+                          ) : (
                             <div className="design-actions">
-                              <button type="button" className="ghost" disabled={busy} onClick={() => void onOpenDesign(d.id)}>
-                                Open
+                              <button type="button" className="ghost" disabled={busy} onClick={() => void onCreateShare(d.id)}>
+                                {t('share.create')}
                               </button>
-                              <button
-                                type="button"
-                                className="ghost"
-                                disabled={busy}
-                                onClick={() => {
-                                  setRenamingId(d.id);
-                                  setRenameDraft(d.name);
-                                  setDeletingId(null);
-                                  setSharingId(null);
-                                }}
-                              >
-                                Rename
-                              </button>
-                              <button
-                                type="button"
-                                className="ghost"
-                                disabled={busy}
-                                onClick={() => {
-                                  setSharingId(isSharing ? null : d.id);
-                                  setDeletingId(null);
-                                  setRenamingId(null);
-                                }}
-                              >
-                                {d.shareId ? 'Share link' : 'Share'}
-                              </button>
-                              <button type="button" className="ghost" disabled={busy} onClick={() => void onDownloadDesign(d.id)}>
-                                Download
-                              </button>
-                              <button
-                                type="button"
-                                className="ghost danger"
-                                disabled={busy}
-                                onClick={() => {
-                                  setDeletingId(isDeleting ? null : d.id);
-                                  setSharingId(null);
-                                  setRenamingId(null);
-                                }}
-                              >
-                                Delete
+                              <button type="button" className="ghost" disabled={busy} onClick={() => setSharingId(null)}>
+                                {t('common.cancel')}
                               </button>
                             </div>
                           )}
                         </div>
-
-                        {isDeleting && (
-                          <div className="design-subpanel" role="region" aria-label="Confirm delete">
-                            <p className="hint warning">Delete “{d.name}” permanently? This cannot be undone.</p>
-                            <div className="design-actions">
-                              <button type="button" className="ghost danger" disabled={busy} onClick={() => void onDeleteConfirm(d.id)}>
-                                Confirm delete
-                              </button>
-                              <button type="button" className="ghost" disabled={busy} onClick={() => setDeletingId(null)}>
-                                Cancel
-                              </button>
-                            </div>
-                          </div>
-                        )}
-
-                        {isSharing && (
-                          <div className="design-subpanel" role="region" aria-label="Share design">
-                            <p className="hint">Anyone with the link can see this design, including its text.</p>
-                            {d.shareId ? (
-                              <div className="design-share-row">
-                                <input
-                                  type="text"
-                                  readOnly
-                                  value={shareUrl(d.shareId)}
-                                  aria-label="Share link"
-                                  onFocus={(e) => e.currentTarget.select()}
-                                />
-                                <button type="button" className="ghost" onClick={() => void onCopyLink(d.id, d.shareId!)}>
-                                  {copiedId === d.id ? 'Copied' : 'Copy link'}
-                                </button>
-                                <button type="button" className="ghost danger" disabled={busy} onClick={() => void onStopSharing(d.id)}>
-                                  Stop sharing
-                                </button>
-                              </div>
-                            ) : (
-                              <div className="design-actions">
-                                <button type="button" className="ghost" disabled={busy} onClick={() => void onCreateShare(d.id)}>
-                                  Create share link
-                                </button>
-                                <button type="button" className="ghost" disabled={busy} onClick={() => setSharingId(null)}>
-                                  Cancel
-                                </button>
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
-        </div>
+        </Dialog>
       )}
 
       {pendingShare && (
-        <div className="modal-backdrop" role="presentation">
-          <div className="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="share-confirm-title">
-            <div className="modal-header">
-              <h2 id="share-confirm-title">Open shared design?</h2>
-            </div>
-            <div className="modal-body">
-              <p>
-                Opening “{pendingShare.name || pendingShare.spec.text.content || 'this shared design'}” will replace your current draft.
-              </p>
-              <div className="modal-footer">
-                <button type="button" className="ghost" onClick={() => setPendingShare(null)}>
-                  Keep my draft
-                </button>
-                <button type="button" className="primary" onClick={onAcceptShared}>
-                  Replace draft
-                </button>
-              </div>
+        <Dialog labelledBy="share-confirm-title" className="modal-compact">
+          <div className="modal-header">
+            <h2 id="share-confirm-title">{t('share.openTitle')}</h2>
+          </div>
+          <div className="modal-body">
+            <p>
+              {pendingShare.name || pendingShare.spec.text.content
+                ? t('share.openBody', { name: pendingShare.name || pendingShare.spec.text.content })
+                : t('share.openBodyUnnamed')}
+            </p>
+            <div className="modal-footer">
+              <button type="button" className="ghost" onClick={() => setPendingShare(null)}>
+                {t('share.keepDraft')}
+              </button>
+              <button type="button" className="primary" onClick={onAcceptShared}>
+                {t('share.replaceDraft')}
+              </button>
             </div>
           </div>
-        </div>
+        </Dialog>
       )}
     </>
   );

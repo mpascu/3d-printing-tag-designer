@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "Gratis labels en naamplaatjes voor 3D-printen",
+    "tagline": "Ontwerp een printbaar label, bekijk het in 3D en download de 3MF/STL.",
+    "description": "Ontwerp 3D-printbare labels en naamplaatjes in je browser: kies een vorm en een lettertype, bekijk het resultaat in 3D en download de bestanden."
+  },
+  "language": {
+    "menuLabel": "Taal"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rechthoek"
+    },
+    "circle": {
+      "name": "Cirkel"
+    },
+    "oval": {
+      "name": "Ovaal"
+    },
+    "pentagon": {
+      "name": "Vijfhoek"
+    },
+    "hexagon": {
+      "name": "Zeshoek"
+    },
+    "octagon": {
+      "name": "Achthoek"
+    },
+    "diamond": {
+      "name": "Ruit"
+    },
+    "star": {
+      "name": "Ster"
+    },
+    "burst": {
+      "name": "Zegel"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Pijl"
+    },
+    "heart": {
+      "name": "Hart"
+    },
+    "shield": {
+      "name": "Schild"
+    },
+    "tag": {
+      "name": "Label"
+    },
+    "droplet": {
+      "name": "Druppel"
+    },
+    "house": {
+      "name": "Huis"
+    },
+    "leaf": {
+      "name": "Blad"
+    },
+    "tree": {
+      "name": "Boom"
+    },
+    "cloud": {
+      "name": "Wolk"
+    },
+    "bone": {
+      "name": "Bot"
+    },
+    "crescent": {
+      "name": "Halvemaan"
+    },
+    "stake": {
+      "name": "Plantensteker"
+    },
+    "contour": {
+      "name": "Tekstcontour",
+      "hint": "Het label wordt rond je tekst uitgesneden. De grootte volgt de tekstgrootte."
+    },
+    "sweater": {
+      "name": "Kersttrui",
+      "hint": "Een gebreide trui met je naam op de borst. Het patroon krijgt de tekstkleur."
+    }
+  },
+  "paramLabels": {
+    "width": "Breedte",
+    "height": "Hoogte",
+    "cornerRadius": "Hoekradius",
+    "diameter": "Diameter",
+    "size": "Grootte",
+    "points": "Punten",
+    "outlineWidth": "Contourbreedte",
+    "smoothing": "Afvlakking",
+    "length": "Lengte"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Schreefloos",
+      "serif": "Met schreef",
+      "display": "Vette titelletters",
+      "script": "Script",
+      "hand": "Handgeschreven",
+      "themed": "Stencil, typemachine en thema",
+      "mono": "Vaste breedte"
+    },
+    "noCyrillic": "Geen cyrillische letters"
+  },
+  "warnings": {
+    "loop-unattached": "Het oogje kon niet aan deze vorm worden bevestigd en is daarom weggelaten.",
+    "border-too-wide": "De rand is te breed voor deze vorm en is daarom weggelaten.",
+    "hole-no-room": "Er is geen ruimte voor een gat van deze grootte, dus is het weggelaten.",
+    "text-needed": "Typ wat tekst om dit label zijn vorm te geven.",
+    "text-not-outlined": "Rond deze tekst kon geen contour worden gemaakt.",
+    "text-no-room": "Met de huidige instellingen is er op deze vorm geen ruimte voor tekst.",
+    "lines-too-thin": "Sommige lijnen in deze tekening zijn bij deze grootte dunner dan 0,8 mm en worden mogelijk niet geprint. Probeer een grotere breedte.",
+    "text-not-solid": "Van deze tekst kon geen 3D-model worden gemaakt; alleen de basis wordt getoond.",
+    "plate-too-thin": "De basis is te dun voor inleg op de achterkant, dus die is weggelaten.",
+    "qr-too-small": "Dit label is te klein voor de QR-code op de achterkant, dus is alleen de tekst toegevoegd."
+  },
+  "document": {
+    "not-a-design": "Dit bestand is geen ontwerpbestand.",
+    "newer-version": "Voor dit ontwerpbestand is een nieuwere versie van de app nodig.",
+    "bad-artwork": "De tekening in dit bestand kon niet worden gebruikt."
+  },
+  "artwork": {
+    "too-large": "Deze tekening is te groot om te gebruiken (maximaal {{limit}} kB).",
+    "empty": "Deze SVG bevat geen tekening.",
+    "no-plate": "Voor deze SVG kon geen basis worden bepaald.",
+    "too-detailed": "Deze tekening is te gedetailleerd om te gebruiken."
+  },
+  "common": {
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "loading": "Laden…",
+    "deleteNamed": "{{name}} verwijderen"
+  },
+  "topbar": {
+    "lightMode": "Lichte modus",
+    "darkMode": "Donkere modus",
+    "switchToLight": "Overschakelen naar lichte modus",
+    "switchToDark": "Overschakelen naar donkere modus",
+    "github": "GitHub-repository"
+  },
+  "layout": {
+    "settings": "Labelinstellingen",
+    "stage": "Voorbeeld en downloaden"
+  },
+  "notices": {
+    "dismiss": "Sluiten",
+    "shapeMissing": "De eigen vorm van dit ontwerp is niet meer in deze browser opgeslagen. Daarom wordt de standaardvorm getoond."
+  },
+  "viewer": {
+    "canvasLabel": "3D-voorbeeld van het label. Sleep om te draaien, scrol om te zoomen.",
+    "reset": "Weergave herstellen",
+    "noWebgl": "Het 3D-voorbeeld heeft WebGL nodig, maar dat staat uit in deze browser. Je kunt de STL nog wel downloaden.",
+    "dimensionsLabel": "Afmetingen van het model",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} driehoek",
+    "triangles_other": "{{count, number}} driehoeken",
+    "loadingFont": "Lettertype laden…"
+  },
+  "colours": {
+    "label": "Kleuren",
+    "hint": "Te zien in het voorbeeld en opgeslagen in 3MF-downloads. STL-bestanden bewaren geen kleur.",
+    "plate": "Basis",
+    "text": "Tekst"
+  },
+  "field": {
+    "valueIn": "{{label}} in {{unit}}"
+  },
+  "shape": {
+    "title": "Vorm",
+    "categoryLabel": "Vormcategorie",
+    "categories": {
+      "geometric": "Geometrisch",
+      "labels": "Tekstlabels",
+      "objects": "Objecten",
+      "custom": "Mijn vormen",
+      "ai": "AI-maker"
+    },
+    "deleteFromMine": "Verwijderen uit Mijn vormen",
+    "deleteFailed": "Deze vorm kon niet worden verwijderd. Probeer het opnieuw.",
+    "thickness": "Dikte"
+  },
+  "text": {
+    "title": "Tekst",
+    "make": "Maken",
+    "oneTag": "Eén label",
+    "batch": "Een serie",
+    "batchLabel": "Labelteksten",
+    "batchPlaceholder": "Zout, Peper, Paprika | gerookt\nGarage // Gereedschap",
+    "batchHint": "Eén label per komma of regel, maximaal {{limit}}.",
+    "batchEachCut": "Elk label wordt passend rond zijn eigen tekst uitgesneden.",
+    "batchSameSize": "Alle labels krijgen dezelfde tekstgrootte, bepaald door de langste tekst.",
+    "batchCount_one": "{{count}} label.",
+    "batchCount_other": "{{count}} labels.",
+    "batchCountTruncated_one": "{{count}} label (alleen de eerste {{limit}} worden gebruikt).",
+    "batchCountTruncated_other": "{{count}} labels (alleen de eerste {{limit}} worden gebruikt).",
+    "batchFitted": "De tekst is {{size}} mm, zodat “{{text}}” past.",
+    "label": "Labeltekst",
+    "sample": "Titel | Subtitel",
+    "samplePlaceholder": "Titel | Subtitel",
+    "lineSyntax": "Voeg een kleine tweede regel toe met <code>|</code> of een regel op volle grootte met <code>//</code>.",
+    "font": "Lettertype",
+    "fontLabel": "Lettertype: {{name}}",
+    "fontLoadFailed": "Dit lettertype kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "missingGlyphs_one": "Dit lettertype kan “{{chars}}” niet weergeven, dus wordt het als “?” geprint.",
+    "missingGlyphs_other": "Dit lettertype kan deze tekens niet weergeven, dus worden ze als “?” geprint: {{chars}}",
+    "missingGlyphsFix": "Gebruik een lettertype dat dit kan",
+    "missingGlyphsNone": "Geen van de lettertypen hier kan die tekst weergeven.",
+    "size": "Tekstgrootte",
+    "shrunk": "Verkleind tot {{size}} mm zodat de tekst op het label past.",
+    "style": "Stijl",
+    "modes": {
+      "raised": "Verhoogd",
+      "inlay": "Ingelegd",
+      "engraved": "Gegraveerd"
+    },
+    "modeHints": {
+      "raised": "De tekst steekt boven de basis uit. Print in één kleur; wissel bij de tekstlaag van filament voor twee kleuren.",
+      "inlay": "De tekst ligt als apart onderdeel gelijk met het oppervlak, voor meerkleurenprinters.",
+      "engraved": "De tekst is in de basis verzonken."
+    },
+    "heightLabels": {
+      "raised": "Teksthoogte",
+      "inlay": "Inlegdiepte",
+      "engraved": "Graveerdiepte"
+    },
+    "align": "Uitlijning",
+    "aligns": {
+      "left": "Links",
+      "center": "Midden",
+      "right": "Rechts"
+    },
+    "padding": "Zijmarge",
+    "offset": "Omhoog / omlaag"
+  },
+  "extras": {
+    "title": "Extra’s",
+    "hole": "Bevestigingsgat",
+    "noHoleRoom": "Deze vorm heeft geen ruimte voor een gat.",
+    "holeStyle": "Type gat",
+    "holeInside": "In het label",
+    "holeLoop": "Oogje erbuiten",
+    "holeDiameter": "Gatdiameter",
+    "holePosition": "Gatpositie",
+    "anchors": {
+      "left": "Links",
+      "right": "Rechts",
+      "top": "Boven",
+      "bottom": "Onder"
+    },
+    "border": "Verhoogde rand",
+    "noBorderRoom": "Deze vorm is te smal voor een rand.",
+    "borderWidth": "Randbreedte",
+    "borderHeight": "Randhoogte",
+    "matchTextColour": "Zelfde kleur als tekst",
+    "mirror": "Spiegelen voor stempels",
+    "mirrorHint": "Spiegelt het label van links naar rechts, zodat een stempel die je ervan maakt leesbare tekst afdrukt.",
+    "watermark": "3dtag.app op achterkant",
+    "watermarkHint": "Zet de naam van de website als vlakke inleg in de onderkant van de basis."
+  },
+  "export": {
+    "formatLabel": "Bestandsformaat",
+    "about": {
+      "3mf": "Bewaart basis en tekst als aparte gekleurde onderdelen, voor meerkleurig printen.",
+      "stl": "Eén mesh zonder kleur. Werkt met elke slicer."
+    },
+    "failed": "Het bestand kon niet worden gemaakt.",
+    "startOver": "Opnieuw beginnen",
+    "nothingToExport": "Voeg minstens één labeltekst toe om een serie te downloaden.",
+    "saved": "{{filename}} opgeslagen ({{size}}).",
+    "savedFiles_one": "{{filename}} opgeslagen met {{count}} bestand ({{size}}).",
+    "savedFiles_other": "{{filename}} opgeslagen met {{count}} bestanden ({{size}}).",
+    "building": "Bezig met {{current}} van {{total}}…",
+    "downloadZip_one": "ZIP downloaden ({{count}} label)",
+    "downloadZip_other": "ZIP downloaden ({{count}} labels)",
+    "download": "{{format}} downloaden",
+    "sizeKb": "{{value}} kB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Bestand importeren",
+    "importLabel": "Ontwerpbestand importeren",
+    "export": "Bestand exporteren",
+    "exportLabel": "Ontwerpbestand exporteren",
+    "tooLarge": "Dit bestand is te groot om een ontwerpbestand te zijn (maximaal 1 MB)."
+  },
+  "errors": {
+    "server": "De server is niet bereikbaar. Probeer het opnieuw.",
+    "noBackend": "Er is geen backend ingesteld.",
+    "signInService": "De inlogdienst is niet bereikbaar. Probeer het opnieuw.",
+    "loadDesigns": "Je opgeslagen ontwerpen konden niet worden geladen. Probeer het opnieuw.",
+    "openDesign": "Dit ontwerp kon niet worden geopend. Probeer het opnieuw.",
+    "save": "Het ontwerp kon niet worden opgeslagen. Probeer het opnieuw.",
+    "rename": "De naam van dit ontwerp kon niet worden gewijzigd. Probeer het opnieuw.",
+    "deleteDesign": "Dit ontwerp kon niet worden verwijderd. Probeer het opnieuw.",
+    "downloadDesign": "Dit ontwerp kon niet worden gedownload. Probeer het opnieuw.",
+    "share": "Er kon geen deellink worden gemaakt. Probeer het opnieuw.",
+    "unshare": "Het delen van dit ontwerp kon niet worden gestopt. Probeer het opnieuw.",
+    "loadShared": "Dit gedeelde ontwerp kon niet worden geladen. Probeer het opnieuw.",
+    "claimTicket": "Je opgeslagen ontwerpen konden niet worden voorbereid voor het inloggen.",
+    "claim": "Je eerder opgeslagen ontwerpen konden niet worden samengevoegd.",
+    "deleteAccount": "Je account kon niet worden verwijderd. Probeer het opnieuw.",
+    "quotaUnreachable": "De server is niet bereikbaar om te controleren of genereren beschikbaar is.",
+    "quota": "Er kon niet worden gecontroleerd of genereren beschikbaar is.",
+    "generate": "Er kan nu geen vorm worden gegenereerd. Probeer het opnieuw.",
+    "loadKept": "Je opgeslagen AI-vormen konden niet worden geladen.",
+    "loadGenerated": "Je gegenereerde AI-vormen konden niet worden geladen.",
+    "keep": "Deze AI-vorm kon niet worden opgeslagen. Probeer het opnieuw.",
+    "unkeep": "Deze AI-vorm kon niet worden verwijderd. Probeer het opnieuw.",
+    "deleteGenerated": "Deze gegenereerde vorm kon niet worden verwijderd. Probeer het opnieuw.",
+    "library": "De vormen uit de bibliotheek konden niet worden geladen.",
+    "api": {
+      "design-limit": "Je hebt het maximumaantal opgeslagen ontwerpen bereikt. Verwijder er een om een nieuw ontwerp op te slaan.",
+      "design-limit-anonymous": "Je hebt het maximumaantal opgeslagen ontwerpen bereikt. Log in om er meer op te slaan, of verwijder er een.",
+      "too-large": "Dit ontwerp is te groot om op te slaan.",
+      "not-a-design": "Dit ontwerp kon niet worden gelezen.",
+      "newer-version": "Voor dit ontwerp is een nieuwere versie van de app nodig.",
+      "bad-artwork": "De tekening in dit ontwerp kon niet worden gebruikt.",
+      "missing-artwork": "Dit ontwerp gebruikt een eigen vorm, maar de tekening ervan ontbreekt.",
+      "bad-name": "Een ontwerp heeft een naam nodig.",
+      "generation-disabled": "Vormen genereren met AI is tijdelijk niet beschikbaar.",
+      "in-flight": "Er wordt al een vorm gegenereerd. Wacht tot dat klaar is.",
+      "user-limit": "Je hebt vandaag het maximumaantal vormen gegenereerd. Probeer het morgen opnieuw.",
+      "user-limit-anonymous": "Je hebt vandaag het maximumaantal vormen gegenereerd. Log in voor meer, of probeer het morgen opnieuw.",
+      "prompt-too-short": "Beschrijf je vorm met een paar woorden meer.",
+      "prompt-too-long": "Die beschrijving is te lang. Maak de beschrijving korter.",
+      "unusable": "Van die beschrijving kon geen vorm worden gemaakt. Probeer een eenvoudigere of duidelijkere beschrijving.",
+      "timeout": "Het genereren duurde te lang. Probeer het opnieuw.",
+      "declined": "Die beschrijving kon niet worden gebruikt. Probeer het anders te formuleren.",
+      "unavailable": "De vormgenerator is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw.",
+      "suspended": "Je account is opgeschort."
+    },
+    "status": {
+      "401": "Log in om dit te doen.",
+      "404": "Dit is niet gevonden. Mogelijk is het verwijderd.",
+      "429": "Te veel verzoeken. Probeer het later opnieuw.",
+      "server": "Er ging iets mis aan onze kant. Probeer het opnieuw."
+    },
+    "auth": {
+      "notConfigured": "Inloggen is voor deze versie niet ingesteld.",
+      "redirectFailed": "Het inloggen kon niet worden voltooid. Probeer het opnieuw.",
+      "googleStart": "Inloggen met Google kon niet worden gestart. Probeer het opnieuw.",
+      "googleFailed": "Inloggen met Google kon niet worden voltooid. Probeer het opnieuw.",
+      "cancelled": "Het inloggen is geannuleerd.",
+      "register": "Je account kon niet worden aangemaakt. Probeer het opnieuw.",
+      "badCredentials": "Onjuist e-mailadres of wachtwoord.",
+      "failed": "Authenticatie mislukt. Probeer het opnieuw.",
+      "resetEmail": "De herstelmail kan nu niet worden verstuurd. Probeer het opnieuw.",
+      "updatePassword": "Je wachtwoord kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "emailNotConfirmed": "Bevestig eerst je e-mailadres. De bevestigingslink staat in je inbox.",
+      "alreadyRegistered": "Er bestaat al een account met dit e-mailadres. Probeer in te loggen.",
+      "passwordTooShort_one": "Het wachtwoord moet minstens {{count}} teken lang zijn.",
+      "passwordTooShort_other": "Het wachtwoord moet minstens {{count}} tekens lang zijn.",
+      "tooManyAttempts": "Te veel pogingen. Wacht even en probeer het opnieuw.",
+      "enterEmail": "Vul je e-mailadres in.",
+      "enterPassword": "Vul je wachtwoord in.",
+      "passwordsDiffer": "De wachtwoorden komen niet overeen."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Stevig",
+      "line": "Lijntekening",
+      "detailed": "Gedetailleerd"
+    },
+    "promptTooShort_one": "Typ minstens {{count}} teken om je vorm te beschrijven.",
+    "promptTooShort_other": "Typ minstens {{count}} tekens om je vorm te beschrijven.",
+    "generateFailed": "Er kan nu geen vorm worden gegenereerd.",
+    "removed": "Verwijderd uit Mijn vormen.",
+    "saved": "Opgeslagen in Mijn vormen.",
+    "removeFailed": "Deze vorm kon niet worden verwijderd.",
+    "saveFailed": "Deze vorm kon niet worden opgeslagen.",
+    "deleteFailed": "Deze gegenereerde vorm kon niet worden verwijderd.",
+    "promptLabel": "Beschrijving voor 2D-SVG",
+    "promptPlaceholder": "bijv. een minimalistisch kattensilhouet met puntige oren en een krulstaart",
+    "style": "Stijl",
+    "textRoom": "Ruimte laten voor tekst",
+    "generating": "Genereren…",
+    "generate": "2D-SVG genereren",
+    "slow": "Dit kan een minuut of langer duren.",
+    "unavailable": "Vormen genereren met AI is tijdelijk niet beschikbaar.",
+    "quotaLeft_one": "Je kunt vandaag nog {{count}} van de {{limit}} keer genereren.",
+    "quotaLeft_other": "Je kunt vandaag nog {{count}} van de {{limit}} keer genereren.",
+    "quotaReached": "De daglimiet van {{limit}} is bereikt (reset om {{time}}).",
+    "previewLabel": "SVG-voorbeeld",
+    "previewRegion": "SVG-voorbeeldweergave",
+    "previewAlt": "Voorbeeld van de gegenereerde vorm",
+    "previewGenerating": "2D-vectorvorm genereren…",
+    "previewEmpty": "Het 2D-SVG-voorbeeld verschijnt hier",
+    "removing": "Verwijderen…",
+    "saving": "Opslaan…",
+    "removeFromMine": "Verwijderen uit Mijn vormen",
+    "saveShape": "SVG-vorm opslaan",
+    "history": "Gegenereerde AI-vormen",
+    "savedBadge": "Opgeslagen",
+    "deleteFromHistory": "Verwijderen uit gegenereerde AI-vormen"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Inloggen",
+      "signup": "Account aanmaken",
+      "forgot": "Wachtwoord herstellen",
+      "reset": "Nieuw wachtwoord instellen"
+    },
+    "confirmSent": "Controleer je e-mail: we hebben een bevestigingslink gestuurd naar <strong>{{email}}</strong>.",
+    "confirmHint": "Open de link binnen een uur in deze browser, zodat de ontwerpen die je al hebt opgeslagen naar je account worden overgezet.",
+    "done": "Klaar",
+    "resetSent": "Als er een account met dat e-mailadres bestaat, is er een link verstuurd om het wachtwoord te herstellen.",
+    "resetSentHint": "Kijk in je inbox en volg de link om een nieuw wachtwoord te kiezen.",
+    "backToSignIn": "Terug naar inloggen",
+    "newPassword": "Nieuw wachtwoord",
+    "passwordMin_one": "Minstens {{count}} teken.",
+    "passwordMin_other": "Minstens {{count}} tekens.",
+    "confirmPassword": "Wachtwoord bevestigen",
+    "updating": "Bijwerken…",
+    "updatePassword": "Wachtwoord bijwerken",
+    "forgotIntro": "Vul je e-mailadres in en we sturen je een link om je wachtwoord te herstellen.",
+    "email": "E-mail",
+    "sending": "Versturen…",
+    "sendReset": "Herstellink versturen",
+    "google": "Doorgaan met Google",
+    "or": "of",
+    "modeLabel": "Inloggen of account aanmaken",
+    "password": "Wachtwoord",
+    "deleteAnytime": "Je kunt je account en opgeslagen ontwerpen op elk moment verwijderen.",
+    "creating": "Account aanmaken…",
+    "signingIn": "Inloggen…",
+    "forgot": "Wachtwoord vergeten?",
+    "passwordUpdated": "Je wachtwoord is bijgewerkt."
+  },
+  "account": {
+    "fallbackName": "Account",
+    "menuLabel": "Account",
+    "signOut": "Uitloggen",
+    "delete": "Account verwijderen",
+    "deleteTitle": "Account verwijderen?",
+    "deleteBody": "Hiermee worden je account, al je opgeslagen ontwerpen, eigen vormen en deellinks definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleting": "Verwijderen…"
+  },
+  "designs": {
+    "save": "Ontwerp opslaan",
+    "saving": "Opslaan…",
+    "saved": "Opgeslagen",
+    "mine": "Mijn ontwerpen",
+    "replaceTitle": "Opgeslagen ontwerp vervangen?",
+    "replaceShapeChanged": "De vorm is veranderd sinds dit ontwerp voor het laatst is opgeslagen. Als je opslaat, wordt de opgeslagen versie vervangen door de nieuwe vorm.",
+    "replaceSame": "Dit ontwerp is al eerder opgeslagen. Als je opslaat, wordt de opgeslagen versie vervangen door wat je nu ziet.",
+    "saveAsNew": "Opslaan als nieuw ontwerp",
+    "replace": "Opgeslagen ontwerp vervangen",
+    "retry": "Opnieuw proberen",
+    "loading": "Opgeslagen ontwerpen laden…",
+    "empty": "Nog geen opgeslagen ontwerpen. Gebruik “Ontwerp opslaan” om je huidige ontwerp te bewaren.",
+    "open": "Openen",
+    "openNamed": "{{name}} openen",
+    "nameLabel": "Naam van het ontwerp",
+    "saveName": "Naam opslaan",
+    "shared": "Gedeeld",
+    "rename": "Naam wijzigen",
+    "download": "Downloaden",
+    "delete": "Verwijderen",
+    "confirmDeleteLabel": "Verwijderen bevestigen",
+    "confirmDelete": "“{{name}}” definitief verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "artworkRemoved": "De vorm van dit ontwerp is verwijderd. Daarom wordt de standaardvorm getoond."
+  },
+  "share": {
+    "share": "Delen",
+    "link": "Deellink",
+    "label": "Ontwerp delen",
+    "warning": "Iedereen met de link kan dit ontwerp zien, inclusief de tekst.",
+    "copied": "Gekopieerd",
+    "copy": "Link kopiëren",
+    "stop": "Delen stoppen",
+    "create": "Deellink maken",
+    "copyManually": "Kopieer de link uit het vak hieronder.",
+    "notFound": "Dit gedeelde ontwerp is niet gevonden.",
+    "openTitle": "Gedeeld ontwerp openen?",
+    "openBody": "Als je “{{name}}” opent, wordt je huidige concept vervangen.",
+    "openBodyUnnamed": "Als je dit gedeelde ontwerp opent, wordt je huidige concept vervangen.",
+    "keepDraft": "Mijn concept behouden",
+    "replaceDraft": "Concept vervangen"
+  }
+}

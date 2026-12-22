@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
 import {
   ApiError,
@@ -12,6 +13,7 @@ import {
   type GeneratedArtwork,
   type QuotaStatus,
 } from '../backend/client';
+import { formatDate } from '../i18n/format';
 import { forgetArtwork, keepArtwork as keepArtworkLocally } from '../shapes/custom';
 import {
   artworkOf,
@@ -26,11 +28,7 @@ import { Segmented, Switch } from './controls';
 const MIN_PROMPT = 3;
 const MAX_PROMPT = 300;
 
-const STYLES: { value: ArtworkStyle; label: string }[] = [
-  { value: 'bold', label: 'Bold' },
-  { value: 'line', label: 'Line art' },
-  { value: 'detailed', label: 'Detailed' },
-];
+const STYLES: ArtworkStyle[] = ['bold', 'line', 'detailed'];
 
 function toRecord(item: GeneratedArtwork) {
   return { id: item.id, svg: item.svg, name: item.name, size: item.size, holeAnchors: item.holeAnchors };
@@ -53,7 +51,7 @@ function syncArtwork(item: GeneratedArtwork): string {
 
 function formatReset(iso: string): string {
   try {
-    return new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(iso));
+    return formatDate(iso, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
   } catch {
     return '00:00 UTC';
   }
@@ -64,6 +62,7 @@ function formatReset(iso: string): string {
  * only when `VITE_API_URL` is configured, so static builds never download it.
  */
 export default function AiShapePanel() {
+  const { t } = useTranslation();
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const activeShapeId = useStore((s) => s.spec.shape.id);
   const { setShape, setText, setBatch } = useStore.getState();
@@ -124,7 +123,7 @@ export default function AiShapePanel() {
   const onGenerate = async () => {
     const trimmed = prompt.trim();
     if (trimmed.length < MIN_PROMPT) {
-      setMessage({ text: `Enter at least ${MIN_PROMPT} characters to describe your shape.`, tone: 'warning' });
+      setMessage({ text: t('ai.promptTooShort', { count: MIN_PROMPT }), tone: 'warning' });
       return;
     }
     if (generating) return;
@@ -157,10 +156,12 @@ export default function AiShapePanel() {
         } else if (err.code === 'user-limit') {
           setQuota((q) => (q ? { ...q, remaining: 0, used: q.limit, resetAt: err.resetAt ?? q.resetAt } : q));
         }
-        setMessage({ text: err.message, tone: 'warning' });
+        // The line under the button already says the generator is off, or that today's limit is reached: once is enough.
+        const alreadyShown = err.code === 'generation-disabled' || (err.code === 'user-limit' && quota !== null);
+        if (!alreadyShown) setMessage({ text: err.message, tone: 'warning' });
       } else {
         if (posthogEnabled) posthog.capture('ai_generation_failed', { reason: 'network' });
-        setMessage({ text: err instanceof Error ? err.message : 'Could not generate a shape right now.', tone: 'warning' });
+        setMessage({ text: err instanceof Error ? err.message : t('ai.generateFailed'), tone: 'warning' });
       }
     } finally {
       setGenerating(false);
@@ -177,17 +178,17 @@ export default function AiShapePanel() {
         const shapeId = syncArtwork(removed);
         setCurrent({ artwork: removed, shapeId });
         setHistoryList((prev) => prev.map((item) => (item.id === removed.id ? removed : item)));
-        setMessage({ text: 'Removed from My shapes.', tone: 'info' });
+        setMessage({ text: t('ai.removed'), tone: 'info' });
       } else {
         const saved = await keepGeneratedArtwork(current.artwork.id);
         const shapeId = syncArtwork(saved);
         setCurrent({ artwork: saved, shapeId });
         setHistoryList((prev) => prev.map((item) => (item.id === saved.id ? saved : item)));
-        setMessage({ text: 'Saved to My shapes.', tone: 'info' });
+        setMessage({ text: t('ai.saved'), tone: 'info' });
       }
     } catch (err) {
       setMessage({
-        text: err instanceof Error ? err.message : current.artwork.kept ? 'Could not remove this shape.' : 'Could not save this shape.',
+        text: err instanceof Error ? err.message : current.artwork.kept ? t('ai.removeFailed') : t('ai.saveFailed'),
         tone: 'warning',
       });
     } finally {
@@ -216,7 +217,7 @@ export default function AiShapePanel() {
         unregisterArtwork(sid);
       }
     } catch (err) {
-      setMessage({ text: err instanceof Error ? err.message : 'Could not delete this generated shape.', tone: 'warning' });
+      setMessage({ text: err instanceof Error ? err.message : t('ai.deleteFailed'), tone: 'warning' });
     } finally {
       setRemovingId(null);
     }
@@ -225,16 +226,16 @@ export default function AiShapePanel() {
   const disabledBySwitch = quota !== null && !quota.enabled;
 
   return (
-    <div className="ai-shape-panel" role="tabpanel" aria-label="AI Creator">
+    <div className="ai-shape-panel" role="tabpanel" aria-label={t('shape.categories.ai')}>
       <div className="field">
-        <label htmlFor="ai-shape-prompt">2D SVG prompt</label>
+        <label htmlFor="ai-shape-prompt">{t('ai.promptLabel')}</label>
         <textarea
           id="ai-shape-prompt"
           rows={3}
           maxLength={MAX_PROMPT}
           disabled={generating || disabledBySwitch}
           value={prompt}
-          placeholder="e.g. A minimalist cat silhouette with pointed ears and a curled tail"
+          placeholder={t('ai.promptPlaceholder')}
           onChange={(e) => {
             setPrompt(e.target.value);
             if (message) setMessage(null);
@@ -242,8 +243,14 @@ export default function AiShapePanel() {
         />
       </div>
 
-      <Segmented<ArtworkStyle> label="Style" value={style} options={STYLES} onChange={setStyle} disabled={generating || disabledBySwitch} />
-      <Switch label="Leave room for text" checked={textRoom} onChange={setTextRoom} disabled={generating || disabledBySwitch} />
+      <Segmented<ArtworkStyle>
+        label={t('ai.style')}
+        value={style}
+        options={STYLES.map((value) => ({ value, label: t(`ai.styles.${value}`) }))}
+        onChange={setStyle}
+        disabled={generating || disabledBySwitch}
+      />
+      <Switch label={t('ai.textRoom')} checked={textRoom} onChange={setTextRoom} disabled={generating || disabledBySwitch} />
 
       <div className="field">
         <button
@@ -261,25 +268,25 @@ export default function AiShapePanel() {
                 <path d="M6.5 1.5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7L1.5 6.5l3.7-1.3ZM12.5 9l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z" />
               </svg>
             )}
-            {generating ? 'Generating…' : 'Generate 2D SVG'}
+            {generating ? t('ai.generating') : t('ai.generate')}
           </span>
         </button>
 
         {generating && (
           <p className="hint" role="status">
-            This can take a minute or more.
+            {t('ai.slow')}
           </p>
         )}
 
         {disabledBySwitch ? (
           <p className="hint warning" role="status">
-            AI shape generation is temporarily unavailable.
+            {t('ai.unavailable')}
           </p>
         ) : quota ? (
-          <p className="hint" role="status">
+          <p className={quota.remaining > 0 ? 'hint' : 'hint warning'} role="status">
             {quota.remaining > 0
-              ? `${quota.remaining} of ${quota.limit} generations left today.`
-              : `Today's limit of ${quota.limit} is reached (resets at ${formatReset(quota.resetAt)}).`}
+              ? t('ai.quotaLeft', { count: quota.remaining, limit: quota.limit })
+              : t('ai.quotaReached', { limit: quota.limit, time: formatReset(quota.resetAt) })}
           </p>
         ) : null}
 
@@ -291,10 +298,10 @@ export default function AiShapePanel() {
       </div>
 
       <div className="field">
-        <span className="field-label">SVG preview</span>
-        <div className="ai-svg-preview" role="region" aria-label="SVG previewer">
+        <span className="field-label">{t('ai.previewLabel')}</span>
+        <div className="ai-svg-preview" role="region" aria-label={t('ai.previewRegion')}>
           {previewUrl ? (
-            <img className="ai-preview-drawn" src={previewUrl} alt={current?.artwork.name ?? 'Generated shape preview'} />
+            <img className="ai-preview-drawn" src={previewUrl} alt={current?.artwork.name ?? t('ai.previewAlt')} />
           ) : (
             <>
               <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -302,7 +309,7 @@ export default function AiShapePanel() {
                 <path d="M15 31l7-8 5 6 4-4 6 6" />
                 <circle cx="18" cy="17" r="2.5" />
               </svg>
-              <span>{generating ? 'Generating 2D vector shape…' : '2D SVG preview will appear here'}</span>
+              <span>{generating ? t('ai.previewGenerating') : t('ai.previewEmpty')}</span>
             </>
           )}
         </div>
@@ -310,22 +317,22 @@ export default function AiShapePanel() {
 
       <button
         type="button"
-        className="ai-save-btn"
+        className="ghost ai-save-btn"
         disabled={!current || savingKeep}
         onClick={() => void onToggleKeep()}
       >
         {savingKeep
           ? current?.artwork.kept
-            ? 'Removing…'
-            : 'Saving…'
+            ? t('ai.removing')
+            : t('ai.saving')
           : current?.artwork.kept
-            ? 'Remove from My shapes'
-            : 'Save SVG design'}
+            ? t('ai.removeFromMine')
+            : t('ai.saveShape')}
       </button>
 
       {historyList.length > 0 && (
         <div className="field">
-          <span className="field-label">Generated AI shapes</span>
+          <span className="field-label">{t('ai.history')}</span>
           <ul className="ai-kept-list">
             {historyList.map((item) => {
               const sid = customShapeId(item.id);
@@ -338,13 +345,13 @@ export default function AiShapePanel() {
                     </svg>
                     <span>{item.name}</span>
                   </button>
-                  {item.kept && <span className="ai-saved-badge">Saved</span>}
+                  {item.kept && <span className="ai-saved-badge">{t('ai.savedBadge')}</span>}
                   <button
                     type="button"
                     className="ai-kept-remove"
                     disabled={removingId === item.id}
-                    aria-label={`Delete ${item.name}`}
-                    title="Delete from generated AI shapes"
+                    aria-label={t('common.deleteNamed', { name: item.name })}
+                    title={t('ai.deleteFromHistory')}
                     onClick={() => void onRemoveHistory(item)}
                   >
                     <svg viewBox="0 0 16 16" aria-hidden="true">

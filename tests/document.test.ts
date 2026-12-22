@@ -97,8 +97,12 @@ describe('parseDocument', () => {
     const empty = parseDocument(withArtwork('<svg viewBox="0 0 1 1"></svg>'));
     expect(empty).toMatchObject({ ok: false, reason: 'bad-artwork' });
     expect(!empty.ok && empty.message).toMatch(/could not be used.*no artwork/i);
+    expect(!empty.ok && empty.artworkProblem).toBe('empty');
     const large = parseDocument(withArtwork(SAMPLE.replace('</svg>', `<!--${'x'.repeat(210 * 1024)}--></svg>`)));
     expect(!large.ok && large.message).toMatch(/could not be used.*too large/i);
+    expect(!large.ok && large.artworkProblem).toBe('too-large');
+    const notADesign = parseDocument({ nothing: true });
+    expect(!notADesign.ok && notADesign.artworkProblem).toBeUndefined();
     expect(parseDocument(withArtwork(42))).toMatchObject({ ok: false, reason: 'bad-artwork' });
   });
 

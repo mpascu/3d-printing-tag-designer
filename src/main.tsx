@@ -8,6 +8,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import posthog from 'posthog-js';
 import { App } from './App';
+import i18n, { initI18n, wantedLanguage } from './i18n';
+import { useStore } from './state/store';
 import './styles/app.css';
 
 const posthogKey = import.meta.env.VITE_POSTHOG_KEY;
@@ -26,6 +28,8 @@ if (posthogKey && posthogHost) {
       environment: import.meta.env.PROD ? 'production' : 'development',
     },
   });
+  // Straight away, before the first page view is sent, so that it carries the language too.
+  posthog.register({ ui_language: wantedLanguage() });
 } else if (import.meta.env.DEV) {
   const missingVariable = posthogKey ? 'VITE_POSTHOG_HOST' : 'VITE_POSTHOG_KEY';
   console.error(
@@ -33,8 +37,31 @@ if (posthogKey && posthogHost) {
   );
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+/**
+ * The visitor's language is in place before anything is drawn, so no other
+ * language flashes by first. A function rather than a top-level `await`,
+ * which would make the bundler split the app into chunks loaded in sequence.
+ */
+async function start(): Promise<void> {
+  try {
+    const language = await initI18n();
+    // A design nobody has touched yet shows its sample in the visitor's language, and follows a change of language.
+    useStore.getState().reseed();
+    i18n.on('languageChanged', () => useStore.getState().reseed());
+    if (posthogKey && posthogHost) {
+      // Again, in case the language wanted could not be loaded and the app started in English.
+      posthog.register({ ui_language: language });
+      i18n.on('languageChanged', (next) => posthog.register({ ui_language: next }));
+    }
+  } catch (err) {
+    // Nothing above is worth a blank page: the app is drawn regardless, in English at worst.
+    console.error(err);
+  }
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+
+void start();

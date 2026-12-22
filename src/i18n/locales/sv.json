@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "Gratis namnskyltar & etiketter för 3D-utskrift",
+    "tagline": "Designa en skylt, förhandsgranska i 3D och ladda ner 3MF/STL.",
+    "description": "Designa skyltar och etiketter för 3D-utskrift direkt i webbläsaren: välj form och typsnitt, förhandsgranska i 3D och ladda ner filerna."
+  },
+  "language": {
+    "menuLabel": "Språk"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rektangel"
+    },
+    "circle": {
+      "name": "Cirkel"
+    },
+    "oval": {
+      "name": "Oval"
+    },
+    "pentagon": {
+      "name": "Femhörning"
+    },
+    "hexagon": {
+      "name": "Sexhörning"
+    },
+    "octagon": {
+      "name": "Åttahörning"
+    },
+    "diamond": {
+      "name": "Romb"
+    },
+    "star": {
+      "name": "Stjärna"
+    },
+    "burst": {
+      "name": "Sigill"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Pil"
+    },
+    "heart": {
+      "name": "Hjärta"
+    },
+    "shield": {
+      "name": "Sköld"
+    },
+    "tag": {
+      "name": "Etikett"
+    },
+    "droplet": {
+      "name": "Droppe"
+    },
+    "house": {
+      "name": "Hus"
+    },
+    "leaf": {
+      "name": "Löv"
+    },
+    "tree": {
+      "name": "Träd"
+    },
+    "cloud": {
+      "name": "Moln"
+    },
+    "bone": {
+      "name": "Hundben"
+    },
+    "crescent": {
+      "name": "Månskära"
+    },
+    "stake": {
+      "name": "Växtpinne"
+    },
+    "contour": {
+      "name": "Textkontur",
+      "hint": "Skylten skärs ut runt din text. Storleken följer textstorleken."
+    },
+    "sweater": {
+      "name": "Jultröja",
+      "hint": "En stickad tröja med ditt namn på bröstet. Mönstret får samma färg som texten."
+    }
+  },
+  "paramLabels": {
+    "width": "Bredd",
+    "height": "Höjd",
+    "cornerRadius": "Hörnradie",
+    "diameter": "Diameter",
+    "size": "Storlek",
+    "points": "Uddar",
+    "outlineWidth": "Konturbredd",
+    "smoothing": "Utjämning",
+    "length": "Längd"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Sanserif",
+      "serif": "Seriff",
+      "display": "Feta rubriktypsnitt",
+      "script": "Skrivstil",
+      "hand": "Handskrift",
+      "themed": "Schablon, skrivmaskin och tema",
+      "mono": "Fast bredd"
+    },
+    "noCyrillic": "Inga kyrilliska bokstäver"
+  },
+  "warnings": {
+    "loop-unattached": "Det gick inte att fästa en ögla på den här formen, så den utelämnades.",
+    "border-too-wide": "Kanten är för bred för den här formen, så den utelämnades.",
+    "hole-no-room": "Det finns inte plats för ett så stort hål, så det utelämnades.",
+    "text-needed": "Skriv in lite text så att skylten får sin form.",
+    "text-not-outlined": "Det gick inte att skapa en kontur runt den här texten.",
+    "text-no-room": "Det finns inte plats för text på den här formen med nuvarande inställningar.",
+    "lines-too-thin": "Vissa linjer i den här designen är tunnare än 0,8 mm i den här storleken och kanske inte går att skriva ut. Prova en större bredd.",
+    "text-not-solid": "Texten kunde inte göras om till en solid kropp; bara bottenplattan visas.",
+    "plate-too-thin": "Bottenplattan är för tunn för en infällning på baksidan, så den utelämnades.",
+    "qr-too-small": "Skylten är för liten för QR-koden på baksidan, så bara texten lades till."
+  },
+  "document": {
+    "not-a-design": "Den här filen är ingen designfil.",
+    "newer-version": "Den här designfilen kräver en nyare version av appen.",
+    "bad-artwork": "Grafiken i den här filen kunde inte användas."
+  },
+  "artwork": {
+    "too-large": "Grafiken är för stor för att användas (gränsen är {{limit}} kB).",
+    "empty": "Den här SVG-filen innehåller ingen grafik.",
+    "no-plate": "Det gick inte att ta fram en bottenplatta för den här SVG-filen.",
+    "too-detailed": "Grafiken är för detaljerad för att användas."
+  },
+  "common": {
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "loading": "Läser in…",
+    "deleteNamed": "Radera {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Ljust läge",
+    "darkMode": "Mörkt läge",
+    "switchToLight": "Byt till ljust läge",
+    "switchToDark": "Byt till mörkt läge",
+    "github": "GitHub-repo"
+  },
+  "layout": {
+    "settings": "Skyltinställningar",
+    "stage": "Förhandsgranskning och nedladdning"
+  },
+  "notices": {
+    "dismiss": "Stäng",
+    "shapeMissing": "Den egna formen som designen använde finns inte längre sparad i den här webbläsaren, så designen visas med standardformen."
+  },
+  "viewer": {
+    "canvasLabel": "3D-förhandsgranskning av skylten. Dra för att rotera, scrolla för att zooma.",
+    "reset": "Återställ vyn",
+    "noWebgl": "3D-förhandsgranskningen kräver WebGL, som är avstängt i den här webbläsaren. Du kan fortfarande ladda ner STL-filen.",
+    "dimensionsLabel": "Modellens mått",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} triangel",
+    "triangles_other": "{{count, number}} trianglar",
+    "loadingFont": "Läser in typsnitt…"
+  },
+  "colours": {
+    "label": "Färger",
+    "hint": "Visas i förhandsgranskningen och sparas i nedladdade 3MF-filer. STL-filer lagrar ingen färg.",
+    "plate": "Bottenplatta",
+    "text": "Text"
+  },
+  "field": {
+    "valueIn": "{{label}} i {{unit}}"
+  },
+  "shape": {
+    "title": "Form",
+    "categoryLabel": "Formkategori",
+    "categories": {
+      "geometric": "Geometri",
+      "labels": "Textskyltar",
+      "objects": "Objekt",
+      "custom": "Mina former",
+      "ai": "Skapa med AI"
+    },
+    "deleteFromMine": "Radera från Mina former",
+    "deleteFailed": "Det gick inte att radera formen. Försök igen.",
+    "thickness": "Tjocklek"
+  },
+  "text": {
+    "title": "Text",
+    "make": "Skapa",
+    "oneTag": "En skylt",
+    "batch": "Flera",
+    "batchLabel": "Skylttexter",
+    "batchPlaceholder": "Salt, Peppar, Paprika | rökt\nGarage // Verktyg",
+    "batchHint": "En skylt per komma eller rad, högst {{limit}}.",
+    "batchEachCut": "Varje skylt skärs ut efter sin egen text.",
+    "batchSameSize": "Alla skyltar får samma textstorlek, som bestäms av den längsta texten.",
+    "batchCount_one": "{{count}} skylt.",
+    "batchCount_other": "{{count}} skyltar.",
+    "batchCountTruncated_one": "{{count}} skylt (bara de första {{limit}} används).",
+    "batchCountTruncated_other": "{{count}} skyltar (bara de första {{limit}} används).",
+    "batchFitted": "Texten är {{size}} mm, anpassad så att ”{{text}}” får plats.",
+    "label": "Skylttext",
+    "sample": "Titel | Underrad",
+    "samplePlaceholder": "Titel | Undertitel",
+    "lineSyntax": "Lägg till en liten andra rad med <code>|</code> eller en i full storlek med <code>//</code>.",
+    "font": "Typsnitt",
+    "fontLabel": "Typsnitt: {{name}}",
+    "fontLoadFailed": "Typsnittet kunde inte läsas in. Kontrollera anslutningen och försök igen.",
+    "missingGlyphs_one": "Det här typsnittet kan inte rita ”{{chars}}”, så det skrivs ut som ”?”.",
+    "missingGlyphs_other": "Det här typsnittet kan inte rita de här tecknen, så de skrivs ut som ”?”: {{chars}}",
+    "missingGlyphsFix": "Byt till ett typsnitt som kan",
+    "missingGlyphsNone": "Inget av typsnitten här kan rita den texten.",
+    "size": "Textstorlek",
+    "shrunk": "Förminskad till {{size}} mm för att få plats på skylten.",
+    "style": "Stil",
+    "modes": {
+      "raised": "Upphöjd",
+      "inlay": "Infälld",
+      "engraved": "Graverad"
+    },
+    "modeHints": {
+      "raised": "Texten står upp från bottenplattan. Skrivs ut i en färg; byt filament vid textlagret för två.",
+      "inlay": "Texten ligger i nivå med ytan som en separat del, för flerfärgsskrivare.",
+      "engraved": "Texten är nedsänkt i bottenplattan."
+    },
+    "heightLabels": {
+      "raised": "Texthöjd",
+      "inlay": "Infällningsdjup",
+      "engraved": "Graveringsdjup"
+    },
+    "align": "Justering",
+    "aligns": {
+      "left": "Vänster",
+      "center": "Mitten",
+      "right": "Höger"
+    },
+    "padding": "Sidmarginal",
+    "offset": "Flytta upp / ner"
+  },
+  "extras": {
+    "title": "Tillval",
+    "hole": "Monteringshål",
+    "noHoleRoom": "Den här formen har inte plats för ett hål.",
+    "holeStyle": "Håltyp",
+    "holeInside": "I skylten",
+    "holeLoop": "Ögla utanför",
+    "holeDiameter": "Håldiameter",
+    "holePosition": "Hålets placering",
+    "anchors": {
+      "left": "Vänster",
+      "right": "Höger",
+      "top": "Upptill",
+      "bottom": "Nedtill"
+    },
+    "border": "Upphöjd kant",
+    "noBorderRoom": "Den här formen är för smal för en kant.",
+    "borderWidth": "Kantbredd",
+    "borderHeight": "Kanthöjd",
+    "matchTextColour": "Samma färg som texten",
+    "mirror": "Spegelvänd för stämplar",
+    "mirrorHint": "Vänder skylten vänster–höger, så att en stämpel gjord av den ger läsbar text.",
+    "watermark": "3dtag.app på baksidan",
+    "watermarkHint": "Fäller in webbplatsens namn plant i bottenplattans undersida."
+  },
+  "export": {
+    "formatLabel": "Filformat",
+    "about": {
+      "3mf": "Behåller bottenplatta och text som separata färgade delar, för flerfärgsutskrift.",
+      "stl": "En enda mesh utan färg. Fungerar i alla slicerprogram."
+    },
+    "failed": "Filen kunde inte skapas.",
+    "startOver": "Börja om",
+    "nothingToExport": "Lägg till minst en skylttext för att ladda ner flera skyltar.",
+    "saved": "Sparade {{filename}} ({{size}}).",
+    "savedFiles_one": "Sparade {{filename}} med {{count}} fil ({{size}}).",
+    "savedFiles_other": "Sparade {{filename}} med {{count}} filer ({{size}}).",
+    "building": "Skapar {{current}} av {{total}}…",
+    "downloadZip_one": "Ladda ner ZIP ({{count}} skylt)",
+    "downloadZip_other": "Ladda ner ZIP ({{count}} skyltar)",
+    "download": "Ladda ner {{format}}",
+    "sizeKb": "{{value}} kB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importera fil",
+    "importLabel": "Importera designfil",
+    "export": "Exportera fil",
+    "exportLabel": "Exportera designfil",
+    "tooLarge": "Filen är för stor för att vara en designfil (gränsen är 1 MB)."
+  },
+  "errors": {
+    "server": "Det gick inte att nå servern. Försök igen.",
+    "noBackend": "Ingen backend är konfigurerad.",
+    "signInService": "Det gick inte att nå inloggningstjänsten. Försök igen.",
+    "loadDesigns": "Det gick inte att läsa in dina sparade designer. Försök igen.",
+    "openDesign": "Det gick inte att öppna designen. Försök igen.",
+    "save": "Designen kunde inte sparas. Försök igen.",
+    "rename": "Det gick inte att byta namn på designen. Försök igen.",
+    "deleteDesign": "Det gick inte att radera designen. Försök igen.",
+    "downloadDesign": "Det gick inte att ladda ner designen. Försök igen.",
+    "share": "Det gick inte att skapa en delningslänk. Försök igen.",
+    "unshare": "Det gick inte att sluta dela designen. Försök igen.",
+    "loadShared": "Det gick inte att läsa in den delade designen. Försök igen.",
+    "claimTicket": "Det gick inte att förbereda dina sparade designer för inloggning.",
+    "claim": "Det gick inte att föra över dina tidigare sparade designer.",
+    "deleteAccount": "Det gick inte att radera ditt konto. Försök igen.",
+    "quotaUnreachable": "Det gick inte att nå servern för att kontrollera om generering är tillgänglig.",
+    "quota": "Det gick inte att kontrollera om generering är tillgänglig.",
+    "generate": "Det gick inte att generera en form just nu. Försök igen.",
+    "loadKept": "Det gick inte att läsa in dina sparade AI-former.",
+    "loadGenerated": "Det gick inte att läsa in dina genererade AI-former.",
+    "keep": "Det gick inte att spara AI-formen. Försök igen.",
+    "unkeep": "Det gick inte att ta bort AI-formen. Försök igen.",
+    "deleteGenerated": "Det gick inte att radera den genererade formen. Försök igen.",
+    "library": "Det gick inte att läsa in bibliotekets former.",
+    "api": {
+      "design-limit": "Du har nått gränsen för sparade designer. Radera en för att kunna spara en ny.",
+      "design-limit-anonymous": "Du har nått gränsen för sparade designer. Logga in för att spara fler, eller radera en.",
+      "too-large": "Designen är för stor för att sparas.",
+      "not-a-design": "Designen kunde inte läsas.",
+      "newer-version": "Designen kräver en nyare version av appen.",
+      "bad-artwork": "Grafiken i designen kunde inte användas.",
+      "missing-artwork": "Designen använder en egen form, men formens grafik följde inte med.",
+      "bad-name": "En design måste ha ett namn.",
+      "generation-disabled": "AI-generering av former är tillfälligt otillgänglig.",
+      "in-flight": "En generering pågår redan. Vänta tills den är klar.",
+      "user-limit": "Du har nått dagens gräns för genereringar. Försök igen i morgon.",
+      "user-limit-anonymous": "Du har nått dagens gräns för genereringar. Logga in för att få fler, eller försök igen i morgon.",
+      "prompt-too-short": "Beskriv din form med några ord till.",
+      "prompt-too-long": "Beskrivningen är för lång. Korta ner den.",
+      "unusable": "Det gick inte att skapa en form utifrån beskrivningen. Prova en enklare eller tydligare prompt.",
+      "timeout": "Genereringen tog för lång tid. Försök igen.",
+      "declined": "Den prompten kunde inte användas. Prova att formulera om beskrivningen.",
+      "unavailable": "Formgeneratorn är tillfälligt otillgänglig. Försök igen om en stund.",
+      "suspended": "Ditt konto är avstängt."
+    },
+    "status": {
+      "401": "Logga in för att göra detta.",
+      "404": "Det här kunde inte hittas. Det kan ha raderats.",
+      "429": "För många förfrågningar. Försök igen senare.",
+      "server": "Något gick fel hos oss. Försök igen."
+    },
+    "auth": {
+      "notConfigured": "Inloggning är inte konfigurerad i den här versionen.",
+      "redirectFailed": "Inloggningen kunde inte slutföras. Försök igen.",
+      "googleStart": "Det gick inte att starta inloggningen med Google. Försök igen.",
+      "googleFailed": "Det gick inte att slutföra inloggningen med Google. Försök igen.",
+      "cancelled": "Inloggningen avbröts.",
+      "register": "Det gick inte att skapa ditt konto. Försök igen.",
+      "badCredentials": "Fel e-postadress eller lösenord.",
+      "failed": "Inloggningen misslyckades. Försök igen.",
+      "resetEmail": "Det gick inte att skicka ett återställningsmejl just nu. Försök igen.",
+      "updatePassword": "Det gick inte att uppdatera ditt lösenord. Försök igen.",
+      "emailNotConfirmed": "Bekräfta din e-postadress först. Bekräftelselänken finns i din inkorg.",
+      "alreadyRegistered": "Det finns redan ett konto med den här e-postadressen. Prova att logga in i stället.",
+      "passwordTooShort_one": "Lösenordet måste vara minst {{count}} tecken långt.",
+      "passwordTooShort_other": "Lösenordet måste vara minst {{count}} tecken långt.",
+      "tooManyAttempts": "För många försök. Vänta en stund och försök igen.",
+      "enterEmail": "Ange din e-postadress.",
+      "enterPassword": "Ange ditt lösenord.",
+      "passwordsDiffer": "Lösenorden stämmer inte överens."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Kraftig",
+      "line": "Linjer",
+      "detailed": "Detaljerad"
+    },
+    "promptTooShort_one": "Ange minst {{count}} tecken för att beskriva din form.",
+    "promptTooShort_other": "Ange minst {{count}} tecken för att beskriva din form.",
+    "generateFailed": "Det gick inte att generera en form just nu.",
+    "removed": "Borttagen från Mina former.",
+    "saved": "Sparad i Mina former.",
+    "removeFailed": "Det gick inte att ta bort formen.",
+    "saveFailed": "Det gick inte att spara formen.",
+    "deleteFailed": "Det gick inte att radera den genererade formen.",
+    "promptLabel": "Prompt för 2D-SVG",
+    "promptPlaceholder": "t.ex. en minimalistisk kattsiluett med spetsiga öron och ringlad svans",
+    "style": "Stil",
+    "textRoom": "Lämna plats för text",
+    "generating": "Genererar…",
+    "generate": "Generera 2D-SVG",
+    "slow": "Det kan ta en minut eller mer.",
+    "unavailable": "AI-generering av former är tillfälligt otillgänglig.",
+    "quotaLeft_one": "{{count}} av {{limit}} genereringar kvar i dag.",
+    "quotaLeft_other": "{{count}} av {{limit}} genereringar kvar i dag.",
+    "quotaReached": "Dagens gräns på {{limit}} är nådd (återställs kl. {{time}}).",
+    "previewLabel": "SVG-förhandsgranskning",
+    "previewRegion": "SVG-förhandsgranskare",
+    "previewAlt": "Förhandsgranskning av den genererade formen",
+    "previewGenerating": "Genererar 2D-vektorform…",
+    "previewEmpty": "Förhandsgranskningen av 2D-SVG visas här",
+    "removing": "Tar bort…",
+    "saving": "Sparar…",
+    "removeFromMine": "Ta bort från Mina former",
+    "saveShape": "Spara SVG-form",
+    "history": "Genererade AI-former",
+    "savedBadge": "Sparad",
+    "deleteFromHistory": "Radera från genererade AI-former"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Logga in",
+      "signup": "Skapa konto",
+      "forgot": "Återställ lösenord",
+      "reset": "Välj ett nytt lösenord"
+    },
+    "confirmSent": "Kolla din e-post – vi har skickat en bekräftelselänk till <strong>{{email}}</strong>.",
+    "confirmHint": "Öppna länken i den här webbläsaren inom en timme, så följer de designer du redan har sparat med till ditt konto.",
+    "done": "Klar",
+    "resetSent": "Om det finns ett konto med den e-postadressen har en länk för att återställa lösenordet skickats.",
+    "resetSentHint": "Kolla din inkorg och följ länken för att välja ett nytt lösenord.",
+    "backToSignIn": "Tillbaka till inloggningen",
+    "newPassword": "Nytt lösenord",
+    "passwordMin_one": "Minst {{count}} tecken.",
+    "passwordMin_other": "Minst {{count}} tecken.",
+    "confirmPassword": "Bekräfta lösenord",
+    "updating": "Uppdaterar…",
+    "updatePassword": "Uppdatera lösenord",
+    "forgotIntro": "Ange din e-postadress så skickar vi en länk för att återställa ditt lösenord.",
+    "email": "E-post",
+    "sending": "Skickar…",
+    "sendReset": "Skicka återställningslänk",
+    "google": "Fortsätt med Google",
+    "or": "eller",
+    "modeLabel": "Logga in eller skapa konto",
+    "password": "Lösenord",
+    "deleteAnytime": "Du kan när som helst radera ditt konto och dina sparade designer.",
+    "creating": "Skapar konto…",
+    "signingIn": "Loggar in…",
+    "forgot": "Glömt lösenordet?",
+    "passwordUpdated": "Ditt lösenord har uppdaterats."
+  },
+  "account": {
+    "fallbackName": "Konto",
+    "menuLabel": "Konto",
+    "signOut": "Logga ut",
+    "delete": "Radera konto",
+    "deleteTitle": "Radera kontot?",
+    "deleteBody": "Detta raderar ditt konto permanent, tillsammans med alla dina sparade designer, din egen grafik och dina delningslänkar. Det går inte att ångra.",
+    "deleting": "Raderar…"
+  },
+  "designs": {
+    "save": "Spara design",
+    "saving": "Sparar…",
+    "saved": "Sparad",
+    "mine": "Mina designer",
+    "replaceTitle": "Ersätt den sparade designen?",
+    "replaceShapeChanged": "Formen har ändrats sedan designen senast sparades. Om du sparar ersätts den sparade kopian med den nya formen.",
+    "replaceSame": "Den här designen har sparats tidigare. Om du sparar ersätts den sparade kopian med det du ser nu.",
+    "saveAsNew": "Spara som ny design",
+    "replace": "Ersätt sparad design",
+    "retry": "Försök igen",
+    "loading": "Läser in sparade designer…",
+    "empty": "Inga sparade designer än. Använd ”Spara design” för att behålla din nuvarande design.",
+    "open": "Öppna",
+    "openNamed": "Öppna {{name}}",
+    "nameLabel": "Designens namn",
+    "saveName": "Spara namn",
+    "shared": "Delad",
+    "rename": "Byt namn",
+    "download": "Ladda ner",
+    "delete": "Radera",
+    "confirmDeleteLabel": "Bekräfta radering",
+    "confirmDelete": "Radera ”{{name}}” permanent? Det går inte att ångra.",
+    "artworkRemoved": "Formen som designen använde har tagits bort, så designen visas med standardformen."
+  },
+  "share": {
+    "share": "Dela",
+    "link": "Delningslänk",
+    "label": "Dela design",
+    "warning": "Alla som har länken kan se designen, inklusive texten.",
+    "copied": "Kopierad",
+    "copy": "Kopiera länk",
+    "stop": "Sluta dela",
+    "create": "Skapa delningslänk",
+    "copyManually": "Kopiera länken från rutan nedan.",
+    "notFound": "Den delade designen kunde inte hittas.",
+    "openTitle": "Öppna delad design?",
+    "openBody": "Om du öppnar ”{{name}}” ersätts ditt nuvarande utkast.",
+    "openBodyUnnamed": "Om du öppnar den här delade designen ersätts ditt nuvarande utkast.",
+    "keepDraft": "Behåll mitt utkast",
+    "replaceDraft": "Ersätt utkastet"
+  }
+}

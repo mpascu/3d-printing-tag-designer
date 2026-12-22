@@ -71,7 +71,7 @@ interface UnitArtwork {
 
 const ARTWORK_INSET = 0.25; // artwork stops this far short of the plate edge, drawing units
 const DEFAULT_MARGIN = 1;
-const NO_PLATE = 'A plate could not be worked out for this SVG.';
+export const NO_PLATE = 'A plate could not be worked out for this SVG.';
 
 function readArtwork(svg: string, margin: number, maxPoints = Infinity): UnitArtwork {
   const doc = parseSvg(svg);

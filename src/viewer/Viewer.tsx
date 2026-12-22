@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   AmbientLight,
   BufferAttribute,
@@ -20,7 +20,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { LabelModel } from '../model/build';
-import type { Theme } from '../state/store';
+import type { Theme } from '../brand';
 import { usePalette } from '../state/palette';
 import { previewColours } from './palette';
 
@@ -111,15 +111,34 @@ function geometryFrom(triangles: Float32Array): BufferGeometry {
   return geometry;
 }
 
+/** The viewer's own words. They are in English unless whoever shows the viewer passes others. */
+export interface ViewerLabels {
+  /** Read out for the canvas. */
+  canvas: string;
+  reset: string;
+  /** Shown in place of the preview when WebGL is not available. */
+  noWebgl: string;
+}
+
+const ENGLISH_LABELS: ViewerLabels = {
+  canvas: '3D preview of the tag. Drag to rotate, scroll to zoom.',
+  reset: 'Reset view',
+  noWebgl: 'The 3D preview needs WebGL, which this browser has turned off. You can still download the STL.',
+};
+
 interface Props {
   model: LabelModel;
   theme: Theme;
   /** Colours of the model's two parts, as CSS hex strings. */
   plateColour: string;
   textColour: string;
+  labels?: Partial<ViewerLabels>;
+  /** Shown over the top left of the preview, beside the reset button. */
+  children?: ReactNode;
 }
 
-export function Viewer({ model, theme, plateColour, textColour }: Props) {
+export function Viewer({ model, theme, plateColour, textColour, labels, children }: Props) {
+  const words = { ...ENGLISH_LABELS, ...labels };
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<Stage | null>(null);
   const modelRef = useRef(model);
@@ -212,17 +231,25 @@ export function Viewer({ model, theme, plateColour, textColour }: Props) {
 
   if (failed) {
     return (
-      <div className="viewer-fallback" role="status">
-        The 3D preview needs WebGL, which this browser has turned off. You can still download the STL.
-      </div>
+      <>
+        <div className="viewer-hud">
+          <div className="viewer-hud-items">{children}</div>
+        </div>
+        <div className="viewer-fallback" role="status">
+          {words.noWebgl}
+        </div>
+      </>
     );
   }
   return (
     <>
-      <canvas ref={canvasRef} className="viewer-canvas" aria-label="3D preview of the tag. Drag to rotate, scroll to zoom." />
-      <button type="button" className="ghost viewer-reset" onClick={() => stageRef.current?.frame(model.size, false)}>
-        Reset view
-      </button>
+      <canvas ref={canvasRef} className="viewer-canvas" aria-label={words.canvas} />
+      <div className="viewer-hud">
+        <div className="viewer-hud-items">{children}</div>
+        <button type="button" className="ghost viewer-reset" onClick={() => stageRef.current?.frame(model.size, false)}>
+          {words.reset}
+        </button>
+      </div>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { checkArtwork, cleanArtworkRecord, type ArtworkRecord } from '../shapes/artwork';
+import { checkArtwork, cleanArtworkRecord, type ArtworkProblem, type ArtworkRecord } from '../shapes/artwork';
 import { artworkOf, customShape, isCustomShapeId } from '../shapes/registry';
 import type { ShapeDefinition } from '../shapes/types';
 import { sanitizeSpec, type LabelSpec } from './spec';
@@ -39,7 +39,13 @@ export type ParsedDocument =
       /** The design used a custom shape whose artwork is not available, so it has the default shape instead. */
       shapeMissing: boolean;
     }
-  | { ok: false; reason: DocumentProblem; message: string };
+  | {
+      ok: false;
+      reason: DocumentProblem;
+      message: string;
+      /** With `bad-artwork`: what was wrong with the artwork, when a check found it. */
+      artworkProblem?: ArtworkProblem;
+    };
 
 const MESSAGES: Record<DocumentProblem, string> = {
   'not-a-design': 'This file is not a design file.',
@@ -71,10 +77,11 @@ export function toDocument(spec: LabelSpec, colours: DesignColours, name?: strin
  * the shape registry. `knownFonts` is passed in so this module stays UI-free.
  */
 export function parseDocument(input: unknown, knownFonts?: readonly string[]): ParsedDocument {
-  const fail = (reason: DocumentProblem, detail?: string): ParsedDocument => ({
+  const fail = (reason: DocumentProblem, artwork?: { problem: ArtworkProblem; message: string }): ParsedDocument => ({
     ok: false,
     reason,
-    message: detail ? `${MESSAGES[reason]} ${detail}` : MESSAGES[reason],
+    message: artwork ? `${MESSAGES[reason]} ${artwork.message}` : MESSAGES[reason],
+    ...(artwork ? { artworkProblem: artwork.problem } : {}),
   });
   if (!isRecord(input) || input.format !== DOCUMENT_FORMAT) return fail('not-a-design');
   if (typeof input.version !== 'number' || !Number.isInteger(input.version) || input.version < 1) return fail('not-a-design');
@@ -90,7 +97,7 @@ export function parseDocument(input: unknown, knownFonts?: readonly string[]): P
   if (input.artwork !== undefined) {
     const record = cleanArtworkRecord(input.artwork);
     const check = checkArtwork(record?.svg);
-    if (!record || !check.ok) return fail('bad-artwork', check.ok ? undefined : check.message);
+    if (!record || !check.ok) return fail('bad-artwork', check.ok ? undefined : check);
     if (wantsCustom && isRecord(specIn) && isRecord(shapeIn)) {
       artwork = record;
       shape = customShape(record);

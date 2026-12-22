@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "Ücretsiz 3D baskı isimlik ve etiket tasarımı",
+    "tagline": "Basılabilir bir etiket tasarlayın, 3D olarak önizleyin, 3MF/STL dosyasını indirin.",
+    "description": "3D yazıcınız için isimlik ve etiketleri tarayıcıda tasarlayın: şekil ve yazı tipi seçin, 3D olarak önizleyin, dosyaları indirin."
+  },
+  "language": {
+    "menuLabel": "Dil"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Dikdörtgen"
+    },
+    "circle": {
+      "name": "Daire"
+    },
+    "oval": {
+      "name": "Oval"
+    },
+    "pentagon": {
+      "name": "Beşgen"
+    },
+    "hexagon": {
+      "name": "Altıgen"
+    },
+    "octagon": {
+      "name": "Sekizgen"
+    },
+    "diamond": {
+      "name": "Eşkenar dörtgen"
+    },
+    "star": {
+      "name": "Yıldız"
+    },
+    "burst": {
+      "name": "Patlama"
+    },
+    "plus": {
+      "name": "Artı"
+    },
+    "arrow": {
+      "name": "Ok"
+    },
+    "heart": {
+      "name": "Kalp"
+    },
+    "shield": {
+      "name": "Kalkan"
+    },
+    "tag": {
+      "name": "Etiket"
+    },
+    "droplet": {
+      "name": "Damla"
+    },
+    "house": {
+      "name": "Ev"
+    },
+    "leaf": {
+      "name": "Yaprak"
+    },
+    "tree": {
+      "name": "Ağaç"
+    },
+    "cloud": {
+      "name": "Bulut"
+    },
+    "bone": {
+      "name": "Kemik"
+    },
+    "crescent": {
+      "name": "Hilal"
+    },
+    "stake": {
+      "name": "Kazık"
+    },
+    "contour": {
+      "name": "Metin konturu",
+      "hint": "Etiket, metninizin çevresinden kesilir. Boyutu metin boyutuna göre belirlenir."
+    },
+    "sweater": {
+      "name": "Yılbaşı kazağı",
+      "hint": "Göğsünde adınızın yazdığı örgü bir kazak. Desen, metin renginde yapılır."
+    }
+  },
+  "paramLabels": {
+    "width": "Genişlik",
+    "height": "Yükseklik",
+    "cornerRadius": "Köşe yarıçapı",
+    "diameter": "Çap",
+    "size": "Boyut",
+    "points": "Uç sayısı",
+    "outlineWidth": "Kontur genişliği",
+    "smoothing": "Yumuşatma",
+    "length": "Uzunluk"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Tırnaksız",
+      "serif": "Tırnaklı",
+      "display": "Kalın başlık",
+      "script": "Kaligrafik",
+      "hand": "El yazısı",
+      "themed": "Şablon, daktilo ve temalı",
+      "mono": "Eş aralıklı"
+    },
+    "noCyrillic": "Kiril harfleri yok"
+  },
+  "warnings": {
+    "loop-unattached": "Bu şekle halka bağlanamadı, bu yüzden eklenmedi.",
+    "border-too-wide": "Kenarlık bu şekil için çok geniş, bu yüzden eklenmedi.",
+    "hole-no-room": "Bu boyutta bir delik için yer yok, bu yüzden eklenmedi.",
+    "text-needed": "Bu etikete şeklini vermek için bir metin yazın.",
+    "text-not-outlined": "Bu metnin konturu çıkarılamadı.",
+    "text-no-room": "Geçerli ayarlarla bu şekle metin sığmıyor.",
+    "lines-too-thin": "Bu tasarımdaki bazı çizgiler bu boyutta 0,8 mm'den ince ve basılamayabilir. Daha büyük bir genişlik deneyin.",
+    "text-not-solid": "Bu metin katı modele dönüştürülemedi; yalnızca taban gösteriliyor.",
+    "plate-too-thin": "Taban, arka yüz kakması için çok ince; bu yüzden kakma eklenmedi.",
+    "qr-too-small": "Bu etiket arkadaki QR kodu için çok küçük, bu yüzden yalnızca metin eklendi."
+  },
+  "document": {
+    "not-a-design": "Bu dosya bir tasarım dosyası değil.",
+    "newer-version": "Bu tasarım dosyası için uygulamanın daha yeni bir sürümü gerekiyor.",
+    "bad-artwork": "Bu dosyadaki çizim kullanılamadı."
+  },
+  "artwork": {
+    "too-large": "Bu çizim kullanılamayacak kadar büyük (sınır {{limit}} KB).",
+    "empty": "Bu SVG'de çizim yok.",
+    "no-plate": "Bu SVG için bir taban oluşturulamadı.",
+    "too-detailed": "Bu çizim kullanılamayacak kadar ayrıntılı."
+  },
+  "common": {
+    "cancel": "İptal",
+    "close": "Kapat",
+    "loading": "Yükleniyor…",
+    "deleteNamed": "Sil: {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Açık mod",
+    "darkMode": "Koyu mod",
+    "switchToLight": "Açık moda geç",
+    "switchToDark": "Koyu moda geç",
+    "github": "GitHub deposu"
+  },
+  "layout": {
+    "settings": "Etiket ayarları",
+    "stage": "Önizleme ve indirme"
+  },
+  "notices": {
+    "dismiss": "Kapat",
+    "shapeMissing": "Bu tasarımın kullandığı özel şekil artık bu tarayıcıda kayıtlı değil; bu yüzden varsayılan şekille gösteriliyor."
+  },
+  "viewer": {
+    "canvasLabel": "Etiketin 3D önizlemesi. Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.",
+    "reset": "Görünümü sıfırla",
+    "noWebgl": "3D önizleme için WebGL gerekir, ancak bu tarayıcıda kapalı. STL dosyasını yine de indirebilirsiniz.",
+    "dimensionsLabel": "Model boyutları",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} üçgen",
+    "triangles_other": "{{count, number}} üçgen",
+    "loadingFont": "Yazı tipi yükleniyor…"
+  },
+  "colours": {
+    "label": "Renkler",
+    "hint": "Önizlemede gösterilir ve indirilen 3MF dosyalarına kaydedilir. STL dosyaları renk bilgisi saklamaz.",
+    "plate": "Taban",
+    "text": "Metin"
+  },
+  "field": {
+    "valueIn": "{{label}} ({{unit}})"
+  },
+  "shape": {
+    "title": "Şekil",
+    "categoryLabel": "Şekil kategorisi",
+    "categories": {
+      "geometric": "Geometrik",
+      "labels": "Metin etiketleri",
+      "objects": "Nesneler",
+      "custom": "Şekillerim",
+      "ai": "AI Üretici"
+    },
+    "deleteFromMine": "Şekillerimden sil",
+    "deleteFailed": "Bu şekil silinemedi. Lütfen tekrar deneyin.",
+    "thickness": "Kalınlık"
+  },
+  "text": {
+    "title": "Metin",
+    "make": "Oluştur",
+    "oneTag": "Tek etiket",
+    "batch": "Toplu",
+    "batchLabel": "Etiket metinleri",
+    "batchPlaceholder": "Tuz, Karabiber, Pul biber | acı\nGaraj // Aletler",
+    "batchHint": "Her virgül veya satır bir etiket olur; en fazla {{limit}} adet.",
+    "batchEachCut": "Her etiket kendi metnine göre kesilir.",
+    "batchSameSize": "Tüm etiketlerde metin boyutu aynıdır ve en uzun metne göre belirlenir.",
+    "batchCount_one": "{{count}} etiket.",
+    "batchCount_other": "{{count}} etiket.",
+    "batchCountTruncated_one": "{{count}} etiket (yalnızca ilk {{limit}} tanesi kullanılır).",
+    "batchCountTruncated_other": "{{count}} etiket (yalnızca ilk {{limit}} tanesi kullanılır).",
+    "batchFitted": "Metin {{size}} mm; “{{text}}” sığacak şekilde ayarlandı.",
+    "label": "Etiket metni",
+    "sample": "Başlık | Altyazı",
+    "samplePlaceholder": "Başlık | Altyazı",
+    "lineSyntax": "<code>|</code> ile küçük bir ikinci satır, <code>//</code> ile tam boyutlu bir satır ekleyin.",
+    "font": "Yazı tipi",
+    "fontLabel": "Yazı tipi: {{name}}",
+    "fontLoadFailed": "Bu yazı tipi yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "missingGlyphs_one": "Bu yazı tipinde “{{chars}}” karakteri yok; “?” olarak basılır.",
+    "missingGlyphs_other": "Bu yazı tipinde şu karakterler yok; “?” olarak basılır: {{chars}}",
+    "missingGlyphsFix": "Uygun bir yazı tipi kullan",
+    "missingGlyphsNone": "Buradaki hiçbir yazı tipi bu metni desteklemiyor.",
+    "size": "Metin boyutu",
+    "shrunk": "Etikete sığması için {{size}} mm'ye küçültüldü.",
+    "style": "Stil",
+    "modes": {
+      "raised": "Kabartma",
+      "inlay": "Kakma",
+      "engraved": "Kazıma"
+    },
+    "modeHints": {
+      "raised": "Metin tabandan yükselir. Tek renkle basılır; iki renk için metin katmanında filament değiştirin.",
+      "inlay": "Metin, yüzeyle aynı hizada ayrı bir parça olarak yer alır; çok renkli yazıcılar içindir.",
+      "engraved": "Metin tabana kazınır."
+    },
+    "heightLabels": {
+      "raised": "Metin yüksekliği",
+      "inlay": "Kakma derinliği",
+      "engraved": "Kazıma derinliği"
+    },
+    "align": "Hizalama",
+    "aligns": {
+      "left": "Sol",
+      "center": "Orta",
+      "right": "Sağ"
+    },
+    "padding": "Yan boşluk",
+    "offset": "Yukarı / aşağı taşı"
+  },
+  "extras": {
+    "title": "Ekstralar",
+    "hole": "Montaj deliği",
+    "noHoleRoom": "Bu şekle delik sığmıyor.",
+    "holeStyle": "Delik türü",
+    "holeInside": "Etiketin içinde",
+    "holeLoop": "Dışta halka",
+    "holeDiameter": "Delik çapı",
+    "holePosition": "Delik konumu",
+    "anchors": {
+      "left": "Sol",
+      "right": "Sağ",
+      "top": "Üst",
+      "bottom": "Alt"
+    },
+    "border": "Kabartma kenarlık",
+    "noBorderRoom": "Bu şekil kenarlık için çok dar.",
+    "borderWidth": "Kenarlık genişliği",
+    "borderHeight": "Kenarlık yüksekliği",
+    "matchTextColour": "Metin rengini kullan",
+    "mirror": "Damga için aynala",
+    "mirrorHint": "Etiketi yatay olarak çevirir; böylece ondan yapılan damga metni okunur şekilde basar.",
+    "watermark": "Arkada 3dtag.app",
+    "watermarkHint": "Site adını tabanın alt yüzüne düz bir kakma olarak ekler."
+  },
+  "export": {
+    "formatLabel": "Dosya biçimi",
+    "about": {
+      "3mf": "Tabanı ve metni ayrı renkli parçalar olarak saklar; çok renkli baskı içindir.",
+      "stl": "Renk bilgisi olmayan tek bir mesh. Tüm dilimleyicilerle çalışır."
+    },
+    "failed": "Dosya oluşturulamadı.",
+    "startOver": "Baştan başla",
+    "nothingToExport": "Toplu indirme için en az bir etiket metni ekleyin.",
+    "saved": "{{filename}} kaydedildi ({{size}}).",
+    "savedFiles_one": "{{count}} dosyalık {{filename}} kaydedildi ({{size}}).",
+    "savedFiles_other": "{{count}} dosyalık {{filename}} kaydedildi ({{size}}).",
+    "building": "Oluşturuluyor: {{current}}/{{total}}…",
+    "downloadZip_one": "ZIP indir ({{count}} etiket)",
+    "downloadZip_other": "ZIP indir ({{count}} etiket)",
+    "download": "{{format}} indir",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "İçe aktar",
+    "importLabel": "Tasarım dosyasını içe aktar",
+    "export": "Dışa aktar",
+    "exportLabel": "Tasarım dosyasını dışa aktar",
+    "tooLarge": "Bu dosya bir tasarım dosyası olamayacak kadar büyük (sınır 1 MB)."
+  },
+  "errors": {
+    "server": "Sunucuya ulaşılamadı. Lütfen tekrar deneyin.",
+    "noBackend": "Arka uç yapılandırılmamış.",
+    "signInService": "Giriş hizmetine ulaşılamadı. Lütfen tekrar deneyin.",
+    "loadDesigns": "Kayıtlı tasarımlarınız yüklenemedi. Lütfen tekrar deneyin.",
+    "openDesign": "Bu tasarım açılamadı. Lütfen tekrar deneyin.",
+    "save": "Tasarım kaydedilemedi. Lütfen tekrar deneyin.",
+    "rename": "Bu tasarım yeniden adlandırılamadı. Lütfen tekrar deneyin.",
+    "deleteDesign": "Bu tasarım silinemedi. Lütfen tekrar deneyin.",
+    "downloadDesign": "Bu tasarım indirilemedi. Lütfen tekrar deneyin.",
+    "share": "Paylaşım bağlantısı oluşturulamadı. Lütfen tekrar deneyin.",
+    "unshare": "Bu tasarımın paylaşımı durdurulamadı. Lütfen tekrar deneyin.",
+    "loadShared": "Bu paylaşılan tasarım yüklenemedi. Lütfen tekrar deneyin.",
+    "claimTicket": "Kayıtlı tasarımlarınız giriş için hazırlanamadı.",
+    "claim": "Daha önce kaydettiğiniz tasarımlar hesabınızla birleştirilemedi.",
+    "deleteAccount": "Hesabınız silinemedi. Lütfen tekrar deneyin.",
+    "quotaUnreachable": "Şekil oluşturmanın kullanılabilir olup olmadığını kontrol etmek için sunucuya ulaşılamadı.",
+    "quota": "Şekil oluşturmanın kullanılabilir olup olmadığı kontrol edilemedi.",
+    "generate": "Şu anda şekil oluşturulamadı. Lütfen tekrar deneyin.",
+    "loadKept": "Kayıtlı AI şekilleriniz yüklenemedi.",
+    "loadGenerated": "Oluşturduğunuz AI şekilleri yüklenemedi.",
+    "keep": "Bu AI şekli kaydedilemedi. Lütfen tekrar deneyin.",
+    "unkeep": "Bu AI şekli kaldırılamadı. Lütfen tekrar deneyin.",
+    "deleteGenerated": "Oluşturulan bu şekil silinemedi. Lütfen tekrar deneyin.",
+    "library": "Kütüphane şekilleri yüklenemedi.",
+    "api": {
+      "design-limit": "Kayıtlı tasarım sınırına ulaştınız. Yenisini kaydetmek için birini silin.",
+      "design-limit-anonymous": "Kayıtlı tasarım sınırına ulaştınız. Daha fazlasını kaydetmek için giriş yapın veya birini silin.",
+      "too-large": "Bu tasarım kaydedilemeyecek kadar büyük.",
+      "not-a-design": "Bu tasarım okunamadı.",
+      "newer-version": "Bu tasarım için uygulamanın daha yeni bir sürümü gerekiyor.",
+      "bad-artwork": "Bu tasarımdaki çizim kullanılamadı.",
+      "missing-artwork": "Bu tasarım özel bir şekil kullanıyor ancak çizimi olmadan geldi.",
+      "bad-name": "Tasarımın bir adı olmalı.",
+      "generation-disabled": "AI ile şekil oluşturma geçici olarak kullanılamıyor.",
+      "in-flight": "Bir oluşturma işlemi zaten sürüyor. Lütfen bitmesini bekleyin.",
+      "user-limit": "Bugünkü oluşturma sınırına ulaştınız. Yarın tekrar deneyin.",
+      "user-limit-anonymous": "Bugünkü oluşturma sınırına ulaştınız. Daha fazlası için giriş yapın veya yarın tekrar deneyin.",
+      "prompt-too-short": "Şeklinizi birkaç kelime daha ekleyerek tarif edin.",
+      "prompt-too-long": "Bu açıklama çok uzun. Lütfen kısaltın.",
+      "unusable": "Bu açıklamadan şekil oluşturulamadı. Daha basit veya daha net bir istem deneyin.",
+      "timeout": "Oluşturma çok uzun sürdü. Lütfen tekrar deneyin.",
+      "declined": "Bu istem kullanılamadı. Açıklamanızı farklı sözcüklerle yazmayı deneyin.",
+      "unavailable": "Şekil oluşturucu geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.",
+      "suspended": "Hesabınız askıya alındı."
+    },
+    "status": {
+      "401": "Bunu yapmak için lütfen giriş yapın.",
+      "404": "Bu öğe bulunamadı. Silinmiş olabilir.",
+      "429": "Çok fazla istek gönderildi. Lütfen daha sonra tekrar deneyin.",
+      "server": "Bizim tarafımızda bir sorun oluştu. Lütfen tekrar deneyin."
+    },
+    "auth": {
+      "notConfigured": "Bu sürümde giriş özelliği yapılandırılmamış.",
+      "redirectFailed": "Giriş tamamlanamadı. Lütfen tekrar deneyin.",
+      "googleStart": "Google ile giriş başlatılamadı. Lütfen tekrar deneyin.",
+      "googleFailed": "Google ile giriş tamamlanamadı. Lütfen tekrar deneyin.",
+      "cancelled": "Giriş iptal edildi.",
+      "register": "Hesabınız oluşturulamadı. Lütfen tekrar deneyin.",
+      "badCredentials": "E-posta veya şifre hatalı.",
+      "failed": "Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin.",
+      "resetEmail": "Şu anda sıfırlama e-postası gönderilemedi. Lütfen tekrar deneyin.",
+      "updatePassword": "Şifreniz güncellenemedi. Lütfen tekrar deneyin.",
+      "emailNotConfirmed": "Lütfen önce e-posta adresinizi doğrulayın. Onay bağlantısı için gelen kutunuza bakın.",
+      "alreadyRegistered": "Bu e-posta adresiyle zaten bir hesap var. Bunun yerine giriş yapmayı deneyin.",
+      "passwordTooShort_one": "Şifre en az {{count}} karakter olmalıdır.",
+      "passwordTooShort_other": "Şifre en az {{count}} karakter olmalıdır.",
+      "tooManyAttempts": "Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
+      "enterEmail": "E-posta adresinizi girin.",
+      "enterPassword": "Şifrenizi girin.",
+      "passwordsDiffer": "Şifreler eşleşmiyor."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Kalın",
+      "line": "Çizgisel",
+      "detailed": "Ayrıntılı"
+    },
+    "promptTooShort_one": "Şeklinizi tarif etmek için en az {{count}} karakter girin.",
+    "promptTooShort_other": "Şeklinizi tarif etmek için en az {{count}} karakter girin.",
+    "generateFailed": "Şu anda şekil oluşturulamadı.",
+    "removed": "Şekillerimden kaldırıldı.",
+    "saved": "Şekillerime kaydedildi.",
+    "removeFailed": "Bu şekil kaldırılamadı.",
+    "saveFailed": "Bu şekil kaydedilemedi.",
+    "deleteFailed": "Oluşturulan bu şekil silinemedi.",
+    "promptLabel": "2D SVG istemi",
+    "promptPlaceholder": "ör. Sivri kulaklı ve kıvrık kuyruklu minimalist bir kedi silüeti",
+    "style": "Stil",
+    "textRoom": "Metne yer bırak",
+    "generating": "Oluşturuluyor…",
+    "generate": "2D SVG oluştur",
+    "slow": "Bu işlem bir dakika veya daha uzun sürebilir.",
+    "unavailable": "AI ile şekil oluşturma geçici olarak kullanılamıyor.",
+    "quotaLeft_one": "Bugün kalan oluşturma hakkı: {{count}}/{{limit}}.",
+    "quotaLeft_other": "Bugün kalan oluşturma hakkı: {{count}}/{{limit}}.",
+    "quotaReached": "Bugünkü {{limit}} oluşturma sınırına ulaşıldı (sıfırlanma saati: {{time}}).",
+    "previewLabel": "SVG önizlemesi",
+    "previewRegion": "SVG önizleyici",
+    "previewAlt": "Oluşturulan şeklin önizlemesi",
+    "previewGenerating": "2D vektör şekil oluşturuluyor…",
+    "previewEmpty": "2D SVG önizlemesi burada görünecek",
+    "removing": "Kaldırılıyor…",
+    "saving": "Kaydediliyor…",
+    "removeFromMine": "Şekillerimden kaldır",
+    "saveShape": "SVG tasarımını kaydet",
+    "history": "Oluşturulan AI şekilleri",
+    "savedBadge": "Kaydedildi",
+    "deleteFromHistory": "Oluşturulan AI şekillerinden sil"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Giriş yap",
+      "signup": "Hesap oluştur",
+      "forgot": "Şifreyi sıfırla",
+      "reset": "Yeni şifre belirle"
+    },
+    "confirmSent": "E-postanızı kontrol edin: <strong>{{email}}</strong> adresine bir onay bağlantısı gönderdik.",
+    "confirmHint": "Daha önce kaydettiğiniz tasarımların hesabınıza aktarılması için bağlantıyı bir saat içinde bu tarayıcıda açın.",
+    "done": "Tamam",
+    "resetSent": "Bu e-posta adresine ait bir hesap varsa şifre sıfırlama bağlantısı gönderildi.",
+    "resetSentHint": "Gelen kutunuza bakın ve yeni bir şifre belirlemek için bağlantıyı açın.",
+    "backToSignIn": "Girişe dön",
+    "newPassword": "Yeni şifre",
+    "passwordMin_one": "En az {{count}} karakter.",
+    "passwordMin_other": "En az {{count}} karakter.",
+    "confirmPassword": "Şifreyi onayla",
+    "updating": "Güncelleniyor…",
+    "updatePassword": "Şifreyi güncelle",
+    "forgotIntro": "E-posta adresinizi girin, şifrenizi sıfırlamanız için size bir bağlantı gönderelim.",
+    "email": "E-posta",
+    "sending": "Gönderiliyor…",
+    "sendReset": "Sıfırlama bağlantısı gönder",
+    "google": "Google ile devam et",
+    "or": "veya",
+    "modeLabel": "Hesap işlemi",
+    "password": "Şifre",
+    "deleteAnytime": "Hesabınızı ve kayıtlı tasarımlarınızı istediğiniz zaman silebilirsiniz.",
+    "creating": "Hesap oluşturuluyor…",
+    "signingIn": "Giriş yapılıyor…",
+    "forgot": "Şifrenizi mi unuttunuz?",
+    "passwordUpdated": "Şifreniz güncellendi."
+  },
+  "account": {
+    "fallbackName": "Hesap",
+    "menuLabel": "Hesap",
+    "signOut": "Çıkış yap",
+    "delete": "Hesabı sil",
+    "deleteTitle": "Hesap silinsin mi?",
+    "deleteBody": "Hesabınız, kayıtlı tüm tasarımlarınız, özel çizimleriniz ve paylaşım bağlantılarınız kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deleting": "Siliniyor…"
+  },
+  "designs": {
+    "save": "Tasarımı kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi",
+    "mine": "Tasarımlarım",
+    "replaceTitle": "Kayıtlı tasarımın üzerine yazılsın mı?",
+    "replaceShapeChanged": "Bu tasarım son kaydedildiğinden beri şekil değişti. Kaydederseniz kayıtlı kopyanın yerini yeni şekil alır.",
+    "replaceSame": "Bu tasarım daha önce kaydedildi. Kaydederseniz kayıtlı kopyanın yerini şu an gördüğünüz hali alır.",
+    "saveAsNew": "Yeni tasarım olarak kaydet",
+    "replace": "Kayıtlının üzerine yaz",
+    "retry": "Tekrar dene",
+    "loading": "Kayıtlı tasarımlar yükleniyor…",
+    "empty": "Henüz kayıtlı tasarım yok. Mevcut tasarımınızı saklamak için “Tasarımı kaydet” düğmesini kullanın.",
+    "open": "Aç",
+    "openNamed": "Aç: {{name}}",
+    "nameLabel": "Tasarım adı",
+    "saveName": "Adı kaydet",
+    "shared": "Paylaşımda",
+    "rename": "Yeniden adlandır",
+    "download": "İndir",
+    "delete": "Sil",
+    "confirmDeleteLabel": "Silmeyi onayla",
+    "confirmDelete": "“{{name}}” kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+    "artworkRemoved": "Bu tasarımın kullandığı şekil kaldırıldığı için varsayılan şekille gösteriliyor."
+  },
+  "share": {
+    "share": "Paylaş",
+    "link": "Paylaşım bağlantısı",
+    "label": "Tasarımı paylaş",
+    "warning": "Bağlantıya sahip herkes bu tasarımı, metniyle birlikte görebilir.",
+    "copied": "Kopyalandı",
+    "copy": "Bağlantıyı kopyala",
+    "stop": "Paylaşımı durdur",
+    "create": "Paylaşım bağlantısı oluştur",
+    "copyManually": "Bağlantıyı aşağıdaki kutudan kopyalayın.",
+    "notFound": "Bu paylaşılan tasarım bulunamadı.",
+    "openTitle": "Paylaşılan tasarım açılsın mı?",
+    "openBody": "“{{name}}” açılırsa mevcut taslağınızın yerini alır.",
+    "openBodyUnnamed": "Bu paylaşılan tasarım açılırsa mevcut taslağınızın yerini alır.",
+    "keepDraft": "Taslağımı koru",
+    "replaceDraft": "Taslağın yerine aç"
+  }
+}

@@ -62,12 +62,70 @@ The name, short name, tagline and description live in
 header all read from it. Saved settings are stored under a fixed key, so a
 rename does not wipe anyone's work.
 
+Two more entries there are about being found: `title` is what follows the name
+in the browser tab ("3D Tag Designer – Free 3D printable tag and label maker"),
+and `url` is the address the site is served from, used for the links between
+its languages. Leave `url` empty and those links are left out. The English
+tagline, description and title are repeated in `src/i18n/locales/en.json`, and
+a test fails if the two disagree; the other languages have their own in their
+own files.
+
+## Languages
+
+The interface comes in 16 languages: English, Catalan, Czech, Dutch, French,
+German, Hungarian, Italian, Norwegian (Bokmål), Polish, Portuguese (Brazil),
+Russian, Spanish, Swedish, Turkish and Ukrainian. The translations were written by machine and
+have not all been read by a native speaker. Corrections are welcome: each
+language is one file, and a pull request that changes a sentence in it is all
+it takes.
+
+- **Where the words are.** `src/i18n/locales/<language>.json`, one file per
+  language. `en.json` is the source. The app is built with
+  [i18next](https://www.i18next.com/); English is part of the app and every
+  other language is fetched when it is first needed.
+- **Each language has its own address.** English is at `/`, German at `/de/`,
+  Brazilian Portuguese at `/pt-br/` and so on. The build writes an `index.html`
+  into a folder per language, with that language's title and description and
+  links to all the others, so each can be found by a search in its own
+  language. **The host must serve a folder's `index.html` for the folder's
+  address**; a Cloud Storage bucket with a main page suffix does. The pages
+  refer to the app's files from the root of the site, or from Vite's `base`
+  when it is an absolute path; a relative `base` (`./`) is not supported.
+- **Which language a visitor gets.** The one in the address; else the one they
+  chose from the menu before; else the first of their browser's languages the
+  app has; else English. The menu's choice is remembered in the browser.
+- **Correcting a translation.** Edit the sentence in that language's file. Keep
+  the `{{blanks}}` and any `<tags>` as they are. `npm test` checks every file
+  against the English one.
+- **Adding a language.** Add it to `src/i18n/languages.ts`, copy `en.json` to
+  the new file and translate it, giving each plural message the forms that
+  language has (`_one`, `_few`, `_many`, `_other`), then run `npm test`. Two
+  tests spell the languages out and need the new one added: the list in
+  `tests/languages.test.ts` and the plural forms in `tests/locales.test.ts`.
+- **Adding a sentence.** Add it to `en.json` and to every other file; the type
+  check refuses a key that is not in `en.json`, and the tests refuse a file
+  that lacks it. No sentence is written in the components themselves: a test
+  reads their source and fails on any text it finds there.
+
+Not everything is translated. Tag text, design names and the names of shapes
+you make are yours and stay as typed. Font names are proper names.
+
+### Text in other alphabets
+
+A tag can only carry the letters its font has. Most of the fonts have Western
+and Central European letters; 17 also have Cyrillic, added by
+`npm run fonts:cyrillic` (see [`scripts/add-cyrillic.mjs`](scripts/add-cyrillic.mjs))
+and marked `cyrillic` in `src/fonts/catalog.ts`. None has Chinese, Japanese or
+Korean. When the text has a character the chosen font cannot draw, the app
+says which, and offers to switch to a font that has it when there is one.
+
 ## How it is put together
 
 ```
 brand.config.json     product name and copy
 public/fonts/         typeface files (see the README there)
 src/
+  i18n/               the interface's languages: the list, the files of words, and how one is chosen
   model/spec.ts       LabelSpec: the JSON description of one tag, its limits, and sanitizeSpec
   model/document.ts   design documents: a tag, its colours and any custom artwork, as one JSON file
   model/text.ts       text syntax ("|", "//"), batch lists, file names
@@ -85,7 +143,10 @@ tests/                vitest suites
 
 The model code (`model/`, `shapes/`, `geometry/`, `fonts/typeface.ts`,
 `export/stl.ts`) has no dependency on React or the DOM, so it also runs in
-Node, in a worker, or on a server.
+Node, in a worker, or on a server. For the same reason it does not use the
+translations: it reports in English and gives each message a code (`issues`
+beside `warnings`, `problem` beside `message`), and the interface finds the
+words for the code in `src/i18n/text.ts`.
 
 ### What the builder guarantees
 

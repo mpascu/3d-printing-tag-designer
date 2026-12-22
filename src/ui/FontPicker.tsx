@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FONT_STYLES, FONTS } from '../fonts/catalog';
 import { fontPreview, type FontPreview } from '../fonts/preview';
 import type { Typeface } from '../fonts/typeface';
+import { fontGroupLabel } from '../i18n/text';
 
 interface FontPickerProps {
   id: string;
   value: string;
   /** Currently loaded typeface for `value`, so the trigger renders in its own font immediately. */
   activeFont: Typeface | null;
+  /** The text the font is for. Fonts that cannot draw its script are shown dimmed. */
+  text?: string;
   onChange(id: string): void;
 }
 
@@ -49,7 +53,9 @@ function Specimen({ preview, name }: { preview: FontPreview | undefined; name: s
  * Custom font picker where every option is rendered in its own typeface using
  * pre-built SVG outlines of the bundled fonts (zero external font requests).
  */
-export function FontPicker({ id, value, activeFont, onChange }: FontPickerProps) {
+export function FontPicker({ id, value, activeFont, text = '', onChange }: FontPickerProps) {
+  const { t } = useTranslation();
+  const needsCyrillic = /[\u0400-\u04FF]/.test(text);
   const [open, setOpen] = useState(false);
   const [previews, setPreviews] = useState<Record<string, FontPreview> | null>(() => previewCache);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -111,7 +117,7 @@ export function FontPicker({ id, value, activeFont, onChange }: FontPickerProps)
         className="font-picker-trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Font: ${selected.name}`}
+        aria-label={t('text.fontLabel', { name: selected.name })}
         onMouseEnter={ensurePreviews}
         onFocus={ensurePreviews}
         onClick={() => setOpen((prev) => !prev)}
@@ -123,8 +129,9 @@ export function FontPicker({ id, value, activeFont, onChange }: FontPickerProps)
       </button>
 
       {open && (
-        <div ref={listRef} className="font-picker-menu" role="listbox" aria-label="Font">
-          {FONT_STYLES.map(({ style, label }) => {
+        <div ref={listRef} className="font-picker-menu" role="listbox" aria-label={t('text.font')}>
+          {FONT_STYLES.map(({ style }) => {
+            const label = fontGroupLabel(t, style);
             const items = FONTS.filter((f) => f.style === style);
             return (
               <div key={style} className="font-picker-group" role="group" aria-label={label}>
@@ -133,14 +140,15 @@ export function FontPicker({ id, value, activeFont, onChange }: FontPickerProps)
                 </div>
                 {items.map((f) => {
                   const isSelected = f.id === value;
+                  const unsupported = needsCyrillic && !f.cyrillic;
                   return (
                     <button
                       key={f.id}
                       type="button"
                       role="option"
                       aria-selected={isSelected}
-                      className={`font-picker-option${isSelected ? ' active' : ''}`}
-                      title={f.name}
+                      className={`font-picker-option${isSelected ? ' active' : ''}${unsupported ? ' unsupported' : ''}`}
+                      title={unsupported ? t('fonts.noCyrillic') : f.name}
                       onClick={() => {
                         onChange(f.id);
                         setOpen(false);

@@ -2,7 +2,9 @@ import type { DesignColours, DesignDocument } from '../model/document';
 import type { LabelSpec } from '../model/spec';
 import type { ArtworkRecord } from '../shapes/artwork';
 import type { LibraryShapeRecord } from '../shapes/libraryCache';
+import i18n from '../i18n';
 import { ensureSession, getAccessToken, isCurrentSessionAnonymous, renewAnonymousSession } from './auth';
+import { apiErrorText, type FallbackKey } from './errors';
 
 export interface DesignSummary {
   id: string;
@@ -61,17 +63,25 @@ export interface GeneratedArtwork {
 
 const baseUrl = () => (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
 
-function networkError(fallback: string): ApiError {
-  return new ApiError(fallback, 'network', 0);
+/** An error for a request that got no answer. `message` is already in the visitor's language. */
+function networkError(message: string): ApiError {
+  return new ApiError(message, 'network', 0);
 }
 
-async function parseError(response: Response, fallback: string): Promise<ApiError> {
+/**
+ * Turns a refusal from the server into an error worded in the visitor's
+ * language. The server's own message is in English; its code is what counts.
+ */
+async function parseError(response: Response, fallback: FallbackKey): Promise<ApiError> {
+  // Some limits are worded differently for someone who has not signed in.
+  const who = { anonymous: await isCurrentSessionAnonymous().catch(() => false) };
   try {
     const body = (await response.json()) as { error?: unknown; message?: unknown; resetAt?: unknown };
     if (typeof body.message === 'string' && body.message.trim()) {
+      const code = typeof body.error === 'string' ? body.error : 'api-error';
       return new ApiError(
-        body.message,
-        typeof body.error === 'string' ? body.error : 'api-error',
+        apiErrorText(code, response.status, body.message, fallback, who),
+        code,
         response.status,
         typeof body.resetAt === 'string' ? body.resetAt : undefined,
       );
@@ -79,16 +89,16 @@ async function parseError(response: Response, fallback: string): Promise<ApiErro
   } catch {
     // Non-JSON response, such as a proxy error page.
   }
-  return new ApiError(fallback, 'api-error', response.status);
+  return new ApiError(apiErrorText('api-error', response.status, null, fallback), 'api-error', response.status);
 }
 
 async function request<T>(
   path: string,
-  options: { method?: string; body?: unknown; auth?: boolean; fallback?: string } = {},
+  options: { method?: string; body?: unknown; auth?: boolean; fallback?: FallbackKey } = {},
 ): Promise<T> {
   const api = baseUrl();
-  if (!api) throw networkError('No backend is configured.');
-  const fallback = options.fallback ?? 'Could not reach the server. Please try again.';
+  if (!api) throw networkError(i18n.t('errors.noBackend'));
+  const fallback: FallbackKey = options.fallback ?? 'errors.server';
 
   const send = async (token: string | null) => {
     try {
@@ -101,7 +111,7 @@ async function request<T>(
         body: options.body === undefined ? undefined : JSON.stringify(options.body),
       });
     } catch {
-      throw networkError(fallback);
+      throw networkError(i18n.t(fallback));
     }
   };
 
@@ -110,7 +120,7 @@ async function request<T>(
     try {
       token = await ensureSession();
     } catch (err) {
-      throw networkError(err instanceof Error ? err.message : fallback);
+      throw networkError(err instanceof Error ? err.message : i18n.t(fallback));
     }
   }
 
@@ -136,7 +146,7 @@ export async function listDesigns(): Promise<DesignSummary[]> {
   if (!existing) return [];
   const data = await request<{ designs: DesignSummary[] }>('/api/designs', {
     auth: true,
-    fallback: 'Could not load your saved designs. Please try again.',
+    fallback: 'errors.loadDesigns',
   });
   return data.designs;
 }
@@ -144,7 +154,7 @@ export async function listDesigns(): Promise<DesignSummary[]> {
 export function getDesign(id: string): Promise<SavedDesign> {
   return request<SavedDesign>(`/api/designs/${encodeURIComponent(id)}`, {
     auth: true,
-    fallback: 'Could not open this design. Please try again.',
+    fallback: 'errors.openDesign',
   });
 }
 
@@ -154,14 +164,14 @@ export function saveDesign(document: DesignDocument, id: string | null): Promise
       method: 'PUT',
       body: document,
       auth: true,
-      fallback: 'The design could not be saved. Please try again.',
+      fallback: 'errors.save',
     });
   }
   return request<SavedDesign>('/api/designs', {
     method: 'POST',
     body: document,
     auth: true,
-    fallback: 'The design could not be saved. Please try again.',
+    fallback: 'errors.save',
   });
 }
 
@@ -170,7 +180,7 @@ export function renameDesign(id: string, name: string): Promise<SavedDesign> {
     method: 'PUT',
     body: { name },
     auth: true,
-    fallback: 'Could not rename this design. Please try again.',
+    fallback: 'errors.rename',
   });
 }
 
@@ -178,7 +188,7 @@ export function deleteDesign(id: string): Promise<void> {
   return request<void>(`/api/designs/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     auth: true,
-    fallback: 'Could not delete this design. Please try again.',
+    fallback: 'errors.deleteDesign',
   });
 }
 
@@ -186,7 +196,7 @@ export async function shareDesign(id: string): Promise<string> {
   const data = await request<{ shareId: string }>(`/api/designs/${encodeURIComponent(id)}/share`, {
     method: 'POST',
     auth: true,
-    fallback: 'Could not create a share link. Please try again.',
+    fallback: 'errors.share',
   });
   return data.shareId;
 }
@@ -195,7 +205,7 @@ export function unshareDesign(id: string): Promise<void> {
   return request<void>(`/api/designs/${encodeURIComponent(id)}/share`, {
     method: 'DELETE',
     auth: true,
-    fallback: 'Could not stop sharing this design. Please try again.',
+    fallback: 'errors.unshare',
   });
 }
 
@@ -203,7 +213,7 @@ export function unshareDesign(id: string): Promise<void> {
 export async function getSharedDesign(shareId: string): Promise<DesignDocument> {
   const data = await request<{ document: DesignDocument }>(`/api/shared/${encodeURIComponent(shareId)}`, {
     auth: false,
-    fallback: 'Could not load this shared design. Please try again.',
+    fallback: 'errors.loadShared',
   });
   return data.document;
 }
@@ -213,7 +223,7 @@ export async function createClaimTicket(): Promise<string> {
   const data = await request<{ ticket: string }>('/api/account/claim-ticket', {
     method: 'POST',
     auth: true,
-    fallback: 'Could not prepare your saved designs for sign-in.',
+    fallback: 'errors.claimTicket',
   });
   return data.ticket;
 }
@@ -224,7 +234,7 @@ export function claimAccount(ticket: string): Promise<{ claimedDesigns: number }
     method: 'POST',
     body: { ticket },
     auth: true,
-    fallback: 'Could not merge your previously saved designs.',
+    fallback: 'errors.claim',
   });
 }
 
@@ -233,7 +243,7 @@ export function deleteAccount(): Promise<void> {
   return request<void>('/api/account', {
     method: 'DELETE',
     auth: true,
-    fallback: 'Could not delete your account. Please try again.',
+    fallback: 'errors.deleteAccount',
   });
 }
 
@@ -241,16 +251,16 @@ export function deleteAccount(): Promise<void> {
 export async function getQuota(): Promise<QuotaStatus> {
   const token = await getAccessToken();
   const api = baseUrl();
-  if (!api) throw networkError('No backend is configured.');
+  if (!api) throw networkError(i18n.t('errors.noBackend'));
   let response: Response;
   try {
     response = await fetch(`${api}/api/quota`, {
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
   } catch {
-    throw networkError('Could not reach the server to check generation availability.');
+    throw networkError(i18n.t('errors.quotaUnreachable'));
   }
-  if (!response.ok) throw await parseError(response, 'Could not check generation availability.');
+  if (!response.ok) throw await parseError(response, 'errors.quota');
   return (await response.json()) as QuotaStatus;
 }
 
@@ -268,7 +278,7 @@ export function generateArtwork(prompt: string, choices: GenerateChoices): Promi
     method: 'POST',
     body: { prompt, style: choices.style, textRoom: choices.textRoom },
     auth: true,
-    fallback: 'Could not generate a shape right now. Please try again.',
+    fallback: 'errors.generate',
   });
 }
 
@@ -278,7 +288,7 @@ export async function listKeptArtworks(): Promise<GeneratedArtwork[]> {
   if (!existing) return [];
   const data = await request<{ artworks: GeneratedArtwork[] }>('/api/artworks', {
     auth: true,
-    fallback: 'Could not load your saved AI shapes.',
+    fallback: 'errors.loadKept',
   });
   return data.artworks;
 }
@@ -289,7 +299,7 @@ export async function listGeneratedArtworks(): Promise<GeneratedArtwork[]> {
   if (!existing) return [];
   const data = await request<{ artworks: GeneratedArtwork[] }>('/api/artworks?all=true', {
     auth: true,
-    fallback: 'Could not load your generated AI shapes.',
+    fallback: 'errors.loadGenerated',
   });
   return data.artworks;
 }
@@ -298,7 +308,7 @@ export async function keepGeneratedArtwork(id: string): Promise<GeneratedArtwork
   const data = await request<{ artwork: GeneratedArtwork }>(`/api/artworks/${encodeURIComponent(id)}/keep`, {
     method: 'POST',
     auth: true,
-    fallback: 'Could not save this AI shape. Please try again.',
+    fallback: 'errors.keep',
   });
   return data.artwork;
 }
@@ -307,7 +317,7 @@ export async function unkeepGeneratedArtwork(id: string): Promise<GeneratedArtwo
   const data = await request<{ artwork: GeneratedArtwork }>(`/api/artworks/${encodeURIComponent(id)}/keep`, {
     method: 'DELETE',
     auth: true,
-    fallback: 'Could not remove this AI shape. Please try again.',
+    fallback: 'errors.unkeep',
   });
   return data.artwork;
 }
@@ -316,7 +326,7 @@ export function deleteGeneratedArtwork(id: string): Promise<void> {
   return request<void>(`/api/artworks/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     auth: true,
-    fallback: 'Could not delete this generated shape. Please try again.',
+    fallback: 'errors.deleteGenerated',
   });
 }
 
@@ -324,15 +334,18 @@ export function deleteGeneratedArtwork(id: string): Promise<void> {
 export async function getPublicLibrary(): Promise<LibraryShapeRecord[]> {
   const data = await request<{ shapes: LibraryShapeRecord[] }>('/api/library', {
     auth: false,
-    fallback: 'Could not load library shapes.',
+    fallback: 'errors.library',
   });
   return data.shapes;
 }
 
+/**
+ * The link to a shared design. It points at the root address, not at the
+ * folder of the language it was made in, so whoever opens it gets their own
+ * language.
+ */
 export function shareUrl(shareId: string): string {
-  const url = new URL(window.location.href);
-  url.search = '';
-  url.hash = '';
+  const url = new URL(import.meta.env.BASE_URL, window.location.origin);
   url.searchParams.set('d', shareId);
   return url.toString();
 }

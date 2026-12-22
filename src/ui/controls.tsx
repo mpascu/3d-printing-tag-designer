@@ -1,4 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { formatInputNumber, parseDecimal } from '../i18n/format';
+import { unitLabel } from '../i18n/text';
 
 interface NumberFieldProps {
   label: string;
@@ -15,15 +18,17 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 
 /** A slider for coarse changes paired with a box for typing an exact value. */
 export function NumberField({ label, value, min, max, step, unit = 'mm', hint, onChange }: NumberFieldProps) {
+  const { t } = useTranslation();
   const id = useId();
+  const shownUnit = unitLabel(t, unit);
   const [draft, setDraft] = useState<string | null>(null);
   // If the value changes elsewhere (reset, shape switch), drop any half-typed text.
   useEffect(() => setDraft(null), [value]);
 
   const commit = () => {
     if (draft === null) return;
-    const parsed = Number(draft.replace(',', '.'));
-    if (draft.trim() !== '' && Number.isFinite(parsed)) onChange(clamp(parsed, min, max));
+    const parsed = parseDecimal(draft);
+    if (parsed !== null) onChange(clamp(parsed, min, max));
     setDraft(null);
   };
 
@@ -35,8 +40,8 @@ export function NumberField({ label, value, min, max, step, unit = 'mm', hint, o
           <input
             className="number"
             inputMode="decimal"
-            aria-label={`${label}${unit ? ` in ${unit}` : ''}`}
-            value={draft ?? String(value)}
+            aria-label={shownUnit ? t('field.valueIn', { label, unit: shownUnit }) : label}
+            value={draft ?? formatInputNumber(value)}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => {
@@ -44,7 +49,7 @@ export function NumberField({ label, value, min, max, step, unit = 'mm', hint, o
               if (e.key === 'Escape') setDraft(null);
             }}
           />
-          {unit && <span className="unit">{unit}</span>}
+          {shownUnit && <span className="unit">{shownUnit}</span>}
         </span>
       </div>
       <input

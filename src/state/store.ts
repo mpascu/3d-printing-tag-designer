@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { Theme } from '../brand';
 import { persist } from 'zustand/middleware';
 import { FONT_IDS } from '../fonts/catalog';
 import type { ExportFormat } from '../export/download';
@@ -6,8 +7,16 @@ import { hexColour, parseDocument, type ParsedDocument } from '../model/document
 import { defaultSpec, sanitizeSpec, type LabelSpec } from '../model/spec';
 import { keepArtwork, touchArtwork } from '../shapes/custom';
 import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, registerArtwork, unregisterArtwork } from '../shapes/registry';
+import { cleanSeed, freshSeed, isFreshSpec, seededSpec, type Seed } from './fresh';
 
-export type Theme = 'light' | 'dark';
+export type { Theme };
+
+/**
+ * Something to tell the visitor. The store's own notices are kept as a key
+ * and worded when shown, because the store is restored before the language is
+ * known; a notice from anywhere else arrives already worded.
+ */
+export type Notice = { text: string } | { key: 'notices.shapeMissing' };
 
 interface AppState {
   spec: LabelSpec;
@@ -23,8 +32,10 @@ interface AppState {
   holeBeforePreset: Pick<LabelSpec['hole'], 'enabled' | 'style'> | null;
   /** The backend id of the currently open saved design, or null for an unsaved draft. */
   designId: string | null;
+  /** The sample text and font a fresh design was last given (see `fresh.ts`), or null if it never was. */
+  seed: Seed | null;
   /** Something the user should be told, such as why a file could not be opened. Not saved. */
-  notice: string | null;
+  notice: Notice | null;
 
   setShape(id: string): void;
   setShapeParam(key: string, value: number): void;
@@ -44,21 +55,35 @@ interface AppState {
    */
   loadDocument(input: unknown, options?: { designId?: string | null }): ParsedDocument;
   setDesignId(id: string | null): void;
-  setNotice(notice: string | null): void;
+  setNotice(notice: string | Notice | null): void;
   setColour(part: 'plate' | 'text', value: string): void;
   setExportFormat(format: ExportFormat): void;
   toggleTheme(): void;
+  /** Starts over with a fresh design, in the language in use. */
   reset(): void;
+  /**
+   * Puts the sample of the language in use into a design nobody has touched,
+   * as when the app starts or the language changes. An edited design, or one
+   * with a saved copy, is left as it is.
+   */
+  reseed(): void;
 }
 
 const clean = (spec: LabelSpec) => sanitizeSpec(spec, FONT_IDS);
 
-export const SHAPE_MISSING_NOTICE = 'The custom shape this design used is no longer stored in this browser, so it is shown with the default shape.';
+/** A fresh design for the language in use, with the note of what was put in it. */
+const fresh = () => {
+  const seed = freshSeed();
+  return { spec: clean(seededSpec(seed)), seed };
+};
+
+export const SHAPE_MISSING_NOTICE: Notice = { key: 'notices.shapeMissing' };
 
 export const useStore = create<AppState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       spec: defaultSpec(),
+      seed: null,
       shapeMemory: {},
       holeBeforePreset: null,
       designId: null,
@@ -127,16 +152,24 @@ export const useStore = create<AppState>()(
         return parsed;
       },
       setDesignId: (designId) => set({ designId }),
-      setNotice: (notice) => set({ notice }),
+      setNotice: (notice) => set({ notice: typeof notice === 'string' ? { text: notice } : notice }),
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ spec: defaultSpec(), shapeMemory: {}, holeBeforePreset: null, designId: null, notice: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
+      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, notice: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
+      reseed: () => {
+        const { spec, seed, designId } = get();
+        if (designId !== null || !isFreshSpec(spec, seed)) return;
+        const next = fresh();
+        // Nothing to do, and nothing to write to storage, when it is already in place.
+        if (JSON.stringify(next.spec) !== JSON.stringify(spec) || JSON.stringify(next.seed) !== JSON.stringify(seed)) set(next);
+      },
     }),
     {
       // Deliberately not derived from the product name, so a rename keeps saved work.
+      // index.html reads the theme from this key before the app starts: change the two together.
       name: 'tag-generator:v1',
-      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
+      partialize: ({ spec, seed, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, seed, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<AppState>;
         const spec = sanitizeSpec(s.spec, FONT_IDS);
@@ -144,6 +177,7 @@ export const useStore = create<AppState>()(
         return {
           ...current,
           spec,
+          seed: cleanSeed(s.seed),
           designId: typeof s.designId === 'string' && s.designId.length > 0 && s.designId.length <= 64 ? s.designId : null,
           notice: typeof savedShape === 'string' && isCustomShapeId(savedShape) && spec.shape.id !== savedShape ? SHAPE_MISSING_NOTICE : null,
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},

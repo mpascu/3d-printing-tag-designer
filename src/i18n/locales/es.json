@@ -1,0 +1,498 @@
+{
+  "brand": {
+    "title": "Generador gratis de etiquetas y llaveros 3D",
+    "tagline": "Diseña una etiqueta para imprimir, previsualízala en 3D y descarga el 3MF/STL.",
+    "description": "Diseña etiquetas y llaveros para imprimir en 3D desde tu navegador: elige la forma y la fuente, previsualiza en 3D y descarga los archivos."
+  },
+  "language": {
+    "menuLabel": "Idioma"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rectángulo"
+    },
+    "circle": {
+      "name": "Círculo"
+    },
+    "oval": {
+      "name": "Óvalo"
+    },
+    "pentagon": {
+      "name": "Pentágono"
+    },
+    "hexagon": {
+      "name": "Hexágono"
+    },
+    "octagon": {
+      "name": "Octágono"
+    },
+    "diamond": {
+      "name": "Rombo"
+    },
+    "star": {
+      "name": "Estrella"
+    },
+    "burst": {
+      "name": "Explosión"
+    },
+    "plus": {
+      "name": "Cruz"
+    },
+    "arrow": {
+      "name": "Flecha"
+    },
+    "heart": {
+      "name": "Corazón"
+    },
+    "shield": {
+      "name": "Escudo"
+    },
+    "tag": {
+      "name": "Etiqueta"
+    },
+    "droplet": {
+      "name": "Gota"
+    },
+    "house": {
+      "name": "Casa"
+    },
+    "leaf": {
+      "name": "Hoja"
+    },
+    "tree": {
+      "name": "Árbol"
+    },
+    "cloud": {
+      "name": "Nube"
+    },
+    "bone": {
+      "name": "Hueso"
+    },
+    "crescent": {
+      "name": "Media luna"
+    },
+    "stake": {
+      "name": "Estaca"
+    },
+    "contour": {
+      "name": "Contorno del texto",
+      "hint": "La etiqueta se recorta siguiendo el contorno del texto. Su tamaño depende del tamaño del texto."
+    },
+    "sweater": {
+      "name": "Suéter navideño",
+      "hint": "Un suéter tejido con tu nombre en el pecho. El motivo se hace en el color del texto."
+    }
+  },
+  "paramLabels": {
+    "width": "Ancho",
+    "height": "Alto",
+    "cornerRadius": "Radio de esquina",
+    "diameter": "Diámetro",
+    "size": "Tamaño",
+    "points": "Puntas",
+    "outlineWidth": "Ancho del contorno",
+    "smoothing": "Suavizado",
+    "length": "Longitud"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Sin serifa",
+      "serif": "Con serifa",
+      "display": "Gruesas para titulares",
+      "script": "Caligráficas",
+      "hand": "Manuscritas",
+      "themed": "De plantilla, de máquina de escribir y temáticas",
+      "mono": "Monoespaciadas"
+    },
+    "noCyrillic": "Sin letras cirílicas"
+  },
+  "warnings": {
+    "loop-unattached": "No se pudo unir una anilla a esta forma, así que no se incluye.",
+    "border-too-wide": "El borde es demasiado ancho para esta forma, así que no se incluye.",
+    "hole-no-room": "No hay espacio para un agujero de este tamaño, así que no se incluye.",
+    "text-needed": "Escribe algo de texto para dar forma a esta etiqueta.",
+    "text-not-outlined": "No se pudo trazar el contorno de este texto.",
+    "text-no-room": "Con la configuración actual no hay espacio para el texto en esta forma.",
+    "lines-too-thin": "A este tamaño, algunas líneas del diseño miden menos de 0,8 mm y puede que no se impriman. Prueba con un ancho mayor.",
+    "text-not-solid": "No se pudo convertir este texto en un sólido; solo se muestra la base.",
+    "plate-too-thin": "La base es demasiado delgada para una incrustación en el reverso, así que no se incluye.",
+    "qr-too-small": "Esta etiqueta es demasiado pequeña para el código QR del reverso, así que solo se incluye el texto."
+  },
+  "document": {
+    "not-a-design": "Este archivo no es un archivo de diseño.",
+    "newer-version": "Este archivo de diseño necesita una versión más reciente de la aplicación.",
+    "bad-artwork": "No se pudo usar el dibujo de este archivo."
+  },
+  "artwork": {
+    "too-large": "Este dibujo es demasiado grande para usarlo (el límite es de {{limit}} KB).",
+    "empty": "Este SVG no contiene ningún dibujo.",
+    "no-plate": "No se pudo obtener una base a partir de este SVG.",
+    "too-detailed": "Este dibujo tiene demasiado detalle para usarlo."
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "deleteNamed": "Eliminar {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Modo claro",
+    "darkMode": "Modo oscuro",
+    "switchToLight": "Cambiar a modo claro",
+    "switchToDark": "Cambiar a modo oscuro",
+    "github": "Repositorio de GitHub"
+  },
+  "layout": {
+    "settings": "Configuración de la etiqueta",
+    "stage": "Vista previa y descarga"
+  },
+  "notices": {
+    "dismiss": "Cerrar",
+    "shapeMissing": "La forma personalizada que usaba este diseño ya no está guardada en este navegador, así que se muestra con la forma predeterminada."
+  },
+  "viewer": {
+    "canvasLabel": "Vista previa 3D de la etiqueta. Arrastra para girar y desplázate para hacer zoom.",
+    "reset": "Restablecer vista",
+    "noWebgl": "La vista previa 3D necesita WebGL, que está desactivado en este navegador. Aun así, puedes descargar el STL.",
+    "dimensionsLabel": "Dimensiones del modelo",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} triángulo",
+    "triangles_many": "{{count, number}} triángulos",
+    "triangles_other": "{{count, number}} triángulos",
+    "loadingFont": "Cargando fuente…"
+  },
+  "colours": {
+    "label": "Colores",
+    "hint": "Se muestran en la vista previa y se guardan en las descargas 3MF. Los archivos STL no guardan el color.",
+    "plate": "Base",
+    "text": "Texto"
+  },
+  "field": {
+    "valueIn": "{{label}} en {{unit}}"
+  },
+  "shape": {
+    "title": "Forma",
+    "categoryLabel": "Categoría de forma",
+    "categories": {
+      "geometric": "Geométricas",
+      "labels": "Rótulos",
+      "objects": "Objetos",
+      "custom": "Mis formas",
+      "ai": "Creador IA"
+    },
+    "deleteFromMine": "Eliminar de Mis formas",
+    "deleteFailed": "No se pudo eliminar esta forma. Inténtalo de nuevo.",
+    "thickness": "Grosor"
+  },
+  "text": {
+    "title": "Texto",
+    "make": "Crear",
+    "oneTag": "Una etiqueta",
+    "batch": "Un lote",
+    "batchLabel": "Textos de las etiquetas",
+    "batchPlaceholder": "Sal, Pimienta, Pimentón | ahumado\nGaraje // Herramientas",
+    "batchHint": "Una etiqueta por cada coma o línea, hasta {{limit}}.",
+    "batchEachCut": "Cada etiqueta se recorta a la medida de su texto.",
+    "batchSameSize": "Todas las etiquetas tienen el mismo tamaño de texto, el que marca el texto más largo.",
+    "batchCount_one": "{{count}} etiqueta.",
+    "batchCount_many": "{{count}} etiquetas.",
+    "batchCount_other": "{{count}} etiquetas.",
+    "batchCountTruncated_one": "{{count}} etiqueta (solo se usan las primeras {{limit}}).",
+    "batchCountTruncated_many": "{{count}} etiquetas (solo se usan las primeras {{limit}}).",
+    "batchCountTruncated_other": "{{count}} etiquetas (solo se usan las primeras {{limit}}).",
+    "batchFitted": "El texto mide {{size}} mm, ajustado para que quepa «{{text}}».",
+    "label": "Texto de la etiqueta",
+    "sample": "Título | Detalle",
+    "samplePlaceholder": "Título | Subtítulo",
+    "lineSyntax": "Añade una segunda línea pequeña con <code>|</code> o una de tamaño completo con <code>//</code>.",
+    "font": "Fuente",
+    "fontLabel": "Fuente: {{name}}",
+    "fontLoadFailed": "No se pudo cargar esta fuente. Revisa tu conexión e inténtalo de nuevo.",
+    "missingGlyphs_one": "Esta fuente no puede dibujar «{{chars}}», así que se imprime como «?».",
+    "missingGlyphs_many": "Esta fuente no puede dibujar estos caracteres, así que se imprimen como «?»: {{chars}}",
+    "missingGlyphs_other": "Esta fuente no puede dibujar estos caracteres, así que se imprimen como «?»: {{chars}}",
+    "missingGlyphsFix": "Usar una fuente compatible",
+    "missingGlyphsNone": "Ninguna de estas fuentes puede dibujar ese texto.",
+    "size": "Tamaño del texto",
+    "shrunk": "Reducido a {{size}} mm para que quepa en la etiqueta.",
+    "style": "Estilo",
+    "modes": {
+      "raised": "En relieve",
+      "inlay": "Incrustado",
+      "engraved": "Grabado"
+    },
+    "modeHints": {
+      "raised": "El texto sobresale de la base. Se imprime en un color; cambia de filamento en la capa del texto para tener dos.",
+      "inlay": "El texto queda al ras de la superficie, como una pieza aparte, para impresoras multicolor.",
+      "engraved": "El texto queda hundido en la base."
+    },
+    "heightLabels": {
+      "raised": "Altura del texto",
+      "inlay": "Profundidad de incrustación",
+      "engraved": "Profundidad de grabado"
+    },
+    "align": "Alineación",
+    "aligns": {
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha"
+    },
+    "padding": "Margen lateral",
+    "offset": "Mover arriba / abajo"
+  },
+  "extras": {
+    "title": "Extras",
+    "hole": "Agujero de montaje",
+    "noHoleRoom": "En esta forma no hay espacio para un agujero.",
+    "holeStyle": "Estilo del agujero",
+    "holeInside": "Dentro de la etiqueta",
+    "holeLoop": "Anilla exterior",
+    "holeDiameter": "Diámetro del agujero",
+    "holePosition": "Posición del agujero",
+    "anchors": {
+      "left": "Izquierda",
+      "right": "Derecha",
+      "top": "Arriba",
+      "bottom": "Abajo"
+    },
+    "border": "Borde en relieve",
+    "noBorderRoom": "Esta forma es demasiado estrecha para un borde.",
+    "borderWidth": "Ancho del borde",
+    "borderHeight": "Altura del borde",
+    "matchTextColour": "Mismo color que el texto",
+    "mirror": "Modo espejo para sellos",
+    "mirrorHint": "Invierte la etiqueta de izquierda a derecha para que un sello hecho con ella estampe el texto legible.",
+    "watermark": "3dtag.app en el reverso",
+    "watermarkHint": "Incrusta el nombre del sitio web, al ras, en la cara inferior de la base."
+  },
+  "export": {
+    "formatLabel": "Formato de archivo",
+    "about": {
+      "3mf": "Mantiene la base y el texto como piezas separadas, cada una con su color, para la impresión multicolor.",
+      "stl": "Una sola malla sin color. Funciona con cualquier laminador."
+    },
+    "failed": "No se pudo crear el archivo.",
+    "startOver": "Empezar de nuevo",
+    "nothingToExport": "Añade al menos un texto de etiqueta para descargar un lote.",
+    "saved": "Archivo guardado: {{filename}} ({{size}}).",
+    "savedFiles_one": "Archivo guardado: {{filename}}, con {{count}} archivo ({{size}}).",
+    "savedFiles_many": "Archivo guardado: {{filename}}, con {{count}} archivos ({{size}}).",
+    "savedFiles_other": "Archivo guardado: {{filename}}, con {{count}} archivos ({{size}}).",
+    "building": "Creando {{current}} de {{total}}…",
+    "downloadZip_one": "Descargar ZIP ({{count}} etiqueta)",
+    "downloadZip_many": "Descargar ZIP ({{count}} etiquetas)",
+    "downloadZip_other": "Descargar ZIP ({{count}} etiquetas)",
+    "download": "Descargar {{format}}",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importar archivo",
+    "importLabel": "Importar archivo de diseño",
+    "export": "Exportar archivo",
+    "exportLabel": "Exportar archivo de diseño",
+    "tooLarge": "Este archivo es demasiado grande para ser un archivo de diseño (el límite es de 1 MB)."
+  },
+  "errors": {
+    "server": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
+    "noBackend": "No hay ningún servidor configurado.",
+    "signInService": "No se pudo conectar con el servicio de inicio de sesión. Inténtalo de nuevo.",
+    "loadDesigns": "No se pudieron cargar tus diseños guardados. Inténtalo de nuevo.",
+    "openDesign": "No se pudo abrir este diseño. Inténtalo de nuevo.",
+    "save": "No se pudo guardar el diseño. Inténtalo de nuevo.",
+    "rename": "No se pudo cambiar el nombre de este diseño. Inténtalo de nuevo.",
+    "deleteDesign": "No se pudo eliminar este diseño. Inténtalo de nuevo.",
+    "downloadDesign": "No se pudo descargar este diseño. Inténtalo de nuevo.",
+    "share": "No se pudo crear el enlace para compartir. Inténtalo de nuevo.",
+    "unshare": "No se pudo dejar de compartir este diseño. Inténtalo de nuevo.",
+    "loadShared": "No se pudo cargar este diseño compartido. Inténtalo de nuevo.",
+    "claimTicket": "No se pudieron preparar tus diseños guardados para el inicio de sesión.",
+    "claim": "No se pudieron añadir a tu cuenta los diseños que habías guardado antes.",
+    "deleteAccount": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+    "quotaUnreachable": "No se pudo conectar con el servidor para comprobar si se pueden generar formas.",
+    "quota": "No se pudo comprobar si se pueden generar formas.",
+    "generate": "No se pudo generar la forma en este momento. Inténtalo de nuevo.",
+    "loadKept": "No se pudieron cargar tus formas de IA guardadas.",
+    "loadGenerated": "No se pudieron cargar tus formas generadas con IA.",
+    "keep": "No se pudo guardar esta forma de IA. Inténtalo de nuevo.",
+    "unkeep": "No se pudo quitar esta forma de IA. Inténtalo de nuevo.",
+    "deleteGenerated": "No se pudo eliminar esta forma generada. Inténtalo de nuevo.",
+    "library": "No se pudieron cargar las formas de la biblioteca.",
+    "api": {
+      "design-limit": "Has alcanzado el límite de diseños guardados. Elimina uno para guardar otro.",
+      "design-limit-anonymous": "Has alcanzado el límite de diseños guardados. Inicia sesión para guardar más o elimina uno para guardar otro.",
+      "too-large": "Este diseño es demasiado grande para guardarlo.",
+      "not-a-design": "No se pudo leer este diseño.",
+      "newer-version": "Este diseño necesita una versión más reciente de la aplicación.",
+      "bad-artwork": "No se pudo usar el dibujo de este diseño.",
+      "missing-artwork": "Este diseño usa una forma personalizada, pero llegó sin su dibujo.",
+      "bad-name": "El diseño necesita un nombre.",
+      "generation-disabled": "La generación de formas con IA no está disponible temporalmente.",
+      "in-flight": "Ya hay una generación en curso. Espera a que termine.",
+      "user-limit": "Has alcanzado el límite de generaciones de hoy. Vuelve a intentarlo mañana.",
+      "user-limit-anonymous": "Has alcanzado el límite de generaciones de hoy. Inicia sesión para tener más o vuelve a intentarlo mañana.",
+      "prompt-too-short": "Describe tu forma con algunas palabras más.",
+      "prompt-too-long": "Esa descripción es demasiado larga. Acórtala.",
+      "unusable": "No se pudo crear la forma a partir de esa descripción. Prueba con una más sencilla o más clara.",
+      "timeout": "La generación tardó demasiado. Inténtalo de nuevo.",
+      "declined": "No se pudo usar esa descripción. Intenta redactarla de otra manera.",
+      "unavailable": "El generador de formas no está disponible temporalmente. Inténtalo de nuevo dentro de poco.",
+      "suspended": "Tu cuenta está suspendida."
+    },
+    "status": {
+      "401": "Inicia sesión para hacer esto.",
+      "404": "No se encontró. Puede que se haya eliminado.",
+      "429": "Demasiadas solicitudes. Inténtalo de nuevo más tarde.",
+      "server": "Algo salió mal por nuestra parte. Inténtalo de nuevo."
+    },
+    "auth": {
+      "notConfigured": "El inicio de sesión no está configurado en esta versión.",
+      "redirectFailed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
+      "googleStart": "No se pudo abrir el inicio de sesión con Google. Inténtalo de nuevo.",
+      "googleFailed": "No se pudo completar el inicio de sesión con Google. Inténtalo de nuevo.",
+      "cancelled": "Inicio de sesión cancelado.",
+      "register": "No se pudo crear tu cuenta. Inténtalo de nuevo.",
+      "badCredentials": "Correo electrónico o contraseña incorrectos.",
+      "failed": "Error de autenticación. Inténtalo de nuevo.",
+      "resetEmail": "No se pudo enviar el correo de restablecimiento en este momento. Inténtalo de nuevo.",
+      "updatePassword": "No se pudo actualizar tu contraseña. Inténtalo de nuevo.",
+      "emailNotConfirmed": "Primero verifica tu dirección de correo electrónico. Busca el enlace de confirmación en tu bandeja de entrada.",
+      "alreadyRegistered": "Ya existe una cuenta con este correo electrónico. Intenta iniciar sesión.",
+      "passwordTooShort_one": "La contraseña debe tener al menos {{count}} carácter.",
+      "passwordTooShort_many": "La contraseña debe tener al menos {{count}} caracteres.",
+      "passwordTooShort_other": "La contraseña debe tener al menos {{count}} caracteres.",
+      "tooManyAttempts": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "enterEmail": "Escribe tu dirección de correo electrónico.",
+      "enterPassword": "Escribe tu contraseña.",
+      "passwordsDiffer": "Las contraseñas no coinciden."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Grueso",
+      "line": "Lineal",
+      "detailed": "Detallado"
+    },
+    "promptTooShort_one": "Escribe al menos {{count}} carácter para describir tu forma.",
+    "promptTooShort_many": "Escribe al menos {{count}} caracteres para describir tu forma.",
+    "promptTooShort_other": "Escribe al menos {{count}} caracteres para describir tu forma.",
+    "generateFailed": "No se pudo generar la forma en este momento.",
+    "removed": "Quitada de Mis formas.",
+    "saved": "Guardada en Mis formas.",
+    "removeFailed": "No se pudo quitar esta forma.",
+    "saveFailed": "No se pudo guardar esta forma.",
+    "deleteFailed": "No se pudo eliminar esta forma generada.",
+    "promptLabel": "Descripción del SVG 2D",
+    "promptPlaceholder": "Ej.: Una silueta minimalista de gato con orejas puntiagudas y la cola enroscada",
+    "style": "Estilo",
+    "textRoom": "Dejar espacio para el texto",
+    "generating": "Generando…",
+    "generate": "Generar SVG 2D",
+    "slow": "Puede tardar un minuto o más.",
+    "unavailable": "La generación de formas con IA no está disponible temporalmente.",
+    "quotaLeft_one": "Hoy te queda {{count}} de {{limit}} generaciones.",
+    "quotaLeft_many": "Hoy te quedan {{count}} de {{limit}} generaciones.",
+    "quotaLeft_other": "Hoy te quedan {{count}} de {{limit}} generaciones.",
+    "quotaReached": "Has alcanzado el límite de hoy ({{limit}}); se restablece a las {{time}}.",
+    "previewLabel": "Vista previa del SVG",
+    "previewRegion": "Visor de SVG",
+    "previewAlt": "Vista previa de la forma generada",
+    "previewGenerating": "Generando forma vectorial 2D…",
+    "previewEmpty": "La vista previa del SVG 2D aparecerá aquí",
+    "removing": "Quitando…",
+    "saving": "Guardando…",
+    "removeFromMine": "Quitar de Mis formas",
+    "saveShape": "Guardar diseño SVG",
+    "history": "Formas generadas con IA",
+    "savedBadge": "Guardada",
+    "deleteFromHistory": "Eliminar de las formas generadas con IA"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Iniciar sesión",
+      "signup": "Crear cuenta",
+      "forgot": "Restablecer contraseña",
+      "reset": "Establecer una contraseña nueva"
+    },
+    "confirmSent": "Revisa tu correo: te enviamos un enlace de confirmación a <strong>{{email}}</strong>.",
+    "confirmHint": "Abre el enlace en este navegador antes de una hora para que los diseños que ya hayas guardado pasen a tu cuenta.",
+    "done": "Listo",
+    "resetSent": "Si existe una cuenta con esa dirección de correo, recibirás un enlace para restablecer la contraseña.",
+    "resetSentHint": "Revisa tu bandeja de entrada y sigue el enlace para elegir una contraseña nueva.",
+    "backToSignIn": "Volver al inicio de sesión",
+    "newPassword": "Contraseña nueva",
+    "passwordMin_one": "Al menos {{count}} carácter.",
+    "passwordMin_many": "Al menos {{count}} caracteres.",
+    "passwordMin_other": "Al menos {{count}} caracteres.",
+    "confirmPassword": "Confirmar contraseña",
+    "updating": "Actualizando…",
+    "updatePassword": "Actualizar contraseña",
+    "forgotIntro": "Escribe tu dirección de correo electrónico y te enviaremos un enlace para restablecer la contraseña.",
+    "email": "Correo electrónico",
+    "sending": "Enviando…",
+    "sendReset": "Enviar enlace de restablecimiento",
+    "google": "Continuar con Google",
+    "or": "o",
+    "modeLabel": "Opciones de cuenta",
+    "password": "Contraseña",
+    "deleteAnytime": "Puedes eliminar tu cuenta y los diseños guardados en cualquier momento.",
+    "creating": "Creando cuenta…",
+    "signingIn": "Iniciando sesión…",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "passwordUpdated": "Contraseña actualizada."
+  },
+  "account": {
+    "fallbackName": "Cuenta",
+    "menuLabel": "Cuenta",
+    "signOut": "Cerrar sesión",
+    "delete": "Eliminar cuenta",
+    "deleteTitle": "¿Eliminar la cuenta?",
+    "deleteBody": "Esto elimina de forma permanente tu cuenta, todos tus diseños guardados, tus dibujos personalizados y tus enlaces para compartir. No se puede deshacer.",
+    "deleting": "Eliminando…"
+  },
+  "designs": {
+    "save": "Guardar diseño",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "mine": "Mis diseños",
+    "replaceTitle": "¿Reemplazar el diseño guardado?",
+    "replaceShapeChanged": "La forma ha cambiado desde la última vez que se guardó este diseño. Al guardar, la copia guardada se reemplaza por la nueva forma.",
+    "replaceSame": "Este diseño ya se había guardado antes. Al guardar, la copia guardada se reemplaza por lo que ves ahora.",
+    "saveAsNew": "Guardar como diseño nuevo",
+    "replace": "Reemplazar diseño guardado",
+    "retry": "Reintentar",
+    "loading": "Cargando diseños guardados…",
+    "empty": "Aún no hay diseños guardados. Usa «Guardar diseño» para conservar tu diseño actual.",
+    "open": "Abrir",
+    "openNamed": "Abrir {{name}}",
+    "nameLabel": "Nombre del diseño",
+    "saveName": "Guardar nombre",
+    "shared": "Compartido",
+    "rename": "Renombrar",
+    "download": "Descargar",
+    "delete": "Eliminar",
+    "confirmDeleteLabel": "Confirmar eliminación",
+    "confirmDelete": "¿Eliminar «{{name}}» de forma permanente? No se puede deshacer.",
+    "artworkRemoved": "La forma que usaba este diseño se eliminó, así que se muestra con la forma predeterminada."
+  },
+  "share": {
+    "share": "Compartir",
+    "link": "Enlace para compartir",
+    "label": "Compartir diseño",
+    "warning": "Cualquier persona que tenga el enlace puede ver este diseño, incluido su texto.",
+    "copied": "Copiado",
+    "copy": "Copiar enlace",
+    "stop": "Dejar de compartir",
+    "create": "Crear enlace para compartir",
+    "copyManually": "Copia el enlace del cuadro de abajo.",
+    "notFound": "No se encontró este diseño compartido.",
+    "openTitle": "¿Abrir el diseño compartido?",
+    "openBody": "Al abrir «{{name}}» se reemplazará tu borrador actual.",
+    "openBodyUnnamed": "Al abrir este diseño compartido se reemplazará tu borrador actual.",
+    "keepDraft": "Conservar mi borrador",
+    "replaceDraft": "Reemplazar borrador"
+  }
+}

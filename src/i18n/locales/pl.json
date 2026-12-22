@@ -1,0 +1,508 @@
+{
+  "brand": {
+    "title": "Darmowy kreator plakietek i etykiet do druku 3D",
+    "tagline": "Zaprojektuj plakietkę do druku, obejrzyj ją w 3D i pobierz 3MF/STL.",
+    "description": "Projektuj plakietki, zawieszki i etykiety do druku 3D w przeglądarce: wybierz kształt i czcionkę, obejrzyj podgląd 3D i pobierz pliki."
+  },
+  "language": {
+    "menuLabel": "Język"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Prostokąt"
+    },
+    "circle": {
+      "name": "Koło"
+    },
+    "oval": {
+      "name": "Owal"
+    },
+    "pentagon": {
+      "name": "Pięciokąt"
+    },
+    "hexagon": {
+      "name": "Sześciokąt"
+    },
+    "octagon": {
+      "name": "Ośmiokąt"
+    },
+    "diamond": {
+      "name": "Romb"
+    },
+    "star": {
+      "name": "Gwiazda"
+    },
+    "burst": {
+      "name": "Rozbłysk"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Strzałka"
+    },
+    "heart": {
+      "name": "Serce"
+    },
+    "shield": {
+      "name": "Tarcza"
+    },
+    "tag": {
+      "name": "Metka"
+    },
+    "droplet": {
+      "name": "Kropla"
+    },
+    "house": {
+      "name": "Domek"
+    },
+    "leaf": {
+      "name": "Liść"
+    },
+    "tree": {
+      "name": "Choinka"
+    },
+    "cloud": {
+      "name": "Chmura"
+    },
+    "bone": {
+      "name": "Kość"
+    },
+    "crescent": {
+      "name": "Półksiężyc"
+    },
+    "stake": {
+      "name": "Znacznik do roślin"
+    },
+    "contour": {
+      "name": "Obrys tekstu",
+      "hint": "Plakietka jest wycinana wokół tekstu. Jej rozmiar zależy od rozmiaru tekstu."
+    },
+    "sweater": {
+      "name": "Świąteczny sweter",
+      "hint": "Dziergany sweter z imieniem na piersi. Wzór jest w kolorze tekstu."
+    }
+  },
+  "paramLabels": {
+    "width": "Szerokość",
+    "height": "Wysokość",
+    "cornerRadius": "Promień narożników",
+    "diameter": "Średnica",
+    "size": "Rozmiar",
+    "points": "Liczba ramion",
+    "outlineWidth": "Szerokość obrysu",
+    "smoothing": "Wygładzanie",
+    "length": "Długość"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Bezszeryfowe",
+      "serif": "Szeryfowe",
+      "display": "Grube nagłówkowe",
+      "script": "Kaligraficzne",
+      "hand": "Odręczne",
+      "themed": "Szablonowe, maszynowe i tematyczne",
+      "mono": "O stałej szerokości"
+    },
+    "noCyrillic": "Bez cyrylicy"
+  },
+  "warnings": {
+    "loop-unattached": "Do tego kształtu nie udało się dołączyć uszka, więc zostało pominięte.",
+    "border-too-wide": "Ramka jest za szeroka dla tego kształtu, więc została pominięta.",
+    "hole-no-room": "Nie ma miejsca na otwór tej wielkości, więc został pominięty.",
+    "text-needed": "Wpisz tekst, aby nadać tej plakietce kształt.",
+    "text-not-outlined": "Nie udało się utworzyć obrysu tego tekstu.",
+    "text-no-room": "Przy obecnych ustawieniach na tym kształcie nie ma miejsca na tekst.",
+    "lines-too-thin": "Przy tym rozmiarze niektóre linie w projekcie mają mniej niż 0,8 mm i mogą się nie wydrukować. Spróbuj zwiększyć szerokość.",
+    "text-not-solid": "Nie udało się zamienić tego tekstu w bryłę; pokazano samą podstawę.",
+    "plate-too-thin": "Podstawa jest za cienka na wtopiony napis na odwrocie, więc go pominięto.",
+    "qr-too-small": "Ta plakietka jest za mała na kod QR na odwrocie, więc dodano tylko tekst."
+  },
+  "document": {
+    "not-a-design": "Ten plik nie jest plikiem projektu.",
+    "newer-version": "Ten plik projektu wymaga nowszej wersji aplikacji.",
+    "bad-artwork": "Nie udało się użyć grafiki z tego pliku."
+  },
+  "artwork": {
+    "too-large": "Ta grafika jest za duża (limit to {{limit}} KB).",
+    "empty": "Ten plik SVG nie zawiera żadnej grafiki.",
+    "no-plate": "Nie udało się wyznaczyć podstawy dla tego pliku SVG.",
+    "too-detailed": "Ta grafika jest zbyt szczegółowa, aby jej użyć."
+  },
+  "common": {
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "loading": "Ładowanie…",
+    "deleteNamed": "Usuń „{{name}}”"
+  },
+  "topbar": {
+    "lightMode": "Tryb jasny",
+    "darkMode": "Tryb ciemny",
+    "switchToLight": "Przełącz na tryb jasny",
+    "switchToDark": "Przełącz na tryb ciemny",
+    "github": "Repozytorium na GitHubie"
+  },
+  "layout": {
+    "settings": "Ustawienia plakietki",
+    "stage": "Podgląd i pobieranie"
+  },
+  "notices": {
+    "dismiss": "Zamknij",
+    "shapeMissing": "Własny kształt użyty w tym projekcie nie jest już zapisany w tej przeglądarce, więc projekt jest wyświetlany z kształtem domyślnym."
+  },
+  "viewer": {
+    "canvasLabel": "Podgląd 3D plakietki. Przeciągnij, aby obrócić; przewiń, aby powiększyć.",
+    "reset": "Resetuj widok",
+    "noWebgl": "Podgląd 3D wymaga WebGL, który w tej przeglądarce jest wyłączony. Plik STL nadal możesz pobrać.",
+    "dimensionsLabel": "Wymiary modelu",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} trójkąt",
+    "triangles_few": "{{count, number}} trójkąty",
+    "triangles_many": "{{count, number}} trójkątów",
+    "triangles_other": "{{count, number}} trójkąta",
+    "loadingFont": "Wczytywanie czcionki…"
+  },
+  "colours": {
+    "label": "Kolory",
+    "hint": "Widoczne w podglądzie i zapisywane w pobieranych plikach 3MF. Pliki STL nie przechowują koloru.",
+    "plate": "Podstawa",
+    "text": "Tekst"
+  },
+  "field": {
+    "valueIn": "{{label}} w {{unit}}"
+  },
+  "shape": {
+    "title": "Kształt",
+    "categoryLabel": "Kategoria kształtów",
+    "categories": {
+      "geometric": "Figury",
+      "labels": "Etykiety",
+      "objects": "Obiekty",
+      "custom": "Moje kształty",
+      "ai": "Kreator AI"
+    },
+    "deleteFromMine": "Usuń z Moich kształtów",
+    "deleteFailed": "Nie udało się usunąć tego kształtu. Spróbuj ponownie.",
+    "thickness": "Grubość"
+  },
+  "text": {
+    "title": "Tekst",
+    "make": "Utwórz",
+    "oneTag": "Jedną plakietkę",
+    "batch": "Serię",
+    "batchLabel": "Teksty plakietek",
+    "batchPlaceholder": "Sól, Pieprz, Papryka | wędzona\nGaraż // Narzędzia",
+    "batchHint": "Oddziel plakietki przecinkami lub nowymi wierszami – maksymalnie {{limit}}.",
+    "batchEachCut": "Każda plakietka jest wycinana wokół własnego tekstu.",
+    "batchSameSize": "Wszystkie plakietki mają ten sam rozmiar tekstu, wyznaczony przez najdłuższy z nich.",
+    "batchCount_one": "{{count}} plakietka.",
+    "batchCount_few": "{{count}} plakietki.",
+    "batchCount_many": "{{count}} plakietek.",
+    "batchCount_other": "{{count}} plakietki.",
+    "batchCountTruncated_one": "{{count}} plakietka (uwzględniono tylko pierwsze {{limit}}).",
+    "batchCountTruncated_few": "{{count}} plakietki (uwzględniono tylko pierwsze {{limit}}).",
+    "batchCountTruncated_many": "{{count}} plakietek (uwzględniono tylko pierwsze {{limit}}).",
+    "batchCountTruncated_other": "{{count}} plakietki (uwzględniono tylko pierwsze {{limit}}).",
+    "batchFitted": "Tekst ma {{size}} mm, tak aby zmieścił się napis „{{text}}”.",
+    "label": "Tekst plakietki",
+    "sample": "Tytuł | Podtytuł",
+    "samplePlaceholder": "Tytuł | Podtytuł",
+    "lineSyntax": "Dodaj mniejszy drugi wiersz znakiem <code>|</code> albo wiersz pełnej wielkości znakami <code>//</code>.",
+    "font": "Czcionka",
+    "fontLabel": "Czcionka: {{name}}",
+    "fontLoadFailed": "Nie udało się wczytać tej czcionki. Sprawdź połączenie i spróbuj ponownie.",
+    "missingGlyphs_one": "Ta czcionka nie ma znaku „{{chars}}”, więc zostanie on wydrukowany jako „?”.",
+    "missingGlyphs_few": "Ta czcionka nie ma tych znaków, więc zostaną wydrukowane jako „?”: {{chars}}",
+    "missingGlyphs_many": "Ta czcionka nie ma tych znaków, więc zostaną wydrukowane jako „?”: {{chars}}",
+    "missingGlyphs_other": "Ta czcionka nie ma tych znaków, więc zostaną wydrukowane jako „?”: {{chars}}",
+    "missingGlyphsFix": "Znajdź pasującą czcionkę",
+    "missingGlyphsNone": "Żadna z dostępnych tu czcionek nie obsługuje tego tekstu.",
+    "size": "Rozmiar tekstu",
+    "shrunk": "Zmniejszono do {{size}} mm, aby tekst zmieścił się na plakietce.",
+    "style": "Styl",
+    "modes": {
+      "raised": "Wypukły",
+      "inlay": "Wtopiony",
+      "engraved": "Grawerowany"
+    },
+    "modeHints": {
+      "raised": "Tekst wystaje ponad podstawę. Druk w jednym kolorze; aby uzyskać dwa, zmień filament na warstwie tekstu.",
+      "inlay": "Tekst jest osadzony równo z powierzchnią jako osobna część – dla drukarek wielokolorowych.",
+      "engraved": "Tekst jest wygrawerowany w podstawie."
+    },
+    "heightLabels": {
+      "raised": "Wysokość tekstu",
+      "inlay": "Głębokość wtopienia",
+      "engraved": "Głębokość grawerowania"
+    },
+    "align": "Wyrównanie",
+    "aligns": {
+      "left": "Do lewej",
+      "center": "Do środka",
+      "right": "Do prawej"
+    },
+    "padding": "Marginesy boczne",
+    "offset": "Przesuń w górę / w dół"
+  },
+  "extras": {
+    "title": "Dodatki",
+    "hole": "Otwór montażowy",
+    "noHoleRoom": "Na tym kształcie nie ma miejsca na otwór.",
+    "holeStyle": "Rodzaj otworu",
+    "holeInside": "W plakietce",
+    "holeLoop": "Uszko na zewnątrz",
+    "holeDiameter": "Średnica otworu",
+    "holePosition": "Położenie otworu",
+    "anchors": {
+      "left": "Z lewej",
+      "right": "Z prawej",
+      "top": "U góry",
+      "bottom": "U dołu"
+    },
+    "border": "Wypukła ramka",
+    "noBorderRoom": "Ten kształt jest za wąski na ramkę.",
+    "borderWidth": "Szerokość ramki",
+    "borderHeight": "Wysokość ramki",
+    "matchTextColour": "W kolorze tekstu",
+    "mirror": "Odbicie lustrzane do pieczątek",
+    "mirrorHint": "Odwraca plakietkę w poziomie, aby zrobiona z niej pieczątka odbijała czytelny tekst.",
+    "watermark": "3dtag.app na odwrocie",
+    "watermarkHint": "Wtapia nazwę strony w spód podstawy, równo z powierzchnią."
+  },
+  "export": {
+    "formatLabel": "Format pliku",
+    "about": {
+      "3mf": "Zachowuje podstawę i tekst jako osobne kolorowe części – do druku wielokolorowego.",
+      "stl": "Jedna siatka bez koloru. Działa w każdym slicerze."
+    },
+    "failed": "Nie udało się utworzyć pliku.",
+    "startOver": "Zacznij od nowa",
+    "nothingToExport": "Dodaj co najmniej jeden tekst plakietki, aby pobrać serię.",
+    "saved": "Zapisano {{filename}} ({{size}}).",
+    "savedFiles_one": "Zapisano {{filename}} ({{count}} plik, {{size}}).",
+    "savedFiles_few": "Zapisano {{filename}} ({{count}} pliki, {{size}}).",
+    "savedFiles_many": "Zapisano {{filename}} ({{count}} plików, {{size}}).",
+    "savedFiles_other": "Zapisano {{filename}} ({{count}} pliku, {{size}}).",
+    "building": "Tworzenie {{current}} z {{total}}…",
+    "downloadZip_one": "Pobierz ZIP ({{count}} plakietka)",
+    "downloadZip_few": "Pobierz ZIP ({{count}} plakietki)",
+    "downloadZip_many": "Pobierz ZIP ({{count}} plakietek)",
+    "downloadZip_other": "Pobierz ZIP ({{count}} plakietki)",
+    "download": "Pobierz {{format}}",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importuj plik",
+    "importLabel": "Importuj plik projektu",
+    "export": "Eksportuj plik",
+    "exportLabel": "Eksportuj plik projektu",
+    "tooLarge": "Ten plik jest za duży na plik projektu (limit to 1 MB)."
+  },
+  "errors": {
+    "server": "Nie udało się połączyć z serwerem. Spróbuj ponownie.",
+    "noBackend": "Backend nie jest skonfigurowany.",
+    "signInService": "Nie udało się połączyć z usługą logowania. Spróbuj ponownie.",
+    "loadDesigns": "Nie udało się wczytać zapisanych projektów. Spróbuj ponownie.",
+    "openDesign": "Nie udało się otworzyć tego projektu. Spróbuj ponownie.",
+    "save": "Nie udało się zapisać projektu. Spróbuj ponownie.",
+    "rename": "Nie udało się zmienić nazwy tego projektu. Spróbuj ponownie.",
+    "deleteDesign": "Nie udało się usunąć tego projektu. Spróbuj ponownie.",
+    "downloadDesign": "Nie udało się pobrać tego projektu. Spróbuj ponownie.",
+    "share": "Nie udało się utworzyć linku do udostępniania. Spróbuj ponownie.",
+    "unshare": "Nie udało się zakończyć udostępniania tego projektu. Spróbuj ponownie.",
+    "loadShared": "Nie udało się wczytać tego udostępnionego projektu. Spróbuj ponownie.",
+    "claimTicket": "Nie udało się przygotować zapisanych projektów do logowania.",
+    "claim": "Nie udało się dołączyć wcześniej zapisanych projektów do konta.",
+    "deleteAccount": "Nie udało się usunąć konta. Spróbuj ponownie.",
+    "quotaUnreachable": "Nie udało się połączyć z serwerem, aby sprawdzić dostępność generowania.",
+    "quota": "Nie udało się sprawdzić dostępności generowania.",
+    "generate": "Nie udało się teraz wygenerować kształtu. Spróbuj ponownie.",
+    "loadKept": "Nie udało się wczytać zapisanych kształtów AI.",
+    "loadGenerated": "Nie udało się wczytać wygenerowanych kształtów AI.",
+    "keep": "Nie udało się zapisać tego kształtu AI. Spróbuj ponownie.",
+    "unkeep": "Nie udało się usunąć tego kształtu AI. Spróbuj ponownie.",
+    "deleteGenerated": "Nie udało się usunąć tego wygenerowanego kształtu. Spróbuj ponownie.",
+    "library": "Nie udało się wczytać kształtów z biblioteki.",
+    "api": {
+      "design-limit": "Osiągnięto limit zapisanych projektów. Usuń jeden, aby zapisać kolejny.",
+      "design-limit-anonymous": "Osiągnięto limit zapisanych projektów. Zaloguj się, aby zapisać więcej, albo usuń jeden.",
+      "too-large": "Ten projekt jest za duży, aby go zapisać.",
+      "not-a-design": "Nie udało się odczytać tego projektu.",
+      "newer-version": "Ten projekt wymaga nowszej wersji aplikacji.",
+      "bad-artwork": "Nie udało się użyć grafiki z tego projektu.",
+      "missing-artwork": "Ten projekt używa własnego kształtu, ale brakuje w nim jego grafiki.",
+      "bad-name": "Projekt musi mieć nazwę.",
+      "generation-disabled": "Generowanie kształtów AI jest chwilowo niedostępne.",
+      "in-flight": "Generowanie już trwa. Poczekaj, aż się zakończy.",
+      "user-limit": "Dzisiejszy limit generowania został wyczerpany. Spróbuj ponownie jutro.",
+      "user-limit-anonymous": "Dzisiejszy limit generowania został wyczerpany. Zaloguj się, aby zyskać więcej, albo spróbuj ponownie jutro.",
+      "prompt-too-short": "Opisz kształt kilkoma słowami więcej.",
+      "prompt-too-long": "Ten opis jest za długi. Skróć go.",
+      "unusable": "Z tego opisu nie udało się utworzyć kształtu. Spróbuj prostszego lub jaśniejszego opisu.",
+      "timeout": "Generowanie trwało zbyt długo. Spróbuj ponownie.",
+      "declined": "Tego opisu nie można użyć. Spróbuj sformułować go inaczej.",
+      "unavailable": "Generator kształtów jest chwilowo niedostępny. Spróbuj ponownie za chwilę.",
+      "suspended": "Twoje konto jest zawieszone."
+    },
+    "status": {
+      "401": "Zaloguj się, aby to zrobić.",
+      "404": "Nie udało się tego znaleźć. Być może zostało usunięte.",
+      "429": "Zbyt wiele żądań. Spróbuj ponownie później.",
+      "server": "Coś poszło nie tak po naszej stronie. Spróbuj ponownie."
+    },
+    "auth": {
+      "notConfigured": "Logowanie nie jest skonfigurowane w tej wersji aplikacji.",
+      "redirectFailed": "Nie udało się dokończyć logowania. Spróbuj ponownie.",
+      "googleStart": "Nie udało się rozpocząć logowania przez Google. Spróbuj ponownie.",
+      "googleFailed": "Nie udało się dokończyć logowania przez Google. Spróbuj ponownie.",
+      "cancelled": "Logowanie zostało anulowane.",
+      "register": "Nie udało się utworzyć konta. Spróbuj ponownie.",
+      "badCredentials": "Nieprawidłowy adres e-mail lub hasło.",
+      "failed": "Uwierzytelnianie nie powiodło się. Spróbuj ponownie.",
+      "resetEmail": "Nie udało się teraz wysłać wiadomości z linkiem do resetowania hasła. Spróbuj ponownie.",
+      "updatePassword": "Nie udało się zmienić hasła. Spróbuj ponownie.",
+      "emailNotConfirmed": "Najpierw potwierdź swój adres e-mail. Link potwierdzający znajdziesz w skrzynce odbiorczej.",
+      "alreadyRegistered": "Konto z tym adresem e-mail już istnieje. Spróbuj się zalogować.",
+      "passwordTooShort_one": "Hasło musi mieć co najmniej {{count}} znak.",
+      "passwordTooShort_few": "Hasło musi mieć co najmniej {{count}} znaki.",
+      "passwordTooShort_many": "Hasło musi mieć co najmniej {{count}} znaków.",
+      "passwordTooShort_other": "Hasło musi mieć co najmniej {{count}} znaku.",
+      "tooManyAttempts": "Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.",
+      "enterEmail": "Podaj swój adres e-mail.",
+      "enterPassword": "Podaj hasło.",
+      "passwordsDiffer": "Hasła nie są takie same."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Wyrazisty",
+      "line": "Liniowy",
+      "detailed": "Szczegółowy"
+    },
+    "promptTooShort_one": "Opis kształtu musi mieć co najmniej {{count}} znak.",
+    "promptTooShort_few": "Opis kształtu musi mieć co najmniej {{count}} znaki.",
+    "promptTooShort_many": "Opis kształtu musi mieć co najmniej {{count}} znaków.",
+    "promptTooShort_other": "Opis kształtu musi mieć co najmniej {{count}} znaku.",
+    "generateFailed": "Nie udało się teraz wygenerować kształtu.",
+    "removed": "Usunięto z Moich kształtów.",
+    "saved": "Zapisano w Moich kształtach.",
+    "removeFailed": "Nie udało się usunąć tego kształtu.",
+    "saveFailed": "Nie udało się zapisać tego kształtu.",
+    "deleteFailed": "Nie udało się usunąć tego wygenerowanego kształtu.",
+    "promptLabel": "Opis kształtu 2D (SVG)",
+    "promptPlaceholder": "np. minimalistyczna sylwetka kota ze spiczastymi uszami i zakręconym ogonem",
+    "style": "Styl",
+    "textRoom": "Zostaw miejsce na tekst",
+    "generating": "Generowanie…",
+    "generate": "Wygeneruj 2D SVG",
+    "slow": "Może to potrwać minutę lub dłużej.",
+    "unavailable": "Generowanie kształtów AI jest chwilowo niedostępne.",
+    "quotaLeft_one": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
+    "quotaLeft_few": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
+    "quotaLeft_many": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
+    "quotaLeft_other": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
+    "quotaReached": "Wykorzystano dzisiejszy limit {{limit}} kształtów (odnowi się o {{time}}).",
+    "previewLabel": "Podgląd SVG",
+    "previewRegion": "Obszar podglądu SVG",
+    "previewAlt": "Podgląd wygenerowanego kształtu",
+    "previewGenerating": "Generowanie wektorowego kształtu 2D…",
+    "previewEmpty": "Tutaj pojawi się podgląd 2D SVG",
+    "removing": "Usuwanie…",
+    "saving": "Zapisywanie…",
+    "removeFromMine": "Usuń z Moich kształtów",
+    "saveShape": "Zapisz kształt SVG",
+    "history": "Wygenerowane kształty AI",
+    "savedBadge": "Zapisany",
+    "deleteFromHistory": "Usuń z wygenerowanych kształtów AI"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Zaloguj się",
+      "signup": "Utwórz konto",
+      "forgot": "Zresetuj hasło",
+      "reset": "Ustaw nowe hasło"
+    },
+    "confirmSent": "Sprawdź pocztę – wysłaliśmy link potwierdzający na adres <strong>{{email}}</strong>.",
+    "confirmHint": "Otwórz link w tej przeglądarce w ciągu godziny, aby zapisane już projekty przeniosły się na Twoje konto.",
+    "done": "Gotowe",
+    "resetSent": "Jeśli z tym adresem e-mail jest powiązane konto, wysłaliśmy na niego link do zresetowania hasła.",
+    "resetSentHint": "Sprawdź skrzynkę odbiorczą i otwórz link, aby ustawić nowe hasło.",
+    "backToSignIn": "Wróć do logowania",
+    "newPassword": "Nowe hasło",
+    "passwordMin_one": "Co najmniej {{count}} znak.",
+    "passwordMin_few": "Co najmniej {{count}} znaki.",
+    "passwordMin_many": "Co najmniej {{count}} znaków.",
+    "passwordMin_other": "Co najmniej {{count}} znaku.",
+    "confirmPassword": "Potwierdź hasło",
+    "updating": "Zmienianie hasła…",
+    "updatePassword": "Zmień hasło",
+    "forgotIntro": "Podaj swój adres e-mail, a wyślemy Ci link do zresetowania hasła.",
+    "email": "E-mail",
+    "sending": "Wysyłanie…",
+    "sendReset": "Wyślij link resetujący",
+    "google": "Kontynuuj z Google",
+    "or": "lub",
+    "modeLabel": "Logowanie lub rejestracja",
+    "password": "Hasło",
+    "deleteAnytime": "Konto i zapisane projekty możesz usunąć w dowolnej chwili.",
+    "creating": "Tworzenie konta…",
+    "signingIn": "Logowanie…",
+    "forgot": "Nie pamiętasz hasła?",
+    "passwordUpdated": "Hasło zostało zmienione."
+  },
+  "account": {
+    "fallbackName": "Konto",
+    "menuLabel": "Konto",
+    "signOut": "Wyloguj się",
+    "delete": "Usuń konto",
+    "deleteTitle": "Usunąć konto?",
+    "deleteBody": "Spowoduje to trwałe usunięcie Twojego konta, wszystkich zapisanych projektów, własnych grafik i linków do udostępniania. Tej operacji nie można cofnąć.",
+    "deleting": "Usuwanie…"
+  },
+  "designs": {
+    "save": "Zapisz projekt",
+    "saving": "Zapisywanie…",
+    "saved": "Zapisano",
+    "mine": "Moje projekty",
+    "replaceTitle": "Zastąpić zapisany projekt?",
+    "replaceShapeChanged": "Od ostatniego zapisania tego projektu zmienił się kształt. Zapisanie zastąpi zapisaną kopię nowym kształtem.",
+    "replaceSame": "Ten projekt był już wcześniej zapisany. Zapisanie zastąpi zapisaną kopię tym, co widzisz teraz.",
+    "saveAsNew": "Zapisz jako nowy projekt",
+    "replace": "Zastąp zapisany projekt",
+    "retry": "Spróbuj ponownie",
+    "loading": "Wczytywanie zapisanych projektów…",
+    "empty": "Nie masz jeszcze zapisanych projektów. Kliknij „Zapisz projekt”, aby zachować bieżący projekt.",
+    "open": "Otwórz",
+    "openNamed": "Otwórz „{{name}}”",
+    "nameLabel": "Nazwa projektu",
+    "saveName": "Zapisz nazwę",
+    "shared": "Udostępniony",
+    "rename": "Zmień nazwę",
+    "download": "Pobierz",
+    "delete": "Usuń",
+    "confirmDeleteLabel": "Potwierdź usunięcie",
+    "confirmDelete": "Trwale usunąć „{{name}}”? Tej operacji nie można cofnąć.",
+    "artworkRemoved": "Kształt użyty w tym projekcie został usunięty, więc projekt jest wyświetlany z kształtem domyślnym."
+  },
+  "share": {
+    "share": "Udostępnij",
+    "link": "Link do udostępniania",
+    "label": "Udostępnij projekt",
+    "warning": "Każdy, kto ma link, może zobaczyć ten projekt wraz z jego tekstem.",
+    "copied": "Skopiowano",
+    "copy": "Kopiuj link",
+    "stop": "Zakończ udostępnianie",
+    "create": "Utwórz link do udostępniania",
+    "copyManually": "Skopiuj link z pola poniżej.",
+    "notFound": "Nie udało się znaleźć tego udostępnionego projektu.",
+    "openTitle": "Otworzyć udostępniony projekt?",
+    "openBody": "Otwarcie projektu „{{name}}” zastąpi Twój bieżący szkic.",
+    "openBodyUnnamed": "Otwarcie tego udostępnionego projektu zastąpi Twój bieżący szkic.",
+    "keepDraft": "Zachowaj mój szkic",
+    "replaceDraft": "Zastąp szkic"
+  }
+}

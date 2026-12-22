@@ -1,8 +1,8 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { loadTypeface } from '../fonts/loader';
-import type { Typeface } from '../fonts/typeface';
+import { missingGlyphs, type Typeface } from '../fonts/typeface';
 import { batchScale, buildLabel, type LabelModel } from '../model/build';
-import { parseBatch } from '../model/text';
+import { parseBatch, parseLines } from '../model/text';
 import { useStore } from './store';
 
 export interface FontState {
@@ -36,7 +36,15 @@ export interface Preview {
   font: FontState;
   /** Batch mode only: what is being exported and how it was sized. */
   batch: { entries: string[]; truncated: boolean; scale: number; tightest: string | null } | null;
+  /** Everything that will be drawn as text: the tag's own, or every tag's in a batch. */
+  drawn: string;
+  /** Characters of `drawn` that the font cannot draw, each once. Empty while the font is loading. */
+  missing: string[];
 }
+
+/** The words of some tag texts as they are drawn: without the separators between lines. */
+const drawnText = (texts: string[]) => texts.flatMap((text) => parseLines(text).map((line) => line.text)).join(' ');
+
 
 /** The model shown in the viewer, rebuilt whenever the design changes. */
 export function usePreview(): Preview {
@@ -51,11 +59,12 @@ export function usePreview(): Preview {
   const backFont = needBackFont ? backFontState.font : font.font;
 
   return useMemo(() => {
-    if (!batchState.enabled) return { model: buildLabel(spec, font.font, { backFont }), font, batch: null };
+    const lacking = (drawn: string) => ({ drawn, missing: font.font ? missingGlyphs(font.font, drawn) : [] });
+    if (!batchState.enabled) return { model: buildLabel(spec, font.font, { backFont }), font, batch: null, ...lacking(drawnText([spec.text.content])) };
     const { entries, truncated } = parseBatch(raw);
     const fit = font.font ? batchScale(spec, font.font, entries) : { scale: 1, tightest: null };
     // Show the entry that needs the smallest text; the rest will only look roomier.
     const model = buildLabel(spec, font.font, { text: fit.tightest ?? entries[0] ?? '', maxTextScale: fit.scale, backFont });
-    return { model, font, batch: { entries, truncated, ...fit } };
+    return { model, font, batch: { entries, truncated, ...fit }, ...lacking(drawnText(entries)) };
   }, [spec, raw, batchState.enabled, font, backFont]);
 }

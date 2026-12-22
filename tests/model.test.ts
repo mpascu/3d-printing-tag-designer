@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { modelToStl, toAsciiStl, toBinaryStl } from '../src/export/stl';
 import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from '../src/geometry/polygon';
 import { countOpenEdges } from '../src/geometry/solid';
-import { batchScale, buildLabel, frameOf, placeText } from '../src/model/build';
+import { batchScale, buildLabel, frameOf, ISSUE_TEXT, placeText } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec, type TextMode } from '../src/model/spec';
 import { defaultParams, getShape, listShapes, registerArtwork, unregisterArtwork } from '../src/shapes/registry';
 import { loadFont } from './helpers';
@@ -255,13 +255,61 @@ describe('buildLabel', () => {
   it('leaves the QR code off a tag that is too small for it, and says so', () => {
     const model = buildLabel(specFor('rectangle', (s) => { s.backWatermark = true; }), font);
     expect(model.warnings).toEqual(['This tag is too small for the QR code on the back, so only the text was added.']);
+    expect(model.issues).toEqual([{ code: 'qr-too-small' }]);
     expect(model.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
     for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
 
     const tooThin = buildLabel(specFor('rectangle', (s) => { s.thickness = 0.4; s.backWatermark = true; }), font);
     expect(tooThin.warnings).toHaveLength(1);
     expect(tooThin.warnings[0]).toMatch(/too thin/);
+    expect(tooThin.issues).toEqual([{ code: 'plate-too-thin' }]);
     expect(tooThin.bodies).toHaveLength(2);
+  });
+  it('lists an issue code for every warning, in the same order', () => {
+    let warned = 0;
+    for (const def of listShapes()) {
+      for (const style of ['inside', 'loop'] as const) {
+        // Settings chosen to be refused: a border and a hole far too big for the shape.
+        const spec = specFor(def.id, (s) => {
+          s.border = { ...s.border, enabled: true, width: 6 };
+          s.hole = { ...s.hole, enabled: true, style, diameter: 12 };
+          s.thickness = 0.4;
+          s.backWatermark = true;
+        });
+        for (const built of [frameOf(spec, font), buildLabel(spec, font), buildLabel(spec, font, { text: '' })]) {
+          expect(built.issues.map((issue) => ISSUE_TEXT[issue.code]), `${def.id} ${style}`).toEqual(built.warnings);
+          warned += built.warnings.length;
+        }
+      }
+    }
+    expect(warned).toBeGreaterThan(10);
+    expect(frameOf(specFor('contour', (s) => { s.text.content = '   '; }), font).issues).toEqual([{ code: 'text-needed' }]);
+  });
+  it('builds closed solids from Russian and Ukrainian in every font that has Cyrillic', { timeout: 180_000 }, async () => {
+    const { FONTS } = await import('../src/fonts/catalog');
+    const texts = ['АБВГДЕЁЖЗИЙКЛМ // НОПРСТУФХЦЧШЩЪЫЬЭЮЯ', 'абвгдеёжзийклм // нопрстуфхцчшщъыьэюя', 'ҐЄІЇґєії № 7 // Привіт, світе!'];
+    const cyrillic = FONTS.filter((f) => f.cyrillic);
+    expect(cyrillic.length).toBeGreaterThanOrEqual(10);
+    for (const f of cyrillic) {
+      for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
+        for (const content of texts) {
+          const model = buildLabel(specFor('rectangle', (s) => { s.shape.params.width = 200; s.shape.params.height = 60; s.text.mode = mode; s.text.content = content; }), loadFont(f.id));
+          expect(model.warnings, `${f.id} ${mode} ${content}`).toEqual([]);
+          expect(model.missingGlyphs, `${f.id} ${content}`).toEqual([]);
+          expect(model.bodies.length, `${f.id} ${mode} ${content}`).toBeGreaterThanOrEqual(mode === 'engraved' ? 1 : 2);
+          for (const body of model.bodies) expect(countOpenEdges(body.triangles), `${f.id} ${mode} ${content}`).toBe(0);
+        }
+      }
+    }
+  });
+  it('says which characters the font could not draw, without making it a warning', () => {
+    const cyrillic = buildLabel(specFor('rectangle', (s) => { s.text.content = 'Соль | Salt // Перец'; }), font);
+    expect(cyrillic.missingGlyphs).toEqual(['С', 'о', 'л', 'ь', 'П', 'е', 'р', 'ц']);
+    expect(cyrillic.warnings).toEqual([]);
+    expect(buildLabel(specFor('rectangle'), font).missingGlyphs).toEqual([]);
+    // The text given to a batch entry is what counts, not the design's own.
+    expect(buildLabel(specFor('rectangle'), font, { text: 'Чай' }).missingGlyphs).toEqual(['Ч', 'а', 'й']);
+    expect(buildLabel(specFor('rectangle', (s) => { s.text.content = 'Чай'; }), null).missingGlyphs).toEqual([]);
   });
   it('keeps the back inlay clear of a hole and inside every kind of shape', () => {
     for (const anchor of ['left', 'right'] as const) {

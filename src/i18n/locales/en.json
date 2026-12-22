@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "Free 3D printable tag and label maker",
+    "tagline": "Design a printable tag, preview it in 3D, download the 3MF/STL.",
+    "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files."
+  },
+  "language": {
+    "menuLabel": "Language"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rectangle"
+    },
+    "circle": {
+      "name": "Circle"
+    },
+    "oval": {
+      "name": "Oval"
+    },
+    "pentagon": {
+      "name": "Pentagon"
+    },
+    "hexagon": {
+      "name": "Hexagon"
+    },
+    "octagon": {
+      "name": "Octagon"
+    },
+    "diamond": {
+      "name": "Diamond"
+    },
+    "star": {
+      "name": "Star"
+    },
+    "burst": {
+      "name": "Burst"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Arrow"
+    },
+    "heart": {
+      "name": "Heart"
+    },
+    "shield": {
+      "name": "Shield"
+    },
+    "tag": {
+      "name": "Tag"
+    },
+    "droplet": {
+      "name": "Droplet"
+    },
+    "house": {
+      "name": "House"
+    },
+    "leaf": {
+      "name": "Leaf"
+    },
+    "tree": {
+      "name": "Tree"
+    },
+    "cloud": {
+      "name": "Cloud"
+    },
+    "bone": {
+      "name": "Bone"
+    },
+    "crescent": {
+      "name": "Crescent"
+    },
+    "stake": {
+      "name": "Stake"
+    },
+    "contour": {
+      "name": "Text outline",
+      "hint": "The tag is cut around your text. Its size follows the text size."
+    },
+    "sweater": {
+      "name": "Christmas sweater",
+      "hint": "A knitted jumper with your name on the chest. The pattern is made in the text colour."
+    }
+  },
+  "paramLabels": {
+    "width": "Width",
+    "height": "Height",
+    "cornerRadius": "Corner radius",
+    "diameter": "Diameter",
+    "size": "Size",
+    "points": "Points",
+    "outlineWidth": "Outline width",
+    "smoothing": "Smoothing",
+    "length": "Length"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Sans-serif",
+      "serif": "Serif",
+      "display": "Bold display",
+      "script": "Script",
+      "hand": "Handwritten",
+      "themed": "Stencil, typewriter and themed",
+      "mono": "Monospace"
+    },
+    "noCyrillic": "No Cyrillic letters"
+  },
+  "warnings": {
+    "loop-unattached": "A loop could not be attached to this shape, so it was left off.",
+    "border-too-wide": "The border is too wide for this shape, so it was left off.",
+    "hole-no-room": "There is no room for a hole of this size, so it was left off.",
+    "text-needed": "Type some text to give this tag its shape.",
+    "text-not-outlined": "This text could not be outlined.",
+    "text-no-room": "There is no room for text on this shape with the current settings.",
+    "lines-too-thin": "Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.",
+    "text-not-solid": "This text could not be turned into a solid; showing the plate only.",
+    "plate-too-thin": "The plate is too thin for a back inlay, so it was left off.",
+    "qr-too-small": "This tag is too small for the QR code on the back, so only the text was added."
+  },
+  "document": {
+    "not-a-design": "This file is not a design file.",
+    "newer-version": "This design file needs a newer version of the app.",
+    "bad-artwork": "The artwork in this file could not be used."
+  },
+  "artwork": {
+    "too-large": "This artwork is too large to use (the limit is {{limit}} KB).",
+    "empty": "This SVG has no artwork in it.",
+    "no-plate": "A plate could not be worked out for this SVG.",
+    "too-detailed": "This artwork is too detailed to use."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "loading": "Loading…",
+    "deleteNamed": "Delete {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "github": "GitHub repository"
+  },
+  "layout": {
+    "settings": "Tag settings",
+    "stage": "Preview and download"
+  },
+  "notices": {
+    "dismiss": "Dismiss",
+    "shapeMissing": "The custom shape this design used is no longer stored in this browser, so it is shown with the default shape."
+  },
+  "viewer": {
+    "canvasLabel": "3D preview of the tag. Drag to rotate, scroll to zoom.",
+    "reset": "Reset view",
+    "noWebgl": "The 3D preview needs WebGL, which this browser has turned off. You can still download the STL.",
+    "dimensionsLabel": "Model dimensions",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} triangle",
+    "triangles_other": "{{count, number}} triangles",
+    "loadingFont": "Loading font…"
+  },
+  "colours": {
+    "label": "Colours",
+    "hint": "Shown in the preview and saved in 3MF downloads. STL files do not store colour.",
+    "plate": "Base",
+    "text": "Text"
+  },
+  "field": {
+    "valueIn": "{{label}} in {{unit}}"
+  },
+  "shape": {
+    "title": "Shape",
+    "categoryLabel": "Shape category",
+    "categories": {
+      "geometric": "Geometric",
+      "labels": "Text Labels",
+      "objects": "Objects",
+      "custom": "My shapes",
+      "ai": "AI Creator"
+    },
+    "deleteFromMine": "Delete from My shapes",
+    "deleteFailed": "Could not delete this shape. Please try again.",
+    "thickness": "Thickness"
+  },
+  "text": {
+    "title": "Text",
+    "make": "Make",
+    "oneTag": "One tag",
+    "batch": "A batch",
+    "batchLabel": "Tag texts",
+    "batchPlaceholder": "Salt, Pepper, Paprika | smoked\nGarage // Tools",
+    "batchHint": "One tag per comma or line, up to {{limit}}.",
+    "batchEachCut": "Each tag is cut to fit its own text.",
+    "batchSameSize": "Every tag gets the same text size, set by the longest one.",
+    "batchCount_one": "{{count}} tag.",
+    "batchCount_other": "{{count}} tags.",
+    "batchCountTruncated_one": "{{count}} tag (only the first {{limit}} are used).",
+    "batchCountTruncated_other": "{{count}} tags (only the first {{limit}} are used).",
+    "batchFitted": "Text is {{size}} mm, sized to fit “{{text}}”.",
+    "label": "Tag text",
+    "sample": "Title | Subtitle",
+    "samplePlaceholder": "Title | Subtitle",
+    "lineSyntax": "Add a small second line with <code>|</code> or a full-size one with <code>//</code>.",
+    "font": "Font",
+    "fontLabel": "Font: {{name}}",
+    "fontLoadFailed": "This font could not be loaded. Check your connection and try again.",
+    "missingGlyphs_one": "This font cannot draw “{{chars}}”, so it prints as “?”.",
+    "missingGlyphs_other": "This font cannot draw these characters, so they print as “?”: {{chars}}",
+    "missingGlyphsFix": "Use a font that can",
+    "missingGlyphsNone": "None of the fonts here can draw that text.",
+    "size": "Text size",
+    "shrunk": "Shrunk to {{size}} mm to fit the tag.",
+    "style": "Style",
+    "modes": {
+      "raised": "Raised",
+      "inlay": "Inlay",
+      "engraved": "Engraved"
+    },
+    "modeHints": {
+      "raised": "Text stands up from the plate. Prints in one colour; swap filament at the text layer for two.",
+      "inlay": "Text sits flush in the surface as a separate part, for multi-colour printers.",
+      "engraved": "Text is cut into the plate."
+    },
+    "heightLabels": {
+      "raised": "Text height",
+      "inlay": "Inlay depth",
+      "engraved": "Engraving depth"
+    },
+    "align": "Align",
+    "aligns": {
+      "left": "Left",
+      "center": "Centre",
+      "right": "Right"
+    },
+    "padding": "Side padding",
+    "offset": "Move up / down"
+  },
+  "extras": {
+    "title": "Extras",
+    "hole": "Mounting hole",
+    "noHoleRoom": "This shape has no room for a hole.",
+    "holeStyle": "Hole style",
+    "holeInside": "Inside the tag",
+    "holeLoop": "Loop outside",
+    "holeDiameter": "Hole diameter",
+    "holePosition": "Hole position",
+    "anchors": {
+      "left": "Left",
+      "right": "Right",
+      "top": "Top",
+      "bottom": "Bottom"
+    },
+    "border": "Raised border",
+    "noBorderRoom": "This shape is too narrow for a border.",
+    "borderWidth": "Border width",
+    "borderHeight": "Border height",
+    "matchTextColour": "Match text colour",
+    "mirror": "Mirror for stamps",
+    "mirrorHint": "Flips the tag left to right, so a stamp made from it prints readable text.",
+    "watermark": "3dtag.app on back",
+    "watermarkHint": "Inlays the website name flat into the underside of the plate."
+  },
+  "export": {
+    "formatLabel": "File format",
+    "about": {
+      "3mf": "Keeps the plate and text as separate coloured parts, for multi-colour printing.",
+      "stl": "A single mesh with no colour. Works with every slicer."
+    },
+    "failed": "The file could not be created.",
+    "startOver": "Start over",
+    "nothingToExport": "Add at least one tag text to download a batch.",
+    "saved": "Saved {{filename}} ({{size}}).",
+    "savedFiles_one": "Saved {{filename}} with {{count}} file ({{size}}).",
+    "savedFiles_other": "Saved {{filename}} with {{count}} files ({{size}}).",
+    "building": "Building {{current}} of {{total}}…",
+    "downloadZip_one": "Download ZIP ({{count}} tag)",
+    "downloadZip_other": "Download ZIP ({{count}} tags)",
+    "download": "Download {{format}}",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Import file",
+    "importLabel": "Import design file",
+    "export": "Export file",
+    "exportLabel": "Export design file",
+    "tooLarge": "This file is too large to be a design file (the limit is 1 MB)."
+  },
+  "errors": {
+    "server": "Could not reach the server. Please try again.",
+    "noBackend": "No backend is configured.",
+    "signInService": "Could not reach the sign-in service. Please try again.",
+    "loadDesigns": "Could not load your saved designs. Please try again.",
+    "openDesign": "Could not open this design. Please try again.",
+    "save": "The design could not be saved. Please try again.",
+    "rename": "Could not rename this design. Please try again.",
+    "deleteDesign": "Could not delete this design. Please try again.",
+    "downloadDesign": "Could not download this design. Please try again.",
+    "share": "Could not create a share link. Please try again.",
+    "unshare": "Could not stop sharing this design. Please try again.",
+    "loadShared": "Could not load this shared design. Please try again.",
+    "claimTicket": "Could not prepare your saved designs for sign-in.",
+    "claim": "Could not merge your previously saved designs.",
+    "deleteAccount": "Could not delete your account. Please try again.",
+    "quotaUnreachable": "Could not reach the server to check generation availability.",
+    "quota": "Could not check generation availability.",
+    "generate": "Could not generate a shape right now. Please try again.",
+    "loadKept": "Could not load your saved AI shapes.",
+    "loadGenerated": "Could not load your generated AI shapes.",
+    "keep": "Could not save this AI shape. Please try again.",
+    "unkeep": "Could not remove this AI shape. Please try again.",
+    "deleteGenerated": "Could not delete this generated shape. Please try again.",
+    "library": "Could not load library shapes.",
+    "api": {
+      "design-limit": "You have reached the limit of saved designs. Delete one to save another.",
+      "design-limit-anonymous": "You have reached the limit of saved designs. Sign in to save more, or delete one to save another.",
+      "too-large": "This design is too large to save.",
+      "not-a-design": "This design could not be read.",
+      "newer-version": "This design needs a newer version of the app.",
+      "bad-artwork": "The artwork in this design could not be used.",
+      "missing-artwork": "This design uses a custom shape but came without its artwork.",
+      "bad-name": "A design needs a name.",
+      "generation-disabled": "AI shape generation is temporarily unavailable.",
+      "in-flight": "A generation is already in progress. Please wait for it to finish.",
+      "user-limit": "You have reached today's limit of generations. Try again tomorrow.",
+      "user-limit-anonymous": "You have reached today's limit of generations. Sign in to get more, or try again tomorrow.",
+      "prompt-too-short": "Describe your shape in a few more words.",
+      "prompt-too-long": "That description is too long. Please shorten it.",
+      "unusable": "The shape could not be created from that description. Try a simpler or clearer prompt.",
+      "timeout": "Generation took too long. Please try again.",
+      "declined": "That prompt could not be used. Try rewording your description.",
+      "unavailable": "The shape generator is temporarily unavailable. Please try again shortly.",
+      "suspended": "Your account is suspended."
+    },
+    "status": {
+      "401": "Please sign in to do this.",
+      "404": "This could not be found. It may have been deleted.",
+      "429": "Too many requests. Please try again later.",
+      "server": "Something went wrong on our side. Please try again."
+    },
+    "auth": {
+      "notConfigured": "Sign-in is not configured for this build.",
+      "redirectFailed": "Sign-in could not be completed. Please try again.",
+      "googleStart": "Could not start Google sign-in. Please try again.",
+      "googleFailed": "Could not complete Google sign-in. Please try again.",
+      "cancelled": "Sign-in was cancelled.",
+      "register": "Could not create your account. Please try again.",
+      "badCredentials": "Incorrect email or password.",
+      "failed": "Authentication failed. Please try again.",
+      "resetEmail": "Could not send a reset email right now. Please try again.",
+      "updatePassword": "Could not update your password. Please try again.",
+      "emailNotConfirmed": "Please verify your email address first. Check your inbox for the confirmation link.",
+      "alreadyRegistered": "An account with this email already exists. Try signing in instead.",
+      "passwordTooShort_one": "Password must be at least {{count}} character.",
+      "passwordTooShort_other": "Password must be at least {{count}} characters.",
+      "tooManyAttempts": "Too many attempts. Please wait a moment and try again.",
+      "enterEmail": "Enter your email address.",
+      "enterPassword": "Enter your password.",
+      "passwordsDiffer": "Passwords do not match."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Bold",
+      "line": "Line art",
+      "detailed": "Detailed"
+    },
+    "promptTooShort_one": "Enter at least {{count}} character to describe your shape.",
+    "promptTooShort_other": "Enter at least {{count}} characters to describe your shape.",
+    "generateFailed": "Could not generate a shape right now.",
+    "removed": "Removed from My shapes.",
+    "saved": "Saved to My shapes.",
+    "removeFailed": "Could not remove this shape.",
+    "saveFailed": "Could not save this shape.",
+    "deleteFailed": "Could not delete this generated shape.",
+    "promptLabel": "2D SVG prompt",
+    "promptPlaceholder": "e.g. A minimalist cat silhouette with pointed ears and a curled tail",
+    "style": "Style",
+    "textRoom": "Leave room for text",
+    "generating": "Generating…",
+    "generate": "Generate 2D SVG",
+    "slow": "This can take a minute or more.",
+    "unavailable": "AI shape generation is temporarily unavailable.",
+    "quotaLeft_one": "{{count}} of {{limit}} generations left today.",
+    "quotaLeft_other": "{{count}} of {{limit}} generations left today.",
+    "quotaReached": "Today's limit of {{limit}} is reached (resets at {{time}}).",
+    "previewLabel": "SVG preview",
+    "previewRegion": "SVG previewer",
+    "previewAlt": "Generated shape preview",
+    "previewGenerating": "Generating 2D vector shape…",
+    "previewEmpty": "2D SVG preview will appear here",
+    "removing": "Removing…",
+    "saving": "Saving…",
+    "removeFromMine": "Remove from My shapes",
+    "saveShape": "Save SVG design",
+    "history": "Generated AI shapes",
+    "savedBadge": "Saved",
+    "deleteFromHistory": "Delete from generated AI shapes"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Sign in",
+      "signup": "Create account",
+      "forgot": "Reset password",
+      "reset": "Set a new password"
+    },
+    "confirmSent": "Check your email — we sent a confirmation link to <strong>{{email}}</strong>.",
+    "confirmHint": "Open the link in this browser within an hour so any designs you already saved carry over to your account.",
+    "done": "Done",
+    "resetSent": "If an account exists for that email address, a password reset link has been sent.",
+    "resetSentHint": "Check your inbox and follow the link to choose a new password.",
+    "backToSignIn": "Back to sign in",
+    "newPassword": "New password",
+    "passwordMin_one": "At least {{count}} character.",
+    "passwordMin_other": "At least {{count}} characters.",
+    "confirmPassword": "Confirm password",
+    "updating": "Updating…",
+    "updatePassword": "Update password",
+    "forgotIntro": "Enter your email address and we will send you a link to reset your password.",
+    "email": "Email",
+    "sending": "Sending…",
+    "sendReset": "Send reset link",
+    "google": "Continue with Google",
+    "or": "or",
+    "modeLabel": "Account mode",
+    "password": "Password",
+    "deleteAnytime": "You can delete your account and stored designs at any time.",
+    "creating": "Creating account…",
+    "signingIn": "Signing in…",
+    "forgot": "Forgot password?",
+    "passwordUpdated": "Your password has been updated."
+  },
+  "account": {
+    "fallbackName": "Account",
+    "menuLabel": "Account",
+    "signOut": "Sign out",
+    "delete": "Delete account",
+    "deleteTitle": "Delete account?",
+    "deleteBody": "This permanently deletes your account, all of your saved designs, custom artwork, and share links. This cannot be undone.",
+    "deleting": "Deleting…"
+  },
+  "designs": {
+    "save": "Save design",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "mine": "My designs",
+    "replaceTitle": "Replace the saved design?",
+    "replaceShapeChanged": "The shape has changed since this design was last saved. Saving replaces the saved copy with the new shape.",
+    "replaceSame": "This design has been saved before. Saving replaces the saved copy with what you see now.",
+    "saveAsNew": "Save as new design",
+    "replace": "Replace saved design",
+    "retry": "Retry",
+    "loading": "Loading saved designs…",
+    "empty": "No saved designs yet. Use Save design to keep your current design.",
+    "open": "Open",
+    "openNamed": "Open {{name}}",
+    "nameLabel": "Design name",
+    "saveName": "Save name",
+    "shared": "Shared",
+    "rename": "Rename",
+    "download": "Download",
+    "delete": "Delete",
+    "confirmDeleteLabel": "Confirm delete",
+    "confirmDelete": "Delete “{{name}}” permanently? This cannot be undone.",
+    "artworkRemoved": "The shape this design used was removed, so it is shown with the default shape."
+  },
+  "share": {
+    "share": "Share",
+    "link": "Share link",
+    "label": "Share design",
+    "warning": "Anyone with the link can see this design, including its text.",
+    "copied": "Copied",
+    "copy": "Copy link",
+    "stop": "Stop sharing",
+    "create": "Create share link",
+    "copyManually": "Copy the link from the box below.",
+    "notFound": "This shared design could not be found.",
+    "openTitle": "Open shared design?",
+    "openBody": "Opening “{{name}}” will replace your current draft.",
+    "openBodyUnnamed": "Opening this shared design will replace your current draft.",
+    "keepDraft": "Keep my draft",
+    "replaceDraft": "Replace draft"
+  }
+}

@@ -89,5 +89,8 @@ jobs:
         run: |
           gcloud storage objects update "gs://${{ vars.GCS_BUCKET }}/index.html" \
             --cache-control="public, max-age=0, must-revalidate"
+          # Each language has a page of its own in a folder (de/index.html, ...): the same rule applies.
+          gcloud storage objects update "gs://${{ vars.GCS_BUCKET }}/*/index.html" \
+            --cache-control="public, max-age=0, must-revalidate"
           gcloud storage objects update "gs://${{ vars.GCS_BUCKET }}/assets/**" \
             --cache-control="public, max-age=31536000, immutable"

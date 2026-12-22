@@ -1,0 +1,498 @@
+{
+  "brand": {
+    "title": "Générateur gratuit d’étiquettes 3D à imprimer",
+    "tagline": "Créez une étiquette à imprimer, visualisez-la en 3D, téléchargez le 3MF/STL.",
+    "description": "Créez des étiquettes à imprimer en 3D dans votre navigateur : choisissez une forme et une police, prévisualisez en 3D et téléchargez les fichiers."
+  },
+  "language": {
+    "menuLabel": "Langue"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rectangle"
+    },
+    "circle": {
+      "name": "Cercle"
+    },
+    "oval": {
+      "name": "Ovale"
+    },
+    "pentagon": {
+      "name": "Pentagone"
+    },
+    "hexagon": {
+      "name": "Hexagone"
+    },
+    "octagon": {
+      "name": "Octogone"
+    },
+    "diamond": {
+      "name": "Losange"
+    },
+    "star": {
+      "name": "Étoile"
+    },
+    "burst": {
+      "name": "Éclat"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Flèche"
+    },
+    "heart": {
+      "name": "Cœur"
+    },
+    "shield": {
+      "name": "Bouclier"
+    },
+    "tag": {
+      "name": "Étiquette"
+    },
+    "droplet": {
+      "name": "Goutte"
+    },
+    "house": {
+      "name": "Maison"
+    },
+    "leaf": {
+      "name": "Feuille"
+    },
+    "tree": {
+      "name": "Arbre"
+    },
+    "cloud": {
+      "name": "Nuage"
+    },
+    "bone": {
+      "name": "Os"
+    },
+    "crescent": {
+      "name": "Croissant"
+    },
+    "stake": {
+      "name": "Piquet"
+    },
+    "contour": {
+      "name": "Contour du texte",
+      "hint": "L’étiquette est découpée autour du texte. Sa taille dépend de celle du texte."
+    },
+    "sweater": {
+      "name": "Pull de Noël",
+      "hint": "Un pull tricoté avec votre nom sur la poitrine. Le motif prend la couleur du texte."
+    }
+  },
+  "paramLabels": {
+    "width": "Largeur",
+    "height": "Hauteur",
+    "cornerRadius": "Rayon des coins",
+    "diameter": "Diamètre",
+    "size": "Taille",
+    "points": "Branches",
+    "outlineWidth": "Largeur du contour",
+    "smoothing": "Lissage",
+    "length": "Longueur"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "display": "Titrage gras",
+      "script": "Cursive",
+      "hand": "Manuscrite",
+      "themed": "Pochoir, machine à écrire et fantaisie",
+      "mono": "Monospace"
+    },
+    "noCyrillic": "Sans lettres cyrilliques"
+  },
+  "warnings": {
+    "loop-unattached": "Impossible de fixer un anneau à cette forme ; il n’a donc pas été ajouté.",
+    "border-too-wide": "La bordure est trop large pour cette forme ; elle n’a donc pas été ajoutée.",
+    "hole-no-room": "Il n’y a pas assez de place pour un trou de cette taille ; il n’a donc pas été ajouté.",
+    "text-needed": "Saisissez du texte pour donner sa forme à cette étiquette.",
+    "text-not-outlined": "Impossible de tracer le contour de ce texte.",
+    "text-no-room": "Il n’y a pas de place pour le texte sur cette forme avec les réglages actuels.",
+    "lines-too-thin": "Certains traits de ce dessin font moins de 0,8 mm à cette taille et risquent de ne pas s’imprimer. Essayez une largeur plus grande.",
+    "text-not-solid": "Ce texte n’a pas pu être transformé en solide ; seule la base est affichée.",
+    "plate-too-thin": "La base est trop fine pour une incrustation au dos ; celle-ci n’a donc pas été ajoutée.",
+    "qr-too-small": "Cette étiquette est trop petite pour le code QR au dos ; seul le texte a donc été ajouté."
+  },
+  "document": {
+    "not-a-design": "Ce fichier n’est pas un fichier de projet.",
+    "newer-version": "Ce fichier de projet nécessite une version plus récente de l’application.",
+    "bad-artwork": "Le dessin contenu dans ce fichier n’a pas pu être utilisé."
+  },
+  "artwork": {
+    "too-large": "Ce dessin est trop volumineux pour être utilisé (limite : {{limit}} ko).",
+    "empty": "Ce SVG ne contient aucun dessin.",
+    "no-plate": "Impossible de déterminer une base pour ce SVG.",
+    "too-detailed": "Ce dessin est trop détaillé pour être utilisé."
+  },
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "deleteNamed": "Supprimer {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "switchToLight": "Passer en mode clair",
+    "switchToDark": "Passer en mode sombre",
+    "github": "Dépôt GitHub"
+  },
+  "layout": {
+    "settings": "Réglages de l’étiquette",
+    "stage": "Aperçu et téléchargement"
+  },
+  "notices": {
+    "dismiss": "Fermer",
+    "shapeMissing": "La forme personnalisée utilisée par ce projet n’est plus enregistrée dans ce navigateur ; il est donc affiché avec la forme par défaut."
+  },
+  "viewer": {
+    "canvasLabel": "Aperçu 3D de l’étiquette. Faites glisser pour la faire pivoter, faites défiler pour zoomer.",
+    "reset": "Réinitialiser la vue",
+    "noWebgl": "L’aperçu 3D nécessite WebGL, qui est désactivé dans ce navigateur. Vous pouvez tout de même télécharger le STL.",
+    "dimensionsLabel": "Dimensions du modèle",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} triangle",
+    "triangles_many": "{{count, number}} triangles",
+    "triangles_other": "{{count, number}} triangles",
+    "loadingFont": "Chargement de la police…"
+  },
+  "colours": {
+    "label": "Couleurs",
+    "hint": "Visibles dans l’aperçu et enregistrées dans les fichiers 3MF téléchargés. Les fichiers STL ne conservent pas la couleur.",
+    "plate": "Base",
+    "text": "Texte"
+  },
+  "field": {
+    "valueIn": "{{label}} en {{unit}}"
+  },
+  "shape": {
+    "title": "Forme",
+    "categoryLabel": "Catégorie de forme",
+    "categories": {
+      "geometric": "Géométrique",
+      "labels": "Étiquettes texte",
+      "objects": "Objets",
+      "custom": "Mes formes",
+      "ai": "Créateur IA"
+    },
+    "deleteFromMine": "Supprimer de Mes formes",
+    "deleteFailed": "Impossible de supprimer cette forme. Veuillez réessayer.",
+    "thickness": "Épaisseur"
+  },
+  "text": {
+    "title": "Texte",
+    "make": "Créer",
+    "oneTag": "Une étiquette",
+    "batch": "Un lot",
+    "batchLabel": "Textes des étiquettes",
+    "batchPlaceholder": "Sel, Poivre, Paprika | fumé\nGarage // Outils",
+    "batchHint": "Une étiquette par virgule ou par ligne, {{limit}} au maximum.",
+    "batchEachCut": "Chaque étiquette est découpée selon son propre texte.",
+    "batchSameSize": "Toutes les étiquettes ont la même taille de texte, définie par le texte le plus long.",
+    "batchCount_one": "{{count}} étiquette.",
+    "batchCount_many": "{{count}} étiquettes.",
+    "batchCount_other": "{{count}} étiquettes.",
+    "batchCountTruncated_one": "{{count}} étiquette (seules les {{limit}} premières sont utilisées).",
+    "batchCountTruncated_many": "{{count}} étiquettes (seules les {{limit}} premières sont utilisées).",
+    "batchCountTruncated_other": "{{count}} étiquettes (seules les {{limit}} premières sont utilisées).",
+    "batchFitted": "Taille du texte : {{size}} mm, ajustée à « {{text}} ».",
+    "label": "Texte de l’étiquette",
+    "sample": "Titre | Détails",
+    "samplePlaceholder": "Titre | Détails",
+    "lineSyntax": "Ajoutez une deuxième ligne plus petite avec <code>|</code>, ou de même taille avec <code>//</code>.",
+    "font": "Police",
+    "fontLabel": "Police : {{name}}",
+    "fontLoadFailed": "Impossible de charger cette police. Vérifiez votre connexion et réessayez.",
+    "missingGlyphs_one": "Cette police ne contient pas le caractère « {{chars}} » : il sera imprimé comme « ? ».",
+    "missingGlyphs_many": "Cette police ne contient pas ces caractères, qui seront imprimés comme « ? » : {{chars}}",
+    "missingGlyphs_other": "Cette police ne contient pas ces caractères, qui seront imprimés comme « ? » : {{chars}}",
+    "missingGlyphsFix": "Utiliser une police compatible",
+    "missingGlyphsNone": "Aucune des polices proposées ne permet d’écrire ce texte.",
+    "size": "Taille du texte",
+    "shrunk": "Texte réduit à {{size}} mm pour tenir sur l’étiquette.",
+    "style": "Style",
+    "modes": {
+      "raised": "En relief",
+      "inlay": "Incrusté",
+      "engraved": "Gravé"
+    },
+    "modeHints": {
+      "raised": "Le texte dépasse de la base. S’imprime en une seule couleur ; changez de filament à la couche du texte pour en obtenir deux.",
+      "inlay": "Le texte affleure la surface et forme une pièce distincte, pour les imprimantes multicolores.",
+      "engraved": "Le texte est creusé dans la base."
+    },
+    "heightLabels": {
+      "raised": "Hauteur du texte",
+      "inlay": "Profondeur d’incrustation",
+      "engraved": "Profondeur de gravure"
+    },
+    "align": "Alignement",
+    "aligns": {
+      "left": "Gauche",
+      "center": "Centre",
+      "right": "Droite"
+    },
+    "padding": "Marge latérale",
+    "offset": "Décalage vertical"
+  },
+  "extras": {
+    "title": "Extras",
+    "hole": "Trou de fixation",
+    "noHoleRoom": "Il n’y a pas de place pour un trou sur cette forme.",
+    "holeStyle": "Type de trou",
+    "holeInside": "Dans l’étiquette",
+    "holeLoop": "Anneau extérieur",
+    "holeDiameter": "Diamètre du trou",
+    "holePosition": "Position du trou",
+    "anchors": {
+      "left": "Gauche",
+      "right": "Droite",
+      "top": "Haut",
+      "bottom": "Bas"
+    },
+    "border": "Bordure en relief",
+    "noBorderRoom": "Cette forme est trop étroite pour une bordure.",
+    "borderWidth": "Largeur de la bordure",
+    "borderHeight": "Hauteur de la bordure",
+    "matchTextColour": "Même couleur que le texte",
+    "mirror": "Miroir pour tampons",
+    "mirrorHint": "Inverse l’étiquette de gauche à droite pour qu’un tampon fabriqué à partir d’elle imprime un texte lisible.",
+    "watermark": "3dtag.app au dos",
+    "watermarkHint": "Incruste le nom du site à plat dans le dessous de la base."
+  },
+  "export": {
+    "formatLabel": "Format de fichier",
+    "about": {
+      "3mf": "Conserve la base et le texte comme pièces colorées distinctes, pour l’impression multicolore.",
+      "stl": "Un seul maillage, sans couleur. Fonctionne avec tous les slicers."
+    },
+    "failed": "Le fichier n’a pas pu être créé.",
+    "startOver": "Recommencer",
+    "nothingToExport": "Ajoutez au moins un texte d’étiquette pour télécharger un lot.",
+    "saved": "{{filename}} enregistré ({{size}}).",
+    "savedFiles_one": "{{filename}} enregistré avec {{count}} fichier ({{size}}).",
+    "savedFiles_many": "{{filename}} enregistré avec {{count}} fichiers ({{size}}).",
+    "savedFiles_other": "{{filename}} enregistré avec {{count}} fichiers ({{size}}).",
+    "building": "Création {{current}} sur {{total}}…",
+    "downloadZip_one": "Télécharger le ZIP ({{count}} étiquette)",
+    "downloadZip_many": "Télécharger le ZIP ({{count}} étiquettes)",
+    "downloadZip_other": "Télécharger le ZIP ({{count}} étiquettes)",
+    "download": "Télécharger le {{format}}",
+    "sizeKb": "{{value}} ko",
+    "sizeMb": "{{value}} Mo"
+  },
+  "file": {
+    "import": "Importer un fichier",
+    "importLabel": "Importer un fichier de projet",
+    "export": "Exporter un fichier",
+    "exportLabel": "Exporter un fichier de projet",
+    "tooLarge": "Ce fichier est trop volumineux pour être un fichier de projet (limite : 1 Mo)."
+  },
+  "errors": {
+    "server": "Impossible de joindre le serveur. Veuillez réessayer.",
+    "noBackend": "Aucun serveur n’est configuré.",
+    "signInService": "Impossible de joindre le service de connexion. Veuillez réessayer.",
+    "loadDesigns": "Impossible de charger vos projets enregistrés. Veuillez réessayer.",
+    "openDesign": "Impossible d’ouvrir ce projet. Veuillez réessayer.",
+    "save": "Le projet n’a pas pu être enregistré. Veuillez réessayer.",
+    "rename": "Impossible de renommer ce projet. Veuillez réessayer.",
+    "deleteDesign": "Impossible de supprimer ce projet. Veuillez réessayer.",
+    "downloadDesign": "Impossible de télécharger ce projet. Veuillez réessayer.",
+    "share": "Impossible de créer un lien de partage. Veuillez réessayer.",
+    "unshare": "Impossible d’arrêter le partage de ce projet. Veuillez réessayer.",
+    "loadShared": "Impossible de charger ce projet partagé. Veuillez réessayer.",
+    "claimTicket": "Impossible de préparer vos projets enregistrés pour la connexion.",
+    "claim": "Impossible de fusionner vos projets déjà enregistrés.",
+    "deleteAccount": "Impossible de supprimer votre compte. Veuillez réessayer.",
+    "quotaUnreachable": "Impossible de joindre le serveur pour vérifier si la génération est disponible.",
+    "quota": "Impossible de vérifier si la génération est disponible.",
+    "generate": "Impossible de générer une forme pour le moment. Veuillez réessayer.",
+    "loadKept": "Impossible de charger vos formes IA enregistrées.",
+    "loadGenerated": "Impossible de charger vos formes générées par IA.",
+    "keep": "Impossible d’enregistrer cette forme IA. Veuillez réessayer.",
+    "unkeep": "Impossible de retirer cette forme IA. Veuillez réessayer.",
+    "deleteGenerated": "Impossible de supprimer cette forme générée. Veuillez réessayer.",
+    "library": "Impossible de charger les formes de la bibliothèque.",
+    "api": {
+      "design-limit": "Vous avez atteint la limite de projets enregistrés. Supprimez-en un pour en enregistrer un autre.",
+      "design-limit-anonymous": "Vous avez atteint la limite de projets enregistrés. Connectez-vous pour en enregistrer davantage, ou supprimez-en un.",
+      "too-large": "Ce projet est trop volumineux pour être enregistré.",
+      "not-a-design": "Ce projet n’a pas pu être lu.",
+      "newer-version": "Ce projet nécessite une version plus récente de l’application.",
+      "bad-artwork": "Le dessin de ce projet n’a pas pu être utilisé.",
+      "missing-artwork": "Ce projet utilise une forme personnalisée, mais son dessin n’a pas été fourni.",
+      "bad-name": "Un projet doit avoir un nom.",
+      "generation-disabled": "La génération de formes par IA est temporairement indisponible.",
+      "in-flight": "Une génération est déjà en cours. Veuillez attendre qu’elle se termine.",
+      "user-limit": "Vous avez atteint la limite de générations pour aujourd’hui. Réessayez demain.",
+      "user-limit-anonymous": "Vous avez atteint la limite de générations pour aujourd’hui. Connectez-vous pour en obtenir davantage, ou réessayez demain.",
+      "prompt-too-short": "Décrivez votre forme en quelques mots de plus.",
+      "prompt-too-long": "Cette description est trop longue. Veuillez la raccourcir.",
+      "unusable": "La forme n’a pas pu être créée à partir de cette description. Essayez une description plus simple ou plus claire.",
+      "timeout": "La génération a pris trop de temps. Veuillez réessayer.",
+      "declined": "Cette description n’a pas pu être utilisée. Essayez de la reformuler.",
+      "unavailable": "Le générateur de formes est temporairement indisponible. Veuillez réessayer dans un instant.",
+      "suspended": "Votre compte est suspendu."
+    },
+    "status": {
+      "401": "Connectez-vous pour effectuer cette action.",
+      "404": "Élément introuvable. Il a peut-être été supprimé.",
+      "429": "Trop de requêtes. Veuillez réessayer plus tard.",
+      "server": "Une erreur s’est produite de notre côté. Veuillez réessayer."
+    },
+    "auth": {
+      "notConfigured": "La connexion n’est pas configurée dans cette version.",
+      "redirectFailed": "La connexion n’a pas pu aboutir. Veuillez réessayer.",
+      "googleStart": "Impossible de lancer la connexion avec Google. Veuillez réessayer.",
+      "googleFailed": "Impossible de terminer la connexion avec Google. Veuillez réessayer.",
+      "cancelled": "La connexion a été annulée.",
+      "register": "Impossible de créer votre compte. Veuillez réessayer.",
+      "badCredentials": "Adresse e-mail ou mot de passe incorrect.",
+      "failed": "Échec de l’authentification. Veuillez réessayer.",
+      "resetEmail": "Impossible d’envoyer l’e-mail de réinitialisation pour le moment. Veuillez réessayer.",
+      "updatePassword": "Impossible de mettre à jour votre mot de passe. Veuillez réessayer.",
+      "emailNotConfirmed": "Veuillez d’abord confirmer votre adresse e-mail. Le lien de confirmation se trouve dans votre boîte de réception.",
+      "alreadyRegistered": "Un compte existe déjà avec cette adresse e-mail. Essayez plutôt de vous connecter.",
+      "passwordTooShort_one": "Le mot de passe doit contenir au moins {{count}} caractère.",
+      "passwordTooShort_many": "Le mot de passe doit contenir au moins {{count}} caractères.",
+      "passwordTooShort_other": "Le mot de passe doit contenir au moins {{count}} caractères.",
+      "tooManyAttempts": "Trop de tentatives. Veuillez patienter un instant, puis réessayer.",
+      "enterEmail": "Saisissez votre adresse e-mail.",
+      "enterPassword": "Saisissez votre mot de passe.",
+      "passwordsDiffer": "Les mots de passe ne correspondent pas."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Épais",
+      "line": "Au trait",
+      "detailed": "Détaillé"
+    },
+    "promptTooShort_one": "Saisissez au moins {{count}} caractère pour décrire votre forme.",
+    "promptTooShort_many": "Saisissez au moins {{count}} caractères pour décrire votre forme.",
+    "promptTooShort_other": "Saisissez au moins {{count}} caractères pour décrire votre forme.",
+    "generateFailed": "Impossible de générer une forme pour le moment.",
+    "removed": "Retiré de Mes formes.",
+    "saved": "Enregistré dans Mes formes.",
+    "removeFailed": "Impossible de retirer cette forme.",
+    "saveFailed": "Impossible d’enregistrer cette forme.",
+    "deleteFailed": "Impossible de supprimer cette forme générée.",
+    "promptLabel": "Description du SVG 2D",
+    "promptPlaceholder": "Ex. : une silhouette de chat minimaliste aux oreilles pointues et à la queue enroulée",
+    "style": "Style",
+    "textRoom": "Laisser de la place au texte",
+    "generating": "Génération…",
+    "generate": "Générer le SVG 2D",
+    "slow": "Cela peut prendre une minute ou plus.",
+    "unavailable": "La génération de formes par IA est temporairement indisponible.",
+    "quotaLeft_one": "{{count}} génération restante sur {{limit}} aujourd’hui.",
+    "quotaLeft_many": "{{count}} générations restantes sur {{limit}} aujourd’hui.",
+    "quotaLeft_other": "{{count}} générations restantes sur {{limit}} aujourd’hui.",
+    "quotaReached": "Limite quotidienne de {{limit}} atteinte (réinitialisation à {{time}}).",
+    "previewLabel": "Aperçu du SVG",
+    "previewRegion": "Zone d’aperçu du SVG",
+    "previewAlt": "Aperçu de la forme générée",
+    "previewGenerating": "Génération de la forme vectorielle 2D…",
+    "previewEmpty": "L’aperçu du SVG 2D s’affichera ici",
+    "removing": "Retrait…",
+    "saving": "Enregistrement…",
+    "removeFromMine": "Retirer de Mes formes",
+    "saveShape": "Enregistrer la forme SVG",
+    "history": "Formes générées par IA",
+    "savedBadge": "Enregistrée",
+    "deleteFromHistory": "Supprimer des formes générées par IA"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Se connecter",
+      "signup": "Créer un compte",
+      "forgot": "Réinitialiser le mot de passe",
+      "reset": "Définir un nouveau mot de passe"
+    },
+    "confirmSent": "Consultez vos e-mails : nous avons envoyé un lien de confirmation à <strong>{{email}}</strong>.",
+    "confirmHint": "Ouvrez le lien dans ce navigateur dans l’heure qui suit pour que les projets déjà enregistrés soient transférés sur votre compte.",
+    "done": "Terminé",
+    "resetSent": "Si un compte existe pour cette adresse e-mail, un lien de réinitialisation du mot de passe a été envoyé.",
+    "resetSentHint": "Consultez votre boîte de réception et suivez le lien pour choisir un nouveau mot de passe.",
+    "backToSignIn": "Retour à la connexion",
+    "newPassword": "Nouveau mot de passe",
+    "passwordMin_one": "Au moins {{count}} caractère.",
+    "passwordMin_many": "Au moins {{count}} caractères.",
+    "passwordMin_other": "Au moins {{count}} caractères.",
+    "confirmPassword": "Confirmer le mot de passe",
+    "updating": "Mise à jour…",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "forgotIntro": "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+    "email": "E-mail",
+    "sending": "Envoi…",
+    "sendReset": "Envoyer le lien de réinitialisation",
+    "google": "Continuer avec Google",
+    "or": "ou",
+    "modeLabel": "Connexion ou création de compte",
+    "password": "Mot de passe",
+    "deleteAnytime": "Vous pouvez supprimer votre compte et vos projets enregistrés à tout moment.",
+    "creating": "Création du compte…",
+    "signingIn": "Connexion…",
+    "forgot": "Mot de passe oublié ?",
+    "passwordUpdated": "Votre mot de passe a été mis à jour."
+  },
+  "account": {
+    "fallbackName": "Compte",
+    "menuLabel": "Compte",
+    "signOut": "Se déconnecter",
+    "delete": "Supprimer le compte",
+    "deleteTitle": "Supprimer le compte ?",
+    "deleteBody": "Cette action supprime définitivement votre compte, tous vos projets enregistrés, vos formes personnalisées et vos liens de partage. Elle est irréversible.",
+    "deleting": "Suppression…"
+  },
+  "designs": {
+    "save": "Enregistrer le projet",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "mine": "Mes projets",
+    "replaceTitle": "Remplacer le projet enregistré ?",
+    "replaceShapeChanged": "La forme a changé depuis le dernier enregistrement de ce projet. Si vous enregistrez, la copie enregistrée sera remplacée par la nouvelle forme.",
+    "replaceSame": "Ce projet a déjà été enregistré. Si vous enregistrez, la copie enregistrée sera remplacée par ce que vous voyez maintenant.",
+    "saveAsNew": "Enregistrer comme nouveau projet",
+    "replace": "Remplacer le projet enregistré",
+    "retry": "Réessayer",
+    "loading": "Chargement des projets enregistrés…",
+    "empty": "Aucun projet enregistré pour l’instant. Utilisez « Enregistrer le projet » pour conserver votre projet en cours.",
+    "open": "Ouvrir",
+    "openNamed": "Ouvrir {{name}}",
+    "nameLabel": "Nom du projet",
+    "saveName": "Enregistrer le nom",
+    "shared": "Partagé",
+    "rename": "Renommer",
+    "download": "Télécharger",
+    "delete": "Supprimer",
+    "confirmDeleteLabel": "Confirmer la suppression",
+    "confirmDelete": "Supprimer définitivement « {{name}} » ? Cette action est irréversible.",
+    "artworkRemoved": "La forme utilisée par ce projet a été supprimée ; il est donc affiché avec la forme par défaut."
+  },
+  "share": {
+    "share": "Partager",
+    "link": "Lien de partage",
+    "label": "Partager le projet",
+    "warning": "Toute personne disposant du lien peut voir ce projet, y compris son texte.",
+    "copied": "Copié",
+    "copy": "Copier le lien",
+    "stop": "Arrêter le partage",
+    "create": "Créer un lien de partage",
+    "copyManually": "Copiez le lien depuis le champ ci-dessous.",
+    "notFound": "Ce projet partagé est introuvable.",
+    "openTitle": "Ouvrir le projet partagé ?",
+    "openBody": "L’ouverture de « {{name}} » remplacera votre brouillon actuel.",
+    "openBodyUnnamed": "L’ouverture de ce projet partagé remplacera votre brouillon actuel.",
+    "keepDraft": "Garder mon brouillon",
+    "replaceDraft": "Remplacer le brouillon"
+  }
+}

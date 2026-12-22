@@ -1,23 +1,28 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
 import { brand } from '../brand';
 import { downloadBatch, downloadModel, type ExportFormat, type ExportOptions, type ExportResult } from '../export/download';
+import { formatNumber } from '../i18n/format';
+import { issueText } from '../i18n/text';
 import { slugify } from '../model/text';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { partColour } from '../viewer/palette';
 import { DesignFile } from './DesignFile';
 
-function fileSize(bytes: number): string {
-  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
-
-const FORMATS: { value: ExportFormat; label: string; about: string }[] = [
-  { value: '3mf', label: '3MF', about: 'Keeps the plate and text as separate coloured parts, for multi-colour printing.' },
-  { value: 'stl', label: 'STL', about: 'A single mesh with no colour. Works with every slicer.' },
+/** The formats are named by their file extension in every language. */
+const FORMATS: { value: ExportFormat; label: string }[] = [
+  { value: '3mf', label: '3MF' },
+  { value: 'stl', label: 'STL' },
 ];
 
 export function ExportBar({ preview }: { preview: Preview }) {
+  const { t } = useTranslation();
+  const fileSize = (bytes: number) =>
+    bytes < 1024 * 1024
+      ? t('export.sizeKb', { value: formatNumber(Math.max(1, Math.round(bytes / 1024))) })
+      : t('export.sizeMb', { value: formatNumber(bytes / 1024 / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
   const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { model, font, batch } = preview;
   const format = useStore((s) => s.exportFormat);
@@ -71,10 +76,13 @@ export function ExportBar({ preview }: { preview: Preview }) {
         });
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The file could not be created.');
+      setError(t('export.failed'));
+      if (import.meta.env.DEV) console.error(err);
       if (posthogEnabled) {
+        // The visitor is shown a plain sentence; what actually went wrong is kept here.
+        const reason = err instanceof Error ? err.message : String(err);
         posthog.capture('design_download_failed', { format, is_batch: many });
-        posthog.logger.warn('design export failed', { format, is_batch: many });
+        posthog.logger.warn('design export failed', { format, is_batch: many, reason });
       }
     } finally {
       setProgress(null);
@@ -97,24 +105,24 @@ export function ExportBar({ preview }: { preview: Preview }) {
               reset();
               if (posthogEnabled) posthog.capture('design_reset');
             }}
-            aria-label="Start over"
-            title="Start over"
+            aria-label={t('export.startOver')}
+            title={t('export.startOver')}
           >
             <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M2.6 8a5.4 5.4 0 1 0 1.6-3.8L2.5 5.9" />
               <path d="M2.5 2.6v3.3h3.3" />
             </svg>
-            <span className="ghost-label">Start over</span>
+            <span className="ghost-label">{t('export.startOver')}</span>
           </button>
         </div>
         {(model.warnings.length > 0 || nothingToExport || error || result) && (
           <div className="export-info">
-            {model.warnings.map((w) => (
-              <p key={w} className="hint warning" role="status">
-                {w}
+            {model.issues.map((issue) => (
+              <p key={issue.code} className="hint warning" role="status">
+                {issueText(t, issue)}
               </p>
             ))}
-            {nothingToExport && <p className="hint">Add at least one tag text to download a batch.</p>}
+            {nothingToExport && <p className="hint">{t('export.nothingToExport')}</p>}
             {error && (
               <p className="hint warning" role="alert">
                 {error}
@@ -122,22 +130,23 @@ export function ExportBar({ preview }: { preview: Preview }) {
             )}
             {result && !error && (
               <p className="hint" role="status">
-                Saved {result.filename}
-                {result.files > 1 ? ` with ${result.files} files` : ''} ({fileSize(result.bytes)}).
+                {result.files > 1
+                  ? t('export.savedFiles', { filename: result.filename, count: result.files, size: fileSize(result.bytes) })
+                  : t('export.saved', { filename: result.filename, size: fileSize(result.bytes) })}
               </p>
             )}
           </div>
         )}
       </div>
       <div className="export-actions">
-        <div className="segmented format" role="radiogroup" aria-label="File format">
+        <div className="segmented format" role="radiogroup" aria-label={t('export.formatLabel')}>
           {FORMATS.map((f) => (
             <button
               key={f.value}
               type="button"
               role="radio"
               aria-checked={f.value === format}
-              title={f.about}
+              title={t(`export.about.${f.value}`)}
               className={f.value === format ? 'active' : ''}
               onClick={() => {
                 setExportFormat(f.value);
@@ -154,13 +163,11 @@ export function ExportBar({ preview }: { preview: Preview }) {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
             </svg>
-            {busy ? (
-              `Building ${Math.min(progress.done + 1, progress.total)} of ${progress.total}…`
-            ) : many ? (
-              `Download ZIP (${batch.entries.length} tags)`
-            ) : (
-              `Download ${formatLabel}`
-            )}
+            {busy
+              ? t('export.building', { current: Math.min(progress.done + 1, progress.total), total: progress.total })
+              : many
+                ? t('export.downloadZip', { count: batch.entries.length })
+                : t('export.download', { format: formatLabel })}
           </span>
         </button>
       </div>

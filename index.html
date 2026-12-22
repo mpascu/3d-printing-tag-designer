@@ -7,6 +7,13 @@
     <meta name="application-name" content="%BRAND_SHORT_NAME%" />
     <link rel="icon" type="image/svg+xml" href="%BRAND_ICON%" />
     <style>%BRAND_PALETTE%</style>
+    <script>
+      // A visitor who chose the dark theme gets it from the first paint, not after a flash of the light one.
+      // Reads what the app saved (the store's key in src/state/store.ts); the app takes over once it starts.
+      try {
+        if (JSON.parse(localStorage.getItem('tag-generator:v1')).state.theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
     <title>%BRAND_NAME%</title>
   </head>
   <body>

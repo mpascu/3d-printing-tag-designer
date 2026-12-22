@@ -1,0 +1,498 @@
+{
+  "brand": {
+    "title": "Generador gratuït d'etiquetes i clauers 3D",
+    "tagline": "Dissenya una etiqueta per imprimir, previsualitza-la en 3D i baixa el 3MF/STL.",
+    "description": "Dissenya etiquetes i clauers per imprimir en 3D des del navegador: tria la forma i el tipus de lletra, previsualitza en 3D i baixa els fitxers."
+  },
+  "language": {
+    "menuLabel": "Idioma"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rectangle"
+    },
+    "circle": {
+      "name": "Cercle"
+    },
+    "oval": {
+      "name": "Oval"
+    },
+    "pentagon": {
+      "name": "Pentàgon"
+    },
+    "hexagon": {
+      "name": "Hexàgon"
+    },
+    "octagon": {
+      "name": "Octàgon"
+    },
+    "diamond": {
+      "name": "Rombe"
+    },
+    "star": {
+      "name": "Estrella"
+    },
+    "burst": {
+      "name": "Esclat"
+    },
+    "plus": {
+      "name": "Creu"
+    },
+    "arrow": {
+      "name": "Fletxa"
+    },
+    "heart": {
+      "name": "Cor"
+    },
+    "shield": {
+      "name": "Escut"
+    },
+    "tag": {
+      "name": "Etiqueta"
+    },
+    "droplet": {
+      "name": "Gota"
+    },
+    "house": {
+      "name": "Casa"
+    },
+    "leaf": {
+      "name": "Fulla"
+    },
+    "tree": {
+      "name": "Arbre"
+    },
+    "cloud": {
+      "name": "Núvol"
+    },
+    "bone": {
+      "name": "Os"
+    },
+    "crescent": {
+      "name": "Mitja lluna"
+    },
+    "stake": {
+      "name": "Estaca"
+    },
+    "contour": {
+      "name": "Contorn del text",
+      "hint": "L'etiqueta es retalla seguint el contorn del text. La mida depèn de la mida del text."
+    },
+    "sweater": {
+      "name": "Jersei de Nadal",
+      "hint": "Un jersei de punt amb el teu nom al pit. El motiu es fa del color del text."
+    }
+  },
+  "paramLabels": {
+    "width": "Amplada",
+    "height": "Alçada",
+    "cornerRadius": "Radi de cantonada",
+    "diameter": "Diàmetre",
+    "size": "Mida",
+    "points": "Puntes",
+    "outlineWidth": "Amplada del contorn",
+    "smoothing": "Suavitzat",
+    "length": "Llargada"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Sense serifa",
+      "serif": "Amb serifa",
+      "display": "Gruixudes per a titulars",
+      "script": "Cal·ligràfiques",
+      "hand": "Manuscrites",
+      "themed": "De plantilla, de màquina d'escriure i temàtiques",
+      "mono": "Monoespaiades"
+    },
+    "noCyrillic": "Sense lletres ciríl·liques"
+  },
+  "warnings": {
+    "loop-unattached": "No s'ha pogut unir una anella a aquesta forma, així que no s'ha inclòs.",
+    "border-too-wide": "La vora és massa ampla per a aquesta forma, així que no s'ha inclòs.",
+    "hole-no-room": "No hi ha espai per a un forat d'aquesta mida, així que no s'ha inclòs.",
+    "text-needed": "Escriu algun text per donar forma a aquesta etiqueta.",
+    "text-not-outlined": "No s'ha pogut traçar el contorn d'aquest text.",
+    "text-no-room": "Amb la configuració actual no hi ha espai per al text en aquesta forma.",
+    "lines-too-thin": "Amb aquesta mida, algunes línies del disseny fan menys de 0,8 mm i pot ser que no s'imprimeixin. Prova amb una amplada més gran.",
+    "text-not-solid": "No s'ha pogut convertir aquest text en un sòlid; només es mostra la base.",
+    "plate-too-thin": "La base és massa prima per a una incrustació al revers, així que no s'ha inclòs.",
+    "qr-too-small": "Aquesta etiqueta és massa petita per al codi QR del revers, així que només s'hi ha inclòs el text."
+  },
+  "document": {
+    "not-a-design": "Aquest fitxer no és un fitxer de disseny.",
+    "newer-version": "Aquest fitxer de disseny necessita una versió més recent de l'aplicació.",
+    "bad-artwork": "No s'ha pogut fer servir el dibuix d'aquest fitxer."
+  },
+  "artwork": {
+    "too-large": "Aquest dibuix és massa gran per fer-lo servir (el límit és de {{limit}} KB).",
+    "empty": "Aquest SVG no conté cap dibuix.",
+    "no-plate": "No s'ha pogut obtenir una base a partir d'aquest SVG.",
+    "too-detailed": "Aquest dibuix té massa detall per fer-lo servir."
+  },
+  "common": {
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "loading": "S'està carregant…",
+    "deleteNamed": "Suprimeix {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Mode clar",
+    "darkMode": "Mode fosc",
+    "switchToLight": "Canvia al mode clar",
+    "switchToDark": "Canvia al mode fosc",
+    "github": "Repositori de GitHub"
+  },
+  "layout": {
+    "settings": "Configuració de l'etiqueta",
+    "stage": "Previsualització i baixada"
+  },
+  "notices": {
+    "dismiss": "Tanca",
+    "shapeMissing": "La forma personalitzada que feia servir aquest disseny ja no està desada en aquest navegador, així que es mostra amb la forma predeterminada."
+  },
+  "viewer": {
+    "canvasLabel": "Previsualització 3D de l'etiqueta. Arrossega per girar i desplaça't per fer zoom.",
+    "reset": "Restableix la vista",
+    "noWebgl": "La previsualització 3D necessita WebGL, que està desactivat en aquest navegador. Tot i això, pots baixar l'STL.",
+    "dimensionsLabel": "Dimensions del model",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} triangle",
+    "triangles_many": "{{count, number}} triangles",
+    "triangles_other": "{{count, number}} triangles",
+    "loadingFont": "S'està carregant el tipus de lletra…"
+  },
+  "colours": {
+    "label": "Colors",
+    "hint": "Es mostren a la previsualització i es desen a les baixades 3MF. Els fitxers STL no desen el color.",
+    "plate": "Base",
+    "text": "Text"
+  },
+  "field": {
+    "valueIn": "{{label}} en {{unit}}"
+  },
+  "shape": {
+    "title": "Forma",
+    "categoryLabel": "Categoria de forma",
+    "categories": {
+      "geometric": "Geomètriques",
+      "labels": "Rètols",
+      "objects": "Objectes",
+      "custom": "Les meves formes",
+      "ai": "Creador IA"
+    },
+    "deleteFromMine": "Suprimeix de Les meves formes",
+    "deleteFailed": "No s'ha pogut suprimir aquesta forma. Torna-ho a provar.",
+    "thickness": "Gruix"
+  },
+  "text": {
+    "title": "Text",
+    "make": "Crea",
+    "oneTag": "Una etiqueta",
+    "batch": "Un lot",
+    "batchLabel": "Textos de les etiquetes",
+    "batchPlaceholder": "Sal, Pebre, Pebre vermell | fumat\nGaratge // Eines",
+    "batchHint": "Una etiqueta per cada coma o línia, fins a {{limit}}.",
+    "batchEachCut": "Cada etiqueta es retalla a la mida del seu text.",
+    "batchSameSize": "Totes les etiquetes tenen la mateixa mida de text, la que marca el text més llarg.",
+    "batchCount_one": "{{count}} etiqueta.",
+    "batchCount_many": "{{count}} etiquetes.",
+    "batchCount_other": "{{count}} etiquetes.",
+    "batchCountTruncated_one": "{{count}} etiqueta (només se'n fan servir les primeres {{limit}}).",
+    "batchCountTruncated_many": "{{count}} etiquetes (només se'n fan servir les primeres {{limit}}).",
+    "batchCountTruncated_other": "{{count}} etiquetes (només se'n fan servir les primeres {{limit}}).",
+    "batchFitted": "El text fa {{size}} mm, ajustat perquè hi càpiga «{{text}}».",
+    "label": "Text de l'etiqueta",
+    "sample": "Títol | Subtítol",
+    "samplePlaceholder": "Títol | Subtítol",
+    "lineSyntax": "Afegeix una segona línia petita amb <code>|</code> o una de mida completa amb <code>//</code>.",
+    "font": "Tipus de lletra",
+    "fontLabel": "Tipus de lletra: {{name}}",
+    "fontLoadFailed": "No s'ha pogut carregar aquest tipus de lletra. Comprova la connexió i torna-ho a provar.",
+    "missingGlyphs_one": "Aquest tipus de lletra no pot dibuixar «{{chars}}», així que s'imprimeix com a «?».",
+    "missingGlyphs_many": "Aquest tipus de lletra no pot dibuixar aquests caràcters, així que s'imprimeixen com a «?»: {{chars}}",
+    "missingGlyphs_other": "Aquest tipus de lletra no pot dibuixar aquests caràcters, així que s'imprimeixen com a «?»: {{chars}}",
+    "missingGlyphsFix": "Usa un tipus de lletra compatible",
+    "missingGlyphsNone": "Cap d'aquests tipus de lletra no pot dibuixar aquest text.",
+    "size": "Mida del text",
+    "shrunk": "Reduït a {{size}} mm perquè càpiga a l'etiqueta.",
+    "style": "Estil",
+    "modes": {
+      "raised": "En relleu",
+      "inlay": "Incrustat",
+      "engraved": "Gravat"
+    },
+    "modeHints": {
+      "raised": "El text sobresurt de la base. S'imprimeix en un color; canvia de filament a la capa del text per tenir-ne dos.",
+      "inlay": "El text queda enrasat amb la superfície, com una peça a part, per a impressores multicolor.",
+      "engraved": "El text queda enfonsat a la base."
+    },
+    "heightLabels": {
+      "raised": "Alçada del text",
+      "inlay": "Profunditat d'incrustació",
+      "engraved": "Profunditat de gravat"
+    },
+    "align": "Alineació",
+    "aligns": {
+      "left": "Esquerra",
+      "center": "Centre",
+      "right": "Dreta"
+    },
+    "padding": "Marge lateral",
+    "offset": "Mou amunt / avall"
+  },
+  "extras": {
+    "title": "Extres",
+    "hole": "Forat de muntatge",
+    "noHoleRoom": "En aquesta forma no hi ha espai per a un forat.",
+    "holeStyle": "Estil del forat",
+    "holeInside": "Dins l'etiqueta",
+    "holeLoop": "Anella exterior",
+    "holeDiameter": "Diàmetre del forat",
+    "holePosition": "Posició del forat",
+    "anchors": {
+      "left": "Esquerra",
+      "right": "Dreta",
+      "top": "A dalt",
+      "bottom": "A baix"
+    },
+    "border": "Vora en relleu",
+    "noBorderRoom": "Aquesta forma és massa estreta per a una vora.",
+    "borderWidth": "Amplada de la vora",
+    "borderHeight": "Alçada de la vora",
+    "matchTextColour": "Mateix color que el text",
+    "mirror": "Mode mirall per a segells",
+    "mirrorHint": "Inverteix l'etiqueta d'esquerra a dreta perquè un segell fet amb ella estampi el text llegible.",
+    "watermark": "3dtag.app al revers",
+    "watermarkHint": "Incrusta el nom del lloc web, enrasat, a la cara inferior de la base."
+  },
+  "export": {
+    "formatLabel": "Format de fitxer",
+    "about": {
+      "3mf": "Manté la base i el text com a peces separades, cadascuna amb el seu color, per a la impressió multicolor.",
+      "stl": "Una sola malla sense color. Funciona amb qualsevol laminador."
+    },
+    "failed": "No s'ha pogut crear el fitxer.",
+    "startOver": "Torna a començar",
+    "nothingToExport": "Afegeix almenys un text d'etiqueta per baixar un lot.",
+    "saved": "Fitxer desat: {{filename}} ({{size}}).",
+    "savedFiles_one": "Fitxer desat: {{filename}}, amb {{count}} fitxer ({{size}}).",
+    "savedFiles_many": "Fitxer desat: {{filename}}, amb {{count}} fitxers ({{size}}).",
+    "savedFiles_other": "Fitxer desat: {{filename}}, amb {{count}} fitxers ({{size}}).",
+    "building": "S'està creant {{current}} de {{total}}…",
+    "downloadZip_one": "Baixa el ZIP ({{count}} etiqueta)",
+    "downloadZip_many": "Baixa el ZIP ({{count}} etiquetes)",
+    "downloadZip_other": "Baixa el ZIP ({{count}} etiquetes)",
+    "download": "Baixa {{format}}",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importa fitxer",
+    "importLabel": "Importa un fitxer de disseny",
+    "export": "Exporta fitxer",
+    "exportLabel": "Exporta el fitxer de disseny",
+    "tooLarge": "Aquest fitxer és massa gran per ser un fitxer de disseny (el límit és d'1 MB)."
+  },
+  "errors": {
+    "server": "No s'ha pogut connectar amb el servidor. Torna-ho a provar.",
+    "noBackend": "No hi ha cap servidor configurat.",
+    "signInService": "No s'ha pogut connectar amb el servei d'inici de sessió. Torna-ho a provar.",
+    "loadDesigns": "No s'han pogut carregar els teus dissenys desats. Torna-ho a provar.",
+    "openDesign": "No s'ha pogut obrir aquest disseny. Torna-ho a provar.",
+    "save": "No s'ha pogut desar el disseny. Torna-ho a provar.",
+    "rename": "No s'ha pogut canviar el nom d'aquest disseny. Torna-ho a provar.",
+    "deleteDesign": "No s'ha pogut suprimir aquest disseny. Torna-ho a provar.",
+    "downloadDesign": "No s'ha pogut baixar aquest disseny. Torna-ho a provar.",
+    "share": "No s'ha pogut crear l'enllaç per compartir. Torna-ho a provar.",
+    "unshare": "No s'ha pogut deixar de compartir aquest disseny. Torna-ho a provar.",
+    "loadShared": "No s'ha pogut carregar aquest disseny compartit. Torna-ho a provar.",
+    "claimTicket": "No s'han pogut preparar els teus dissenys desats per a l'inici de sessió.",
+    "claim": "No s'han pogut afegir al teu compte els dissenys que havies desat abans.",
+    "deleteAccount": "No s'ha pogut suprimir el teu compte. Torna-ho a provar.",
+    "quotaUnreachable": "No s'ha pogut connectar amb el servidor per comprovar si es poden generar formes.",
+    "quota": "No s'ha pogut comprovar si es poden generar formes.",
+    "generate": "Ara mateix no s'ha pogut generar la forma. Torna-ho a provar.",
+    "loadKept": "No s'han pogut carregar les teves formes d'IA desades.",
+    "loadGenerated": "No s'han pogut carregar les teves formes generades amb IA.",
+    "keep": "No s'ha pogut desar aquesta forma d'IA. Torna-ho a provar.",
+    "unkeep": "No s'ha pogut treure aquesta forma d'IA. Torna-ho a provar.",
+    "deleteGenerated": "No s'ha pogut suprimir aquesta forma generada. Torna-ho a provar.",
+    "library": "No s'han pogut carregar les formes de la biblioteca.",
+    "api": {
+      "design-limit": "Has arribat al límit de dissenys desats. Suprimeix-ne un per desar-ne un altre.",
+      "design-limit-anonymous": "Has arribat al límit de dissenys desats. Inicia la sessió per desar-ne més o suprimeix-ne un per desar-ne un altre.",
+      "too-large": "Aquest disseny és massa gran per desar-lo.",
+      "not-a-design": "No s'ha pogut llegir aquest disseny.",
+      "newer-version": "Aquest disseny necessita una versió més recent de l'aplicació.",
+      "bad-artwork": "No s'ha pogut fer servir el dibuix d'aquest disseny.",
+      "missing-artwork": "Aquest disseny fa servir una forma personalitzada, però ha arribat sense el seu dibuix.",
+      "bad-name": "El disseny necessita un nom.",
+      "generation-disabled": "La generació de formes amb IA no està disponible temporalment.",
+      "in-flight": "Ja hi ha una generació en curs. Espera que acabi.",
+      "user-limit": "Has arribat al límit de generacions d'avui. Torna-ho a provar demà.",
+      "user-limit-anonymous": "Has arribat al límit de generacions d'avui. Inicia la sessió per tenir-ne més o torna-ho a provar demà.",
+      "prompt-too-short": "Descriu la forma amb unes quantes paraules més.",
+      "prompt-too-long": "Aquesta descripció és massa llarga. Escurça-la.",
+      "unusable": "No s'ha pogut crear la forma a partir d'aquesta descripció. Prova'n una de més senzilla o més clara.",
+      "timeout": "La generació ha trigat massa. Torna-ho a provar.",
+      "declined": "No s'ha pogut fer servir aquesta descripció. Prova de redactar-la d'una altra manera.",
+      "unavailable": "El generador de formes no està disponible temporalment. Torna-ho a provar d'aquí a una estona.",
+      "suspended": "El teu compte està suspès."
+    },
+    "status": {
+      "401": "Inicia la sessió per fer això.",
+      "404": "No s'ha trobat. Pot ser que s'hagi suprimit.",
+      "429": "Massa sol·licituds. Torna-ho a provar més tard.",
+      "server": "Alguna cosa ha anat malament per part nostra. Torna-ho a provar."
+    },
+    "auth": {
+      "notConfigured": "L'inici de sessió no està configurat en aquesta versió.",
+      "redirectFailed": "No s'ha pogut completar l'inici de sessió. Torna-ho a provar.",
+      "googleStart": "No s'ha pogut obrir l'inici de sessió amb Google. Torna-ho a provar.",
+      "googleFailed": "No s'ha pogut completar l'inici de sessió amb Google. Torna-ho a provar.",
+      "cancelled": "S'ha cancel·lat l'inici de sessió.",
+      "register": "No s'ha pogut crear el teu compte. Torna-ho a provar.",
+      "badCredentials": "Correu electrònic o contrasenya incorrectes.",
+      "failed": "Ha fallat l'autenticació. Torna-ho a provar.",
+      "resetEmail": "Ara mateix no s'ha pogut enviar el correu de restabliment. Torna-ho a provar.",
+      "updatePassword": "No s'ha pogut actualitzar la contrasenya. Torna-ho a provar.",
+      "emailNotConfirmed": "Primer verifica la teva adreça electrònica. Busca l'enllaç de confirmació a la safata d'entrada.",
+      "alreadyRegistered": "Ja existeix un compte amb aquest correu electrònic. Prova d'iniciar la sessió.",
+      "passwordTooShort_one": "La contrasenya ha de tenir almenys {{count}} caràcter.",
+      "passwordTooShort_many": "La contrasenya ha de tenir almenys {{count}} caràcters.",
+      "passwordTooShort_other": "La contrasenya ha de tenir almenys {{count}} caràcters.",
+      "tooManyAttempts": "Massa intents. Espera un moment i torna-ho a provar.",
+      "enterEmail": "Escriu la teva adreça electrònica.",
+      "enterPassword": "Escriu la contrasenya.",
+      "passwordsDiffer": "Les contrasenyes no coincideixen."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Gruixut",
+      "line": "Lineal",
+      "detailed": "Detallat"
+    },
+    "promptTooShort_one": "Escriu almenys {{count}} caràcter per descriure la forma.",
+    "promptTooShort_many": "Escriu almenys {{count}} caràcters per descriure la forma.",
+    "promptTooShort_other": "Escriu almenys {{count}} caràcters per descriure la forma.",
+    "generateFailed": "Ara mateix no s'ha pogut generar la forma.",
+    "removed": "Treta de Les meves formes.",
+    "saved": "Desada a Les meves formes.",
+    "removeFailed": "No s'ha pogut treure aquesta forma.",
+    "saveFailed": "No s'ha pogut desar aquesta forma.",
+    "deleteFailed": "No s'ha pogut suprimir aquesta forma generada.",
+    "promptLabel": "Descripció de l'SVG 2D",
+    "promptPlaceholder": "P. ex.: Una silueta minimalista de gat amb les orelles punxegudes i la cua cargolada",
+    "style": "Estil",
+    "textRoom": "Deixa espai per al text",
+    "generating": "S'està generant…",
+    "generate": "Genera l'SVG 2D",
+    "slow": "Pot trigar un minut o més.",
+    "unavailable": "La generació de formes amb IA no està disponible temporalment.",
+    "quotaLeft_one": "Avui et queda {{count}} de {{limit}} generacions.",
+    "quotaLeft_many": "Avui et queden {{count}} de {{limit}} generacions.",
+    "quotaLeft_other": "Avui et queden {{count}} de {{limit}} generacions.",
+    "quotaReached": "Has arribat al límit d'avui ({{limit}}); es restableix a les {{time}}.",
+    "previewLabel": "Previsualització de l'SVG",
+    "previewRegion": "Visor d'SVG",
+    "previewAlt": "Previsualització de la forma generada",
+    "previewGenerating": "S'està generant la forma vectorial 2D…",
+    "previewEmpty": "La previsualització de l'SVG 2D apareixerà aquí",
+    "removing": "S'està traient…",
+    "saving": "S'està desant…",
+    "removeFromMine": "Treu de Les meves formes",
+    "saveShape": "Desa el disseny SVG",
+    "history": "Formes generades amb IA",
+    "savedBadge": "Desada",
+    "deleteFromHistory": "Suprimeix de les formes generades amb IA"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Inicia la sessió",
+      "signup": "Crea un compte",
+      "forgot": "Restableix la contrasenya",
+      "reset": "Estableix una contrasenya nova"
+    },
+    "confirmSent": "Consulta el correu: t'hem enviat un enllaç de confirmació a <strong>{{email}}</strong>.",
+    "confirmHint": "Obre l'enllaç en aquest navegador abans d'una hora perquè els dissenys que ja hagis desat passin al teu compte.",
+    "done": "Fet",
+    "resetSent": "Si existeix un compte amb aquesta adreça electrònica, rebràs un enllaç per restablir la contrasenya.",
+    "resetSentHint": "Consulta la safata d'entrada i segueix l'enllaç per triar una contrasenya nova.",
+    "backToSignIn": "Torna a l'inici de sessió",
+    "newPassword": "Contrasenya nova",
+    "passwordMin_one": "Almenys {{count}} caràcter.",
+    "passwordMin_many": "Almenys {{count}} caràcters.",
+    "passwordMin_other": "Almenys {{count}} caràcters.",
+    "confirmPassword": "Confirma la contrasenya",
+    "updating": "S'està actualitzant…",
+    "updatePassword": "Actualitza la contrasenya",
+    "forgotIntro": "Escriu la teva adreça electrònica i t'enviarem un enllaç per restablir la contrasenya.",
+    "email": "Correu electrònic",
+    "sending": "S'està enviant…",
+    "sendReset": "Envia l'enllaç de restabliment",
+    "google": "Continua amb Google",
+    "or": "o",
+    "modeLabel": "Opcions del compte",
+    "password": "Contrasenya",
+    "deleteAnytime": "Pots suprimir el teu compte i els dissenys desats en qualsevol moment.",
+    "creating": "S'està creant el compte…",
+    "signingIn": "S'està iniciant la sessió…",
+    "forgot": "Has oblidat la contrasenya?",
+    "passwordUpdated": "S'ha actualitzat la contrasenya."
+  },
+  "account": {
+    "fallbackName": "Compte",
+    "menuLabel": "Compte",
+    "signOut": "Tanca la sessió",
+    "delete": "Suprimeix el compte",
+    "deleteTitle": "Vols suprimir el compte?",
+    "deleteBody": "Això suprimeix de manera permanent el teu compte, tots els teus dissenys desats, els dibuixos personalitzats i els enllaços per compartir. No es pot desfer.",
+    "deleting": "S'està suprimint…"
+  },
+  "designs": {
+    "save": "Desa el disseny",
+    "saving": "S'està desant…",
+    "saved": "Desat",
+    "mine": "Els meus dissenys",
+    "replaceTitle": "Vols substituir el disseny desat?",
+    "replaceShapeChanged": "La forma ha canviat des de l'última vegada que es va desar aquest disseny. En desar, la còpia desada se substitueix per la forma nova.",
+    "replaceSame": "Aquest disseny ja s'havia desat abans. En desar, la còpia desada se substitueix pel que veus ara.",
+    "saveAsNew": "Desa com a disseny nou",
+    "replace": "Substitueix el disseny desat",
+    "retry": "Reintenta",
+    "loading": "S'estan carregant els dissenys desats…",
+    "empty": "Encara no hi ha cap disseny desat. Fes servir «Desa el disseny» per conservar el disseny actual.",
+    "open": "Obre",
+    "openNamed": "Obre {{name}}",
+    "nameLabel": "Nom del disseny",
+    "saveName": "Desa el nom",
+    "shared": "Compartit",
+    "rename": "Canvia el nom",
+    "download": "Baixa",
+    "delete": "Suprimeix",
+    "confirmDeleteLabel": "Confirma la supressió",
+    "confirmDelete": "Vols suprimir «{{name}}» de manera permanent? No es pot desfer.",
+    "artworkRemoved": "La forma que feia servir aquest disseny s'ha suprimit, així que es mostra amb la forma predeterminada."
+  },
+  "share": {
+    "share": "Comparteix",
+    "link": "Enllaç per compartir",
+    "label": "Comparteix el disseny",
+    "warning": "Qualsevol persona que tingui l'enllaç pot veure aquest disseny, inclòs el text.",
+    "copied": "Copiat",
+    "copy": "Copia l'enllaç",
+    "stop": "Deixa de compartir",
+    "create": "Crea un enllaç per compartir",
+    "copyManually": "Copia l'enllaç del quadre de sota.",
+    "notFound": "No s'ha trobat aquest disseny compartit.",
+    "openTitle": "Vols obrir el disseny compartit?",
+    "openBody": "En obrir «{{name}}» se substituirà el teu esborrany actual.",
+    "openBodyUnnamed": "En obrir aquest disseny compartit se substituirà el teu esborrany actual.",
+    "keepDraft": "Conserva el meu esborrany",
+    "replaceDraft": "Substitueix l'esborrany"
+  }
+}

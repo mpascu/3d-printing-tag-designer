@@ -1,4 +1,5 @@
 import { createClient, type AuthChangeEvent, type Session, type SupabaseClient, type User } from '@supabase/supabase-js';
+import i18n, { rememberLanguage } from '../i18n';
 
 /**
  * Auth client for connected builds (anonymous sessions, Google OAuth, and
@@ -32,7 +33,7 @@ function supabase(): SupabaseClient {
   const url = import.meta.env.VITE_SUPABASE_URL?.trim();
   const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
   if (!url || !key) {
-    throw new Error('Sign-in is not configured for this build.');
+    throw new Error(i18n.t('errors.auth.notConfigured'));
   }
   client = createClient(url, key, {
     auth: {
@@ -44,11 +45,13 @@ function supabase(): SupabaseClient {
   return client;
 }
 
+/**
+ * Where sign-in sends the visitor back to: always the root address, which is
+ * the one address the sign-in service is set up to accept. The language they
+ * were using is remembered before they leave, so the app returns to it.
+ */
 function redirectUrl(): string {
-  const url = new URL(window.location.href);
-  url.search = '';
-  url.hash = '';
-  return url.toString();
+  return new URL(import.meta.env.BASE_URL, window.location.origin).toString();
 }
 
 function toAuthUser(user: User | null | undefined): AuthUser | null {
@@ -114,7 +117,7 @@ export function inspectAuthRedirectError(): AuthCallbackOutcome {
   if (combined.includes('access_denied') || combined.includes('cancel')) {
     return { kind: 'cancelled' };
   }
-  return { kind: 'error', message: errorDesc || 'Sign-in could not be completed. Please try again.' };
+  return { kind: 'error', message: errorDesc || i18n.t('errors.auth.redirectFailed') };
 }
 
 export function saveClaimTicket(ticket: string): void {
@@ -197,7 +200,7 @@ export async function ensureSession(): Promise<string> {
     signingIn = (async () => {
       const { data, error } = await supabase().auth.signInAnonymously();
       if (error || !data.session?.access_token) {
-        throw new Error('Could not reach the sign-in service. Please try again.');
+        throw new Error(i18n.t('errors.signInService'));
       }
       return data.session.access_token;
     })().finally(() => {
@@ -224,6 +227,7 @@ export async function renewAnonymousSession(): Promise<string> {
  * retrying after `identity_already_exists`.
  */
 export async function signInWithGoogle(options: { forceSignIn?: boolean } = {}): Promise<void> {
+  rememberLanguage();
   const session = await getSession();
   const redirectTo = redirectUrl();
 
@@ -233,25 +237,26 @@ export async function signInWithGoogle(options: { forceSignIn?: boolean } = {}):
     const msg = error.message.toLowerCase();
     // If linking fails immediately (e.g. manual linking disabled or identity exists), fall through to OAuth sign-in.
     if (!msg.includes('already') && !msg.includes('manual linking')) {
-      throw new Error(error.message || 'Could not start Google sign-in. Please try again.');
+      throw new Error(error.message || i18n.t('errors.auth.googleStart'));
     }
   }
 
   const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
   if (error) {
-    throw new Error(error.message || 'Could not start Google sign-in. Please try again.');
+    throw new Error(error.message || i18n.t('errors.auth.googleStart'));
   }
 }
 
 /** Registers a new email + password account. Returns whether email confirmation is required before signing in. */
 export async function registerWithEmail(email: string, password: string): Promise<{ needsConfirmation: boolean; user: AuthUser | null }> {
+  rememberLanguage();
   const { data, error } = await supabase().auth.signUp({
     email: email.trim(),
     password,
     options: { emailRedirectTo: redirectUrl() },
   });
   if (error) {
-    throw new Error(friendlyAuthError(error.message, 'Could not create your account. Please try again.'));
+    throw new Error(friendlyAuthError(error.message, i18n.t('errors.auth.register')));
   }
   const user = toAuthUser(data.user);
   return { needsConfirmation: !data.session, user };
@@ -264,16 +269,17 @@ export async function signInWithEmail(email: string, password: string): Promise<
     password,
   });
   if (error || !data.user) {
-    throw new Error(friendlyAuthError(error?.message, 'Incorrect email or password.'));
+    throw new Error(friendlyAuthError(error?.message, i18n.t('errors.auth.badCredentials')));
   }
   return toAuthUser(data.user)!;
 }
 
 /** Sends a password-reset email via Resend SMTP. */
 export async function requestPasswordReset(email: string): Promise<void> {
+  rememberLanguage();
   const { error } = await supabase().auth.resetPasswordForEmail(email.trim(), { redirectTo: redirectUrl() });
   if (error) {
-    throw new Error(friendlyAuthError(error.message, 'Could not send a reset email right now. Please try again.'));
+    throw new Error(friendlyAuthError(error.message, i18n.t('errors.auth.resetEmail')));
   }
 }
 
@@ -281,7 +287,7 @@ export async function requestPasswordReset(email: string): Promise<void> {
 export async function updatePassword(password: string): Promise<AuthUser | null> {
   const { data, error } = await supabase().auth.updateUser({ password });
   if (error) {
-    throw new Error(friendlyAuthError(error.message, 'Could not update your password. Please try again.'));
+    throw new Error(friendlyAuthError(error.message, i18n.t('errors.auth.updatePassword')));
   }
   return toAuthUser(data.user);
 }
@@ -296,13 +302,21 @@ export async function signOut(): Promise<void> {
   }
 }
 
+/** The shortest password the sign-in service accepts. */
+export const MIN_PASSWORD_LENGTH = 8;
+
+/**
+ * The sign-in service explains itself in English. The explanations seen in
+ * practice are recognised and worded in the visitor's language; any other is
+ * passed on as it came, which is better than hiding what went wrong.
+ */
 function friendlyAuthError(raw: string | undefined, fallback: string): string {
   if (!raw) return fallback;
   const lower = raw.toLowerCase();
-  if (lower.includes('invalid login credentials')) return 'Incorrect email or password.';
-  if (lower.includes('email not confirmed')) return 'Please verify your email address first. Check your inbox for the confirmation link.';
-  if (lower.includes('already registered') || lower.includes('already exists')) return 'An account with this email already exists. Try signing in instead.';
-  if (lower.includes('password') && lower.includes('least')) return 'Password must be at least 8 characters.';
-  if (lower.includes('rate limit') || lower.includes('too many')) return 'Too many attempts. Please wait a moment and try again.';
+  if (lower.includes('invalid login credentials')) return i18n.t('errors.auth.badCredentials');
+  if (lower.includes('email not confirmed')) return i18n.t('errors.auth.emailNotConfirmed');
+  if (lower.includes('already registered') || lower.includes('already exists')) return i18n.t('errors.auth.alreadyRegistered');
+  if (lower.includes('password') && lower.includes('least')) return i18n.t('errors.auth.passwordTooShort', { count: MIN_PASSWORD_LENGTH });
+  if (lower.includes('rate limit') || lower.includes('too many')) return i18n.t('errors.auth.tooManyAttempts');
   return raw;
 }

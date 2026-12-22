@@ -1,4 +1,4 @@
-import { textContours, type Typeface } from '../fonts/typeface';
+import { missingGlyphs, textContours, type Typeface } from '../fonts/typeface';
 import { insetPolygon, subtractRegions, unionRegions } from '../geometry/boolean';
 import { addLoop, findHoleCenter, largestInscribedRect, type TextArea } from '../geometry/fit';
 import { layoutLines, type LineBox } from '../geometry/layout';
@@ -26,7 +26,55 @@ export interface LabelModel {
   textSize: number | null;
   /** True when the text was shrunk below the requested size to fit. */
   textShrunk: boolean;
+  /** What could not be done as asked, in English. `issues` says the same as codes. */
   warnings: string[];
+  /** The warnings as codes, in the same order, for an interface that words them itself. */
+  issues: Issue[];
+  /** Characters of the text that the font has no drawing for, each once. They were drawn as "?". */
+  missingGlyphs: string[];
+}
+
+/** Something that could not be done as asked, so the tag was built without it. */
+export type IssueCode =
+  | 'loop-unattached'
+  | 'border-too-wide'
+  | 'hole-no-room'
+  | 'text-needed'
+  | 'text-not-outlined'
+  | 'text-no-room'
+  | 'lines-too-thin'
+  | 'text-not-solid'
+  | 'plate-too-thin'
+  | 'qr-too-small';
+
+export interface Issue {
+  code: IssueCode;
+}
+
+/** The English for each issue. This is what `warnings` holds. */
+export const ISSUE_TEXT: Record<IssueCode, string> = {
+  'loop-unattached': 'A loop could not be attached to this shape, so it was left off.',
+  'border-too-wide': 'The border is too wide for this shape, so it was left off.',
+  'hole-no-room': 'There is no room for a hole of this size, so it was left off.',
+  'text-needed': 'Type some text to give this tag its shape.',
+  'text-not-outlined': 'This text could not be outlined.',
+  'text-no-room': 'There is no room for text on this shape with the current settings.',
+  'lines-too-thin': 'Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.',
+  'text-not-solid': 'This text could not be turned into a solid; showing the plate only.',
+  'plate-too-thin': 'The plate is too thin for a back inlay, so it was left off.',
+  'qr-too-small': 'This tag is too small for the QR code on the back, so only the text was added.',
+};
+
+/** Collects issues as codes and as English together, so the two lists cannot drift apart. */
+function issueList(from: readonly Issue[] = []) {
+  const issues: Issue[] = [];
+  const warnings: string[] = [];
+  const add = (code: IssueCode) => {
+    issues.push({ code });
+    warnings.push(ISSUE_TEXT[code]);
+  };
+  for (const issue of from) add(issue.code);
+  return { issues, warnings, add };
 }
 
 export interface BuildOptions {
@@ -57,7 +105,6 @@ const BACK_QR_MIN_MODULE = 0.8; // smallest printable QR square, mm (two passes 
 const BACK_QR_MAX_SIZE = 30; // mm
 const BACK_QR_QUIET = 2; // clear modules kept around the QR code
 const BACK_QR_ASPECT = 0.8; // the QR code with its line of text is a little taller than wide
-const BACK_QR_WARNING = 'This tag is too small for the QR code on the back, so only the text was added.';
 
 /**
  * The plate a label is built on: its outline, hole, and where text goes.
@@ -82,6 +129,7 @@ export interface Frame {
   /** Lettering already laid out, for shapes that wrap the text. */
   letters: Region[] | null;
   warnings: string[];
+  issues: Issue[];
 }
 
 interface PlacedText {
@@ -137,7 +185,7 @@ function setText(spec: LabelSpec, font: Typeface, text: string, area: TextArea |
 function fixedFrame(spec: LabelSpec): Frame {
   const def = getShape(spec.shape.id);
   const params = spec.shape.params;
-  const warnings: string[] = [];
+  const noted = issueList();
   const plain = outlineOf(spec.shape.id, params);
   const wantsBorder = spec.border.enabled && def.border !== false;
   const wantsHole = spec.hole.enabled && def.holeAnchors.length > 0;
@@ -154,7 +202,7 @@ function fixedFrame(spec: LabelSpec): Frame {
       outline = orient(loop.outline, true);
       hole = { ...loop.hole, r };
     } else {
-      warnings.push('A loop could not be attached to this shape, so it was left off.');
+      noted.add('loop-unattached');
     }
   }
 
@@ -169,14 +217,14 @@ function fixedFrame(spec: LabelSpec): Frame {
       plainInner = insetPolygon(plain, spec.border.width) ?? plain;
       hasBorder = true;
     } else {
-      warnings.push('The border is too wide for this shape, so it was left off.');
+      noted.add('border-too-wide');
     }
   }
 
   if (anchor !== null && !looped) {
     const centre = findHoleCenter(inner, anchor, r, HOLE_EDGE_GAP);
     if (centre) hole = { ...centre, r };
-    else warnings.push('There is no room for a hole of this size, so it was left off.');
+    else noted.add('hole-no-room');
   }
 
   // A hole inside the plate takes room from the text; a loop does not.
@@ -198,19 +246,20 @@ function fixedFrame(spec: LabelSpec): Frame {
     if (area) area = { ...area, cx: area.cx + shift.x, cy: area.cy + shift.y };
   }
 
-  return { outline, inner, hasBorder, hole, face: { outer: outline, holes: hole ? [holeRing(hole)] : [] }, area, shift, letters: null, warnings };
+  return { outline, inner, hasBorder, hole, face: { outer: outline, holes: hole ? [holeRing(hole)] : [] }, area, shift, letters: null, warnings: noted.warnings, issues: noted.issues };
 }
 
 /** A frame drawn around the text, for shapes with a `wrap` function. */
 function wrappedFrame(spec: LabelSpec, font: Typeface | null, text: string): Frame {
   const def = getShape(spec.shape.id);
-  const standIn = (warnings: string[]): Frame => {
+  const standIn = (issue?: IssueCode): Frame => {
     const outline = outlineOf(spec.shape.id, spec.shape.params);
-    return { outline, inner: outline, hasBorder: false, hole: null, face: { outer: outline, holes: [] }, area: null, shift: { x: 0, y: 0 }, letters: null, warnings };
+    const { warnings, issues } = issueList(issue ? [{ code: issue }] : []);
+    return { outline, inner: outline, hasBorder: false, hole: null, face: { outer: outline, holes: [] }, area: null, shift: { x: 0, y: 0 }, letters: null, warnings, issues };
   };
-  if (!font) return standIn([]);
+  if (!font) return standIn();
   const placed = setText(spec, font, text, null);
-  if (!placed) return standIn(['Type some text to give this tag its shape.']);
+  if (!placed) return standIn('text-needed');
 
   const borderWidth = spec.border.enabled && def.border !== false ? spec.border.width : 0;
   const wantsHole = spec.hole.enabled && def.holeAnchors.length > 0;
@@ -222,7 +271,7 @@ function wrappedFrame(spec: LabelSpec, font: Typeface | null, text: string): Fra
     borderWidth,
     hole: wantsHole ? { anchor, r, rim: HOLE_EDGE_GAP + borderWidth } : null,
   });
-  if (!wrapped) return standIn(['This text could not be outlined.']);
+  if (!wrapped) return standIn('text-not-outlined');
 
   // Centre the finished tag, loop included, on the origin.
   const b = bounds(wrapped.outline);
@@ -242,6 +291,7 @@ function wrappedFrame(spec: LabelSpec, font: Typeface | null, text: string): Fra
     shift: { x: 0, y: 0 },
     letters,
     warnings: [],
+    issues: [],
   };
 }
 
@@ -313,7 +363,7 @@ function stackBack(area: TextArea, textBox: LineBox, n: number): BackStack | nul
  * under it, or the text alone (with a warning) when the QR code does not fit.
  * Everything is mirrored in X so it reads correctly when the tag is flipped over.
  */
-function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): { regions: Region[]; warning: string | null } {
+function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): { regions: Region[]; warning: IssueCode | null } {
   const contours = textContours(font, BACK_WATERMARK_TEXT, BACK_WATERMARK_MAX_SIZE);
   if (contours.length === 0) return { regions: [], warning: null };
   const b = bounds(contours.flat());
@@ -356,7 +406,7 @@ function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): { re
     outer: orient(flipRing(region.outer), true),
     holes: region.holes.map((hole) => orient(flipRing(hole), false)),
   }));
-  return { regions, warning: stack ? null : BACK_QR_WARNING };
+  return { regions, warning: stack ? null : 'qr-too-small' };
 }
 
 /**
@@ -366,13 +416,13 @@ function placeBackWatermark(spec: LabelSpec, frame: Frame, font: Typeface): { re
 export function buildLabel(spec: LabelSpec, font: Typeface | null, options: BuildOptions = {}): LabelModel {
   const text = options.text ?? spec.text.content;
   const frame = frameOf(spec, font, text);
-  const warnings = [...frame.warnings];
+  const noted = issueList(frame.issues);
   const t = spec.thickness;
 
   let placed: PlacedText | null = null;
   if (font && text.trim()) {
     placed = placeText(spec, frame, font, text, options.maxTextScale);
-    if (!placed && warnings.length === 0) warnings.push('There is no room for text on this shape with the current settings.');
+    if (!placed && noted.issues.length === 0) noted.add('text-no-room');
   }
 
   const watermarkFont = spec.backWatermark ? (options.backFont ?? (spec.text.font === 'poppins' ? font : null)) : null;
@@ -446,7 +496,7 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
     // Keep the pattern clear of a hole through the plate, as text is. A loop's hole is already outside it.
     const h = spec.hole.style === 'loop' ? null : frame.hole;
     raised = h ? subtractRegions(rings, [circlePolygon(h.x, h.y, h.r + HOLE_TEXT_GAP, 40)]) : unionRegions(rings);
-    if (art.thinnest < MIN_LINE) warnings.push('Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.');
+    if (art.thinnest < MIN_LINE) noted.add('lines-too-thin');
   }
 
   let result: ReturnType<typeof build>;
@@ -454,16 +504,16 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
     result = build(raised, backLetters);
   } catch {
     // A font glyph the triangulator cannot handle should not take the app down.
-    warnings.push('This text could not be turned into a solid; showing the plate only.');
+    noted.add('text-not-solid');
     placed = null;
     backLetters = [];
     result = build([], []);
   }
 
   if (backLetters.length > 0 && !result.hasBackInlay) {
-    warnings.push('The plate is too thin for a back inlay, so it was left off.');
+    noted.add('plate-too-thin');
   } else if (result.hasBackInlay && backMark?.warning) {
-    warnings.push(backMark.warning);
+    noted.add(backMark.warning);
   }
 
   const flip = (tris: Float32Array) => (spec.mirror ? mirrorX(tris) : tris);
@@ -478,7 +528,10 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
     size: { x: b.w, y: b.h, z: result.top },
     textSize: placed ? spec.text.size * placed.scale : null,
     textShrunk: placed ? placed.scale < 0.999 : false,
-    warnings,
+    warnings: noted.warnings,
+    issues: noted.issues,
+    // The separators between lines are not drawn, so they are not looked for.
+    missingGlyphs: font ? missingGlyphs(font, parseLines(text).map((line) => line.text).join('')) : [],
   };
 }
 

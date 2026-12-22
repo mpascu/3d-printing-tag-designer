@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "Kostenloser Namensschild-Generator für 3D-Druck",
+    "tagline": "Schild gestalten, in 3D ansehen, als 3MF/STL herunterladen.",
+    "description": "Schilder, Namensschilder und Etiketten für den 3D-Druck im Browser gestalten: Form und Schrift wählen, in 3D ansehen und die Dateien herunterladen."
+  },
+  "language": {
+    "menuLabel": "Sprache"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rechteck"
+    },
+    "circle": {
+      "name": "Kreis"
+    },
+    "oval": {
+      "name": "Oval"
+    },
+    "pentagon": {
+      "name": "Fünfeck"
+    },
+    "hexagon": {
+      "name": "Sechseck"
+    },
+    "octagon": {
+      "name": "Achteck"
+    },
+    "diamond": {
+      "name": "Raute"
+    },
+    "star": {
+      "name": "Stern"
+    },
+    "burst": {
+      "name": "Zackenstern"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Pfeil"
+    },
+    "heart": {
+      "name": "Herz"
+    },
+    "shield": {
+      "name": "Wappen"
+    },
+    "tag": {
+      "name": "Anhänger"
+    },
+    "droplet": {
+      "name": "Tropfen"
+    },
+    "house": {
+      "name": "Haus"
+    },
+    "leaf": {
+      "name": "Blatt"
+    },
+    "tree": {
+      "name": "Baum"
+    },
+    "cloud": {
+      "name": "Wolke"
+    },
+    "bone": {
+      "name": "Knochen"
+    },
+    "crescent": {
+      "name": "Halbmond"
+    },
+    "stake": {
+      "name": "Pflanzenstecker"
+    },
+    "contour": {
+      "name": "Textkontur",
+      "hint": "Das Schild wird um deinen Text herum ausgeschnitten. Seine Größe richtet sich nach der Textgröße."
+    },
+    "sweater": {
+      "name": "Weihnachtspullover",
+      "hint": "Ein Strickpullover mit deinem Namen auf der Brust. Das Muster erscheint in der Textfarbe."
+    }
+  },
+  "paramLabels": {
+    "width": "Breite",
+    "height": "Höhe",
+    "cornerRadius": "Eckenradius",
+    "diameter": "Durchmesser",
+    "size": "Größe",
+    "points": "Zacken",
+    "outlineWidth": "Konturbreite",
+    "smoothing": "Glättung",
+    "length": "Länge"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Serifenlos",
+      "serif": "Mit Serifen",
+      "display": "Fett und plakativ",
+      "script": "Schreibschrift",
+      "hand": "Handschrift",
+      "themed": "Schablone, Schreibmaschine und Themenschriften",
+      "mono": "Monospace"
+    },
+    "noCyrillic": "Keine kyrillischen Buchstaben"
+  },
+  "warnings": {
+    "loop-unattached": "An dieser Form ließ sich keine Öse anbringen, daher wurde sie weggelassen.",
+    "border-too-wide": "Der Rand ist für diese Form zu breit, daher wurde er weggelassen.",
+    "hole-no-room": "Für ein Loch dieser Größe ist kein Platz, daher wurde es weggelassen.",
+    "text-needed": "Gib Text ein, damit das Schild seine Form bekommt.",
+    "text-not-outlined": "Um diesen Text ließ sich keine Kontur legen.",
+    "text-no-room": "Mit den aktuellen Einstellungen ist auf dieser Form kein Platz für Text.",
+    "lines-too-thin": "Einige Linien in diesem Design sind bei dieser Größe dünner als 0,8 mm und werden womöglich nicht gedruckt. Probiere eine größere Breite.",
+    "text-not-solid": "Aus diesem Text ließ sich kein Volumenkörper erzeugen; angezeigt wird nur die Grundplatte.",
+    "plate-too-thin": "Die Grundplatte ist zu dünn für eine Einlage auf der Rückseite, daher wurde sie weggelassen.",
+    "qr-too-small": "Dieses Schild ist zu klein für den QR-Code auf der Rückseite, daher wurde nur der Text eingefügt."
+  },
+  "document": {
+    "not-a-design": "Diese Datei ist keine Designdatei.",
+    "newer-version": "Diese Designdatei benötigt eine neuere Version der App.",
+    "bad-artwork": "Die Grafik in dieser Datei konnte nicht verwendet werden."
+  },
+  "artwork": {
+    "too-large": "Diese Grafik ist zu groß (maximal {{limit}} KB).",
+    "empty": "Diese SVG-Datei enthält keine Grafik.",
+    "no-plate": "Für diese SVG-Datei ließ sich keine Grundplatte ermitteln.",
+    "too-detailed": "Diese Grafik ist zu detailliert."
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "loading": "Wird geladen…",
+    "deleteNamed": "{{name}} löschen"
+  },
+  "topbar": {
+    "lightMode": "Heller Modus",
+    "darkMode": "Dunkler Modus",
+    "switchToLight": "Zum hellen Modus wechseln",
+    "switchToDark": "Zum dunklen Modus wechseln",
+    "github": "GitHub-Repository"
+  },
+  "layout": {
+    "settings": "Schild-Einstellungen",
+    "stage": "Vorschau und Download"
+  },
+  "notices": {
+    "dismiss": "Ausblenden",
+    "shapeMissing": "Die eigene Form dieses Designs ist in diesem Browser nicht mehr gespeichert, daher wird es mit der Standardform angezeigt."
+  },
+  "viewer": {
+    "canvasLabel": "3D-Vorschau des Schilds. Ziehen zum Drehen, Scrollen zum Zoomen.",
+    "reset": "Ansicht zurücksetzen",
+    "noWebgl": "Die 3D-Vorschau benötigt WebGL, das in diesem Browser deaktiviert ist. Die STL-Datei lässt sich trotzdem herunterladen.",
+    "dimensionsLabel": "Modellabmessungen",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} Dreieck",
+    "triangles_other": "{{count, number}} Dreiecke",
+    "loadingFont": "Schriftart wird geladen…"
+  },
+  "colours": {
+    "label": "Farben",
+    "hint": "Werden in der Vorschau angezeigt und in 3MF-Downloads gespeichert. STL-Dateien enthalten keine Farben.",
+    "plate": "Grundplatte",
+    "text": "Text"
+  },
+  "field": {
+    "valueIn": "{{label}} in {{unit}}"
+  },
+  "shape": {
+    "title": "Form",
+    "categoryLabel": "Formkategorie",
+    "categories": {
+      "geometric": "Geometrie",
+      "labels": "Textschild",
+      "objects": "Objekte",
+      "custom": "Meine Formen",
+      "ai": "KI-Studio"
+    },
+    "deleteFromMine": "Aus „Meine Formen“ löschen",
+    "deleteFailed": "Diese Form konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "thickness": "Dicke"
+  },
+  "text": {
+    "title": "Text",
+    "make": "Erstellen",
+    "oneTag": "Ein Schild",
+    "batch": "Mehrere",
+    "batchLabel": "Schildtexte",
+    "batchPlaceholder": "Salz, Pfeffer, Paprika | geräuchert\nGarage // Werkzeug",
+    "batchHint": "Ein Schild pro Komma oder Zeile, höchstens {{limit}}.",
+    "batchEachCut": "Jedes Schild wird passend zu seinem Text ausgeschnitten.",
+    "batchSameSize": "Alle Schilder erhalten dieselbe Textgröße; der längste Text gibt sie vor.",
+    "batchCount_one": "{{count}} Schild.",
+    "batchCount_other": "{{count}} Schilder.",
+    "batchCountTruncated_one": "{{count}} Schild (nur die ersten {{limit}} werden verwendet).",
+    "batchCountTruncated_other": "{{count}} Schilder (nur die ersten {{limit}} werden verwendet).",
+    "batchFitted": "Textgröße {{size}} mm, damit „{{text}}“ passt.",
+    "label": "Schildtext",
+    "sample": "Titel | Zusatz",
+    "samplePlaceholder": "Titel | Untertitel",
+    "lineSyntax": "Mit <code>|</code> eine kleine zweite Zeile hinzufügen, mit <code>//</code> eine in voller Größe.",
+    "font": "Schriftart",
+    "fontLabel": "Schriftart: {{name}}",
+    "fontLoadFailed": "Diese Schriftart konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "missingGlyphs_one": "Diese Schriftart kann „{{chars}}“ nicht darstellen, daher wird stattdessen „?“ gedruckt.",
+    "missingGlyphs_other": "Diese Schriftart kann folgende Zeichen nicht darstellen, daher wird stattdessen „?“ gedruckt: {{chars}}",
+    "missingGlyphsFix": "Passende Schriftart verwenden",
+    "missingGlyphsNone": "Keine der Schriftarten hier kann diesen Text darstellen.",
+    "size": "Textgröße",
+    "shrunk": "Auf {{size}} mm verkleinert, damit der Text aufs Schild passt.",
+    "style": "Stil",
+    "modes": {
+      "raised": "Erhaben",
+      "inlay": "Eingelegt",
+      "engraved": "Graviert"
+    },
+    "modeHints": {
+      "raised": "Der Text steht aus der Grundplatte hervor. Wird in einer Farbe gedruckt; für zwei Farben das Filament an der Textschicht wechseln.",
+      "inlay": "Der Text sitzt als eigenes Teil bündig in der Oberfläche – für Mehrfarbdrucker.",
+      "engraved": "Der Text ist in die Grundplatte eingraviert."
+    },
+    "heightLabels": {
+      "raised": "Texthöhe",
+      "inlay": "Einlegetiefe",
+      "engraved": "Gravurtiefe"
+    },
+    "align": "Ausrichtung",
+    "aligns": {
+      "left": "Links",
+      "center": "Mitte",
+      "right": "Rechts"
+    },
+    "padding": "Seitenabstand",
+    "offset": "Nach oben / unten"
+  },
+  "extras": {
+    "title": "Extras",
+    "hole": "Befestigungsloch",
+    "noHoleRoom": "Diese Form bietet keinen Platz für ein Loch.",
+    "holeStyle": "Lochart",
+    "holeInside": "Im Schild",
+    "holeLoop": "Öse außen",
+    "holeDiameter": "Lochdurchmesser",
+    "holePosition": "Lochposition",
+    "anchors": {
+      "left": "Links",
+      "right": "Rechts",
+      "top": "Oben",
+      "bottom": "Unten"
+    },
+    "border": "Erhabener Rand",
+    "noBorderRoom": "Diese Form ist zu schmal für einen Rand.",
+    "borderWidth": "Randbreite",
+    "borderHeight": "Randhöhe",
+    "matchTextColour": "Textfarbe übernehmen",
+    "mirror": "Für Stempel spiegeln",
+    "mirrorHint": "Spiegelt das Schild horizontal, sodass ein daraus gefertigter Stempel lesbaren Text druckt.",
+    "watermark": "3dtag.app auf der Rückseite",
+    "watermarkHint": "Legt den Namen der Website bündig in die Unterseite der Grundplatte ein."
+  },
+  "export": {
+    "formatLabel": "Dateiformat",
+    "about": {
+      "3mf": "Grundplatte und Text bleiben getrennte farbige Teile – für den Mehrfarbdruck.",
+      "stl": "Ein einzelnes Netz ohne Farbe. Funktioniert mit jedem Slicer."
+    },
+    "failed": "Die Datei konnte nicht erstellt werden.",
+    "startOver": "Neu beginnen",
+    "nothingToExport": "Gib mindestens einen Schildtext ein, um mehrere Schilder herunterzuladen.",
+    "saved": "{{filename}} gespeichert ({{size}}).",
+    "savedFiles_one": "{{filename}} mit {{count}} Datei gespeichert ({{size}}).",
+    "savedFiles_other": "{{filename}} mit {{count}} Dateien gespeichert ({{size}}).",
+    "building": "Erstelle {{current}} von {{total}}…",
+    "downloadZip_one": "ZIP herunterladen ({{count}} Schild)",
+    "downloadZip_other": "ZIP herunterladen ({{count}} Schilder)",
+    "download": "{{format}} herunterladen",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importieren",
+    "importLabel": "Designdatei importieren",
+    "export": "Exportieren",
+    "exportLabel": "Designdatei exportieren",
+    "tooLarge": "Diese Datei ist zu groß für eine Designdatei (maximal 1 MB)."
+  },
+  "errors": {
+    "server": "Der Server ist nicht erreichbar. Bitte versuche es erneut.",
+    "noBackend": "Es ist kein Backend konfiguriert.",
+    "signInService": "Der Anmeldedienst ist nicht erreichbar. Bitte versuche es erneut.",
+    "loadDesigns": "Deine gespeicherten Designs konnten nicht geladen werden. Bitte versuche es erneut.",
+    "openDesign": "Dieses Design konnte nicht geöffnet werden. Bitte versuche es erneut.",
+    "save": "Das Design konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "rename": "Dieses Design konnte nicht umbenannt werden. Bitte versuche es erneut.",
+    "deleteDesign": "Dieses Design konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "downloadDesign": "Dieses Design konnte nicht heruntergeladen werden. Bitte versuche es erneut.",
+    "share": "Der Link zum Teilen konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "unshare": "Das Teilen dieses Designs konnte nicht beendet werden. Bitte versuche es erneut.",
+    "loadShared": "Dieses geteilte Design konnte nicht geladen werden. Bitte versuche es erneut.",
+    "claimTicket": "Deine gespeicherten Designs konnten nicht für die Anmeldung vorbereitet werden.",
+    "claim": "Deine zuvor gespeicherten Designs konnten nicht übernommen werden.",
+    "deleteAccount": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "quotaUnreachable": "Der Server ist nicht erreichbar; die Verfügbarkeit der Generierung konnte nicht geprüft werden.",
+    "quota": "Die Verfügbarkeit der Generierung konnte nicht geprüft werden.",
+    "generate": "Gerade konnte keine Form generiert werden. Bitte versuche es erneut.",
+    "loadKept": "Deine gespeicherten KI-Formen konnten nicht geladen werden.",
+    "loadGenerated": "Deine generierten KI-Formen konnten nicht geladen werden.",
+    "keep": "Diese KI-Form konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "unkeep": "Diese KI-Form konnte nicht entfernt werden. Bitte versuche es erneut.",
+    "deleteGenerated": "Diese generierte Form konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "library": "Die Formen der Bibliothek konnten nicht geladen werden.",
+    "api": {
+      "design-limit": "Du hast die Höchstzahl gespeicherter Designs erreicht. Lösche eines, um ein weiteres zu speichern.",
+      "design-limit-anonymous": "Du hast die Höchstzahl gespeicherter Designs erreicht. Melde dich an, um mehr zu speichern, oder lösche eines.",
+      "too-large": "Dieses Design ist zu groß zum Speichern.",
+      "not-a-design": "Dieses Design konnte nicht gelesen werden.",
+      "newer-version": "Dieses Design benötigt eine neuere Version der App.",
+      "bad-artwork": "Die Grafik in diesem Design konnte nicht verwendet werden.",
+      "missing-artwork": "Dieses Design verwendet eine eigene Form, aber die zugehörige Grafik fehlt.",
+      "bad-name": "Ein Design braucht einen Namen.",
+      "generation-disabled": "Die KI-Formgenerierung ist vorübergehend nicht verfügbar.",
+      "in-flight": "Es läuft bereits eine Generierung. Bitte warte, bis sie abgeschlossen ist.",
+      "user-limit": "Du hast das heutige Limit an Generierungen erreicht. Versuche es morgen wieder.",
+      "user-limit-anonymous": "Du hast das heutige Limit an Generierungen erreicht. Melde dich an, um mehr zu erhalten, oder versuche es morgen wieder.",
+      "prompt-too-short": "Beschreibe deine Form mit ein paar Worten mehr.",
+      "prompt-too-long": "Diese Beschreibung ist zu lang. Bitte kürze sie.",
+      "unusable": "Aus dieser Beschreibung ließ sich keine Form erstellen. Probiere einen einfacheren oder klareren Prompt.",
+      "timeout": "Die Generierung hat zu lange gedauert. Bitte versuche es erneut.",
+      "declined": "Dieser Prompt konnte nicht verwendet werden. Formuliere deine Beschreibung um.",
+      "unavailable": "Der Formgenerator ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal.",
+      "suspended": "Dein Konto ist gesperrt."
+    },
+    "status": {
+      "401": "Bitte melde dich dafür an.",
+      "404": "Das wurde nicht gefunden. Möglicherweise wurde es gelöscht.",
+      "429": "Zu viele Anfragen. Bitte versuche es später erneut.",
+      "server": "Bei uns ist etwas schiefgelaufen. Bitte versuche es erneut."
+    },
+    "auth": {
+      "notConfigured": "Die Anmeldung ist in dieser Version nicht eingerichtet.",
+      "redirectFailed": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+      "googleStart": "Die Anmeldung mit Google konnte nicht gestartet werden. Bitte versuche es erneut.",
+      "googleFailed": "Die Anmeldung mit Google konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+      "cancelled": "Die Anmeldung wurde abgebrochen.",
+      "register": "Dein Konto konnte nicht erstellt werden. Bitte versuche es erneut.",
+      "badCredentials": "E-Mail-Adresse oder Passwort ist falsch.",
+      "failed": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.",
+      "resetEmail": "Die E-Mail zum Zurücksetzen konnte gerade nicht gesendet werden. Bitte versuche es erneut.",
+      "updatePassword": "Dein Passwort konnte nicht geändert werden. Bitte versuche es erneut.",
+      "emailNotConfirmed": "Bitte bestätige zuerst deine E-Mail-Adresse. Den Bestätigungslink findest du in deinem Posteingang.",
+      "alreadyRegistered": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto. Melde dich stattdessen an.",
+      "passwordTooShort_one": "Das Passwort muss mindestens {{count}} Zeichen lang sein.",
+      "passwordTooShort_other": "Das Passwort muss mindestens {{count}} Zeichen lang sein.",
+      "tooManyAttempts": "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut.",
+      "enterEmail": "Gib deine E-Mail-Adresse ein.",
+      "enterPassword": "Gib dein Passwort ein.",
+      "passwordsDiffer": "Die Passwörter stimmen nicht überein."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Kräftig",
+      "line": "Linien",
+      "detailed": "Detailliert"
+    },
+    "promptTooShort_one": "Gib mindestens {{count}} Zeichen ein, um deine Form zu beschreiben.",
+    "promptTooShort_other": "Gib mindestens {{count}} Zeichen ein, um deine Form zu beschreiben.",
+    "generateFailed": "Gerade konnte keine Form generiert werden.",
+    "removed": "Aus „Meine Formen“ entfernt.",
+    "saved": "In „Meine Formen“ gespeichert.",
+    "removeFailed": "Diese Form konnte nicht entfernt werden.",
+    "saveFailed": "Diese Form konnte nicht gespeichert werden.",
+    "deleteFailed": "Diese generierte Form konnte nicht gelöscht werden.",
+    "promptLabel": "Prompt für 2D-SVG",
+    "promptPlaceholder": "z. B. minimalistische Katzensilhouette mit spitzen Ohren und eingerolltem Schwanz",
+    "style": "Stil",
+    "textRoom": "Platz für Text lassen",
+    "generating": "Wird generiert…",
+    "generate": "2D-SVG generieren",
+    "slow": "Das kann eine Minute oder länger dauern.",
+    "unavailable": "Die KI-Formgenerierung ist vorübergehend nicht verfügbar.",
+    "quotaLeft_one": "Heute noch {{count}} von {{limit}} Generierungen übrig.",
+    "quotaLeft_other": "Heute noch {{count}} von {{limit}} Generierungen übrig.",
+    "quotaReached": "Das heutige Limit von {{limit}} ist erreicht (wird um {{time}} zurückgesetzt).",
+    "previewLabel": "SVG-Vorschau",
+    "previewRegion": "SVG-Vorschaubereich",
+    "previewAlt": "Vorschau der generierten Form",
+    "previewGenerating": "2D-Vektorform wird generiert…",
+    "previewEmpty": "Hier erscheint die 2D-SVG-Vorschau",
+    "removing": "Wird entfernt…",
+    "saving": "Wird gespeichert…",
+    "removeFromMine": "Aus „Meine Formen“ entfernen",
+    "saveShape": "SVG-Form speichern",
+    "history": "Generierte KI-Formen",
+    "savedBadge": "Gespeichert",
+    "deleteFromHistory": "Aus den generierten KI-Formen löschen"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Anmelden",
+      "signup": "Konto erstellen",
+      "forgot": "Passwort zurücksetzen",
+      "reset": "Neues Passwort festlegen"
+    },
+    "confirmSent": "Schau in dein E-Mail-Postfach – wir haben einen Bestätigungslink an <strong>{{email}}</strong> gesendet.",
+    "confirmHint": "Öffne den Link innerhalb einer Stunde in diesem Browser, damit bereits gespeicherte Designs in dein Konto übernommen werden.",
+    "done": "Fertig",
+    "resetSent": "Falls es ein Konto mit dieser E-Mail-Adresse gibt, wurde ein Link zum Zurücksetzen des Passworts gesendet.",
+    "resetSentHint": "Schau in deinen Posteingang und folge dem Link, um ein neues Passwort zu wählen.",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "newPassword": "Neues Passwort",
+    "passwordMin_one": "Mindestens {{count}} Zeichen.",
+    "passwordMin_other": "Mindestens {{count}} Zeichen.",
+    "confirmPassword": "Passwort bestätigen",
+    "updating": "Wird geändert…",
+    "updatePassword": "Passwort ändern",
+    "forgotIntro": "Gib deine E-Mail-Adresse ein, und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
+    "email": "E-Mail",
+    "sending": "Wird gesendet…",
+    "sendReset": "Link zum Zurücksetzen senden",
+    "google": "Weiter mit Google",
+    "or": "oder",
+    "modeLabel": "Anmelden oder Konto erstellen",
+    "password": "Passwort",
+    "deleteAnytime": "Du kannst dein Konto und deine gespeicherten Designs jederzeit löschen.",
+    "creating": "Konto wird erstellt…",
+    "signingIn": "Anmeldung läuft…",
+    "forgot": "Passwort vergessen?",
+    "passwordUpdated": "Dein Passwort wurde geändert."
+  },
+  "account": {
+    "fallbackName": "Konto",
+    "menuLabel": "Konto",
+    "signOut": "Abmelden",
+    "delete": "Konto löschen",
+    "deleteTitle": "Konto löschen?",
+    "deleteBody": "Dein Konto, alle gespeicherten Designs, eigene Grafiken und Links zum Teilen werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleting": "Wird gelöscht…"
+  },
+  "designs": {
+    "save": "Design speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert",
+    "mine": "Meine Designs",
+    "replaceTitle": "Gespeichertes Design ersetzen?",
+    "replaceShapeChanged": "Die Form wurde geändert, seit dieses Design zuletzt gespeichert wurde. Beim Speichern wird die gespeicherte Kopie durch die neue Form ersetzt.",
+    "replaceSame": "Dieses Design wurde schon einmal gespeichert. Beim Speichern wird die gespeicherte Kopie durch den aktuellen Stand ersetzt.",
+    "saveAsNew": "Als neues Design speichern",
+    "replace": "Gespeichertes Design ersetzen",
+    "retry": "Erneut versuchen",
+    "loading": "Gespeicherte Designs werden geladen…",
+    "empty": "Noch keine gespeicherten Designs. Mit „Design speichern“ behältst du dein aktuelles Design.",
+    "open": "Öffnen",
+    "openNamed": "{{name}} öffnen",
+    "nameLabel": "Name des Designs",
+    "saveName": "Namen speichern",
+    "shared": "Geteilt",
+    "rename": "Umbenennen",
+    "download": "Herunterladen",
+    "delete": "Löschen",
+    "confirmDeleteLabel": "Löschen bestätigen",
+    "confirmDelete": "„{{name}}“ endgültig löschen? Das lässt sich nicht rückgängig machen.",
+    "artworkRemoved": "Die Form dieses Designs wurde entfernt, daher wird es mit der Standardform angezeigt."
+  },
+  "share": {
+    "share": "Teilen",
+    "link": "Link zum Teilen",
+    "label": "Design teilen",
+    "warning": "Jeder mit dem Link kann dieses Design sehen, auch den Text darauf.",
+    "copied": "Kopiert",
+    "copy": "Link kopieren",
+    "stop": "Nicht mehr teilen",
+    "create": "Link zum Teilen erstellen",
+    "copyManually": "Kopiere den Link aus dem Feld unten.",
+    "notFound": "Dieses geteilte Design wurde nicht gefunden.",
+    "openTitle": "Geteiltes Design öffnen?",
+    "openBody": "Wenn du „{{name}}“ öffnest, wird dein aktueller Entwurf ersetzt.",
+    "openBodyUnnamed": "Wenn du dieses geteilte Design öffnest, wird dein aktueller Entwurf ersetzt.",
+    "keepDraft": "Entwurf behalten",
+    "replaceDraft": "Entwurf ersetzen"
+  }
+}

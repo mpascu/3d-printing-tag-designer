@@ -1,0 +1,508 @@
+{
+  "brand": {
+    "title": "Generátor jmenovek a štítků pro 3D tisk zdarma",
+    "tagline": "Navrhněte štítek k tisku, prohlédněte si ho ve 3D a stáhněte 3MF/STL.",
+    "description": "Navrhujte štítky a jmenovky pro 3D tisk přímo v prohlížeči: vyberte tvar a písmo, prohlédněte si 3D náhled a stáhněte soubory."
+  },
+  "language": {
+    "menuLabel": "Jazyk"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Obdélník"
+    },
+    "circle": {
+      "name": "Kruh"
+    },
+    "oval": {
+      "name": "Ovál"
+    },
+    "pentagon": {
+      "name": "Pětiúhelník"
+    },
+    "hexagon": {
+      "name": "Šestiúhelník"
+    },
+    "octagon": {
+      "name": "Osmiúhelník"
+    },
+    "diamond": {
+      "name": "Kosočtverec"
+    },
+    "star": {
+      "name": "Hvězda"
+    },
+    "burst": {
+      "name": "Hvězdice"
+    },
+    "plus": {
+      "name": "Plus"
+    },
+    "arrow": {
+      "name": "Šipka"
+    },
+    "heart": {
+      "name": "Srdce"
+    },
+    "shield": {
+      "name": "Štít"
+    },
+    "tag": {
+      "name": "Visačka"
+    },
+    "droplet": {
+      "name": "Kapka"
+    },
+    "house": {
+      "name": "Domek"
+    },
+    "leaf": {
+      "name": "List"
+    },
+    "tree": {
+      "name": "Stromek"
+    },
+    "cloud": {
+      "name": "Mrak"
+    },
+    "bone": {
+      "name": "Kost"
+    },
+    "crescent": {
+      "name": "Půlměsíc"
+    },
+    "stake": {
+      "name": "Zápich"
+    },
+    "contour": {
+      "name": "Obrys textu",
+      "hint": "Štítek se vyřízne kolem vašeho textu. Jeho velikost se řídí velikostí textu."
+    },
+    "sweater": {
+      "name": "Vánoční svetr",
+      "hint": "Pletený svetr s vaším jménem na hrudi. Vzor má barvu textu."
+    }
+  },
+  "paramLabels": {
+    "width": "Šířka",
+    "height": "Výška",
+    "cornerRadius": "Zaoblení rohů",
+    "diameter": "Průměr",
+    "size": "Velikost",
+    "points": "Počet cípů",
+    "outlineWidth": "Šířka obrysu",
+    "smoothing": "Vyhlazení",
+    "length": "Délka"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Bezpatková",
+      "serif": "Patková",
+      "display": "Výrazná titulková",
+      "script": "Kaligrafická",
+      "hand": "Ručně psaná",
+      "themed": "Šablonová, strojopisná a tematická",
+      "mono": "Neproporcionální"
+    },
+    "noCyrillic": "Bez cyrilice"
+  },
+  "warnings": {
+    "loop-unattached": "K tomuto tvaru se nepodařilo připojit očko, proto bylo vynecháno.",
+    "border-too-wide": "Rámeček je pro tento tvar příliš široký, proto byl vynechán.",
+    "hole-no-room": "Na otvor této velikosti není místo, proto byl vynechán.",
+    "text-needed": "Napište text, který dá tomuto štítku tvar.",
+    "text-not-outlined": "Obrys tohoto textu se nepodařilo vytvořit.",
+    "text-no-room": "Při aktuálním nastavení není na tomto tvaru místo pro text.",
+    "lines-too-thin": "Některé čáry v tomto návrhu jsou při této velikosti tenčí než 0,8 mm a nemusí se vytisknout. Zkuste větší šířku.",
+    "text-not-solid": "Tento text se nepodařilo převést na těleso; zobrazuje se jen základna.",
+    "plate-too-thin": "Základna je příliš tenká na vsazený nápis na zadní straně, proto byl vynechán.",
+    "qr-too-small": "Tento štítek je příliš malý na QR kód na zadní straně, proto byl přidán jen text."
+  },
+  "document": {
+    "not-a-design": "Tento soubor není soubor návrhu.",
+    "newer-version": "Tento soubor návrhu vyžaduje novější verzi aplikace.",
+    "bad-artwork": "Grafiku z tohoto souboru se nepodařilo použít."
+  },
+  "artwork": {
+    "too-large": "Tato grafika je příliš velká (limit je {{limit}} kB).",
+    "empty": "Toto SVG neobsahuje žádnou grafiku.",
+    "no-plate": "Pro toto SVG se nepodařilo určit základnu.",
+    "too-detailed": "Tato grafika je příliš detailní a nelze ji použít."
+  },
+  "common": {
+    "cancel": "Zrušit",
+    "close": "Zavřít",
+    "loading": "Načítání…",
+    "deleteNamed": "Smazat „{{name}}“"
+  },
+  "topbar": {
+    "lightMode": "Světlý režim",
+    "darkMode": "Tmavý režim",
+    "switchToLight": "Přepnout na světlý režim",
+    "switchToDark": "Přepnout na tmavý režim",
+    "github": "Repozitář na GitHubu"
+  },
+  "layout": {
+    "settings": "Nastavení štítku",
+    "stage": "Náhled a stažení"
+  },
+  "notices": {
+    "dismiss": "Zavřít",
+    "shapeMissing": "Vlastní tvar použitý v tomto návrhu už v tomto prohlížeči není uložen, proto se návrh zobrazuje s výchozím tvarem."
+  },
+  "viewer": {
+    "canvasLabel": "3D náhled štítku. Tažením otočíte, rolováním přiblížíte.",
+    "reset": "Výchozí pohled",
+    "noWebgl": "3D náhled vyžaduje WebGL, které je v tomto prohlížeči vypnuté. Soubor STL si přesto můžete stáhnout.",
+    "dimensionsLabel": "Rozměry modelu",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} trojúhelník",
+    "triangles_few": "{{count, number}} trojúhelníky",
+    "triangles_many": "{{count, number}} trojúhelníku",
+    "triangles_other": "{{count, number}} trojúhelníků",
+    "loadingFont": "Načítání písma…"
+  },
+  "colours": {
+    "label": "Barvy",
+    "hint": "Zobrazují se v náhledu a ukládají se do stahovaných souborů 3MF. Soubory STL barvu neukládají.",
+    "plate": "Základna",
+    "text": "Text"
+  },
+  "field": {
+    "valueIn": "{{label}} v {{unit}}"
+  },
+  "shape": {
+    "title": "Tvar",
+    "categoryLabel": "Kategorie tvarů",
+    "categories": {
+      "geometric": "Obrazce",
+      "labels": "Popisky",
+      "objects": "Objekty",
+      "custom": "Moje tvary",
+      "ai": "AI tvůrce"
+    },
+    "deleteFromMine": "Smazat z Mých tvarů",
+    "deleteFailed": "Tento tvar se nepodařilo smazat. Zkuste to prosím znovu.",
+    "thickness": "Tloušťka"
+  },
+  "text": {
+    "title": "Text",
+    "make": "Vytvořit",
+    "oneTag": "Jeden štítek",
+    "batch": "Sérii",
+    "batchLabel": "Texty štítků",
+    "batchPlaceholder": "Sůl, Pepř, Paprika | uzená\nGaráž // Nářadí",
+    "batchHint": "Štítky oddělte čárkou nebo novým řádkem, nejvýše {{limit}}.",
+    "batchEachCut": "Každý štítek se vyřízne kolem vlastního textu.",
+    "batchSameSize": "Všechny štítky mají stejnou velikost textu, kterou určuje ten nejdelší.",
+    "batchCount_one": "{{count}} štítek.",
+    "batchCount_few": "{{count}} štítky.",
+    "batchCount_many": "{{count}} štítku.",
+    "batchCount_other": "{{count}} štítků.",
+    "batchCountTruncated_one": "{{count}} štítek (použije se jen prvních {{limit}}).",
+    "batchCountTruncated_few": "{{count}} štítky (použije se jen prvních {{limit}}).",
+    "batchCountTruncated_many": "{{count}} štítku (použije se jen prvních {{limit}}).",
+    "batchCountTruncated_other": "{{count}} štítků (použije se jen prvních {{limit}}).",
+    "batchFitted": "Text má {{size}} mm, aby se vešel nápis „{{text}}“.",
+    "label": "Text štítku",
+    "sample": "Nadpis | Popisek",
+    "samplePlaceholder": "Nadpis | Popisek",
+    "lineSyntax": "Menší druhý řádek přidáte znakem <code>|</code>, řádek v plné velikosti znaky <code>//</code>.",
+    "font": "Písmo",
+    "fontLabel": "Písmo: {{name}}",
+    "fontLoadFailed": "Toto písmo se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "missingGlyphs_one": "Toto písmo neobsahuje znak „{{chars}}“, proto se vytiskne jako „?“.",
+    "missingGlyphs_few": "Toto písmo neobsahuje tyto znaky, proto se vytisknou jako „?“: {{chars}}",
+    "missingGlyphs_many": "Toto písmo neobsahuje tyto znaky, proto se vytisknou jako „?“: {{chars}}",
+    "missingGlyphs_other": "Toto písmo neobsahuje tyto znaky, proto se vytisknou jako „?“: {{chars}}",
+    "missingGlyphsFix": "Najít vhodné písmo",
+    "missingGlyphsNone": "Žádné z nabízených písem neobsahuje všechny znaky tohoto textu.",
+    "size": "Velikost textu",
+    "shrunk": "Zmenšeno na {{size}} mm, aby se text vešel na štítek.",
+    "style": "Styl",
+    "modes": {
+      "raised": "Vystouplý",
+      "inlay": "Vsazený",
+      "engraved": "Gravírovaný"
+    },
+    "modeHints": {
+      "raised": "Text vystupuje nad základnu. Tiskne se jednou barvou; pro dvě barvy vyměňte filament na vrstvě textu.",
+      "inlay": "Text je vsazený v rovině s povrchem jako samostatný díl, pro vícebarevné tiskárny.",
+      "engraved": "Text je vyrytý do základny."
+    },
+    "heightLabels": {
+      "raised": "Výška textu",
+      "inlay": "Hloubka vsazení",
+      "engraved": "Hloubka gravírování"
+    },
+    "align": "Zarovnání",
+    "aligns": {
+      "left": "Vlevo",
+      "center": "Na střed",
+      "right": "Vpravo"
+    },
+    "padding": "Boční okraje",
+    "offset": "Posun nahoru / dolů"
+  },
+  "extras": {
+    "title": "Doplňky",
+    "hole": "Montážní otvor",
+    "noHoleRoom": "Na tomto tvaru není pro otvor místo.",
+    "holeStyle": "Typ otvoru",
+    "holeInside": "Uvnitř štítku",
+    "holeLoop": "Vnější očko",
+    "holeDiameter": "Průměr otvoru",
+    "holePosition": "Poloha otvoru",
+    "anchors": {
+      "left": "Vlevo",
+      "right": "Vpravo",
+      "top": "Nahoře",
+      "bottom": "Dole"
+    },
+    "border": "Vystouplý rámeček",
+    "noBorderRoom": "Tento tvar je na rámeček příliš úzký.",
+    "borderWidth": "Šířka rámečku",
+    "borderHeight": "Výška rámečku",
+    "matchTextColour": "V barvě textu",
+    "mirror": "Zrcadlit pro razítka",
+    "mirrorHint": "Převrátí štítek zleva doprava, takže razítko z něj vyrobené otiskne čitelný text.",
+    "watermark": "3dtag.app na zadní straně",
+    "watermarkHint": "Vsadí název webu do spodní strany základny, v rovině s povrchem."
+  },
+  "export": {
+    "formatLabel": "Formát souboru",
+    "about": {
+      "3mf": "Zachová základnu a text jako samostatné barevné díly pro vícebarevný tisk.",
+      "stl": "Jedna síť bez barev. Funguje v každém sliceru."
+    },
+    "failed": "Soubor se nepodařilo vytvořit.",
+    "startOver": "Začít znovu",
+    "nothingToExport": "Chcete-li stáhnout sérii, přidejte alespoň jeden text štítku.",
+    "saved": "Uloženo: {{filename}} ({{size}}).",
+    "savedFiles_one": "Uloženo: {{filename}} ({{count}} soubor, {{size}}).",
+    "savedFiles_few": "Uloženo: {{filename}} ({{count}} soubory, {{size}}).",
+    "savedFiles_many": "Uloženo: {{filename}} ({{count}} souboru, {{size}}).",
+    "savedFiles_other": "Uloženo: {{filename}} ({{count}} souborů, {{size}}).",
+    "building": "Vytváří se {{current}} z {{total}}…",
+    "downloadZip_one": "Stáhnout ZIP ({{count}} štítek)",
+    "downloadZip_few": "Stáhnout ZIP ({{count}} štítky)",
+    "downloadZip_many": "Stáhnout ZIP ({{count}} štítku)",
+    "downloadZip_other": "Stáhnout ZIP ({{count}} štítků)",
+    "download": "Stáhnout {{format}}",
+    "sizeKb": "{{value}} kB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Import souboru",
+    "importLabel": "Importovat soubor návrhu",
+    "export": "Export souboru",
+    "exportLabel": "Exportovat soubor návrhu",
+    "tooLarge": "Tento soubor je na soubor návrhu příliš velký (limit je 1 MB)."
+  },
+  "errors": {
+    "server": "Nepodařilo se spojit se serverem. Zkuste to prosím znovu.",
+    "noBackend": "Není nakonfigurován žádný backend.",
+    "signInService": "Nepodařilo se spojit s přihlašovací službou. Zkuste to prosím znovu.",
+    "loadDesigns": "Uložené návrhy se nepodařilo načíst. Zkuste to prosím znovu.",
+    "openDesign": "Tento návrh se nepodařilo otevřít. Zkuste to prosím znovu.",
+    "save": "Návrh se nepodařilo uložit. Zkuste to prosím znovu.",
+    "rename": "Tento návrh se nepodařilo přejmenovat. Zkuste to prosím znovu.",
+    "deleteDesign": "Tento návrh se nepodařilo smazat. Zkuste to prosím znovu.",
+    "downloadDesign": "Tento návrh se nepodařilo stáhnout. Zkuste to prosím znovu.",
+    "share": "Odkaz ke sdílení se nepodařilo vytvořit. Zkuste to prosím znovu.",
+    "unshare": "Sdílení tohoto návrhu se nepodařilo ukončit. Zkuste to prosím znovu.",
+    "loadShared": "Tento sdílený návrh se nepodařilo načíst. Zkuste to prosím znovu.",
+    "claimTicket": "Uložené návrhy se nepodařilo připravit na přihlášení.",
+    "claim": "Dříve uložené návrhy se nepodařilo připojit k účtu.",
+    "deleteAccount": "Váš účet se nepodařilo smazat. Zkuste to prosím znovu.",
+    "quotaUnreachable": "Nepodařilo se spojit se serverem a ověřit dostupnost generování.",
+    "quota": "Dostupnost generování se nepodařilo ověřit.",
+    "generate": "Tvar se teď nepodařilo vygenerovat. Zkuste to prosím znovu.",
+    "loadKept": "Uložené AI tvary se nepodařilo načíst.",
+    "loadGenerated": "Vygenerované AI tvary se nepodařilo načíst.",
+    "keep": "Tento AI tvar se nepodařilo uložit. Zkuste to prosím znovu.",
+    "unkeep": "Tento AI tvar se nepodařilo odebrat. Zkuste to prosím znovu.",
+    "deleteGenerated": "Tento vygenerovaný tvar se nepodařilo smazat. Zkuste to prosím znovu.",
+    "library": "Tvary z knihovny se nepodařilo načíst.",
+    "api": {
+      "design-limit": "Dosáhli jste limitu uložených návrhů. Chcete-li uložit další, jeden smažte.",
+      "design-limit-anonymous": "Dosáhli jste limitu uložených návrhů. Přihlaste se a uložte jich více, nebo jeden smažte.",
+      "too-large": "Tento návrh je příliš velký a nelze ho uložit.",
+      "not-a-design": "Tento návrh se nepodařilo přečíst.",
+      "newer-version": "Tento návrh vyžaduje novější verzi aplikace.",
+      "bad-artwork": "Grafiku z tohoto návrhu se nepodařilo použít.",
+      "missing-artwork": "Tento návrh používá vlastní tvar, ale jeho grafika chybí.",
+      "bad-name": "Návrh musí mít název.",
+      "generation-disabled": "Generování tvarů pomocí AI je dočasně nedostupné.",
+      "in-flight": "Generování už probíhá. Počkejte prosím, až skončí.",
+      "user-limit": "Dosáhli jste dnešního limitu generování. Zkuste to znovu zítra.",
+      "user-limit-anonymous": "Dosáhli jste dnešního limitu generování. Přihlaste se a získejte další, nebo to zkuste znovu zítra.",
+      "prompt-too-short": "Popište svůj tvar několika dalšími slovy.",
+      "prompt-too-long": "Tento popis je příliš dlouhý. Zkraťte ho prosím.",
+      "unusable": "Z tohoto popisu se tvar nepodařilo vytvořit. Zkuste jednodušší nebo jasnější popis.",
+      "timeout": "Generování trvalo příliš dlouho. Zkuste to prosím znovu.",
+      "declined": "Tento popis nelze použít. Zkuste ho přeformulovat.",
+      "unavailable": "Generátor tvarů je dočasně nedostupný. Zkuste to prosím za chvíli znovu.",
+      "suspended": "Váš účet je pozastaven."
+    },
+    "status": {
+      "401": "Pro tuto akci se prosím přihlaste.",
+      "404": "Tuto položku se nepodařilo najít. Možná byla smazána.",
+      "429": "Příliš mnoho požadavků. Zkuste to prosím později.",
+      "server": "Něco se pokazilo na naší straně. Zkuste to prosím znovu."
+    },
+    "auth": {
+      "notConfigured": "Přihlášení není v tomto sestavení nakonfigurováno.",
+      "redirectFailed": "Přihlášení se nepodařilo dokončit. Zkuste to prosím znovu.",
+      "googleStart": "Přihlášení přes Google se nepodařilo zahájit. Zkuste to prosím znovu.",
+      "googleFailed": "Přihlášení přes Google se nepodařilo dokončit. Zkuste to prosím znovu.",
+      "cancelled": "Přihlášení bylo zrušeno.",
+      "register": "Účet se nepodařilo vytvořit. Zkuste to prosím znovu.",
+      "badCredentials": "Nesprávný e-mail nebo heslo.",
+      "failed": "Ověření se nezdařilo. Zkuste to prosím znovu.",
+      "resetEmail": "E-mail pro obnovení hesla se teď nepodařilo odeslat. Zkuste to prosím znovu.",
+      "updatePassword": "Heslo se nepodařilo změnit. Zkuste to prosím znovu.",
+      "emailNotConfirmed": "Nejprve prosím ověřte svou e-mailovou adresu. Potvrzovací odkaz najdete v doručené poště.",
+      "alreadyRegistered": "Účet s tímto e-mailem už existuje. Zkuste se přihlásit.",
+      "passwordTooShort_one": "Heslo musí mít alespoň {{count}} znak.",
+      "passwordTooShort_few": "Heslo musí mít alespoň {{count}} znaky.",
+      "passwordTooShort_many": "Heslo musí mít alespoň {{count}} znaku.",
+      "passwordTooShort_other": "Heslo musí mít alespoň {{count}} znaků.",
+      "tooManyAttempts": "Příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.",
+      "enterEmail": "Zadejte svou e-mailovou adresu.",
+      "enterPassword": "Zadejte své heslo.",
+      "passwordsDiffer": "Hesla se neshodují."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Výrazný",
+      "line": "Linkový",
+      "detailed": "Detailní"
+    },
+    "promptTooShort_one": "Popis tvaru musí mít alespoň {{count}} znak.",
+    "promptTooShort_few": "Popis tvaru musí mít alespoň {{count}} znaky.",
+    "promptTooShort_many": "Popis tvaru musí mít alespoň {{count}} znaku.",
+    "promptTooShort_other": "Popis tvaru musí mít alespoň {{count}} znaků.",
+    "generateFailed": "Tvar se teď nepodařilo vygenerovat.",
+    "removed": "Odebráno z Mých tvarů.",
+    "saved": "Uloženo do Mých tvarů.",
+    "removeFailed": "Tento tvar se nepodařilo odebrat.",
+    "saveFailed": "Tento tvar se nepodařilo uložit.",
+    "deleteFailed": "Tento vygenerovaný tvar se nepodařilo smazat.",
+    "promptLabel": "Popis 2D tvaru (SVG)",
+    "promptPlaceholder": "např. minimalistická silueta kočky se špičatýma ušima a stočeným ocasem",
+    "style": "Styl",
+    "textRoom": "Nechat místo na text",
+    "generating": "Generování…",
+    "generate": "Vygenerovat 2D SVG",
+    "slow": "Může to trvat minutu i déle.",
+    "unavailable": "Generování tvarů pomocí AI je dočasně nedostupné.",
+    "quotaLeft_one": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
+    "quotaLeft_few": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
+    "quotaLeft_many": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
+    "quotaLeft_other": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
+    "quotaReached": "Dnešní limit {{limit}} tvarů je vyčerpán (další generování od {{time}}).",
+    "previewLabel": "Náhled SVG",
+    "previewRegion": "Oblast náhledu SVG",
+    "previewAlt": "Náhled vygenerovaného tvaru",
+    "previewGenerating": "Generuje se 2D vektorový tvar…",
+    "previewEmpty": "Zde se zobrazí náhled 2D SVG",
+    "removing": "Odebírání…",
+    "saving": "Ukládání…",
+    "removeFromMine": "Odebrat z Mých tvarů",
+    "saveShape": "Uložit tvar SVG",
+    "history": "Vygenerované AI tvary",
+    "savedBadge": "Uloženo",
+    "deleteFromHistory": "Smazat z vygenerovaných AI tvarů"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Přihlásit se",
+      "signup": "Vytvořit účet",
+      "forgot": "Obnovit heslo",
+      "reset": "Nastavit nové heslo"
+    },
+    "confirmSent": "Zkontrolujte svůj e-mail – na adresu <strong>{{email}}</strong> jsme poslali potvrzovací odkaz.",
+    "confirmHint": "Odkaz otevřete do hodiny v tomto prohlížeči, aby se návrhy, které jste už uložili, přenesly do vašeho účtu.",
+    "done": "Hotovo",
+    "resetSent": "Pokud k této e-mailové adrese existuje účet, poslali jsme na ni odkaz pro obnovení hesla.",
+    "resetSentHint": "Zkontrolujte doručenou poštu a pomocí odkazu si zvolte nové heslo.",
+    "backToSignIn": "Zpět na přihlášení",
+    "newPassword": "Nové heslo",
+    "passwordMin_one": "Alespoň {{count}} znak.",
+    "passwordMin_few": "Alespoň {{count}} znaky.",
+    "passwordMin_many": "Alespoň {{count}} znaku.",
+    "passwordMin_other": "Alespoň {{count}} znaků.",
+    "confirmPassword": "Potvrzení hesla",
+    "updating": "Změna hesla…",
+    "updatePassword": "Změnit heslo",
+    "forgotIntro": "Zadejte svou e-mailovou adresu a pošleme vám odkaz pro obnovení hesla.",
+    "email": "E-mail",
+    "sending": "Odesílání…",
+    "sendReset": "Poslat odkaz pro obnovení",
+    "google": "Pokračovat přes Google",
+    "or": "nebo",
+    "modeLabel": "Přihlášení nebo registrace",
+    "password": "Heslo",
+    "deleteAnytime": "Svůj účet i uložené návrhy můžete kdykoli smazat.",
+    "creating": "Vytváření účtu…",
+    "signingIn": "Přihlašování…",
+    "forgot": "Zapomněli jste heslo?",
+    "passwordUpdated": "Vaše heslo bylo změněno."
+  },
+  "account": {
+    "fallbackName": "Účet",
+    "menuLabel": "Účet",
+    "signOut": "Odhlásit se",
+    "delete": "Smazat účet",
+    "deleteTitle": "Smazat účet?",
+    "deleteBody": "Trvale se tím smaže váš účet, všechny uložené návrhy, vlastní grafika a odkazy ke sdílení. Tuto akci nelze vrátit zpět.",
+    "deleting": "Mazání…"
+  },
+  "designs": {
+    "save": "Uložit návrh",
+    "saving": "Ukládání…",
+    "saved": "Uloženo",
+    "mine": "Moje návrhy",
+    "replaceTitle": "Nahradit uložený návrh?",
+    "replaceShapeChanged": "Od posledního uložení tohoto návrhu se změnil tvar. Uložením nahradíte uloženou kopii novým tvarem.",
+    "replaceSame": "Tento návrh už byl dříve uložen. Uložením nahradíte uloženou kopii tím, co vidíte teď.",
+    "saveAsNew": "Uložit jako nový návrh",
+    "replace": "Nahradit uložený návrh",
+    "retry": "Zkusit znovu",
+    "loading": "Načítání uložených návrhů…",
+    "empty": "Zatím nemáte žádné uložené návrhy. Aktuální návrh uložíte tlačítkem „Uložit návrh“.",
+    "open": "Otevřít",
+    "openNamed": "Otevřít „{{name}}“",
+    "nameLabel": "Název návrhu",
+    "saveName": "Uložit název",
+    "shared": "Sdíleno",
+    "rename": "Přejmenovat",
+    "download": "Stáhnout",
+    "delete": "Smazat",
+    "confirmDeleteLabel": "Potvrdit smazání",
+    "confirmDelete": "Trvale smazat „{{name}}“? Tuto akci nelze vrátit zpět.",
+    "artworkRemoved": "Tvar použitý v tomto návrhu byl odstraněn, proto se návrh zobrazuje s výchozím tvarem."
+  },
+  "share": {
+    "share": "Sdílet",
+    "link": "Odkaz ke sdílení",
+    "label": "Sdílet návrh",
+    "warning": "Kdokoli s odkazem uvidí tento návrh včetně jeho textu.",
+    "copied": "Zkopírováno",
+    "copy": "Kopírovat odkaz",
+    "stop": "Ukončit sdílení",
+    "create": "Vytvořit odkaz ke sdílení",
+    "copyManually": "Zkopírujte odkaz z pole níže.",
+    "notFound": "Tento sdílený návrh se nepodařilo najít.",
+    "openTitle": "Otevřít sdílený návrh?",
+    "openBody": "Otevřením návrhu „{{name}}“ nahradíte svůj aktuální koncept.",
+    "openBodyUnnamed": "Otevřením tohoto sdíleného návrhu nahradíte svůj aktuální koncept.",
+    "keepDraft": "Ponechat můj koncept",
+    "replaceDraft": "Nahradit koncept"
+  }
+}

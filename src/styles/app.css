@@ -344,7 +344,13 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overscroll-behavior: contain;
   animation: backdrop-in 0.2s ease-out;
+}
+
+/* The page behind an open dialog stays where it is. */
+html:has(.modal-backdrop) body {
+  overflow: hidden;
 }
 
 @keyframes backdrop-in {
@@ -373,6 +379,11 @@ textarea {
   animation: modal-in 0.28s var(--ease-out);
 }
 
+/* A dialog takes the focus when it opens, to hand it to its own controls; the frame itself shows no ring. */
+.modal:focus-visible {
+  outline: none;
+}
+
 .modal-compact {
   width: min(440px, 100%);
 }
@@ -395,6 +406,7 @@ textarea {
 .modal-body {
   padding: 16px 18px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -577,9 +589,90 @@ textarea {
   font-size: 13px;
 }
 
+/* ── Characters the font cannot draw ── */
+.missing-glyphs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.missing-glyphs p {
+  margin: 0;
+  /* The characters can be anything: let a long run of them wrap. */
+  overflow-wrap: anywhere;
+}
+
+.font-picker-option.unsupported {
+  opacity: 0.4;
+}
+
+/* ── Language menu ── */
+/* Flex, so the wrapper is exactly as tall as its button: as a line of text it can come out taller and stretch the buttons beside it. */
+.lang-menu-wrap {
+  position: relative;
+  display: flex;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: 220px;
+  max-width: calc(100vw - 24px);
+  /* All sixteen languages show where the screen is tall enough; on a small phone the list scrolls inside the screen. */
+  max-height: min(calc(100dvh - 80px), 600px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.3;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lang-menu a:hover,
+.lang-menu a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lang-menu a.active {
+  font-weight: 600;
+}
+
+.lang-menu svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ── Account menu & sign-in pop-up ── */
 .account-menu-wrap {
   position: relative;
+  display: flex;
 }
 
 .account-name {
@@ -619,6 +712,11 @@ textarea {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* An address longer than the menu is wide wraps inside it. */
+.account-menu-header .hint {
+  overflow-wrap: anywhere;
 }
 
 .account-privacy {
@@ -674,16 +772,24 @@ textarea {
   align-self: center;
   background: none;
   border: 0;
-  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  margin: -4px 0;
   color: var(--muted);
   font-size: 13.5px;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 0.15s;
 }
 
-.auth-link:hover {
+.auth-link:hover:not(:disabled) {
   color: var(--accent-ink);
+}
+
+.auth-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .auth-status {
@@ -756,6 +862,15 @@ textarea {
 
 .panel-toggle:hover {
   filter: brightness(0.96);
+}
+
+/* The header reaches the sidebar's edges, which would cut off a ring drawn outside it. */
+.panel-toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+:root[data-theme='dark'] .panel-toggle:focus-visible {
+  outline-color: var(--panel-head-ink);
 }
 
 .panel-title {
@@ -965,6 +1080,7 @@ textarea {
   z-index: 25;
   max-height: 320px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1074,7 +1190,7 @@ code {
   font-weight: 600;
 }
 
-/* ── Slider: crisp 4px track with a square accent thumb ── */
+/* ── Slider: crisp 4px track, filled up to a round accent thumb ── */
 input[type='range'] {
   appearance: none;
   -webkit-appearance: none;
@@ -1085,10 +1201,11 @@ input[type='range'] {
   cursor: pointer;
 }
 
+/* --fill is how far along the value is, set on the input by NumberField. */
 input[type='range']::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: var(--field-line);
+  background: linear-gradient(to right, var(--accent-strong) var(--fill, 0%), var(--field-line) var(--fill, 0%));
 }
 
 input[type='range']::-webkit-slider-thumb {
@@ -1115,6 +1232,12 @@ input[type='range']::-moz-range-track {
   background: var(--field-line);
 }
 
+input[type='range']::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent-strong);
+}
+
 input[type='range']::-moz-range-thumb {
   width: 12px;
   height: 12px;
@@ -1125,16 +1248,16 @@ input[type='range']::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* ── Segmented control: divided buttons, the chosen one filled with the brand tint ── */
+/* ── Segmented control: divided buttons, the chosen one tinted and outlined in the accent ── */
 .segmented {
   display: flex;
   background: var(--paper);
   border: 1px solid var(--field-line);
   border-radius: var(--radius);
-  overflow: hidden;
 }
 
 .segmented button {
+  position: relative;
   flex: 1;
   min-height: 32px;
   border: 0;
@@ -1149,8 +1272,16 @@ input[type='range']::-moz-range-thumb {
   transition: background 0.12s, color 0.12s;
 }
 
+/* The end buttons follow the inside of the frame's corners. */
+.segmented button:first-child {
+  border-top-left-radius: calc(var(--radius) - 1px);
+  border-bottom-left-radius: calc(var(--radius) - 1px);
+}
+
 .segmented button:last-child {
   border-right: 0;
+  border-top-right-radius: calc(var(--radius) - 1px);
+  border-bottom-right-radius: calc(var(--radius) - 1px);
 }
 
 .segmented button:hover:not(.active):not(:disabled) {
@@ -1163,13 +1294,24 @@ input[type='range']::-moz-range-thumb {
   opacity: 0.55;
 }
 
+/* The tint alone is too close to the surface to tell apart, so the chosen button
+   also carries a line in the accent, drawn over the frame and the dividers. */
 .segmented button.active {
+  z-index: 1;
   background: var(--panel-head-bg);
+  border-right-color: transparent;
   color: var(--panel-head-ink);
+  box-shadow: 0 0 0 1px var(--accent-strong);
 }
 
 .segmented button:focus-visible {
-  outline-offset: -2px;
+  z-index: 2;
+  outline-offset: -3px;
+}
+
+/* On the dark theme the chosen button is the accent itself, where a ring of the same colour would not show. */
+:root[data-theme='dark'] .segmented button.active:focus-visible {
+  outline-color: var(--panel-head-ink);
 }
 
 /* ── Switch: square track with square thumb ── */
@@ -1244,12 +1386,19 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* ── Shape categories: full-width tab strip connected to header, one equal column per tab ── */
+/*
+ * The tabs share one row in equal parts while every label fits. A tab is never
+ * narrower than its longest word, so in a language whose words are longer the
+ * last tabs move to a second row instead of being cut off. The lines between
+ * tabs are the strip's own colour showing through the gaps, which works the
+ * same for one row or two.
+ */
 .shape-tabs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
   margin: -16px calc(-1 * var(--gutter)) 0;
-  background: var(--paper);
+  background: var(--line);
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
@@ -1257,12 +1406,13 @@ input[type='range']::-moz-range-thumb {
 }
 
 .shape-tabs button {
+  flex: 1 1 0;
+  min-width: min-content;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 0;
-  border-right: 1px solid var(--line);
-  background: transparent;
+  background: var(--paper);
   padding: 12px 6px;
   font-family: var(--font-tight);
   font-size: 13.5px;
@@ -1274,8 +1424,10 @@ input[type='range']::-moz-range-thumb {
   transition: background 0.12s, color 0.12s;
 }
 
-.shape-tabs button:last-child {
-  border-right: 0;
+/* Five tabs in equal parts leave too little for the longer labels, so from five up each tab takes the room its own label needs. */
+.shape-tabs button:first-child:nth-last-child(n + 5),
+.shape-tabs button:first-child:nth-last-child(n + 5) ~ button {
+  flex: 1 1 auto;
 }
 
 .shape-tabs button:hover:not(.active) {
@@ -1336,18 +1488,13 @@ input[type='range']::-moz-range-thumb {
   gap: 14px;
 }
 
+/* Both are ordinary buttons (primary and ghost) stretched across the panel. */
 .ai-generate-btn,
 .ai-save-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
 .ai-svg-preview {
@@ -1374,23 +1521,6 @@ input[type='range']::-moz-range-thumb {
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.ai-save-btn {
-  background: var(--paper);
-  border: 1px solid var(--field-line);
-  color: var(--ink);
-}
-
-.ai-save-btn:hover:not(:disabled) {
-  border-color: var(--accent-strong);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
-.ai-save-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 /* The generate button is a download-style primary button (see button.primary). Its sparkle is filled, not stroked. */
@@ -1564,6 +1694,11 @@ button.primary.ai-generate-btn.is-loading::after {
 }
 
 .shape-grid span {
+  /* A name longer than the tile wraps inside it, breaking a long word with a hyphen where the browser knows how. */
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-family: var(--font-tight);
   font-size: 12.5px;
   font-weight: 600;
@@ -1618,6 +1753,13 @@ button.primary.ai-generate-btn.is-loading::after {
   transition: color 0.15s, background 0.15s, opacity 0.15s;
 }
 
+/* The cross stays small; the area that answers to a finger reaches further into the tile. */
+.shape-grid .shape-delete::before {
+  content: '';
+  position: absolute;
+  inset: -2px -2px -10px -10px;
+}
+
 .shape-grid .shape-delete svg {
   width: 12px;
   height: 12px;
@@ -1664,35 +1806,48 @@ button.primary.ai-generate-btn.is-loading::after {
   cursor: grabbing;
 }
 
-button.viewer-reset {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: var(--paper);
-  box-shadow: var(--shadow-float);
-}
-
-/* Colour swatches and model dimensions, top left of the preview. */
+/*
+ * Across the top of the preview: colour swatches and model dimensions on the
+ * left, the reset button on the right. The button keeps whatever width its
+ * words need and the rest wraps beside it, so the two never overlap. Only the
+ * pieces themselves take the pointer: the gaps between them still turn the model.
+ */
 .viewer-hud {
   position: absolute;
   top: 14px;
   left: 14px;
-  right: 112px;
+  right: 14px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 8px;
   pointer-events: none;
 }
 
-.viewer-hud > * {
+.viewer-hud-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.viewer-hud-items > *,
+button.viewer-reset {
   pointer-events: auto;
+}
+
+button.viewer-reset {
+  flex-shrink: 0;
+  margin-left: auto;
+  background: var(--paper);
+  box-shadow: var(--shadow-float);
 }
 
 .viewer-colours {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 4px 14px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1726,7 +1881,8 @@ button.viewer-reset {
   width: 24px;
   height: 24px;
   padding: 0;
-  border: 1px solid var(--field-line);
+  /* Firm enough to show a swatch that is nearly the colour of the surface it sits on. */
+  border: 1px solid var(--icon);
   border-radius: var(--radius-sm);
   background: none;
   cursor: pointer;
@@ -1766,9 +1922,18 @@ button.viewer-reset {
   box-shadow: var(--shadow-float);
 }
 
+/* A passing note, such as a font on its way, sits at the bottom, clear of the swatches and the reset button. */
+.viewer-note {
+  top: auto;
+  bottom: 14px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+}
+
 .viewer-fallback {
   top: 40%;
-  max-width: 320px;
+  width: max-content;
+  max-width: min(320px, calc(100% - 28px));
   text-align: center;
 }
 
@@ -1791,11 +1956,18 @@ button.viewer-reset {
   gap: 12px;
 }
 
+/*
+ * The buttons share a row while they fit. Their words are longer in some
+ * languages than the widths below were chosen for, so when the row runs out
+ * of room they wrap onto a second line instead of sliding under the download
+ * button.
+ */
 .export-file-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 /* Holds Save design and My designs in connected builds; its buttons sit in the same row. */
@@ -1994,7 +2166,7 @@ button.primary .progress {
   }
 
   input[type='range'] {
-    height: 28px;
+    height: 32px;
   }
 
   .switch {
@@ -2047,11 +2219,13 @@ button.primary .progress {
     overflow: visible;
   }
 
+  /* Stays above the settings as they scroll under it, an open font list included;
+     the top bar's menus (30) still open over it. */
   .stage {
     order: -1;
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 26;
     border-left: 0;
     border-bottom: 1px solid var(--line);
     background: var(--paper);
@@ -2101,6 +2275,43 @@ button.primary .progress {
 
   .sidebar {
     overflow: visible;
+  }
+}
+
+/* ── A phone on its side: too short to stack, so the settings scroll beside the preview again ── */
+@media (max-width: 860px) and (max-height: 540px) and (orientation: landscape) {
+  .app {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .topbar {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: clamp(260px, 42%, 380px) minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .sidebar {
+    overflow-y: auto;
+  }
+
+  .stage {
+    order: 0;
+    position: static;
+    z-index: auto;
+    border-left: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .viewer {
+    flex: 1;
+    height: auto;
+    min-height: 0;
   }
 }
 

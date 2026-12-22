@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "Gratis navneskilt og etiketter for 3D-printing",
+    "tagline": "Design et skilt, forhåndsvis det i 3D og last ned 3MF/STL.",
+    "description": "Design skilt og etiketter for 3D-printing rett i nettleseren: velg form og skrifttype, forhåndsvis i 3D og last ned filene."
+  },
+  "language": {
+    "menuLabel": "Språk"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Rektangel"
+    },
+    "circle": {
+      "name": "Sirkel"
+    },
+    "oval": {
+      "name": "Oval"
+    },
+    "pentagon": {
+      "name": "Femkant"
+    },
+    "hexagon": {
+      "name": "Sekskant"
+    },
+    "octagon": {
+      "name": "Åttekant"
+    },
+    "diamond": {
+      "name": "Rombe"
+    },
+    "star": {
+      "name": "Stjerne"
+    },
+    "burst": {
+      "name": "Segl"
+    },
+    "plus": {
+      "name": "Pluss"
+    },
+    "arrow": {
+      "name": "Pil"
+    },
+    "heart": {
+      "name": "Hjerte"
+    },
+    "shield": {
+      "name": "Skjold"
+    },
+    "tag": {
+      "name": "Merkelapp"
+    },
+    "droplet": {
+      "name": "Dråpe"
+    },
+    "house": {
+      "name": "Hus"
+    },
+    "leaf": {
+      "name": "Blad"
+    },
+    "tree": {
+      "name": "Tre"
+    },
+    "cloud": {
+      "name": "Sky"
+    },
+    "bone": {
+      "name": "Hundebein"
+    },
+    "crescent": {
+      "name": "Halvmåne"
+    },
+    "stake": {
+      "name": "Plantepinne"
+    },
+    "contour": {
+      "name": "Tekstkontur",
+      "hint": "Skiltet skjæres ut rundt teksten din. Størrelsen følger tekststørrelsen."
+    },
+    "sweater": {
+      "name": "Julegenser",
+      "hint": "En strikket genser med navnet ditt på brystet. Mønsteret får samme farge som teksten."
+    }
+  },
+  "paramLabels": {
+    "width": "Bredde",
+    "height": "Høyde",
+    "cornerRadius": "Hjørneradius",
+    "diameter": "Diameter",
+    "size": "Størrelse",
+    "points": "Tagger",
+    "outlineWidth": "Konturbredde",
+    "smoothing": "Utjevning",
+    "length": "Lengde"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Sans-serif",
+      "serif": "Serif",
+      "display": "Fete titteltyper",
+      "script": "Løkkeskrift",
+      "hand": "Håndskrift",
+      "themed": "Sjablong, skrivemaskin og tema",
+      "mono": "Fast bredde"
+    },
+    "noCyrillic": "Ingen kyrilliske bokstaver"
+  },
+  "warnings": {
+    "loop-unattached": "Det gikk ikke å feste en løkke på denne formen, så den ble utelatt.",
+    "border-too-wide": "Kanten er for bred for denne formen, så den ble utelatt.",
+    "hole-no-room": "Det er ikke plass til et så stort hull, så det ble utelatt.",
+    "text-needed": "Skriv inn litt tekst, så får skiltet formen sin.",
+    "text-not-outlined": "Det gikk ikke å lage en kontur rundt denne teksten.",
+    "text-no-room": "Det er ikke plass til tekst på denne formen med gjeldende innstillinger.",
+    "lines-too-thin": "Noen linjer i dette designet er tynnere enn 0,8 mm i denne størrelsen og lar seg kanskje ikke printe. Prøv en større bredde.",
+    "text-not-solid": "Teksten kunne ikke gjøres om til et solid legeme; bare bunnplaten vises.",
+    "plate-too-thin": "Bunnplaten er for tynn for en innfelling på baksiden, så den ble utelatt.",
+    "qr-too-small": "Skiltet er for lite for QR-koden på baksiden, så bare teksten ble lagt til."
+  },
+  "document": {
+    "not-a-design": "Denne filen er ikke en designfil.",
+    "newer-version": "Denne designfilen krever en nyere versjon av appen.",
+    "bad-artwork": "Grafikken i denne filen kunne ikke brukes."
+  },
+  "artwork": {
+    "too-large": "Grafikken er for stor til å brukes (grensen er {{limit}} kB).",
+    "empty": "Denne SVG-filen inneholder ingen grafikk.",
+    "no-plate": "Det gikk ikke å lage en bunnplate for denne SVG-filen.",
+    "too-detailed": "Grafikken er for detaljert til å brukes."
+  },
+  "common": {
+    "cancel": "Avbryt",
+    "close": "Lukk",
+    "loading": "Laster inn…",
+    "deleteNamed": "Slett {{name}}"
+  },
+  "topbar": {
+    "lightMode": "Lys modus",
+    "darkMode": "Mørk modus",
+    "switchToLight": "Bytt til lys modus",
+    "switchToDark": "Bytt til mørk modus",
+    "github": "GitHub-repo"
+  },
+  "layout": {
+    "settings": "Skiltinnstillinger",
+    "stage": "Forhåndsvisning og nedlasting"
+  },
+  "notices": {
+    "dismiss": "Lukk",
+    "shapeMissing": "Den egne formen som dette designet brukte, er ikke lenger lagret i denne nettleseren, så designet vises med standardformen."
+  },
+  "viewer": {
+    "canvasLabel": "3D-forhåndsvisning av skiltet. Dra for å rotere, rull for å zoome.",
+    "reset": "Tilbakestill visningen",
+    "noWebgl": "3D-forhåndsvisningen krever WebGL, som er slått av i denne nettleseren. Du kan fortsatt laste ned STL-filen.",
+    "dimensionsLabel": "Modellens mål",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} trekant",
+    "triangles_other": "{{count, number}} trekanter",
+    "loadingFont": "Laster inn skrifttype…"
+  },
+  "colours": {
+    "label": "Farger",
+    "hint": "Vises i forhåndsvisningen og lagres i nedlastede 3MF-filer. STL-filer lagrer ikke farge.",
+    "plate": "Bunnplate",
+    "text": "Tekst"
+  },
+  "field": {
+    "valueIn": "{{label}} i {{unit}}"
+  },
+  "shape": {
+    "title": "Form",
+    "categoryLabel": "Formkategori",
+    "categories": {
+      "geometric": "Geometri",
+      "labels": "Tekstskilt",
+      "objects": "Objekter",
+      "custom": "Mine former",
+      "ai": "Lag med KI"
+    },
+    "deleteFromMine": "Slett fra Mine former",
+    "deleteFailed": "Det gikk ikke å slette formen. Prøv igjen.",
+    "thickness": "Tykkelse"
+  },
+  "text": {
+    "title": "Tekst",
+    "make": "Lag",
+    "oneTag": "Ett skilt",
+    "batch": "Flere",
+    "batchLabel": "Skilttekster",
+    "batchPlaceholder": "Salt, Pepper, Paprika | røkt\nGarasje // Verktøy",
+    "batchHint": "Ett skilt per komma eller linje, maks {{limit}}.",
+    "batchEachCut": "Hvert skilt skjæres ut etter sin egen tekst.",
+    "batchSameSize": "Alle skiltene får samme tekststørrelse, bestemt av den lengste teksten.",
+    "batchCount_one": "{{count}} skilt.",
+    "batchCount_other": "{{count}} skilt.",
+    "batchCountTruncated_one": "{{count}} skilt (bare de første {{limit}} brukes).",
+    "batchCountTruncated_other": "{{count}} skilt (bare de første {{limit}} brukes).",
+    "batchFitted": "Teksten er {{size}} mm, tilpasset slik at «{{text}}» får plass.",
+    "label": "Skilttekst",
+    "sample": "Tittel | Linje 2",
+    "samplePlaceholder": "Tittel | Undertittel",
+    "lineSyntax": "Legg til en liten andre linje med <code>|</code> eller en i full størrelse med <code>//</code>.",
+    "font": "Skrifttype",
+    "fontLabel": "Skrifttype: {{name}}",
+    "fontLoadFailed": "Skrifttypen kunne ikke lastes inn. Sjekk tilkoblingen og prøv igjen.",
+    "missingGlyphs_one": "Denne skrifttypen kan ikke tegne «{{chars}}», så det printes som «?».",
+    "missingGlyphs_other": "Denne skrifttypen kan ikke tegne disse tegnene, så de printes som «?»: {{chars}}",
+    "missingGlyphsFix": "Bytt til en skrifttype som kan",
+    "missingGlyphsNone": "Ingen av skrifttypene her kan tegne den teksten.",
+    "size": "Tekststørrelse",
+    "shrunk": "Krympet til {{size}} mm for å få plass på skiltet.",
+    "style": "Stil",
+    "modes": {
+      "raised": "Opphøyd",
+      "inlay": "Innfelt",
+      "engraved": "Gravert"
+    },
+    "modeHints": {
+      "raised": "Teksten står opp fra bunnplaten. Printes i én farge; bytt filament ved tekstlaget for to.",
+      "inlay": "Teksten ligger i flukt med overflaten som en egen del, for flerfargeprintere.",
+      "engraved": "Teksten er senket ned i bunnplaten."
+    },
+    "heightLabels": {
+      "raised": "Teksthøyde",
+      "inlay": "Innfellingsdybde",
+      "engraved": "Graveringsdybde"
+    },
+    "align": "Justering",
+    "aligns": {
+      "left": "Venstre",
+      "center": "Midtstilt",
+      "right": "Høyre"
+    },
+    "padding": "Sidemarg",
+    "offset": "Flytt opp / ned"
+  },
+  "extras": {
+    "title": "Tilvalg",
+    "hole": "Monteringshull",
+    "noHoleRoom": "Denne formen har ikke plass til et hull.",
+    "holeStyle": "Hulltype",
+    "holeInside": "Inne i skiltet",
+    "holeLoop": "Løkke utenfor",
+    "holeDiameter": "Hulldiameter",
+    "holePosition": "Hullets plassering",
+    "anchors": {
+      "left": "Venstre",
+      "right": "Høyre",
+      "top": "Øverst",
+      "bottom": "Nederst"
+    },
+    "border": "Opphøyd kant",
+    "noBorderRoom": "Denne formen er for smal for en kant.",
+    "borderWidth": "Kantbredde",
+    "borderHeight": "Kanthøyde",
+    "matchTextColour": "Samme farge som teksten",
+    "mirror": "Speilvend for stempler",
+    "mirrorHint": "Snur skiltet fra venstre mot høyre, slik at et stempel laget av det gir lesbar tekst.",
+    "watermark": "3dtag.app på baksiden",
+    "watermarkHint": "Feller nettstedets navn flatt inn i undersiden av bunnplaten."
+  },
+  "export": {
+    "formatLabel": "Filformat",
+    "about": {
+      "3mf": "Beholder bunnplate og tekst som egne fargede deler, for flerfargeprinting.",
+      "stl": "Ett enkelt mesh uten farge. Fungerer i alle slicere."
+    },
+    "failed": "Filen kunne ikke lages.",
+    "startOver": "Start på nytt",
+    "nothingToExport": "Legg til minst én skilttekst for å laste ned flere skilt.",
+    "saved": "Lagret {{filename}} ({{size}}).",
+    "savedFiles_one": "Lagret {{filename}} med {{count}} fil ({{size}}).",
+    "savedFiles_other": "Lagret {{filename}} med {{count}} filer ({{size}}).",
+    "building": "Lager {{current}} av {{total}}…",
+    "downloadZip_one": "Last ned ZIP ({{count}} skilt)",
+    "downloadZip_other": "Last ned ZIP ({{count}} skilt)",
+    "download": "Last ned {{format}}",
+    "sizeKb": "{{value}} kB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importer fil",
+    "importLabel": "Importer designfil",
+    "export": "Eksporter fil",
+    "exportLabel": "Eksporter designfil",
+    "tooLarge": "Filen er for stor til å være en designfil (grensen er 1 MB)."
+  },
+  "errors": {
+    "server": "Kunne ikke nå serveren. Prøv igjen.",
+    "noBackend": "Ingen backend er konfigurert.",
+    "signInService": "Kunne ikke nå innloggingstjenesten. Prøv igjen.",
+    "loadDesigns": "Kunne ikke laste inn de lagrede designene dine. Prøv igjen.",
+    "openDesign": "Kunne ikke åpne designet. Prøv igjen.",
+    "save": "Designet kunne ikke lagres. Prøv igjen.",
+    "rename": "Kunne ikke gi designet nytt navn. Prøv igjen.",
+    "deleteDesign": "Kunne ikke slette designet. Prøv igjen.",
+    "downloadDesign": "Kunne ikke laste ned designet. Prøv igjen.",
+    "share": "Kunne ikke lage en delingslenke. Prøv igjen.",
+    "unshare": "Kunne ikke slutte å dele designet. Prøv igjen.",
+    "loadShared": "Kunne ikke laste inn det delte designet. Prøv igjen.",
+    "claimTicket": "Kunne ikke klargjøre de lagrede designene dine for innlogging.",
+    "claim": "Kunne ikke overføre de tidligere lagrede designene dine.",
+    "deleteAccount": "Kunne ikke slette kontoen din. Prøv igjen.",
+    "quotaUnreachable": "Kunne ikke nå serveren for å sjekke om generering er tilgjengelig.",
+    "quota": "Kunne ikke sjekke om generering er tilgjengelig.",
+    "generate": "Kunne ikke generere en form akkurat nå. Prøv igjen.",
+    "loadKept": "Kunne ikke laste inn de lagrede KI-formene dine.",
+    "loadGenerated": "Kunne ikke laste inn de genererte KI-formene dine.",
+    "keep": "Kunne ikke lagre KI-formen. Prøv igjen.",
+    "unkeep": "Kunne ikke fjerne KI-formen. Prøv igjen.",
+    "deleteGenerated": "Kunne ikke slette den genererte formen. Prøv igjen.",
+    "library": "Kunne ikke laste inn formene i biblioteket.",
+    "api": {
+      "design-limit": "Du har nådd grensen for lagrede design. Slett ett for å lagre et nytt.",
+      "design-limit-anonymous": "Du har nådd grensen for lagrede design. Logg inn for å lagre flere, eller slett ett.",
+      "too-large": "Designet er for stort til å lagres.",
+      "not-a-design": "Designet kunne ikke leses.",
+      "newer-version": "Designet krever en nyere versjon av appen.",
+      "bad-artwork": "Grafikken i designet kunne ikke brukes.",
+      "missing-artwork": "Designet bruker en egen form, men grafikken til formen fulgte ikke med.",
+      "bad-name": "Et design må ha et navn.",
+      "generation-disabled": "KI-generering av former er midlertidig utilgjengelig.",
+      "in-flight": "En generering pågår allerede. Vent til den er ferdig.",
+      "user-limit": "Du har nådd dagens grense for genereringer. Prøv igjen i morgen.",
+      "user-limit-anonymous": "Du har nådd dagens grense for genereringer. Logg inn for å få flere, eller prøv igjen i morgen.",
+      "prompt-too-short": "Beskriv formen din med noen flere ord.",
+      "prompt-too-long": "Beskrivelsen er for lang. Kort den ned.",
+      "unusable": "Det gikk ikke å lage en form ut fra beskrivelsen. Prøv en enklere eller tydeligere beskrivelse.",
+      "timeout": "Genereringen tok for lang tid. Prøv igjen.",
+      "declined": "Den beskrivelsen kunne ikke brukes. Prøv å formulere den på en annen måte.",
+      "unavailable": "Formgeneratoren er midlertidig utilgjengelig. Prøv igjen om litt.",
+      "suspended": "Kontoen din er sperret."
+    },
+    "status": {
+      "401": "Logg inn for å gjøre dette.",
+      "404": "Dette ble ikke funnet. Det kan ha blitt slettet.",
+      "429": "For mange forespørsler. Prøv igjen senere.",
+      "server": "Noe gikk galt hos oss. Prøv igjen."
+    },
+    "auth": {
+      "notConfigured": "Innlogging er ikke konfigurert i denne versjonen.",
+      "redirectFailed": "Innloggingen kunne ikke fullføres. Prøv igjen.",
+      "googleStart": "Kunne ikke starte innloggingen med Google. Prøv igjen.",
+      "googleFailed": "Kunne ikke fullføre innloggingen med Google. Prøv igjen.",
+      "cancelled": "Innloggingen ble avbrutt.",
+      "register": "Kunne ikke opprette kontoen din. Prøv igjen.",
+      "badCredentials": "Feil e-postadresse eller passord.",
+      "failed": "Innloggingen mislyktes. Prøv igjen.",
+      "resetEmail": "Kunne ikke sende e-post for tilbakestilling akkurat nå. Prøv igjen.",
+      "updatePassword": "Kunne ikke oppdatere passordet ditt. Prøv igjen.",
+      "emailNotConfirmed": "Bekreft e-postadressen din først. Bekreftelseslenken ligger i innboksen din.",
+      "alreadyRegistered": "Det finnes allerede en konto med denne e-postadressen. Prøv å logge inn i stedet.",
+      "passwordTooShort_one": "Passordet må være på minst {{count}} tegn.",
+      "passwordTooShort_other": "Passordet må være på minst {{count}} tegn.",
+      "tooManyAttempts": "For mange forsøk. Vent litt og prøv igjen.",
+      "enterEmail": "Skriv inn e-postadressen din.",
+      "enterPassword": "Skriv inn passordet ditt.",
+      "passwordsDiffer": "Passordene er ikke like."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Kraftig",
+      "line": "Strektegning",
+      "detailed": "Detaljert"
+    },
+    "promptTooShort_one": "Skriv minst {{count}} tegn for å beskrive formen din.",
+    "promptTooShort_other": "Skriv minst {{count}} tegn for å beskrive formen din.",
+    "generateFailed": "Kunne ikke generere en form akkurat nå.",
+    "removed": "Fjernet fra Mine former.",
+    "saved": "Lagret i Mine former.",
+    "removeFailed": "Kunne ikke fjerne formen.",
+    "saveFailed": "Kunne ikke lagre formen.",
+    "deleteFailed": "Kunne ikke slette den genererte formen.",
+    "promptLabel": "Beskrivelse for 2D-SVG",
+    "promptPlaceholder": "f.eks. en minimalistisk kattesilhuett med spisse ører og krøllet hale",
+    "style": "Stil",
+    "textRoom": "La det være plass til tekst",
+    "generating": "Genererer…",
+    "generate": "Generer 2D-SVG",
+    "slow": "Dette kan ta et minutt eller mer.",
+    "unavailable": "KI-generering av former er midlertidig utilgjengelig.",
+    "quotaLeft_one": "{{count}} av {{limit}} genereringer igjen i dag.",
+    "quotaLeft_other": "{{count}} av {{limit}} genereringer igjen i dag.",
+    "quotaReached": "Dagens grense på {{limit}} er nådd (nullstilles kl. {{time}}).",
+    "previewLabel": "SVG-forhåndsvisning",
+    "previewRegion": "SVG-forhåndsviser",
+    "previewAlt": "Forhåndsvisning av den genererte formen",
+    "previewGenerating": "Genererer 2D-vektorform…",
+    "previewEmpty": "Forhåndsvisningen av 2D-SVG vises her",
+    "removing": "Fjerner…",
+    "saving": "Lagrer…",
+    "removeFromMine": "Fjern fra Mine former",
+    "saveShape": "Lagre SVG-form",
+    "history": "Genererte KI-former",
+    "savedBadge": "Lagret",
+    "deleteFromHistory": "Slett fra genererte KI-former"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Logg inn",
+      "signup": "Opprett konto",
+      "forgot": "Tilbakestill passord",
+      "reset": "Velg et nytt passord"
+    },
+    "confirmSent": "Sjekk e-posten din – vi har sendt en bekreftelseslenke til <strong>{{email}}</strong>.",
+    "confirmHint": "Åpne lenken i denne nettleseren innen en time, så blir designene du allerede har lagret, med over til kontoen din.",
+    "done": "Ferdig",
+    "resetSent": "Hvis det finnes en konto med den e-postadressen, er det sendt en lenke for å tilbakestille passordet.",
+    "resetSentHint": "Sjekk innboksen din og følg lenken for å velge et nytt passord.",
+    "backToSignIn": "Tilbake til innlogging",
+    "newPassword": "Nytt passord",
+    "passwordMin_one": "Minst {{count}} tegn.",
+    "passwordMin_other": "Minst {{count}} tegn.",
+    "confirmPassword": "Bekreft passord",
+    "updating": "Oppdaterer…",
+    "updatePassword": "Oppdater passord",
+    "forgotIntro": "Skriv inn e-postadressen din, så sender vi deg en lenke for å tilbakestille passordet.",
+    "email": "E-post",
+    "sending": "Sender…",
+    "sendReset": "Send lenke for tilbakestilling",
+    "google": "Fortsett med Google",
+    "or": "eller",
+    "modeLabel": "Logg inn eller opprett konto",
+    "password": "Passord",
+    "deleteAnytime": "Du kan når som helst slette kontoen din og de lagrede designene dine.",
+    "creating": "Oppretter konto…",
+    "signingIn": "Logger inn…",
+    "forgot": "Glemt passordet?",
+    "passwordUpdated": "Passordet ditt er oppdatert."
+  },
+  "account": {
+    "fallbackName": "Konto",
+    "menuLabel": "Konto",
+    "signOut": "Logg ut",
+    "delete": "Slett konto",
+    "deleteTitle": "Slette kontoen?",
+    "deleteBody": "Dette sletter kontoen din permanent, sammen med alle de lagrede designene dine, din egen grafikk og delingslenkene dine. Dette kan ikke angres.",
+    "deleting": "Sletter…"
+  },
+  "designs": {
+    "save": "Lagre design",
+    "saving": "Lagrer…",
+    "saved": "Lagret",
+    "mine": "Mine design",
+    "replaceTitle": "Erstatte det lagrede designet?",
+    "replaceShapeChanged": "Formen er endret siden designet sist ble lagret. Hvis du lagrer, erstattes den lagrede kopien med den nye formen.",
+    "replaceSame": "Dette designet er lagret tidligere. Hvis du lagrer, erstattes den lagrede kopien med det du ser nå.",
+    "saveAsNew": "Lagre som nytt design",
+    "replace": "Erstatt lagret design",
+    "retry": "Prøv igjen",
+    "loading": "Laster inn lagrede design…",
+    "empty": "Ingen lagrede design ennå. Bruk «Lagre design» for å ta vare på det gjeldende designet ditt.",
+    "open": "Åpne",
+    "openNamed": "Åpne {{name}}",
+    "nameLabel": "Navn på designet",
+    "saveName": "Lagre navn",
+    "shared": "Delt",
+    "rename": "Gi nytt navn",
+    "download": "Last ned",
+    "delete": "Slett",
+    "confirmDeleteLabel": "Bekreft sletting",
+    "confirmDelete": "Slette «{{name}}» permanent? Dette kan ikke angres.",
+    "artworkRemoved": "Formen som dette designet brukte, er fjernet, så designet vises med standardformen."
+  },
+  "share": {
+    "share": "Del",
+    "link": "Delingslenke",
+    "label": "Del design",
+    "warning": "Alle som har lenken, kan se designet, inkludert teksten.",
+    "copied": "Kopiert",
+    "copy": "Kopier lenke",
+    "stop": "Slutt å dele",
+    "create": "Lag delingslenke",
+    "copyManually": "Kopier lenken fra feltet nedenfor.",
+    "notFound": "Det delte designet ble ikke funnet.",
+    "openTitle": "Åpne delt design?",
+    "openBody": "Hvis du åpner «{{name}}», erstattes det gjeldende utkastet ditt.",
+    "openBodyUnnamed": "Hvis du åpner dette delte designet, erstattes det gjeldende utkastet ditt.",
+    "keepDraft": "Behold utkastet mitt",
+    "replaceDraft": "Erstatt utkastet"
+  }
+}

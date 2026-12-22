@@ -1,0 +1,488 @@
+{
+  "brand": {
+    "title": "3D nyomtatható névtábla- és címketervező ingyen",
+    "tagline": "Tervezz nyomtatható címkét, nézd meg 3D-ben, és töltsd le a 3MF/STL-fájlt.",
+    "description": "Tervezz 3D nyomtatható névtáblákat és címkéket a böngésződben: válassz formát és betűtípust, nézd meg 3D-ben, majd töltsd le a fájlokat."
+  },
+  "language": {
+    "menuLabel": "Nyelv"
+  },
+  "units": {
+    "mm": "mm"
+  },
+  "shapes": {
+    "rectangle": {
+      "name": "Téglalap"
+    },
+    "circle": {
+      "name": "Kör"
+    },
+    "oval": {
+      "name": "Ovális"
+    },
+    "pentagon": {
+      "name": "Ötszög"
+    },
+    "hexagon": {
+      "name": "Hatszög"
+    },
+    "octagon": {
+      "name": "Nyolcszög"
+    },
+    "diamond": {
+      "name": "Rombusz"
+    },
+    "star": {
+      "name": "Csillag"
+    },
+    "burst": {
+      "name": "Robbanás"
+    },
+    "plus": {
+      "name": "Plusz"
+    },
+    "arrow": {
+      "name": "Nyíl"
+    },
+    "heart": {
+      "name": "Szív"
+    },
+    "shield": {
+      "name": "Pajzs"
+    },
+    "tag": {
+      "name": "Címke"
+    },
+    "droplet": {
+      "name": "Csepp"
+    },
+    "house": {
+      "name": "Ház"
+    },
+    "leaf": {
+      "name": "Levél"
+    },
+    "tree": {
+      "name": "Fa"
+    },
+    "cloud": {
+      "name": "Felhő"
+    },
+    "bone": {
+      "name": "Csont"
+    },
+    "crescent": {
+      "name": "Félhold"
+    },
+    "stake": {
+      "name": "Karó"
+    },
+    "contour": {
+      "name": "Szöveg körvonala",
+      "hint": "A címke a szöveg körvonalát követi. A mérete a szöveg méretéhez igazodik."
+    },
+    "sweater": {
+      "name": "Karácsonyi pulóver",
+      "hint": "Kötött pulóver, a mellkasán a neveddel. A minta a szöveg színében készül."
+    }
+  },
+  "paramLabels": {
+    "width": "Szélesség",
+    "height": "Magasság",
+    "cornerRadius": "Sarok sugara",
+    "diameter": "Átmérő",
+    "size": "Méret",
+    "points": "Ágak száma",
+    "outlineWidth": "Körvonal szélessége",
+    "smoothing": "Simítás",
+    "length": "Hossz"
+  },
+  "fonts": {
+    "groups": {
+      "sans": "Talpatlan",
+      "serif": "Talpas",
+      "display": "Vastag címbetűk",
+      "script": "Kalligrafikus",
+      "hand": "Kézírásos",
+      "themed": "Stencil, írógép és tematikus",
+      "mono": "Fix szélességű"
+    },
+    "noCyrillic": "Cirill betűk nélkül"
+  },
+  "warnings": {
+    "loop-unattached": "Ehhez a formához nem lehetett fület illeszteni, ezért kimaradt.",
+    "border-too-wide": "A keret túl széles ehhez a formához, ezért kimaradt.",
+    "hole-no-room": "Ekkora furatnak nincs hely, ezért kimaradt.",
+    "text-needed": "Írj be szöveget: az adja a címke formáját.",
+    "text-not-outlined": "A szöveg körvonalát nem sikerült elkészíteni.",
+    "text-no-room": "A jelenlegi beállításokkal ezen a formán nincs hely a szövegnek.",
+    "lines-too-thin": "A terv egyes vonalai ebben a méretben 0,8 mm-nél vékonyabbak, és lehet, hogy nem nyomtathatók ki. Próbálj nagyobb szélességet.",
+    "text-not-solid": "A szövegből nem sikerült tömör testet készíteni; csak az alap látható.",
+    "plate-too-thin": "Az alap túl vékony a hátoldali berakáshoz, ezért az kimaradt.",
+    "qr-too-small": "A címke túl kicsi a hátoldali QR-kódhoz, ezért csak a szöveg került rá."
+  },
+  "document": {
+    "not-a-design": "Ez a fájl nem tervfájl.",
+    "newer-version": "Ehhez a tervfájlhoz az alkalmazás újabb verziója szükséges.",
+    "bad-artwork": "A fájlban lévő grafika nem használható."
+  },
+  "artwork": {
+    "too-large": "Ez a grafika túl nagy (legfeljebb {{limit}} kB lehet).",
+    "empty": "Ebben az SVG-ben nincs grafika.",
+    "no-plate": "Ehhez az SVG-hez nem sikerült alapot készíteni.",
+    "too-detailed": "Ez a grafika túl részletes ahhoz, hogy használni lehessen."
+  },
+  "common": {
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "loading": "Betöltés…",
+    "deleteNamed": "{{name}} törlése"
+  },
+  "topbar": {
+    "lightMode": "Világos mód",
+    "darkMode": "Sötét mód",
+    "switchToLight": "Váltás világos módra",
+    "switchToDark": "Váltás sötét módra",
+    "github": "GitHub-tároló"
+  },
+  "layout": {
+    "settings": "Címke beállításai",
+    "stage": "Előnézet és letöltés"
+  },
+  "notices": {
+    "dismiss": "Bezárás",
+    "shapeMissing": "A tervben használt egyéni forma már nincs eltárolva ebben a böngészőben, ezért az alapértelmezett formával jelenik meg."
+  },
+  "viewer": {
+    "canvasLabel": "A címke 3D előnézete. Húzd a forgatáshoz, görgess a nagyításhoz.",
+    "reset": "Nézet visszaállítása",
+    "noWebgl": "A 3D előnézethez WebGL szükséges, de az ebben a böngészőben ki van kapcsolva. Az STL-t így is letöltheted.",
+    "dimensionsLabel": "A modell méretei",
+    "dimensions": "{{x}} × {{y}} × {{z}} mm",
+    "triangles_one": "{{count, number}} háromszög",
+    "triangles_other": "{{count, number}} háromszög",
+    "loadingFont": "Betűtípus betöltése…"
+  },
+  "colours": {
+    "label": "Színek",
+    "hint": "Az előnézetben láthatók, és a letöltött 3MF-fájlokba is bekerülnek. Az STL-fájlok nem tárolnak színt.",
+    "plate": "Alap",
+    "text": "Szöveg"
+  },
+  "field": {
+    "valueIn": "{{label}} ({{unit}})"
+  },
+  "shape": {
+    "title": "Forma",
+    "categoryLabel": "Formakategória",
+    "categories": {
+      "geometric": "Mértani",
+      "labels": "Szöveges címkék",
+      "objects": "Tárgyak",
+      "custom": "Saját formák",
+      "ai": "MI-alkotó"
+    },
+    "deleteFromMine": "Törlés a Saját formák közül",
+    "deleteFailed": "Nem sikerült törölni ezt a formát. Kérjük, próbáld újra.",
+    "thickness": "Vastagság"
+  },
+  "text": {
+    "title": "Szöveg",
+    "make": "Készítés",
+    "oneTag": "Egy címke",
+    "batch": "Sorozat",
+    "batchLabel": "Címkék szövege",
+    "batchPlaceholder": "Só, Bors, Paprika | füstölt\nGarázs // Szerszámok",
+    "batchHint": "Vesszőnként vagy soronként egy címke, legfeljebb {{limit}} darab.",
+    "batchEachCut": "Minden címke a saját szövegéhez igazodik.",
+    "batchSameSize": "Minden címke ugyanakkora szövegméretet kap, a leghosszabb szöveg alapján.",
+    "batchCount_one": "{{count}} címke.",
+    "batchCount_other": "{{count}} címke.",
+    "batchCountTruncated_one": "{{count}} címke (csak az első {{limit}} készül el).",
+    "batchCountTruncated_other": "{{count}} címke (csak az első {{limit}} készül el).",
+    "batchFitted": "A szöveg {{size}} mm-es, hogy ez is elférjen: „{{text}}”.",
+    "label": "Címke szövege",
+    "sample": "Cím | Alcím",
+    "samplePlaceholder": "Cím | Alcím",
+    "lineSyntax": "A <code>|</code> jellel kisebb második sort, a <code>//</code> jellel teljes méretű sort adhatsz hozzá.",
+    "font": "Betűtípus",
+    "fontLabel": "Betűtípus: {{name}}",
+    "fontLoadFailed": "Nem sikerült betölteni ezt a betűtípust. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "missingGlyphs_one": "Ebben a betűtípusban nincs „{{chars}}” karakter, ezért „?” kerül a helyére.",
+    "missingGlyphs_other": "Ezek a karakterek hiányoznak a betűtípusból, ezért „?” kerül a helyükre: {{chars}}",
+    "missingGlyphsFix": "Megfelelő betűtípus keresése",
+    "missingGlyphsNone": "Az itteni betűtípusok egyike sem tudja megjeleníteni ezt a szöveget.",
+    "size": "Szövegméret",
+    "shrunk": "{{size}} mm-re csökkentve, hogy elférjen a címkén.",
+    "style": "Stílus",
+    "modes": {
+      "raised": "Domború",
+      "inlay": "Berakott",
+      "engraved": "Vésett"
+    },
+    "modeHints": {
+      "raised": "A szöveg kiemelkedik az alapból. Egy színnel nyomtatható; két színhez cserélj filamentet a szöveg rétegénél.",
+      "inlay": "A szöveg külön alkatrészként, a felülettel egy síkban ül – többszínű nyomtatókhoz.",
+      "engraved": "A szöveg bele van vésve az alapba."
+    },
+    "heightLabels": {
+      "raised": "Szövegmagasság",
+      "inlay": "Berakás mélysége",
+      "engraved": "Vésés mélysége"
+    },
+    "align": "Igazítás",
+    "aligns": {
+      "left": "Balra",
+      "center": "Középre",
+      "right": "Jobbra"
+    },
+    "padding": "Oldalsó térköz",
+    "offset": "Mozgatás fel / le"
+  },
+  "extras": {
+    "title": "Extrák",
+    "hole": "Rögzítőfurat",
+    "noHoleRoom": "Ezen a formán nincs hely furatnak.",
+    "holeStyle": "Furat típusa",
+    "holeInside": "A címkén belül",
+    "holeLoop": "Külső fül",
+    "holeDiameter": "Furat átmérője",
+    "holePosition": "Furat helye",
+    "anchors": {
+      "left": "Balra",
+      "right": "Jobbra",
+      "top": "Felül",
+      "bottom": "Alul"
+    },
+    "border": "Domború keret",
+    "noBorderRoom": "Ez a forma túl keskeny a kerethez.",
+    "borderWidth": "Keret szélessége",
+    "borderHeight": "Keret magassága",
+    "matchTextColour": "A szöveg színében",
+    "mirror": "Tükrözés bélyegzőhöz",
+    "mirrorHint": "Vízszintesen tükrözi a címkét, így a belőle készült bélyegző olvasható szöveget nyom.",
+    "watermark": "3dtag.app a hátoldalon",
+    "watermarkHint": "A weboldal neve sík berakásként kerül az alap aljára."
+  },
+  "export": {
+    "formatLabel": "Fájlformátum",
+    "about": {
+      "3mf": "Az alapot és a szöveget külön, színes alkatrészként tárolja – többszínű nyomtatáshoz.",
+      "stl": "Egyetlen háló, színek nélkül. Minden szeletelővel működik."
+    },
+    "failed": "Nem sikerült létrehozni a fájlt.",
+    "startOver": "Újrakezdés",
+    "nothingToExport": "Sorozat letöltéséhez adj meg legalább egy címkeszöveget.",
+    "saved": "Mentve: {{filename}} ({{size}}).",
+    "savedFiles_one": "Mentve: {{filename}}, {{count}} fájllal ({{size}}).",
+    "savedFiles_other": "Mentve: {{filename}}, {{count}} fájllal ({{size}}).",
+    "building": "Készül: {{current}}/{{total}}…",
+    "downloadZip_one": "ZIP letöltése ({{count}} címke)",
+    "downloadZip_other": "ZIP letöltése ({{count}} címke)",
+    "download": "{{format}} letöltése",
+    "sizeKb": "{{value}} kB",
+    "sizeMb": "{{value}} MB"
+  },
+  "file": {
+    "import": "Importálás",
+    "importLabel": "Tervfájl importálása",
+    "export": "Exportálás",
+    "exportLabel": "Tervfájl exportálása",
+    "tooLarge": "Ez a fájl túl nagy ahhoz, hogy tervfájl legyen (legfeljebb 1 MB lehet)."
+  },
+  "errors": {
+    "server": "Nem sikerült elérni a szervert. Kérjük, próbáld újra.",
+    "noBackend": "Nincs beállítva háttérrendszer.",
+    "signInService": "Nem sikerült elérni a bejelentkezési szolgáltatást. Kérjük, próbáld újra.",
+    "loadDesigns": "Nem sikerült betölteni a mentett terveidet. Kérjük, próbáld újra.",
+    "openDesign": "Nem sikerült megnyitni ezt a tervet. Kérjük, próbáld újra.",
+    "save": "Nem sikerült menteni a tervet. Kérjük, próbáld újra.",
+    "rename": "Nem sikerült átnevezni ezt a tervet. Kérjük, próbáld újra.",
+    "deleteDesign": "Nem sikerült törölni ezt a tervet. Kérjük, próbáld újra.",
+    "downloadDesign": "Nem sikerült letölteni ezt a tervet. Kérjük, próbáld újra.",
+    "share": "Nem sikerült megosztási linket létrehozni. Kérjük, próbáld újra.",
+    "unshare": "Nem sikerült leállítani a terv megosztását. Kérjük, próbáld újra.",
+    "loadShared": "Nem sikerült betölteni ezt a megosztott tervet. Kérjük, próbáld újra.",
+    "claimTicket": "Nem sikerült előkészíteni a mentett terveidet a bejelentkezéshez.",
+    "claim": "Nem sikerült a fiókodhoz adni a korábban mentett terveidet.",
+    "deleteAccount": "Nem sikerült törölni a fiókodat. Kérjük, próbáld újra.",
+    "quotaUnreachable": "Nem sikerült elérni a szervert, így nem tudjuk, elérhető-e most a generálás.",
+    "quota": "Nem sikerült ellenőrizni, hogy elérhető-e most a generálás.",
+    "generate": "Most nem sikerült formát generálni. Kérjük, próbáld újra.",
+    "loadKept": "Nem sikerült betölteni a mentett MI-formáidat.",
+    "loadGenerated": "Nem sikerült betölteni a generált MI-formáidat.",
+    "keep": "Nem sikerült menteni ezt az MI-formát. Kérjük, próbáld újra.",
+    "unkeep": "Nem sikerült eltávolítani ezt az MI-formát. Kérjük, próbáld újra.",
+    "deleteGenerated": "Nem sikerült törölni ezt a generált formát. Kérjük, próbáld újra.",
+    "library": "Nem sikerült betölteni a könyvtár formáit.",
+    "api": {
+      "design-limit": "Elérted a mentett tervek maximális számát. Törölj egyet, hogy újat menthess.",
+      "design-limit-anonymous": "Elérted a mentett tervek maximális számát. Jelentkezz be, hogy többet menthess, vagy törölj egyet.",
+      "too-large": "Ez a terv túl nagy a mentéshez.",
+      "not-a-design": "Ezt a tervet nem sikerült beolvasni.",
+      "newer-version": "Ehhez a tervhez az alkalmazás újabb verziója szükséges.",
+      "bad-artwork": "A tervben lévő grafika nem használható.",
+      "missing-artwork": "Ez a terv egyéni formát használ, de a grafikája nélkül érkezett.",
+      "bad-name": "A tervnek nevet kell adni.",
+      "generation-disabled": "Az MI-alapú formagenerálás átmenetileg nem érhető el.",
+      "in-flight": "Már folyamatban van egy generálás. Kérjük, várd meg, amíg befejeződik.",
+      "user-limit": "Elérted a mai generálási korlátot. Próbáld újra holnap.",
+      "user-limit-anonymous": "Elérted a mai generálási korlátot. Jelentkezz be, hogy többet kapj, vagy próbáld újra holnap.",
+      "prompt-too-short": "Írd le a formát néhány szóval bővebben.",
+      "prompt-too-long": "Ez a leírás túl hosszú. Kérjük, rövidítsd le.",
+      "unusable": "Ebből a leírásból nem sikerült formát készíteni. Próbálkozz egyszerűbb vagy egyértelműbb prompttal.",
+      "timeout": "A generálás túl sokáig tartott. Kérjük, próbáld újra.",
+      "declined": "Ezt a promptot nem lehetett felhasználni. Próbáld meg átfogalmazni a leírást.",
+      "unavailable": "A formagenerátor átmenetileg nem érhető el. Kérjük, próbáld újra kicsit később.",
+      "suspended": "A fiókodat felfüggesztettük."
+    },
+    "status": {
+      "401": "Ehhez be kell jelentkezned.",
+      "404": "Ez nem található. Lehet, hogy törölték.",
+      "429": "Túl sok kérés érkezett. Kérjük, próbáld újra később.",
+      "server": "Nálunk történt hiba. Kérjük, próbáld újra."
+    },
+    "auth": {
+      "notConfigured": "Ebben a változatban nincs beállítva a bejelentkezés.",
+      "redirectFailed": "Nem sikerült befejezni a bejelentkezést. Kérjük, próbáld újra.",
+      "googleStart": "Nem sikerült elindítani a Google-bejelentkezést. Kérjük, próbáld újra.",
+      "googleFailed": "Nem sikerült befejezni a Google-bejelentkezést. Kérjük, próbáld újra.",
+      "cancelled": "A bejelentkezés megszakadt.",
+      "register": "Nem sikerült létrehozni a fiókodat. Kérjük, próbáld újra.",
+      "badCredentials": "Hibás e-mail-cím vagy jelszó.",
+      "failed": "A hitelesítés nem sikerült. Kérjük, próbáld újra.",
+      "resetEmail": "Most nem sikerült elküldeni a visszaállító e-mailt. Kérjük, próbáld újra.",
+      "updatePassword": "Nem sikerült frissíteni a jelszavadat. Kérjük, próbáld újra.",
+      "emailNotConfirmed": "Előbb erősítsd meg az e-mail-címedet. A megerősítő linket a postafiókodban találod.",
+      "alreadyRegistered": "Ezzel az e-mail-címmel már létezik fiók. Próbálj meg inkább bejelentkezni.",
+      "passwordTooShort_one": "A jelszónak legalább {{count}} karakterből kell állnia.",
+      "passwordTooShort_other": "A jelszónak legalább {{count}} karakterből kell állnia.",
+      "tooManyAttempts": "Túl sok próbálkozás. Várj egy kicsit, majd próbáld újra.",
+      "enterEmail": "Add meg az e-mail-címedet.",
+      "enterPassword": "Add meg a jelszavadat.",
+      "passwordsDiffer": "A jelszavak nem egyeznek."
+    }
+  },
+  "ai": {
+    "styles": {
+      "bold": "Markáns",
+      "line": "Vonalrajz",
+      "detailed": "Részletes"
+    },
+    "promptTooShort_one": "Legalább {{count}} karakterrel írd le a formát.",
+    "promptTooShort_other": "Legalább {{count}} karakterrel írd le a formát.",
+    "generateFailed": "Most nem sikerült formát generálni.",
+    "removed": "Eltávolítva a Saját formák közül.",
+    "saved": "Mentve a Saját formák közé.",
+    "removeFailed": "Nem sikerült eltávolítani ezt a formát.",
+    "saveFailed": "Nem sikerült menteni ezt a formát.",
+    "deleteFailed": "Nem sikerült törölni ezt a generált formát.",
+    "promptLabel": "2D SVG-prompt",
+    "promptPlaceholder": "pl. Minimalista macskasziluett hegyes fülekkel és kunkori farokkal",
+    "style": "Stílus",
+    "textRoom": "Hely a szövegnek",
+    "generating": "Generálás…",
+    "generate": "2D SVG generálása",
+    "slow": "Ez egy percig vagy tovább is eltarthat.",
+    "unavailable": "Az MI-alapú formagenerálás átmenetileg nem érhető el.",
+    "quotaLeft_one": "Ma még {{count}} generálásod van hátra (napi keret: {{limit}}).",
+    "quotaLeft_other": "Ma még {{count}} generálásod van hátra (napi keret: {{limit}}).",
+    "quotaReached": "Elérted a mai {{limit}} generálásos korlátot (megújul: {{time}}).",
+    "previewLabel": "SVG-előnézet",
+    "previewRegion": "SVG-előnézeti terület",
+    "previewAlt": "A generált forma előnézete",
+    "previewGenerating": "2D vektoros forma generálása…",
+    "previewEmpty": "Itt jelenik meg a 2D SVG előnézete",
+    "removing": "Eltávolítás…",
+    "saving": "Mentés…",
+    "removeFromMine": "Eltávolítás a Saját formák közül",
+    "saveShape": "SVG-terv mentése",
+    "history": "Generált MI-formák",
+    "savedBadge": "Mentve",
+    "deleteFromHistory": "Törlés a generált MI-formák közül"
+  },
+  "auth": {
+    "titles": {
+      "signin": "Bejelentkezés",
+      "signup": "Regisztráció",
+      "forgot": "Jelszó visszaállítása",
+      "reset": "Új jelszó megadása"
+    },
+    "confirmSent": "Nézd meg a postafiókodat – megerősítő linket küldtünk erre a címre: <strong>{{email}}</strong>.",
+    "confirmHint": "Egy órán belül nyisd meg a linket ebben a böngészőben, hogy a már mentett terveid átkerüljenek a fiókodba.",
+    "done": "Kész",
+    "resetSent": "Ha tartozik fiók ehhez az e-mail-címhez, elküldtük rá a jelszó-visszaállító linket.",
+    "resetSentHint": "Nézd meg a postafiókodat, és a linkre kattintva válassz új jelszót.",
+    "backToSignIn": "Vissza a bejelentkezéshez",
+    "newPassword": "Új jelszó",
+    "passwordMin_one": "Legalább {{count}} karakter.",
+    "passwordMin_other": "Legalább {{count}} karakter.",
+    "confirmPassword": "Jelszó megerősítése",
+    "updating": "Frissítés…",
+    "updatePassword": "Jelszó frissítése",
+    "forgotIntro": "Add meg az e-mail-címedet, és küldünk egy linket a jelszavad visszaállításához.",
+    "email": "E-mail-cím",
+    "sending": "Küldés…",
+    "sendReset": "Visszaállító link küldése",
+    "google": "Folytatás Google-fiókkal",
+    "or": "vagy",
+    "modeLabel": "Bejelentkezés vagy regisztráció",
+    "password": "Jelszó",
+    "deleteAnytime": "A fiókodat és a tárolt terveidet bármikor törölheted.",
+    "creating": "Fiók létrehozása…",
+    "signingIn": "Bejelentkezés…",
+    "forgot": "Elfelejtetted a jelszavad?",
+    "passwordUpdated": "A jelszavad frissült."
+  },
+  "account": {
+    "fallbackName": "Fiók",
+    "menuLabel": "Fiók",
+    "signOut": "Kijelentkezés",
+    "delete": "Fiók törlése",
+    "deleteTitle": "Törlöd a fiókodat?",
+    "deleteBody": "Ezzel véglegesen törlöd a fiókodat, az összes mentett tervedet, egyéni grafikádat és megosztási linkedet. Ez nem vonható vissza.",
+    "deleting": "Törlés…"
+  },
+  "designs": {
+    "save": "Terv mentése",
+    "saving": "Mentés…",
+    "saved": "Mentve",
+    "mine": "Terveim",
+    "replaceTitle": "Lecseréled a mentett tervet?",
+    "replaceShapeChanged": "A forma megváltozott a terv legutóbbi mentése óta. A mentés az új formával cseréli le a mentett példányt.",
+    "replaceSame": "Ezt a tervet már mentetted korábban. A mentés azzal cseréli le a mentett példányt, amit most látsz.",
+    "saveAsNew": "Mentés új tervként",
+    "replace": "Mentett terv lecserélése",
+    "retry": "Újra",
+    "loading": "Mentett tervek betöltése…",
+    "empty": "Még nincs mentett terved. A „Terv mentése” gombbal megőrizheted a mostani tervedet.",
+    "open": "Megnyitás",
+    "openNamed": "{{name}} megnyitása",
+    "nameLabel": "Terv neve",
+    "saveName": "Név mentése",
+    "shared": "Megosztva",
+    "rename": "Átnevezés",
+    "download": "Letöltés",
+    "delete": "Törlés",
+    "confirmDeleteLabel": "Törlés megerősítése",
+    "confirmDelete": "Véglegesen törlöd ezt: „{{name}}”? Ez nem vonható vissza.",
+    "artworkRemoved": "A tervben használt formát eltávolították, ezért az alapértelmezett formával jelenik meg."
+  },
+  "share": {
+    "share": "Megosztás",
+    "link": "Megosztási link",
+    "label": "Terv megosztása",
+    "warning": "A link birtokában bárki láthatja ezt a tervet, a szövegével együtt.",
+    "copied": "Másolva",
+    "copy": "Link másolása",
+    "stop": "Megosztás leállítása",
+    "create": "Megosztási link létrehozása",
+    "copyManually": "Másold ki a linket az alábbi mezőből.",
+    "notFound": "Ez a megosztott terv nem található.",
+    "openTitle": "Megnyitod a megosztott tervet?",
+    "openBody": "„{{name}}” megnyitása lecseréli a jelenlegi piszkozatodat.",
+    "openBodyUnnamed": "A megosztott terv megnyitása lecseréli a jelenlegi piszkozatodat.",
+    "keepDraft": "Piszkozat megtartása",
+    "replaceDraft": "Piszkozat lecserélése"
+  }
+}

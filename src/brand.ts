@@ -19,6 +19,12 @@ export const brand = config;
 export type ThemePalette = typeof brand.palette.light;
 export type PaletteRole = keyof ThemePalette;
 export type BrandPalette = typeof brand.palette;
+/**
+ * Light or dark. It lives here, not with the app's state, because the viewer
+ * uses it too, and the viewer is built on its own by the backend's admin app:
+ * nothing it refers to, even as a type, may lead to the rest of the app.
+ */
+export type Theme = keyof BrandPalette;
 
 /** Relative luminance (0 = black, 1 = white) for a #rrggbb hex colour. */
 function luminance(hex: string): number {
