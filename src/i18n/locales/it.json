@@ -116,7 +116,7 @@
     "text-needed": "Scrivi del testo per dare forma a questa targhetta.",
     "text-not-outlined": "Impossibile tracciare il contorno di questo testo.",
     "text-no-room": "Con le impostazioni attuali non c'è spazio per il testo su questa forma.",
-    "lines-too-thin": "A questa dimensione alcune linee del progetto sono più sottili di 0,8 mm e potrebbero non essere stampate. Prova ad aumentare la larghezza.",
+    "lines-too-thin": "A questa dimensione alcune linee del progetto sono più sottili di 0,4 mm. Potrebbe servirti un ugello più piccolo per stamparle bene.",
     "text-not-solid": "Impossibile trasformare questo testo in un solido; viene mostrata solo la base.",
     "plate-too-thin": "La base è troppo sottile per mettere qualcosa sul retro, quindi è rimasto vuoto.",
     "back-text-no-room": "Sul retro non c'è spazio per il testo, quindi è stato omesso.",
@@ -490,7 +490,19 @@
     "delete": "Elimina",
     "confirmDeleteLabel": "Conferma eliminazione",
     "confirmDelete": "Eliminare definitivamente «{{name}}»? L'operazione non può essere annullata.",
-    "artworkRemoved": "La forma usata da questo progetto è stata rimossa, quindi il progetto viene mostrato con la forma predefinita."
+    "artworkRemoved": "La forma usata da questo progetto è stata rimossa, quindi il progetto viene mostrato con la forma predefinita.",
+    "examples": {
+      "title": "Esempio - {{name}}",
+      "names": {
+        "basil": "Segnapianta per basilico",
+        "site": "3dtag.app",
+        "tag": "Etichetta",
+        "keychain": "Portachiavi",
+        "stake": "Picchetto",
+        "sweater": "Decorazione per l'albero di Natale",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Condividi",
@@ -550,7 +562,7 @@
       },
       "library": {
         "title": "Conserva i tuoi progetti",
-        "body": "«{{save}}» tiene da parte questa targhetta. «{{mine}}» apre quelle che hai salvato."
+        "body": "“{{save}}” conserva questa targhetta per dopo. “{{mine}}” apre quelle che hai salvato, con alcuni esempi da cui partire."
       },
       "ai": {
         "title": "Crea una forma con l'IA",

@@ -116,7 +116,7 @@
     "text-needed": "Skriv in lite text så att skylten får sin form.",
     "text-not-outlined": "Det gick inte att skapa en kontur runt den här texten.",
     "text-no-room": "Det finns inte plats för text på den här formen med nuvarande inställningar.",
-    "lines-too-thin": "Vissa linjer i den här designen är tunnare än 0,8 mm i den här storleken och kanske inte går att skriva ut. Prova en större bredd.",
+    "lines-too-thin": "Vissa linjer i den här designen är tunnare än 0,4 mm i den här storleken. Du kan behöva ett mindre munstycke för att skriva ut dem.",
     "text-not-solid": "Texten kunde inte göras om till en solid kropp; bara bottenplattan visas.",
     "plate-too-thin": "Bottenplattan är för tunn för att ha något på baksidan, så den lämnades tom.",
     "back-text-no-room": "Det finns inte plats för texten på baksidan, så den utelämnades.",
@@ -480,7 +480,19 @@
     "delete": "Radera",
     "confirmDeleteLabel": "Bekräfta radering",
     "confirmDelete": "Radera ”{{name}}” permanent? Det går inte att ångra.",
-    "artworkRemoved": "Formen som designen använde har tagits bort, så designen visas med standardformen."
+    "artworkRemoved": "Formen som designen använde har tagits bort, så designen visas med standardformen.",
+    "examples": {
+      "title": "Exempel - {{name}}",
+      "names": {
+        "basil": "Basilikaskylt",
+        "site": "3dtag.app",
+        "tag": "Etikett",
+        "keychain": "Nyckelring",
+        "stake": "Växtpinne",
+        "sweater": "Julgranspynt",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Dela",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Spara dina designer",
-        "body": "”{{save}}” sparar den här skylten till senare. ”{{mine}}” öppnar dem du har sparat."
+        "body": "”{{save}}” sparar skylten till senare. ”{{mine}}” öppnar dem du har sparat, tillsammans med några exempel att börja från."
       },
       "ai": {
         "title": "Skapa en form med AI",

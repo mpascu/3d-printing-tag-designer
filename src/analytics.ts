@@ -92,10 +92,10 @@ interface Events {
   design_saved: DesignProperties & { is_new: boolean };
   design_save_failed: { reason: string };
   my_designs_opened: undefined;
-  design_opened: OpenedDesign;
+  design_opened: OpenedDesign & { is_example: boolean };
   design_renamed: undefined;
   design_deleted: undefined;
-  saved_design_downloaded: OpenedDesign;
+  saved_design_downloaded: OpenedDesign & { is_example: boolean };
   share_link_created: undefined;
   share_link_copied: undefined;
   share_link_removed: undefined;

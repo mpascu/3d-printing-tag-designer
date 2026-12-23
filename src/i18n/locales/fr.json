@@ -116,7 +116,7 @@
     "text-needed": "Saisissez du texte pour donner sa forme à cette étiquette.",
     "text-not-outlined": "Impossible de tracer le contour de ce texte.",
     "text-no-room": "Il n’y a pas de place pour le texte sur cette forme avec les réglages actuels.",
-    "lines-too-thin": "Certains traits de ce dessin font moins de 0,8 mm à cette taille et risquent de ne pas s’imprimer. Essayez une largeur plus grande.",
+    "lines-too-thin": "Certains traits de ce dessin font moins de 0,4 mm à cette taille. Il vous faudra peut-être une buse plus petite pour bien les imprimer.",
     "text-not-solid": "Ce texte n’a pas pu être transformé en solide ; seule la base est affichée.",
     "plate-too-thin": "La base est trop fine pour recevoir quoi que ce soit au dos ; il est donc resté vierge.",
     "back-text-no-room": "Il n’y a pas de place pour le texte au dos ; il n’a donc pas été ajouté.",
@@ -490,7 +490,19 @@
     "delete": "Supprimer",
     "confirmDeleteLabel": "Confirmer la suppression",
     "confirmDelete": "Supprimer définitivement « {{name}} » ? Cette action est irréversible.",
-    "artworkRemoved": "La forme utilisée par ce projet a été supprimée ; il est donc affiché avec la forme par défaut."
+    "artworkRemoved": "La forme utilisée par ce projet a été supprimée ; il est donc affiché avec la forme par défaut.",
+    "examples": {
+      "title": "Exemple - {{name}}",
+      "names": {
+        "basil": "Marqueur de basilic",
+        "site": "3dtag.app",
+        "tag": "Étiquette",
+        "keychain": "Porte-clés",
+        "stake": "Piquet",
+        "sweater": "Décoration de sapin de Noël",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Partager",
@@ -550,7 +562,7 @@
       },
       "library": {
         "title": "Conservez vos projets",
-        "body": "« {{save}} » garde cette étiquette pour plus tard. « {{mine}} » ouvre celles que vous avez enregistrées."
+        "body": "« {{save}} » garde cette étiquette pour plus tard. « {{mine}} » ouvre celles que vous avez enregistrées, avec quelques exemples pour commencer."
       },
       "ai": {
         "title": "Créez une forme avec l’IA",

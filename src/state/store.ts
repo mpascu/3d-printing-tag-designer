@@ -6,7 +6,7 @@ import type { ExportFormat } from '../export/download';
 import { hexColour, parseDocument, type ParsedDocument } from '../model/document';
 import { sanitizeSpec, type LabelSpec } from '../model/spec';
 import { keepArtwork, touchArtwork } from '../shapes/custom';
-import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, registerArtwork, unregisterArtwork } from '../shapes/registry';
+import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, libraryCategoryOf, registerArtwork, unregisterArtwork } from '../shapes/registry';
 import { FRESH_COLOURS, freshSpec, hasFreshColours, isFormerFreshSpec } from './fresh';
 
 export type { Theme };
@@ -131,7 +131,9 @@ export const useStore = create<AppState>()(
         if (!parsed.ok) return parsed;
         const { colours, artwork } = parsed.document;
         let { spec } = parsed.document;
-        if (artwork) {
+        // A library shape is in the picker already, so it does not go under "My shapes" as well.
+        const inLibrary = libraryCategoryOf(spec.shape.id) !== null && artworkOf(spec.shape.id)?.svg === artwork?.svg;
+        if (artwork && !inLibrary) {
           // The shape may be filed under another id than the file gave it; the design follows it there.
           const id = registerArtwork(artwork);
           const kept = artworkOf(id) ?? artwork;

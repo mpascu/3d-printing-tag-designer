@@ -98,6 +98,9 @@ export type TourTrigger = 'first_visit' | 'help_button';
 interface TourState {
   open: boolean;
   trigger: TourTrigger;
+  /** The step being shown, for a part of the app that has something to open for it. */
+  step: TourStepId | null;
+  setStep(step: TourStepId | null): void;
   /** Opens the tour at its welcome. From then on it is not offered by itself again. */
   start(trigger?: TourTrigger): void;
   close(): void;
@@ -106,6 +109,8 @@ interface TourState {
 export const useTour = create<TourState>()((set) => ({
   open: false,
   trigger: 'help_button',
+  step: null,
+  setStep: (step) => set({ step }),
   start: (trigger = 'help_button') => {
     remember();
     set({ open: true, trigger });

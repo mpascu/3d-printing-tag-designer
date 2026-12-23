@@ -69,7 +69,7 @@ export const ISSUE_TEXT: Record<IssueCode, string> = {
   'text-needed': 'Type some text to give this tag its shape.',
   'text-not-outlined': 'This text could not be outlined.',
   'text-no-room': 'There is no room for text on this shape with the current settings.',
-  'lines-too-thin': 'Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.',
+  'lines-too-thin': 'Some lines in this design are under 0.4 mm at this size. You might need a smaller nozzle to print them successfully.',
   'text-not-solid': 'This text could not be turned into a solid; showing the plate only.',
   'plate-too-thin': 'The plate is too thin for anything on the back, so the back was left plain.',
   'back-text-no-room': 'There is no room for the text on the back, so it was left off.',
@@ -102,7 +102,7 @@ const HOLE_TEXT_GAP = 1; // clear space between a hole and text, mm
 const PAD_Y = 1; // minimum space above and below text, mm
 const MIN_FLOOR = 0.4; // plate left under engraved or inlaid text, mm
 const LINE_GAP = 0.25; // gap between lines, as a fraction of the text size
-const MIN_LINE = 0.8; // artwork lines thinner than this may not print, mm (two passes of a 0.4 mm nozzle)
+const MIN_LINE = 0.4; // artwork lines thinner than this may not print, mm (one pass of the usual 0.4 mm nozzle)
 const TYPICAL_TEXT_ASPECT = 3; // a short word or two is about three times wider than tall
 const MIN_BACK_DEPTH = 0.2; // a shallower pocket in the back is less than a layer, mm
 const BACK_PAD_X = 2; // clear space on either side of the QR code, mm

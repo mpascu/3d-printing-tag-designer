@@ -116,7 +116,7 @@
     "text-needed": "Escribe algo de texto para dar forma a esta etiqueta.",
     "text-not-outlined": "No se pudo trazar el contorno de este texto.",
     "text-no-room": "Con la configuración actual no hay espacio para el texto en esta forma.",
-    "lines-too-thin": "A este tamaño, algunas líneas del diseño miden menos de 0,8 mm y puede que no se impriman. Prueba con un ancho mayor.",
+    "lines-too-thin": "A este tamaño, algunas líneas del diseño miden menos de 0,4 mm. Puede que necesites una boquilla más pequeña para imprimirlas bien.",
     "text-not-solid": "No se pudo convertir este texto en un sólido; solo se muestra la base.",
     "plate-too-thin": "La base es demasiado delgada para poner nada en el reverso, así que se ha dejado liso.",
     "back-text-no-room": "No hay espacio para el texto en el reverso, así que no se incluye.",
@@ -490,7 +490,19 @@
     "delete": "Eliminar",
     "confirmDeleteLabel": "Confirmar eliminación",
     "confirmDelete": "¿Eliminar «{{name}}» de forma permanente? No se puede deshacer.",
-    "artworkRemoved": "La forma que usaba este diseño se eliminó, así que se muestra con la forma predeterminada."
+    "artworkRemoved": "La forma que usaba este diseño se eliminó, así que se muestra con la forma predeterminada.",
+    "examples": {
+      "title": "Ejemplo - {{name}}",
+      "names": {
+        "basil": "Marcador de albahaca",
+        "site": "3dtag.app",
+        "tag": "Etiqueta",
+        "keychain": "Llavero",
+        "stake": "Estaca",
+        "sweater": "Adorno para el árbol de Navidad",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Compartir",
@@ -550,7 +562,7 @@
       },
       "library": {
         "title": "Conserva tus diseños",
-        "body": "«{{save}}» guarda esta etiqueta para más adelante. «{{mine}}» abre las que ya has guardado."
+        "body": "«{{save}}» guarda esta etiqueta para más tarde. «{{mine}}» abre las que has guardado, con algunos ejemplos para empezar."
       },
       "ai": {
         "title": "Crea una forma con IA",

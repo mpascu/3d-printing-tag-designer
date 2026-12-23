@@ -16,17 +16,17 @@ interface StepView {
   pad: number;
   /** The lit part can be used while the step is shown. Everywhere else the page is out of reach. */
   live?: boolean;
-  /** Another step's part that is lit too, without the frame around it. */
-  also?: TourStepId;
+  /** A second part that is lit too, without the frame around it: its `data-tour` and how far the light reaches past it. */
+  also?: { part: string; pad: number };
 }
 
 const VIEWS: Record<TourStepId, StepView> = {
   shape: { side: 'right', pad: -6 },
   text: { side: 'right', pad: 10 },
-  back: { side: 'right', pad: -6, also: 'viewer' },
+  back: { side: 'right', pad: -6, also: { part: 'viewer', pad: -6 } },
   extras: { side: 'right', pad: -6 },
   colours: { side: 'bottom', pad: 7 },
-  library: { side: 'top', pad: 7 },
+  library: { side: 'left', pad: 0, also: { part: 'saving', pad: 7 } },
   ai: { side: 'bottom', pad: 5 },
   viewer: { side: 'left', pad: -6, live: true },
 };
@@ -53,18 +53,18 @@ function scrollerOf(el: Element): HTMLElement | null {
   return null;
 }
 
-const partsOf = (step: TourStepId) =>
-  [...document.querySelectorAll<HTMLElement>(`[data-tour~="${step}"]`)].filter((el) => el.getClientRects().length > 0);
+const partsOf = (part: string) =>
+  [...document.querySelectorAll<HTMLElement>(`[data-tour~="${part}"]`)].filter((el) => el.getClientRects().length > 0);
 
-/** What a step lights, as it shows on screen right now: whatever has scrolled out of sight is left out. */
-function litBox(step: TourStepId): Box | null {
-  const shown = partsOf(step).flatMap((el) => {
+/** The light on a part, as it shows on screen right now: whatever has scrolled out of sight is left out. */
+function litBox(part: string, pad: number): Box | null {
+  const shown = partsOf(part).flatMap((el) => {
     const scroller = scrollerOf(el);
     const box = scroller ? clip(boxOf(el), boxOf(scroller)) : boxOf(el);
     return box ? [box] : [];
   });
   const all = union(shown);
-  return all && clip(inflate(all, VIEWS[step].pad), inflate({ left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }, -EDGE));
+  return all && clip(inflate(all, pad), inflate({ left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }, -EDGE));
 }
 
 /**
@@ -163,14 +163,14 @@ export default function Tour() {
     let seen = false;
     let was = '';
     const look = () => {
-      const box = litBox(step);
+      const box = litBox(step, VIEWS[step].pad);
       if (box) {
         missed = 0;
         // Reported once it is lit, so a step that is left out does not count as seen.
         if (!seen) track('tour_step_viewed', position);
         seen = true;
         const also = VIEWS[step].also;
-        const second = also ? litBox(also) : null;
+        const second = also ? litBox(also.part, also.pad) : null;
         const now = [box, second].map((b) => b && [b.left, b.top, b.width, b.height].map(Math.round).join()).join('|');
         if (now !== was) {
           was = now;
@@ -185,6 +185,13 @@ export default function Tour() {
     };
     look();
     return () => cancelAnimationFrame(frame);
+  }, [step]);
+
+  // Saved designs open their gallery for as long as their step is shown (see `CloudControls`).
+  useEffect(() => {
+    const { setStep } = useTour.getState();
+    setStep(step);
+    return () => setStep(null);
   }, [step]);
 
   // The back of the tag is out of sight, so its step turns the tag over, and turns it back when it is done.

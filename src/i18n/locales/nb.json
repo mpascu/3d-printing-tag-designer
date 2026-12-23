@@ -116,7 +116,7 @@
     "text-needed": "Skriv inn litt tekst, så får skiltet formen sin.",
     "text-not-outlined": "Det gikk ikke å lage en kontur rundt denne teksten.",
     "text-no-room": "Det er ikke plass til tekst på denne formen med gjeldende innstillinger.",
-    "lines-too-thin": "Noen linjer i dette designet er tynnere enn 0,8 mm i denne størrelsen og lar seg kanskje ikke printe. Prøv en større bredde.",
+    "lines-too-thin": "Noen linjer i dette designet er tynnere enn 0,4 mm i denne størrelsen. Du kan trenge en mindre dyse for å få printet dem.",
     "text-not-solid": "Teksten kunne ikke gjøres om til et solid legeme; bare bunnplaten vises.",
     "plate-too-thin": "Bunnplaten er for tynn til å ha noe på baksiden, så den ble stående tom.",
     "back-text-no-room": "Det er ikke plass til teksten på baksiden, så den ble utelatt.",
@@ -480,7 +480,19 @@
     "delete": "Slett",
     "confirmDeleteLabel": "Bekreft sletting",
     "confirmDelete": "Slette «{{name}}» permanent? Dette kan ikke angres.",
-    "artworkRemoved": "Formen som dette designet brukte, er fjernet, så designet vises med standardformen."
+    "artworkRemoved": "Formen som dette designet brukte, er fjernet, så designet vises med standardformen.",
+    "examples": {
+      "title": "Eksempel - {{name}}",
+      "names": {
+        "basil": "Basilikumskilt",
+        "site": "3dtag.app",
+        "tag": "Merkelapp",
+        "keychain": "Nøkkelring",
+        "stake": "Plantepinne",
+        "sweater": "Juletrepynt",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Del",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Ta vare på designene dine",
-        "body": "«{{save}}» tar vare på dette skiltet til senere. «{{mine}}» åpner dem du har lagret."
+        "body": "«{{save}}» tar vare på dette skiltet til senere. «{{mine}}» åpner dem du har lagret, sammen med noen eksempler å starte fra."
       },
       "ai": {
         "title": "Lag en form med KI",

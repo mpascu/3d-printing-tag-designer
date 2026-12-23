@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from '../src/geometry/polygon';
 import { countOpenEdges } from '../src/geometry/solid';
-import { buildLabel } from '../src/model/build';
+import { buildLabel, ISSUE_TEXT } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec } from '../src/model/spec';
 import { artworkShape, artworkTextSlot, checkArtwork, cleanArtworkRecord } from '../src/shapes/artwork';
-import { defaultParams, getShape } from '../src/shapes/registry';
+import { defaultParams, getShape, registerArtwork, unregisterArtwork } from '../src/shapes/registry';
 import { loadFont } from './helpers';
 
 // A 40 × 20 frame drawn as a 1-wide line, a dot, and a marked name area.
@@ -184,10 +184,20 @@ describe('Christmas sweater', () => {
     expect(loop.size.y).toBeGreaterThan(none.size.y + 3);
   });
 
-  it('still builds at its smallest size, and warns that fine lines may not print', () => {
+  it('still builds at its smallest size', () => {
     const model = buildLabel(sweaterSpec((s) => { s.shape.params.size = 60; }), font);
-    expect(model.warnings).toEqual(['Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.']);
+    expect(model.warnings).toEqual([]);
     for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
+  });
+
+  it('says that lines under 0.4 mm might need a smaller nozzle', () => {
+    // The sample's line is 2 mm at a width of 84, so 0.4 mm at 16.8.
+    const id = registerArtwork({ id: 'fine', svg: SAMPLE, name: 'Fine', size: { min: 10, max: 200, default: 84 }, holeAnchors: ['top'] });
+    const issuesAt = (size: number) => buildLabel(sanitizeSpec({ shape: { id, params: { size } }, text: { content: '' } }), font).issues;
+    expect(issuesAt(17)).toEqual([]);
+    expect(issuesAt(16)).toEqual([{ code: 'lines-too-thin' }]);
+    expect(ISSUE_TEXT['lines-too-thin']).toMatch(/under 0\.4 mm .* smaller nozzle/);
+    unregisterArtwork(id);
   });
 
   it('raises the pattern from the top of the plate, so no base layer takes its shape', () => {

@@ -41,8 +41,10 @@ import { documentProblemText } from '../i18n/text';
 import { toDocument, type DesignDocument } from '../model/document';
 import { forgetArtwork, keepArtwork as keepArtworkLocally } from '../shapes/custom';
 import { artworkOf, customShapeId, registerArtwork, setLibraryShapes, unregisterArtwork } from '../shapes/registry';
+import { EXAMPLES, type ExampleId } from '../state/examples';
 import { isFresh } from '../state/fresh';
 import { useStore } from '../state/store';
+import { useTour } from '../state/tour';
 import { AuthModal, type AuthModalMode } from './AuthModal';
 import { DesignPreview } from './DesignPreview';
 import { Dialog } from './Dialog';
@@ -118,6 +120,8 @@ export default function CloudControls() {
   }, [saveConfirm]);
 
   const [dialogOpen, setDialogOpen] = useState(false);
+  /** The tour is showing where saved designs are, with the gallery open. */
+  const guided = useTour((s) => s.step === 'library');
   const [designs, setDesigns] = useState<DesignSummary[]>([]);
   const [loadingList, setLoadingList] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
@@ -348,6 +352,34 @@ export default function CloudControls() {
     void refreshList();
   };
 
+  useEffect(() => {
+    if (guided) void refreshList();
+  }, [guided]);
+
+  const exampleDocument = (id: ExampleId): DesignDocument => ({
+    ...EXAMPLES.find((example) => example.id === id)!.document,
+    name: t('designs.examples.title', { name: t(`designs.examples.names.${id}`) }),
+  });
+
+  /** An example opens as a new design: saving it makes the visitor's own copy. */
+  const onOpenExample = (id: ExampleId) => {
+    const opened = loadDocument(exampleDocument(id));
+    if (!opened.ok) {
+      setListError(documentProblemText(t, opened));
+      return;
+    }
+    savedShapeId.current = null;
+    setDialogOpen(false);
+    track('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined, is_example: true });
+  };
+
+  const onDownloadExample = (id: ExampleId) => {
+    const design = exampleDocument(id);
+    const artwork = design.artwork ?? artworkOf(design.spec.shape.id);
+    downloadDesign({ ...design, ...(artwork ? { artwork } : {}) });
+    track('saved_design_downloaded', { shape_id: design.spec.shape.id, has_artwork: artwork !== undefined, is_example: true });
+  };
+
   const onOpenDesign = async (id: string) => {
     setBusyId(id);
     setListError(null);
@@ -363,7 +395,7 @@ export default function CloudControls() {
       }
       savedShapeId.current = opened.document.spec.shape.id;
       setDialogOpen(false);
-      track('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
+      track('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined, is_example: false });
     } catch (err) {
       setListError(errorMessage(err, t('errors.openDesign')));
     } finally {
@@ -411,7 +443,7 @@ export default function CloudControls() {
     try {
       const saved = await getDesign(id);
       downloadDesign(saved.document);
-      track('saved_design_downloaded', { shape_id: saved.document.spec.shape.id, has_artwork: saved.document.artwork !== undefined });
+      track('saved_design_downloaded', { shape_id: saved.document.spec.shape.id, has_artwork: saved.document.artwork !== undefined, is_example: false });
     } catch (err) {
       setListError(errorMessage(err, t('errors.downloadDesign')));
     } finally {
@@ -518,13 +550,13 @@ export default function CloudControls() {
       {footerSlot &&
         createPortal(
           <>
-            <button type="button" className="ghost" data-tour="library" disabled={saving} onClick={onSave} aria-label={t('designs.save')} title={t('designs.save')}>
+            <button type="button" className="ghost" data-tour="saving" disabled={saving} onClick={onSave} aria-label={t('designs.save')} title={t('designs.save')}>
               <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.57A4 4 0 0 0 4.3 5.6 2.7 2.7 0 0 0 4.5 12.5Z" />
               </svg>
               <span className="ghost-label">{saving ? t('designs.saving') : savedFlash ? t('designs.saved') : t('designs.save')}</span>
             </button>
-            <button type="button" className="ghost" data-tour="library" onClick={onOpenList} aria-label={t('designs.mine')} title={t('designs.mine')}>
+            <button type="button" className="ghost" data-tour="saving" onClick={onOpenList} aria-label={t('designs.mine')} title={t('designs.mine')}>
               <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7.5" />
               </svg>
@@ -656,8 +688,8 @@ export default function CloudControls() {
         </Dialog>
       )}
 
-      {dialogOpen && (
-        <Dialog labelledBy="my-designs-title" onDismiss={() => setDialogOpen(false)}>
+      {(dialogOpen || guided) && (
+        <Dialog labelledBy="my-designs-title" tour={guided ? 'library' : undefined} onDismiss={() => setDialogOpen(false)}>
           <div className="modal-header">
             <h2 id="my-designs-title">{t('designs.mine')}</h2>
             <button type="button" className="ghost" onClick={() => setDialogOpen(false)}>
@@ -677,161 +709,184 @@ export default function CloudControls() {
               <p className="hint" role="status">
                 {t('designs.loading')}
               </p>
-            ) : designs.length === 0 ? (
-              <p className="hint">{t('designs.empty')}</p>
             ) : (
-              <ul className="design-list">
-                {designs.map((d) => {
-                  const busy = busyId === d.id;
-                  const isRenaming = renamingId === d.id;
-                  const isDeleting = deletingId === d.id;
-                  const isSharing = sharingId === d.id;
-                  return (
-                    <li key={d.id} className="design-item">
-                      <div className="design-row">
-                        <button
-                          type="button"
-                          className="design-thumb-btn"
-                          disabled={busy}
-                          title={t('designs.openNamed', { name: d.name })}
-                          aria-label={t('designs.openNamed', { name: d.name })}
-                          onClick={() => void onOpenDesign(d.id)}
-                        >
-                          <DesignPreview design={d} />
-                        </button>
-                        <div className="design-meta">
-                          {isRenaming ? (
-                            <form
-                              className="design-rename-form"
-                              onSubmit={(e) => {
-                                e.preventDefault();
-                                void onRenameSubmit(d.id);
-                              }}
-                            >
-                              <input
-                                type="text"
-                                value={renameDraft}
-                                maxLength={80}
-                                aria-label={t('designs.nameLabel')}
-                                autoFocus
-                                onChange={(e) => setRenameDraft(e.target.value)}
-                              />
-                              <button type="submit" className="ghost" disabled={busy || !renameDraft.trim()}>
-                                {t('designs.saveName')}
-                              </button>
-                              <button type="button" className="ghost" onClick={() => setRenamingId(null)}>
-                                {t('common.cancel')}
-                              </button>
-                            </form>
-                          ) : (
-                            <>
-                              <div className="design-title-row">
-                                <span className="design-name">{d.name}</span>
-                                {d.shareId && <span className="design-badge">{t('designs.shared')}</span>}
-                              </div>
-                              <span className="hint">{formatDate(d.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}</span>
-                            </>
-                          )}
+              designs.length === 0 && <p className="hint">{t('designs.empty')}</p>
+            )}
+            <ul className="design-list">
+              {designs.map((d) => {
+                const busy = busyId === d.id;
+                const isRenaming = renamingId === d.id;
+                const isDeleting = deletingId === d.id;
+                const isSharing = sharingId === d.id;
+                return (
+                  <li key={d.id} className="design-item">
+                    <div className="design-row">
+                      <button
+                        type="button"
+                        className="design-thumb-btn"
+                        disabled={busy}
+                        title={t('designs.openNamed', { name: d.name })}
+                        aria-label={t('designs.openNamed', { name: d.name })}
+                        onClick={() => void onOpenDesign(d.id)}
+                      >
+                        <DesignPreview design={d} />
+                      </button>
+                      <div className="design-meta">
+                        {isRenaming ? (
+                          <form
+                            className="design-rename-form"
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void onRenameSubmit(d.id);
+                            }}
+                          >
+                            <input
+                              type="text"
+                              value={renameDraft}
+                              maxLength={80}
+                              aria-label={t('designs.nameLabel')}
+                              autoFocus
+                              onChange={(e) => setRenameDraft(e.target.value)}
+                            />
+                            <button type="submit" className="ghost" disabled={busy || !renameDraft.trim()}>
+                              {t('designs.saveName')}
+                            </button>
+                            <button type="button" className="ghost" onClick={() => setRenamingId(null)}>
+                              {t('common.cancel')}
+                            </button>
+                          </form>
+                        ) : (
+                          <>
+                            <div className="design-title-row">
+                              <span className="design-name">{d.name}</span>
+                              {d.shareId && <span className="design-badge">{t('designs.shared')}</span>}
+                            </div>
+                            <span className="hint">{formatDate(d.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                          </>
+                        )}
+                      </div>
+                      {!isRenaming && (
+                        <div className="design-actions">
+                          <button type="button" className="ghost" disabled={busy} onClick={() => void onOpenDesign(d.id)}>
+                            {t('designs.open')}
+                          </button>
+                          <button
+                            type="button"
+                            className="ghost"
+                            disabled={busy}
+                            onClick={() => {
+                              setRenamingId(d.id);
+                              setRenameDraft(d.name);
+                              setDeletingId(null);
+                              setSharingId(null);
+                            }}
+                          >
+                            {t('designs.rename')}
+                          </button>
+                          <button
+                            type="button"
+                            className="ghost"
+                            disabled={busy}
+                            onClick={() => {
+                              setSharingId(isSharing ? null : d.id);
+                              setDeletingId(null);
+                              setRenamingId(null);
+                            }}
+                          >
+                            {d.shareId ? t('share.link') : t('share.share')}
+                          </button>
+                          <button type="button" className="ghost" disabled={busy} onClick={() => void onDownloadDesign(d.id)}>
+                            {t('designs.download')}
+                          </button>
+                          <button
+                            type="button"
+                            className="ghost danger"
+                            disabled={busy}
+                            onClick={() => {
+                              setDeletingId(isDeleting ? null : d.id);
+                              setSharingId(null);
+                              setRenamingId(null);
+                            }}
+                          >
+                            {t('designs.delete')}
+                          </button>
                         </div>
-                        {!isRenaming && (
+                      )}
+                    </div>
+
+                    {isDeleting && (
+                      <div className="design-subpanel" role="region" aria-label={t('designs.confirmDeleteLabel')}>
+                        <p className="hint warning">{t('designs.confirmDelete', { name: d.name })}</p>
+                        <div className="design-actions">
+                          <button type="button" className="ghost danger" disabled={busy} onClick={() => void onDeleteConfirm(d.id)}>
+                            {t('designs.confirmDeleteLabel')}
+                          </button>
+                          <button type="button" className="ghost" disabled={busy} onClick={() => setDeletingId(null)}>
+                            {t('common.cancel')}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {isSharing && (
+                      <div className="design-subpanel" role="region" aria-label={t('share.label')}>
+                        <p className="hint">{t('share.warning')}</p>
+                        {d.shareId ? (
+                          <div className="design-share-row">
+                            <input
+                              type="text"
+                              readOnly
+                              value={shareUrl(d.shareId)}
+                              aria-label={t('share.link')}
+                              onFocus={(e) => e.currentTarget.select()}
+                            />
+                            <button type="button" className="ghost" onClick={() => void onCopyLink(d.id, d.shareId!)}>
+                              {copiedId === d.id ? t('share.copied') : t('share.copy')}
+                            </button>
+                            <button type="button" className="ghost danger" disabled={busy} onClick={() => void onStopSharing(d.id)}>
+                              {t('share.stop')}
+                            </button>
+                          </div>
+                        ) : (
                           <div className="design-actions">
-                            <button type="button" className="ghost" disabled={busy} onClick={() => void onOpenDesign(d.id)}>
-                              {t('designs.open')}
+                            <button type="button" className="ghost" disabled={busy} onClick={() => void onCreateShare(d.id)}>
+                              {t('share.create')}
                             </button>
-                            <button
-                              type="button"
-                              className="ghost"
-                              disabled={busy}
-                              onClick={() => {
-                                setRenamingId(d.id);
-                                setRenameDraft(d.name);
-                                setDeletingId(null);
-                                setSharingId(null);
-                              }}
-                            >
-                              {t('designs.rename')}
-                            </button>
-                            <button
-                              type="button"
-                              className="ghost"
-                              disabled={busy}
-                              onClick={() => {
-                                setSharingId(isSharing ? null : d.id);
-                                setDeletingId(null);
-                                setRenamingId(null);
-                              }}
-                            >
-                              {d.shareId ? t('share.link') : t('share.share')}
-                            </button>
-                            <button type="button" className="ghost" disabled={busy} onClick={() => void onDownloadDesign(d.id)}>
-                              {t('designs.download')}
-                            </button>
-                            <button
-                              type="button"
-                              className="ghost danger"
-                              disabled={busy}
-                              onClick={() => {
-                                setDeletingId(isDeleting ? null : d.id);
-                                setSharingId(null);
-                                setRenamingId(null);
-                              }}
-                            >
-                              {t('designs.delete')}
+                            <button type="button" className="ghost" disabled={busy} onClick={() => setSharingId(null)}>
+                              {t('common.cancel')}
                             </button>
                           </div>
                         )}
                       </div>
-
-                      {isDeleting && (
-                        <div className="design-subpanel" role="region" aria-label={t('designs.confirmDeleteLabel')}>
-                          <p className="hint warning">{t('designs.confirmDelete', { name: d.name })}</p>
-                          <div className="design-actions">
-                            <button type="button" className="ghost danger" disabled={busy} onClick={() => void onDeleteConfirm(d.id)}>
-                              {t('designs.confirmDeleteLabel')}
-                            </button>
-                            <button type="button" className="ghost" disabled={busy} onClick={() => setDeletingId(null)}>
-                              {t('common.cancel')}
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-                      {isSharing && (
-                        <div className="design-subpanel" role="region" aria-label={t('share.label')}>
-                          <p className="hint">{t('share.warning')}</p>
-                          {d.shareId ? (
-                            <div className="design-share-row">
-                              <input
-                                type="text"
-                                readOnly
-                                value={shareUrl(d.shareId)}
-                                aria-label={t('share.link')}
-                                onFocus={(e) => e.currentTarget.select()}
-                              />
-                              <button type="button" className="ghost" onClick={() => void onCopyLink(d.id, d.shareId!)}>
-                                {copiedId === d.id ? t('share.copied') : t('share.copy')}
-                              </button>
-                              <button type="button" className="ghost danger" disabled={busy} onClick={() => void onStopSharing(d.id)}>
-                                {t('share.stop')}
-                              </button>
-                            </div>
-                          ) : (
-                            <div className="design-actions">
-                              <button type="button" className="ghost" disabled={busy} onClick={() => void onCreateShare(d.id)}>
-                                {t('share.create')}
-                              </button>
-                              <button type="button" className="ghost" disabled={busy} onClick={() => setSharingId(null)}>
-                                {t('common.cancel')}
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+                    )}
+                  </li>
+                );
+              })}
+              {EXAMPLES.map(({ id }) => {
+                const { name = '', spec, colours, artwork } = exampleDocument(id);
+                const open = t('designs.openNamed', { name });
+                return (
+                  <li key={id} className="design-item">
+                    <div className="design-row">
+                      <button type="button" className="design-thumb-btn" title={open} aria-label={open} onClick={() => onOpenExample(id)}>
+                        <DesignPreview design={{ id: `example-${id}`, name, shapeId: spec.shape.id, shareId: null, createdAt: '', updatedAt: '', spec, colours, artwork }} />
+                      </button>
+                      <div className="design-meta">
+                        <span className="design-name">{name}</span>
+                      </div>
+                      <div className="design-actions">
+                        <button type="button" className="ghost" onClick={() => onOpenExample(id)}>
+                          {t('designs.open')}
+                        </button>
+                        <button type="button" className="ghost" onClick={() => onDownloadExample(id)}>
+                          {t('designs.download')}
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </Dialog>
       )}

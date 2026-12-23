@@ -69,6 +69,10 @@ a touch screen gets neither the tour nor the button.
   the time shown on the welcome is counted from it.
 - **What a step points at.** Whatever carries `data-tour="<step>"` on the page.
   How the light and the card are set for each step is in `src/ui/Tour.tsx`.
+- **Things it opens.** The step about the back turns the tag over, and the one
+  about saved designs opens "My designs", where everyone finds a few examples.
+  Those come with the app (`src/state/examples.json`) and are not saved in
+  anyone's account; opening one starts a new design.
 - **Once only.** Showing the tour is remembered under `tag-generator:tour:v1`.
   A browser that already holds a design from before the tour existed is not
   shown it either.

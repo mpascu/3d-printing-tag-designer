@@ -116,7 +116,7 @@
     "text-needed": "Typ wat tekst om dit label zijn vorm te geven.",
     "text-not-outlined": "Rond deze tekst kon geen contour worden gemaakt.",
     "text-no-room": "Met de huidige instellingen is er op deze vorm geen ruimte voor tekst.",
-    "lines-too-thin": "Sommige lijnen in deze tekening zijn bij deze grootte dunner dan 0,8 mm en worden mogelijk niet geprint. Probeer een grotere breedte.",
+    "lines-too-thin": "Sommige lijnen in deze tekening zijn bij deze grootte dunner dan 0,4 mm. Misschien heb je een kleinere nozzle nodig om ze goed te printen.",
     "text-not-solid": "Van deze tekst kon geen 3D-model worden gemaakt; alleen de basis wordt getoond.",
     "plate-too-thin": "De basis is te dun voor iets op de achterkant, dus die is leeg gelaten.",
     "back-text-no-room": "Er is op de achterkant geen ruimte voor de tekst, dus die is weggelaten.",
@@ -480,7 +480,19 @@
     "delete": "Verwijderen",
     "confirmDeleteLabel": "Verwijderen bevestigen",
     "confirmDelete": "“{{name}}” definitief verwijderen? Dit kan niet ongedaan worden gemaakt.",
-    "artworkRemoved": "De vorm van dit ontwerp is verwijderd. Daarom wordt de standaardvorm getoond."
+    "artworkRemoved": "De vorm van dit ontwerp is verwijderd. Daarom wordt de standaardvorm getoond.",
+    "examples": {
+      "title": "Voorbeeld - {{name}}",
+      "names": {
+        "basil": "Basilicumlabel",
+        "site": "3dtag.app",
+        "tag": "Label",
+        "keychain": "Sleutelhanger",
+        "stake": "Plantensteker",
+        "sweater": "Kerstboomversiering",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Delen",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Bewaar je ontwerpen",
-        "body": "“{{save}}” bewaart dit label voor later. “{{mine}}” opent de ontwerpen die je hebt opgeslagen."
+        "body": "“{{save}}” bewaart dit label voor later. “{{mine}}” opent wat je hebt opgeslagen, met een paar voorbeelden om mee te beginnen."
       },
       "ai": {
         "title": "Maak een vorm met AI",

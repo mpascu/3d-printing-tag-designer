@@ -116,7 +116,7 @@
     "text-needed": "Escriu algun text per donar forma a aquesta etiqueta.",
     "text-not-outlined": "No s'ha pogut traçar el contorn d'aquest text.",
     "text-no-room": "Amb la configuració actual no hi ha espai per al text en aquesta forma.",
-    "lines-too-thin": "Amb aquesta mida, algunes línies del disseny fan menys de 0,8 mm i pot ser que no s'imprimeixin. Prova amb una amplada més gran.",
+    "lines-too-thin": "Amb aquesta mida, algunes línies del disseny fan menys de 0,4 mm. Potser et caldrà un broquet més petit per imprimir-les bé.",
     "text-not-solid": "No s'ha pogut convertir aquest text en un sòlid; només es mostra la base.",
     "plate-too-thin": "La base és massa prima per posar res al revers, així que s'ha deixat llis.",
     "back-text-no-room": "No hi ha espai per al text al revers, així que no s'ha inclòs.",
@@ -490,7 +490,19 @@
     "delete": "Suprimeix",
     "confirmDeleteLabel": "Confirma la supressió",
     "confirmDelete": "Vols suprimir «{{name}}» de manera permanent? No es pot desfer.",
-    "artworkRemoved": "La forma que feia servir aquest disseny s'ha suprimit, així que es mostra amb la forma predeterminada."
+    "artworkRemoved": "La forma que feia servir aquest disseny s'ha suprimit, així que es mostra amb la forma predeterminada.",
+    "examples": {
+      "title": "Exemple - {{name}}",
+      "names": {
+        "basil": "Marcador d'alfàbrega",
+        "site": "3dtag.app",
+        "tag": "Etiqueta",
+        "keychain": "Clauer",
+        "stake": "Estaca",
+        "sweater": "Decoració per a l'arbre de Nadal",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Comparteix",
@@ -550,7 +562,7 @@
       },
       "library": {
         "title": "Conserva els dissenys",
-        "body": "«{{save}}» guarda aquesta etiqueta per a més endavant. «{{mine}}» obre les que ja has desat."
+        "body": "«{{save}}» guarda aquesta etiqueta per a més endavant. «{{mine}}» obre les que has desat, amb uns quants exemples per començar."
       },
       "ai": {
         "title": "Crea una forma amb IA",

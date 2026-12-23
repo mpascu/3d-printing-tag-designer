@@ -116,7 +116,7 @@
     "text-needed": "Írj be szöveget: az adja a címke formáját.",
     "text-not-outlined": "A szöveg körvonalát nem sikerült elkészíteni.",
     "text-no-room": "A jelenlegi beállításokkal ezen a formán nincs hely a szövegnek.",
-    "lines-too-thin": "A terv egyes vonalai ebben a méretben 0,8 mm-nél vékonyabbak, és lehet, hogy nem nyomtathatók ki. Próbálj nagyobb szélességet.",
+    "lines-too-thin": "A terv egyes vonalai ebben a méretben 0,4 mm-nél vékonyabbak. A sikeres nyomtatásukhoz kisebb fúvókára lehet szükséged.",
     "text-not-solid": "A szövegből nem sikerült tömör testet készíteni; csak az alap látható.",
     "plate-too-thin": "Az alap túl vékony ahhoz, hogy bármi kerüljön a hátoldalra, ezért az üres maradt.",
     "back-text-no-room": "A hátoldalon nincs hely a szövegnek, ezért kimaradt.",
@@ -480,7 +480,19 @@
     "delete": "Törlés",
     "confirmDeleteLabel": "Törlés megerősítése",
     "confirmDelete": "Véglegesen törlöd ezt: „{{name}}”? Ez nem vonható vissza.",
-    "artworkRemoved": "A tervben használt formát eltávolították, ezért az alapértelmezett formával jelenik meg."
+    "artworkRemoved": "A tervben használt formát eltávolították, ezért az alapértelmezett formával jelenik meg.",
+    "examples": {
+      "title": "Példa - {{name}}",
+      "names": {
+        "basil": "Bazsalikomjelölő",
+        "site": "3dtag.app",
+        "tag": "Címke",
+        "keychain": "Kulcstartó",
+        "stake": "Leszúrható tábla",
+        "sweater": "Karácsonyfadísz",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Megosztás",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Őrizd meg a terveidet",
-        "body": "A „{{save}}” gomb elteszi ezt a címkét későbbre. A „{{mine}}” megnyitja azokat, amelyeket már elmentettél."
+        "body": "A „{{save}}” eltárolja ezt a címkét későbbre. A „{{mine}}” megnyitja a mentetteket, néhány kiinduló példával együtt."
       },
       "ai": {
         "title": "Készíts formát MI-vel",

@@ -349,6 +349,23 @@ textarea {
   animation: backdrop-in 0.2s ease-out;
 }
 
+/*
+ * Opened by the tour, to be looked at beside its card. The tour brings its own
+ * shadow, and the footer stays clear because its buttons are part of the step.
+ */
+.modal-backdrop.guided {
+  background: transparent;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 92px 24px 0;
+}
+
+.modal-backdrop.guided .modal {
+  /* Leaves the card its own width and the gaps around it. */
+  width: min(680px, calc(100vw - 402px));
+  max-height: calc(100vh - 242px);
+}
+
 /* The page behind an open dialog stays where it is. */
 html:has(.modal-backdrop) body {
   overflow: hidden;

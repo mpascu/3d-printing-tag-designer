@@ -116,7 +116,7 @@
     "text-needed": "Wpisz tekst, aby nadać tej plakietce kształt.",
     "text-not-outlined": "Nie udało się utworzyć obrysu tego tekstu.",
     "text-no-room": "Przy obecnych ustawieniach na tym kształcie nie ma miejsca na tekst.",
-    "lines-too-thin": "Przy tym rozmiarze niektóre linie w projekcie mają mniej niż 0,8 mm i mogą się nie wydrukować. Spróbuj zwiększyć szerokość.",
+    "lines-too-thin": "Przy tym rozmiarze niektóre linie w projekcie mają mniej niż 0,4 mm. Do ich udanego wydrukowania możesz potrzebować mniejszej dyszy.",
     "text-not-solid": "Nie udało się zamienić tego tekstu w bryłę; pokazano samą podstawę.",
     "plate-too-thin": "Podstawa jest za cienka, żeby umieścić coś na odwrocie, więc pozostał pusty.",
     "back-text-no-room": "Na odwrocie nie ma miejsca na tekst, więc go pominięto.",
@@ -500,7 +500,19 @@
     "delete": "Usuń",
     "confirmDeleteLabel": "Potwierdź usunięcie",
     "confirmDelete": "Trwale usunąć „{{name}}”? Tej operacji nie można cofnąć.",
-    "artworkRemoved": "Kształt użyty w tym projekcie został usunięty, więc projekt jest wyświetlany z kształtem domyślnym."
+    "artworkRemoved": "Kształt użyty w tym projekcie został usunięty, więc projekt jest wyświetlany z kształtem domyślnym.",
+    "examples": {
+      "title": "Przykład - {{name}}",
+      "names": {
+        "basil": "Znacznik do bazylii",
+        "site": "3dtag.app",
+        "tag": "Zawieszka",
+        "keychain": "Brelok",
+        "stake": "Tabliczka do wbicia",
+        "sweater": "Ozdoba na choinkę",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Udostępnij",
@@ -562,7 +574,7 @@
       },
       "library": {
         "title": "Zachowaj projekty",
-        "body": "„{{save}}” odkłada tę plakietkę na później. „{{mine}}” otwiera te, które już masz zapisane."
+        "body": "„{{save}}” zachowuje tę plakietkę na później. „{{mine}}” otwiera zapisane, razem z kilkoma przykładami na początek."
       },
       "ai": {
         "title": "Stwórz kształt z AI",

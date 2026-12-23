@@ -116,7 +116,7 @@
     "text-needed": "Bu etikete şeklini vermek için bir metin yazın.",
     "text-not-outlined": "Bu metnin konturu çıkarılamadı.",
     "text-no-room": "Geçerli ayarlarla bu şekle metin sığmıyor.",
-    "lines-too-thin": "Bu tasarımdaki bazı çizgiler bu boyutta 0,8 mm'den ince ve basılamayabilir. Daha büyük bir genişlik deneyin.",
+    "lines-too-thin": "Bu tasarımdaki bazı çizgiler bu boyutta 0,4 mm'den ince. Başarıyla basmak için daha küçük bir nozul gerekebilir.",
     "text-not-solid": "Bu metin katı modele dönüştürülemedi; yalnızca taban gösteriliyor.",
     "plate-too-thin": "Taban, arka yüze bir şey koymak için çok ince; bu yüzden arka yüz boş bırakıldı.",
     "back-text-no-room": "Arka yüzde metne yer yok, bu yüzden eklenmedi.",
@@ -480,7 +480,19 @@
     "delete": "Sil",
     "confirmDeleteLabel": "Silmeyi onayla",
     "confirmDelete": "“{{name}}” kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
-    "artworkRemoved": "Bu tasarımın kullandığı şekil kaldırıldığı için varsayılan şekille gösteriliyor."
+    "artworkRemoved": "Bu tasarımın kullandığı şekil kaldırıldığı için varsayılan şekille gösteriliyor.",
+    "examples": {
+      "title": "Örnek - {{name}}",
+      "names": {
+        "basil": "Fesleğen etiketi",
+        "site": "3dtag.app",
+        "tag": "Etiket",
+        "keychain": "Anahtarlık",
+        "stake": "Toprak çubuğu",
+        "sweater": "Yılbaşı ağacı süsü",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Paylaş",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Tasarımlarınızı saklayın",
-        "body": "“{{save}}” bu etiketi sonrası için saklar. “{{mine}}” kaydettiklerinizi açar."
+        "body": "“{{save}}” bu etiketi sonrası için saklar. “{{mine}}” kaydettiklerinizi ve başlangıç için birkaç örneği açar."
       },
       "ai": {
         "title": "AI ile şekil oluşturun",

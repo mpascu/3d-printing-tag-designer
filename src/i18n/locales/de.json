@@ -116,7 +116,7 @@
     "text-needed": "Gib Text ein, damit das Schild seine Form bekommt.",
     "text-not-outlined": "Um diesen Text ließ sich keine Kontur legen.",
     "text-no-room": "Mit den aktuellen Einstellungen ist auf dieser Form kein Platz für Text.",
-    "lines-too-thin": "Einige Linien in diesem Design sind bei dieser Größe dünner als 0,8 mm und werden womöglich nicht gedruckt. Probiere eine größere Breite.",
+    "lines-too-thin": "Einige Linien in diesem Design sind bei dieser Größe dünner als 0,4 mm. Um sie sauber zu drucken, brauchst du vielleicht eine kleinere Düse.",
     "text-not-solid": "Aus diesem Text ließ sich kein Volumenkörper erzeugen; angezeigt wird nur die Grundplatte.",
     "plate-too-thin": "Die Grundplatte ist zu dünn für etwas auf der Rückseite, daher blieb sie leer.",
     "back-text-no-room": "Auf der Rückseite ist kein Platz für den Text, daher wurde er weggelassen.",
@@ -480,7 +480,19 @@
     "delete": "Löschen",
     "confirmDeleteLabel": "Löschen bestätigen",
     "confirmDelete": "„{{name}}“ endgültig löschen? Das lässt sich nicht rückgängig machen.",
-    "artworkRemoved": "Die Form dieses Designs wurde entfernt, daher wird es mit der Standardform angezeigt."
+    "artworkRemoved": "Die Form dieses Designs wurde entfernt, daher wird es mit der Standardform angezeigt.",
+    "examples": {
+      "title": "Beispiel - {{name}}",
+      "names": {
+        "basil": "Basilikum-Schild",
+        "site": "3dtag.app",
+        "tag": "Anhänger",
+        "keychain": "Schlüsselanhänger",
+        "stake": "Pflanzenstecker",
+        "sweater": "Christbaumschmuck",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Teilen",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Designs aufbewahren",
-        "body": "„{{save}}“ hebt dieses Schild für später auf. „{{mine}}“ öffnet alle, die du gespeichert hast."
+        "body": "„{{save}}“ hebt dieses Schild für später auf. „{{mine}}“ öffnet deine gespeicherten, dazu ein paar Beispiele für den Anfang."
       },
       "ai": {
         "title": "Form mit KI erstellen",

@@ -1,0 +1,449 @@
+[
+  {
+    "id": "basil",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "art:lib-051f0431-e2a9-4517-acdb-f53db057a5eb",
+          "params": {
+            "size": 90
+          }
+        },
+        "thickness": 3,
+        "text": {
+          "content": "Basil",
+          "font": "bungee",
+          "size": 14,
+          "height": 1,
+          "mode": "raised",
+          "align": "center",
+          "padding": 0,
+          "offsetY": 0
+        },
+        "hole": {
+          "enabled": false,
+          "diameter": 3,
+          "anchor": "top",
+          "style": "inside"
+        },
+        "border": {
+          "enabled": false,
+          "width": 1.5,
+          "height": 1.2,
+          "matchTextColour": false
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": false,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": false,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": "#0e6227",
+        "text": "#ffffff"
+      },
+      "artwork": {
+        "id": "lib-051f0431-e2a9-4517-acdb-f53db057a5eb",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><path transform=\"translate(12.109375 0) scale(.1302083333333333)\" d=\"M60 38H522.4C539.7 38 553.6 52 553.6 69.3V252.6C553.6 269.8 539.7 283.8 522.4 283.8H361.2C345.7 283.8 333.1 296.4 333.1 312L334 573.6C334 578 333.4 581.9 332.2 586C319 634.1 306.1 684.1 291.2 729.7C276 683.8 263 634.1 250 586C248.9 582 248.6 578 248.6 573.6L249.3 312C249.3 296.4 236.7 283.8 221.2 283.8H60C42.7 283.8 28.8 269.8 28.8 252.6V69.3C28.8 52 42.7 38 60 38Z\" fill=\"none\" stroke=\"#080808\" stroke-width=\"6\"/></svg>",
+        "name": "Text stake",
+        "size": {
+          "min": 40,
+          "max": 160,
+          "default": 90
+        },
+        "holeAnchors": []
+      }
+    }
+  },
+  {
+    "id": "site",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "art:lib-cf22a0c1-de64-444b-b689-04d44762ca85",
+          "params": {
+            "size": 90
+          }
+        },
+        "thickness": 3,
+        "text": {
+          "content": "3dtag.app",
+          "font": "bungee",
+          "size": 23,
+          "height": 1,
+          "mode": "raised",
+          "align": "center",
+          "padding": 0,
+          "offsetY": 0
+        },
+        "hole": {
+          "enabled": false,
+          "diameter": 3,
+          "anchor": "top",
+          "style": "inside"
+        },
+        "border": {
+          "enabled": false,
+          "width": 1.5,
+          "height": 1.2,
+          "matchTextColour": false
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": true,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": true,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": "#28f064",
+        "text": null
+      }
+    }
+  },
+  {
+    "id": "tag",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "tag",
+          "params": {
+            "size": 60
+          }
+        },
+        "thickness": 1.8,
+        "text": {
+          "content": "MARCEL",
+          "font": "luckiest-guy",
+          "size": 13.5,
+          "height": 0.4,
+          "mode": "raised",
+          "align": "center",
+          "padding": 4,
+          "offsetY": 1
+        },
+        "hole": {
+          "enabled": true,
+          "diameter": 4.5,
+          "anchor": "left",
+          "style": "inside"
+        },
+        "border": {
+          "enabled": true,
+          "width": 1.5,
+          "height": 1.5,
+          "matchTextColour": true
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": true,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": true,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": "#f5cf66",
+        "text": "#000000"
+      }
+    }
+  },
+  {
+    "id": "keychain",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "contour",
+          "params": {
+            "margin": 3,
+            "smoothing": 2
+          }
+        },
+        "thickness": 1.8,
+        "text": {
+          "content": "John Doe",
+          "font": "black-ops-one",
+          "size": 13.5,
+          "height": 0.4,
+          "mode": "raised",
+          "align": "center",
+          "padding": 4,
+          "offsetY": 1
+        },
+        "hole": {
+          "enabled": true,
+          "diameter": 4.5,
+          "anchor": "left",
+          "style": "inside"
+        },
+        "border": {
+          "enabled": true,
+          "width": 1.5,
+          "height": 1.5,
+          "matchTextColour": false
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": false,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": false,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": "#000000",
+        "text": "#51f071"
+      }
+    }
+  },
+  {
+    "id": "stake",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "stake",
+          "params": {
+            "length": 150,
+            "width": 16
+          }
+        },
+        "thickness": 1.8,
+        "text": {
+          "content": "Parry Hotter",
+          "font": "amatic-sc",
+          "size": 13.5,
+          "height": 0.4,
+          "mode": "raised",
+          "align": "center",
+          "padding": 4,
+          "offsetY": 1
+        },
+        "hole": {
+          "enabled": false,
+          "diameter": 4.5,
+          "anchor": "top",
+          "style": "inside"
+        },
+        "border": {
+          "enabled": true,
+          "width": 1.5,
+          "height": 1.5,
+          "matchTextColour": false
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": true,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": false,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": "#ff9e9e",
+        "text": "#000000"
+      }
+    }
+  },
+  {
+    "id": "sweater",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "sweater",
+          "params": {
+            "size": 100
+          }
+        },
+        "thickness": 3,
+        "text": {
+          "content": "MARC",
+          "font": "fredoka-one",
+          "size": 10,
+          "height": 1.2,
+          "mode": "raised",
+          "align": "center",
+          "padding": 4,
+          "offsetY": 0
+        },
+        "hole": {
+          "enabled": true,
+          "diameter": 3,
+          "anchor": "top",
+          "style": "loop"
+        },
+        "border": {
+          "enabled": false,
+          "width": 1.5,
+          "height": 1.2,
+          "matchTextColour": false
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": false,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": false,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": null,
+        "text": null
+      }
+    }
+  },
+  {
+    "id": "bone",
+    "document": {
+      "format": "3dtag-design",
+      "version": 1,
+      "spec": {
+        "version": 1,
+        "shape": {
+          "id": "bone",
+          "params": {
+            "size": 70
+          }
+        },
+        "thickness": 3,
+        "text": {
+          "content": "TOBY",
+          "font": "luckiest-guy",
+          "size": 7.5,
+          "height": 1.2,
+          "mode": "raised",
+          "align": "center",
+          "padding": 4,
+          "offsetY": 0
+        },
+        "hole": {
+          "enabled": false,
+          "diameter": 3,
+          "anchor": "left",
+          "style": "inside"
+        },
+        "border": {
+          "enabled": true,
+          "width": 1.5,
+          "height": 1.2,
+          "matchTextColour": true
+        },
+        "mirror": false,
+        "back": {
+          "text": {
+            "enabled": false,
+            "content": "3dtag.app",
+            "font": "poppins",
+            "size": 6,
+            "align": "center",
+            "padding": 2
+          },
+          "qr": {
+            "enabled": false,
+            "content": "https://3dtag.app",
+            "size": 30
+          },
+          "mode": "inlay",
+          "depth": 0.4,
+          "offsetY": 0
+        }
+      },
+      "colours": {
+        "plate": "#8e85d1",
+        "text": null
+      }
+    }
+  }
+]

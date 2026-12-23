@@ -24,9 +24,9 @@ describe('a fresh design', () => {
     expect(listLibraryShapes('objects').map((s) => s.id)).toContain(freshSpec().shape.id);
     expect(listCustomShapes()).toEqual([]);
   });
-  it('can be made, with nothing to warn about but the fine lines of its drawing', () => {
+  it('can be made without a warning', () => {
     const model = buildLabel(freshSpec(), loadFont('bungee'), { backFont: loadFont('poppins') });
-    expect(model.issues.map((issue) => issue.code)).toEqual(['lines-too-thin']);
+    expect(model.issues).toEqual([]);
     expect(model.missingGlyphs).toEqual([]);
     expect(model.bodies.map((body) => body.name)).toContain('text');
   });

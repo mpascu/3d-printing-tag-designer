@@ -116,7 +116,7 @@
     "text-needed": "Digite um texto para dar forma a esta etiqueta.",
     "text-not-outlined": "Não foi possível contornar este texto.",
     "text-no-room": "Não há espaço para o texto nesta forma com as configurações atuais.",
-    "lines-too-thin": "Algumas linhas deste projeto têm menos de 0,8 mm neste tamanho e podem não sair na impressão. Tente uma largura maior.",
+    "lines-too-thin": "Algumas linhas deste projeto têm menos de 0,4 mm neste tamanho. Talvez você precise de um bico menor para imprimi-las bem.",
     "text-not-solid": "Não foi possível transformar este texto em um sólido; mostrando só a base.",
     "plate-too-thin": "A base é fina demais para ter algo no verso, então ele ficou liso.",
     "back-text-no-room": "Não há espaço para o texto no verso, então ele ficou de fora.",
@@ -490,7 +490,19 @@
     "delete": "Excluir",
     "confirmDeleteLabel": "Confirmar exclusão",
     "confirmDelete": "Excluir “{{name}}” permanentemente? Não é possível desfazer.",
-    "artworkRemoved": "A forma usada neste projeto foi removida, por isso ele aparece com a forma padrão."
+    "artworkRemoved": "A forma usada neste projeto foi removida, por isso ele aparece com a forma padrão.",
+    "examples": {
+      "title": "Exemplo - {{name}}",
+      "names": {
+        "basil": "Marcador de manjericão",
+        "site": "3dtag.app",
+        "tag": "Etiqueta",
+        "keychain": "Chaveiro",
+        "stake": "Estaca",
+        "sweater": "Enfeite de árvore de Natal",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Compartilhar",
@@ -550,7 +562,7 @@
       },
       "library": {
         "title": "Guarde seus projetos",
-        "body": "“{{save}}” guarda esta etiqueta para depois. “{{mine}}” abre as que você já salvou."
+        "body": "“{{save}}” guarda esta etiqueta para depois. “{{mine}}” abre as que você salvou, com alguns exemplos para começar."
       },
       "ai": {
         "title": "Crie uma forma com IA",

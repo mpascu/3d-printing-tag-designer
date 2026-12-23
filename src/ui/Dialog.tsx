@@ -7,6 +7,8 @@ interface DialogProps {
   labelledBy: string;
   /** Extra classes for the dialog's frame, such as `modal-compact`. */
   className?: string;
+  /** The step of the tour that shows this dialog. While it does, the dialog is there to look at and leaves the keyboard to the tour. */
+  tour?: string;
   /** Called when the backdrop is clicked. Left out, a click outside does nothing. */
   onDismiss?(): void;
   children: ReactNode;
@@ -18,12 +20,12 @@ interface DialogProps {
  * dialog, Tab goes round its own controls, and focus returns to where it was
  * when the dialog closes. Escape is left to whoever opened it.
  */
-export function Dialog({ labelledBy, className, onDismiss, children }: DialogProps) {
+export function Dialog({ labelledBy, className, tour, onDismiss, children }: DialogProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const dialog = ref.current;
-    if (!dialog) return;
+    if (!dialog || tour) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     // A field that asked for the focus itself keeps it.
     if (!dialog.contains(document.activeElement)) dialog.focus();
@@ -58,17 +60,18 @@ export function Dialog({ labelledBy, className, onDismiss, children }: DialogPro
       document.removeEventListener('keydown', onKeyDown);
       if (opener?.isConnected) opener.focus();
     };
-  }, []);
+  }, [tour]);
 
   return (
     <div
-      className="modal-backdrop"
+      className={tour ? 'modal-backdrop guided' : 'modal-backdrop'}
       role="presentation"
+      inert={tour !== undefined}
       onClick={(e) => {
         if (e.target === e.currentTarget) onDismiss?.();
       }}
     >
-      <div ref={ref} className={className ? `modal ${className}` : 'modal'} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1}>
+      <div ref={ref} className={className ? `modal ${className}` : 'modal'} role="dialog" aria-modal={!tour} aria-labelledby={labelledBy} data-tour={tour} tabIndex={-1}>
         {children}
       </div>
     </div>

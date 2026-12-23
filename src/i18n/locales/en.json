@@ -116,7 +116,7 @@
     "text-needed": "Type some text to give this tag its shape.",
     "text-not-outlined": "This text could not be outlined.",
     "text-no-room": "There is no room for text on this shape with the current settings.",
-    "lines-too-thin": "Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.",
+    "lines-too-thin": "Some lines in this design are under 0.4 mm at this size. You might need a smaller nozzle to print them successfully.",
     "text-not-solid": "This text could not be turned into a solid; showing the plate only.",
     "plate-too-thin": "The plate is too thin for anything on the back, so the back was left plain.",
     "back-text-no-room": "There is no room for the text on the back, so it was left off.",
@@ -480,7 +480,19 @@
     "delete": "Delete",
     "confirmDeleteLabel": "Confirm delete",
     "confirmDelete": "Delete “{{name}}” permanently? This cannot be undone.",
-    "artworkRemoved": "The shape this design used was removed, so it is shown with the default shape."
+    "artworkRemoved": "The shape this design used was removed, so it is shown with the default shape.",
+    "examples": {
+      "title": "Example - {{name}}",
+      "names": {
+        "basil": "Basil marker",
+        "site": "3dtag.app",
+        "tag": "Tag",
+        "keychain": "Keychain",
+        "stake": "Stake",
+        "sweater": "Christmas tree decor",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Share",
@@ -538,7 +550,7 @@
       },
       "library": {
         "title": "Keep your designs",
-        "body": "“{{save}}” stores this tag for later. “{{mine}}” opens the ones you have saved."
+        "body": "“{{save}}” stores this tag for later. “{{mine}}” opens the ones you have saved, with a few examples to start from."
       },
       "ai": {
         "title": "Create a shape with AI",

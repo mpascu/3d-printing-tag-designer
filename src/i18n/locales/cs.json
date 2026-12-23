@@ -116,7 +116,7 @@
     "text-needed": "Napište text, který dá tomuto štítku tvar.",
     "text-not-outlined": "Obrys tohoto textu se nepodařilo vytvořit.",
     "text-no-room": "Při aktuálním nastavení není na tomto tvaru místo pro text.",
-    "lines-too-thin": "Některé čáry v tomto návrhu jsou při této velikosti tenčí než 0,8 mm a nemusí se vytisknout. Zkuste větší šířku.",
+    "lines-too-thin": "Některé čáry v tomto návrhu jsou při této velikosti tenčí než 0,4 mm. K jejich úspěšnému vytištění možná budete potřebovat menší trysku.",
     "text-not-solid": "Tento text se nepodařilo převést na těleso; zobrazuje se jen základna.",
     "plate-too-thin": "Základna je příliš tenká, aby na zadní straně něco bylo, proto zůstala prázdná.",
     "back-text-no-room": "Na zadní straně není místo pro text, proto byl vynechán.",
@@ -500,7 +500,19 @@
     "delete": "Smazat",
     "confirmDeleteLabel": "Potvrdit smazání",
     "confirmDelete": "Trvale smazat „{{name}}“? Tuto akci nelze vrátit zpět.",
-    "artworkRemoved": "Tvar použitý v tomto návrhu byl odstraněn, proto se návrh zobrazuje s výchozím tvarem."
+    "artworkRemoved": "Tvar použitý v tomto návrhu byl odstraněn, proto se návrh zobrazuje s výchozím tvarem.",
+    "examples": {
+      "title": "Příklad - {{name}}",
+      "names": {
+        "basil": "Označení bazalky",
+        "site": "3dtag.app",
+        "tag": "Štítek",
+        "keychain": "Klíčenka",
+        "stake": "Zapichovací štítek",
+        "sweater": "Ozdoba na vánoční stromek",
+        "bone": "TOBY"
+      }
+    }
   },
   "share": {
     "share": "Sdílet",
@@ -562,7 +574,7 @@
       },
       "library": {
         "title": "Uschovejte si návrhy",
-        "body": "„{{save}}“ uloží tento štítek na později. „{{mine}}“ otevře ty, které už máte uložené."
+        "body": "„{{save}}“ uchová tento štítek na později. „{{mine}}“ otevře ty uložené a pár příkladů, od kterých můžete začít."
       },
       "ai": {
         "title": "Vytvořte tvar pomocí AI",
