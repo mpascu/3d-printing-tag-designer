@@ -155,7 +155,8 @@ textarea {
   flex-shrink: 0;
 }
 
-.topbar h1 {
+.topbar h1,
+.topbar .brand-name {
   font-family: var(--font-tight);
   font-size: 23px;
   font-weight: 700;
@@ -813,6 +814,26 @@ html:has(.modal-backdrop) body {
 .sidebar {
   overflow-y: auto;
   padding: 0 0 32px;
+}
+
+/* The small print under the settings: the way to the privacy page. */
+.sidebar-foot {
+  padding: 16px var(--gutter) 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.sidebar-foot a,
+.text-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+.sidebar-foot a:hover,
+.text-link:hover {
+  color: var(--accent-ink);
 }
 
 .stage {
@@ -2115,10 +2136,383 @@ button.primary .progress {
   transition: width 0.15s;
 }
 
+/* ── Tour: a welcome over the whole app, then one step per part of it with the rest in shadow ── */
+.tour {
+  --tour-shade: rgba(6, 18, 20, 0.66);
+  --tour-veil: rgba(6, 18, 20, 0.24);
+  /* How long the light and the card take to travel from one part to the next. */
+  --tour-move: 0.55s;
+  position: fixed;
+  inset: 0;
+  /* Over the dialogs (40): the tour does not open while one is up, and none can be opened from under it. */
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Keeps the pointer off the page. Under the welcome it also dims the app a little, which is still all in view. */
+.tour-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: var(--tour-veil);
+  animation: backdrop-in 0.5s ease-out;
+  transition: background 0.45s ease-out;
+}
+
+.tour[data-phase='step'] .tour-veil {
+  background: transparent;
+}
+
+/*
+ * The light: a box the size of the part being shown, whose shadow is the
+ * darkness over everything else. On the welcome it is the size of the window,
+ * so the shadow is all off screen; the first step draws it in from the edges.
+ */
+.tour-spot {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 2px transparent, 0 0 0 200vmax transparent;
+  transition:
+    left var(--tour-move) var(--ease-out),
+    top var(--tour-move) var(--ease-out),
+    width var(--tour-move) var(--ease-out),
+    height var(--tour-move) var(--ease-out),
+    box-shadow 0.45s ease-out;
+}
+
+.tour[data-phase='step'] .tour-spot {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 200vmax var(--tour-shade);
+}
+
+/* Moved into place by the script, then left to glide. Until it has been measured it is not shown. */
+.tour-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  pointer-events: auto;
+  visibility: hidden;
+}
+
+.tour-card.placed {
+  visibility: visible;
+}
+
+.tour-card.settled {
+  transition: transform var(--tour-move) var(--ease-out);
+}
+
+.tour[data-phase='welcome'] .tour-card {
+  width: 440px;
+}
+
+.tour-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  animation: modal-in 0.45s var(--ease-out) both;
+}
+
+.tour[data-phase='welcome'] .tour-box {
+  gap: 22px;
+  padding: 26px 28px 22px;
+}
+
+/* The pointer: a square turned on its corner, half under the card's edge, aimed at the lit part. */
+.tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.tour-box[data-side='right'] .tour-arrow {
+  left: -7px;
+  top: calc(var(--arrow) - 6px);
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+
+.tour-box[data-side='left'] .tour-arrow {
+  right: -7px;
+  top: calc(var(--arrow) - 6px);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}
+
+.tour-box[data-side='bottom'] .tour-arrow {
+  top: -7px;
+  left: calc(var(--arrow) - 6px);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.tour-box[data-side='top'] .tour-arrow {
+  bottom: -7px;
+  left: calc(var(--arrow) - 6px);
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+.tour-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tour-segments {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+}
+
+.tour-segments span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 0.3s ease-out;
+}
+
+.tour-segments span.done {
+  background: var(--accent-strong);
+}
+
+.tour-count {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-family: var(--font-tight);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tour-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: tour-text-in 0.4s var(--ease-out) both;
+}
+
+@keyframes tour-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+.tour-text h2 {
+  font-family: var(--font-tight);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.tour-text p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.tour[data-phase='welcome'] .tour-text {
+  gap: 10px;
+}
+
+.tour[data-phase='welcome'] .tour-text h2 {
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.tour[data-phase='welcome'] .tour-text p {
+  font-size: 16px;
+}
+
+/* What the tour costs, said before it starts: how many steps, how many seconds. */
+.tour-meta {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.tour-meta li {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-tight);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The buttons wrap onto a second row in a language whose words need the room. */
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.tour-nav {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tour-nav button.primary {
+  min-height: 34px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.tour[data-phase='welcome'] .tour-nav button.primary {
+  min-height: 40px;
+  padding: 8px 20px;
+  font-size: 15px;
+}
+
+.tour-skip {
+  margin-left: -6px;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.tour-skip:hover {
+  color: var(--accent-ink);
+}
+
+/* ── The privacy page: a page of text at its own address, under the app's top bar ── */
+.policy-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+a.brandmark {
+  color: inherit;
+  text-decoration: none;
+}
+
+.policy {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  /* About seventy characters to the line. */
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 72px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.policy-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.policy h1 {
+  font-family: var(--font-tight);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.policy h2 {
+  font-family: var(--font-tight);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.policy section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.policy a {
+  color: var(--accent-ink);
+  text-underline-offset: 3px;
+}
+
+.policy ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+/* What the browser keeps: the name it is stored under, then what it is. */
+.policy-stored {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.policy-stored > div {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 10px 14px;
+}
+
+.policy-stored > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.policy-stored dt {
+  overflow-wrap: anywhere;
+}
+
+.policy-stored dd {
+  margin: 0;
+}
+
+.policy code {
+  font-size: 14px;
+}
+
 /* ── Small screens: preview on top, settings below ── */
 @media (max-width: 860px) {
   :root {
     --gutter: 16px;
+  }
+
+  /* The tour is for the desktop layout. The script closes it here; this covers the moment before it has. */
+  .tour {
+    display: none;
   }
 
   .app {
@@ -2133,7 +2527,8 @@ button.primary .progress {
 
   /* Sized so the logo and the name share one line beside the buttons on most
      phones; on narrower ones the name wraps to two lines. */
-  .topbar h1 {
+  .topbar h1,
+  .topbar .brand-name {
     font-size: 17px;
   }
 
@@ -2276,6 +2671,19 @@ button.primary .progress {
   .sidebar {
     overflow: visible;
   }
+
+  .policy {
+    gap: 26px;
+    padding: 24px var(--gutter) 48px;
+  }
+
+  .policy h1 {
+    font-size: 28px;
+  }
+
+  .policy-stored > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ── A phone on its side: too short to stack, so the settings scroll beside the preview again ── */
@@ -2321,7 +2729,10 @@ button.primary .progress {
   }
 
   .modal,
-  .modal-backdrop {
+  .modal-backdrop,
+  .tour-veil,
+  .tour-box,
+  .tour-text {
     animation: none !important;
   }
 

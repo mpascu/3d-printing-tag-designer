@@ -484,5 +484,130 @@
     "openBodyUnnamed": "Bu paylaşılan tasarım açılırsa mevcut taslağınızın yerini alır.",
     "keepDraft": "Taslağımı koru",
     "replaceDraft": "Taslağın yerine aç"
+  },
+  "tour": {
+    "replay": "Turu başlat",
+    "welcome": {
+      "title": "{{name}} uygulamasına hoş geldiniz",
+      "body": "Bir etiket tasarlayın, 3D olarak inceleyin ve dilimleyiciniz için hazır bir dosya indirin. Bu kısa tur size her şeyin yerini gösterir.",
+      "start": "Turu başlat"
+    },
+    "stepCount_one": "{{count}} adım",
+    "stepCount_other": "{{count}} adım",
+    "duration_one": "Yaklaşık {{count}} saniye",
+    "duration_other": "Yaklaşık {{count}} saniye",
+    "progress": "Adım {{current}} / {{total}}",
+    "skip": "Turu atla",
+    "back": "Geri",
+    "next": "İleri",
+    "done": "Tasarlamaya başla",
+    "steps": {
+      "shape": {
+        "title": "Bir şekil seçin",
+        "body": "Sekmelerden bir şekil seçin, ardından kaydırıcılarla boyutunu ayarlayın."
+      },
+      "text": {
+        "title": "Metninizi ekleyin",
+        "body": "Etikette ne yazacağını girin ve bir yazı tipi seçin. Önizleme siz yazdıkça değişir."
+      },
+      "extras": {
+        "title": "Ekstraları ekleyin",
+        "body": "Montaj deliğini veya kabartma kenarlığı açın. Damga yapmak için etiketi aynalayabilirsiniz."
+      },
+      "colours": {
+        "title": "Renklerinizi deneyin",
+        "body": "Etiketi filament renklerinizle görmek için bir renge tıklayın. İndirilen 3MF dosyaları renkleri korur."
+      },
+      "library": {
+        "title": "Tasarımlarınızı saklayın",
+        "body": "“{{save}}” bu etiketi sonrası için saklar. “{{mine}}” kaydettiklerinizi açar."
+      },
+      "ai": {
+        "title": "AI ile şekil oluşturun",
+        "body": "“{{tab}}” sekmesini açın ve bir şekil tarif edin. Şekil sizin için çizilir ve metniniz için hazır olur."
+      },
+      "viewer": {
+        "title": "3D olarak inceleyin",
+        "body": "Döndürmek için sürükleyin, yakınlaştırmak için kaydırın, taşımak için sağ tuşla sürükleyin. Şimdi deneyin: “{{reset}}” görünümü eski haline getirir."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Gizlilik ve çerezler",
+    "title": "Gizlilik ve çerezler",
+    "description": "Bu site tarayıcınızda ne tutar, tasarım kaydettiğinizde veya giriş yaptığınızda ne saklar, hangi çerezleri yerleştirir ve verilerinizi nasıl sildirirsiniz.",
+    "back": "Tasarım aracına dön",
+    "updated": "Son güncelleme: {{date}}",
+    "intro": {
+      "local": "{{name}}, 3D baskı için etiket tasarlamaya yarayan bir araçtır. Etiketin tasarlanması, önizlenmesi ve dosyasının indirilmesi tamamen tarayıcınızda gerçekleşir.",
+      "static": "Tasarladığınız hiçbir şey bize gönderilmez.",
+      "online": "Yaptıklarınız yalnızca siz göndermeyi seçtiğinizde bize ulaşır: bir tasarımı kaydettiğinizde veya paylaştığınızda ya da AI ile bir şekil oluşturduğunuzda."
+    },
+    "who": {
+      "title": "Kim sorumlu",
+      "body": "{{name}}, {{operator}} tarafından işletilir. Verilerinizle ilgili soru sormak veya aşağıda sayılan haklardan herhangi birini kullanmak için <a>{{email}}</a> adresine yazın."
+    },
+    "device": {
+      "title": "Tarayıcınızda neler tutulur",
+      "intro": "Uygulama, geri döndüğünüzde çalışmalarınız ve tercihleriniz yerinde dursun diye aşağıdakileri tarayıcınızın yerel depolama alanında tutar. Bunlar çerez değildir ve hiçbiri sizi izlemek için kullanılmaz.",
+      "items": {
+        "design": "Geçerli tasarımınız: şekli, metni, renkleri ve toplu etiket listesi; ayrıca açık veya koyu mod ile en son seçtiğiniz dosya biçimi.",
+        "language": "Menüden seçtiğiniz dil.",
+        "tour": "Turun size gösterilmiş olduğu bilgisi; böylece tur yeniden gösterilmez.",
+        "artworks": "En son kullandığınız özel şekiller; böylece bunlarla yapılmış tasarımlar açılmaya devam eder.",
+        "library": "Şekil kütüphanesinin bir kopyası; böylece sunucuya ulaşılamadığında da kullanılabilir.",
+        "session": "Anonim veya giriş yapılmış oturumunuz. İlk kez bir tasarım kaydettiğinizde, AI ile şekil oluşturduğunuzda veya giriş yaptığınızda oluşturulur.",
+        "ticket": "Giriş yapmadan önce kaydettiğiniz tasarımları hesabınıza aktaran, bir saat geçerli bir anahtar."
+      },
+      "clear": "Bunların hepsini, tarayıcınızın ayarlarından bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz."
+    },
+    "analytics": {
+      "title": "Çerezler ve analitik",
+      "none": "Bu site çerez yerleştirmez ve analitik kullanmaz.",
+      "what": "Uygulamanın nasıl kullanıldığını anlamak ve hataları bulmak için PostHog adlı analitik hizmetini kullanıyoruz. Bu hizmet; açtığınız sayfaları, tıkladığınız yerleri, seçtiğiniz seçenekleri (şekil, yazı tipi, dosya biçimi ve dil gibi) ve oluşan hataları kaydeder. Ayrıca tarayıcınız ve cihazınızla ilgili teknik bilgileri (tarayıcı türü ve ekran boyutu gibi), geldiğiniz sayfayı ve yaklaşık konumun belirlendiği IP adresinizi de alır.",
+      "cookie": "PostHog, aynı tarayıcıyı sonraki bir ziyarette tanımak için rastgele bir tanımlayıcıyı bir çerezde ve yerel depolamada, <code>ph_</code> ile başlayan adlarla saklar. Bu tanımlayıcı, siteyi açar açmaz yerleştirilir ve en fazla bir yıl saklanır.",
+      "limits": "Analitik verilerini adınızla, e-posta adresinizle veya hesabınızla ilişkilendirmeyiz ve reklam amacıyla kullanmayız.",
+      "refuse": "Analitiğin çalışmasını engellemek için tarayıcınızın izleme korumasını açın veya bir içerik engelleyici kullanın. Uygulama analitik olmadan da aynı şekilde çalışır."
+    },
+    "ads": {
+      "title": "Reklam",
+      "what": "Bu sitenin reklamını Google Ads ile yapıyor ve reklamların işe yarayıp yaramadığını görmek için onun etiketini kullanıyoruz. Etiket her sayfada yüklenir ve Google şirketine hangi sayfayı açtığınızı, orada ne yaptığınızı (bir bağlantıya tıklamak veya dosya indirmek gibi), tarayıcınız ve cihazınızla ilgili teknik bilgileri ve IP adresinizi bildirir.",
+      "cookie": "Etiket, bir ziyareti ona yol açan reklamla ilişkilendirmek için tanımlayıcıları çerezlerde ve yerel depolamada, <code>_gcl_</code> ile başlayan adlarla en fazla 90 gün saklar. Google kendi çerezlerini de yerleştirebilir. İçerik engelleyiciler etiketin yüklenmesini önler ve uygulama etiket olmadan da aynı şekilde çalışır."
+    },
+    "online": {
+      "title": "Çevrimiçi özellikleri kullandığınızda neleri saklarız",
+      "anonymous": "İlk kez bir tasarım kaydettiğinizde veya AI ile şekil oluşturduğunuzda uygulama, çalışmalarınızın saklanabilmesi ve gizli kalması için tarayıcınıza anonim bir hesap oluşturur. Bu hesapta ad da e-posta adresi de bulunmaz.",
+      "designs": "Kayıtlı tasarımlar: tasarımın kendisi (şekli, ayarları, metni, renkleri ve varsa özel çizimi), adı, kaydedildiği ve son değiştirildiği zaman.",
+      "share": "Paylaşım bağlantıları: bağlantıya sahip herkes tasarımı metniyle birlikte görebilir, ancak kimin yaptığına dair hiçbir şey göremez. Paylaşımı durdurduğunuzda bağlantı çalışmaz hale gelir.",
+      "ai": "AI ile oluşturulan şekiller: açıklamanız ve onunla birlikte seçilen seçenekler, şekli çizen bir AI hizmetine (Google Gemini veya QuiverAI) iletilir. Açıklamayı ve sonucu saklarız; kötüye kullanımı önlemek için bunlara bakabiliriz, bu yüzden açıklamaya kişisel bilgi yazmayın. Günlük sınırları uygulamak için IP adresinizin tek yönlü özetini (hash) de saklarız; adresin kendisini saklamayız.",
+      "account": "Giriş yaparsanız hesabınız: e-posta adresiniz ve Google ile girişte Google'ın bize verdiği ad ve profil resmi. Şifre yalnızca özetlenmiş (hash) biçimde saklanır. Adresinizi doğrulamanız için ve istediğinizde şifrenizi sıfırlamanız için size e-posta göndeririz."
+    },
+    "where": {
+      "title": "Nerede saklanır",
+      "body": "Hesaplar, kayıtlı tasarımlar ve şekiller Supabase üzerinde saklanır, sunucumuz ise Google Cloud üzerinde çalışır; ikisi de Amerika Birleşik Devletleri'ndedir. Avrupa'daysanız bu, verilerinizin Avrupa Ekonomik Alanı dışında saklandığı anlamına gelir. Hesabınızla ilgili e-postalar Resend aracılığıyla gönderilir."
+    },
+    "keep": {
+      "title": "Ne kadar süre saklarız",
+      "anonymous": "Anonim bir hesap, 90 gün kullanılmazsa içinde kayıtlı her şeyle birlikte silinir.",
+      "ai": "AI ile oluşturduğunuz, ancak kaydetmediğiniz ve kayıtlı bir tasarımda kullanmadığınız bir şekil 30 gün sonra silinir.",
+      "account": "Giriş yapılan bir hesap ve içinde kayıtlı olanlar, siz silene kadar saklanır.",
+      "stats": "Bir şey silindikten sonra, istatistiklerimiz için yalnızca onunla ilgili sayısal verileri (örneğin bir şeklin oluşturulmasının ne kadar sürdüğünü) saklarız; içeriğinden hiçbir şey saklamayız."
+    },
+    "why": {
+      "title": "Neden kullanırız",
+      "intro": "Avrupa veri koruma hukuku, verilerinizin her kullanımı için hukuki dayanak adı verilen bir gerekçe ister. Bizimkiler şunlardır.",
+      "service": "İstediklerinizi sunmak için: tasarımları kaydetme ve paylaşma, giriş yapma ve AI ile şekil oluşturma. Dayanak, bunun istediğiniz hizmeti sunmak için gerekli olmasıdır.",
+      "protect": "Hizmeti güvende tutmak ve sınırlarını uygulamak için. Dayanak, hizmeti korumaya yönelik meşru menfaatimizdir.",
+      "improve": "Uygulamanın nasıl kullanıldığını anlamak ve ters gidenleri düzeltmek için. Dayanak, uygulamayı geliştirmeye yönelik meşru menfaatimizdir."
+    },
+    "rights": {
+      "title": "Haklarınız",
+      "body": "Hakkınızda tuttuğumuz verilerin bir kopyasını, bunların düzeltilmesini veya silinmesini, bir kullanımının durdurulmasını veya sınırlandırılmasını ya da verilerin başka bir yere götürebileceğiniz bir biçimde size verilmesini bizden isteyebilirsiniz. Bunun için yukarıdaki adrese yazın. Avrupa Ekonomik Alanı'nda veya Birleşik Krallık'ta yaşıyorsanız veri koruma otoritenize de şikâyette bulunabilirsiniz.",
+      "delete": "Hesabınızı hesap menüsünden kendiniz de silebilirsiniz. Bu işlem hesabı, kayıtlı tasarımlarınızı, şekillerinizi ve paylaşım bağlantılarınızı hemen kaldırır."
+    },
+    "changes": {
+      "title": "Bu sayfadaki değişiklikler",
+      "body": "Verilerinizle yaptıklarımız değiştiğinde bu sayfa güncellenir ve en üstteki tarih de onunla birlikte değişir."
+    }
   }
 }

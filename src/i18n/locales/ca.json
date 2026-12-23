@@ -494,5 +494,132 @@
     "openBodyUnnamed": "En obrir aquest disseny compartit se substituirà el teu esborrany actual.",
     "keepDraft": "Conserva el meu esborrany",
     "replaceDraft": "Substitueix l'esborrany"
+  },
+  "tour": {
+    "replay": "Fes la visita guiada",
+    "welcome": {
+      "title": "Et donem la benvinguda a {{name}}",
+      "body": "Dissenya una etiqueta, mira-la en 3D i baixa un fitxer a punt per al laminador. Aquesta visita ràpida t'ensenya on és cada cosa.",
+      "start": "Comença la visita"
+    },
+    "stepCount_one": "{{count}} pas",
+    "stepCount_many": "{{count}} passos",
+    "stepCount_other": "{{count}} passos",
+    "duration_one": "Aproximadament {{count}} segon",
+    "duration_many": "Aproximadament {{count}} segons",
+    "duration_other": "Aproximadament {{count}} segons",
+    "progress": "Pas {{current}} de {{total}}",
+    "skip": "Omet la visita",
+    "back": "Enrere",
+    "next": "Següent",
+    "done": "Comença a dissenyar",
+    "steps": {
+      "shape": {
+        "title": "Tria una forma",
+        "body": "Tria una forma a les pestanyes i ajusta'n la mida amb els controls lliscants."
+      },
+      "text": {
+        "title": "Afegeix el text",
+        "body": "Escriu què ha de dir l'etiqueta i tria un tipus de lletra. La previsualització canvia mentre escrius."
+      },
+      "extras": {
+        "title": "Afegeix els extres",
+        "body": "Activa un forat de muntatge o una vora en relleu. També hi ha un mode mirall per fer segells."
+      },
+      "colours": {
+        "title": "Prova els colors",
+        "body": "Fes clic en un color per veure l'etiqueta amb els colors del teu filament. Les baixades 3MF els conserven."
+      },
+      "library": {
+        "title": "Conserva els dissenys",
+        "body": "«{{save}}» guarda aquesta etiqueta per a més endavant. «{{mine}}» obre les que ja has desat."
+      },
+      "ai": {
+        "title": "Crea una forma amb IA",
+        "body": "Obre «{{tab}}» i descriu una forma. Es dibuixa per a tu, a punt per portar el teu text."
+      },
+      "viewer": {
+        "title": "Mira-la en 3D",
+        "body": "Arrossega per girar, desplaça't per fer zoom i arrossega amb el botó dret per moure. Prova-ho ara: «{{reset}}» torna la vista al seu lloc."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Privacitat i galetes",
+    "title": "Privacitat i galetes",
+    "description": "Què desa aquest lloc al teu navegador, què emmagatzema quan deses un disseny o inicies la sessió, quines galetes instal·la i com fer que se suprimeixin les teves dades.",
+    "back": "Torna al dissenyador",
+    "updated": "Última actualització: {{date}}",
+    "intro": {
+      "local": "{{name}} és una eina per dissenyar etiquetes per imprimir en 3D. Dissenyar una etiqueta, previsualitzar-la i baixar-ne el fitxer: tot això es fa al teu navegador.",
+      "static": "No se'ns envia res del que dissenyes.",
+      "online": "El que fas només ens arriba quan tries enviar-ho: en desar o compartir un disseny, o en crear una forma amb IA."
+    },
+    "who": {
+      "title": "Qui n'és el responsable",
+      "body": "{{operator}} gestiona {{name}}. Per fer qualsevol consulta sobre les teves dades o per exercir algun dels drets que s'indiquen més avall, escriu a <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Què es desa al teu navegador",
+      "intro": "L'aplicació desa el següent a l'emmagatzematge local del teu navegador perquè la teva feina i les opcions que has triat encara hi siguin quan tornis. No són galetes, i res d'això es fa servir per rastrejar-te.",
+      "items": {
+        "design": "El teu disseny actual: la forma, el text, els colors i la llista del lot, a més del mode clar o fosc i del format de fitxer que vas triar l'última vegada.",
+        "language": "L'idioma que has triat al menú.",
+        "tour": "Que ja se t'ha mostrat la visita guiada, perquè no es torni a mostrar.",
+        "artworks": "Les formes personalitzades que has fet servir més recentment, perquè els dissenys fets amb elles es puguin continuar obrint.",
+        "library": "Una còpia de la biblioteca de formes, perquè hi sigui quan no es pugui connectar amb el servidor.",
+        "session": "La teva sessió, tant si és anònima com si has iniciat la sessió. Es crea la primera vegada que deses un disseny, crees una forma amb IA o inicies la sessió.",
+        "ticket": "Un tiquet, vàlid durant una hora, que porta al teu compte els dissenys que havies desat abans d'iniciar la sessió."
+      },
+      "clear": "Pots suprimir-ho tot en qualsevol moment esborrant les dades d'aquest lloc a la configuració del navegador."
+    },
+    "analytics": {
+      "title": "Galetes i analítica",
+      "none": "Aquest lloc no instal·la cap galeta ni fa servir analítica.",
+      "what": "Fem servir PostHog, un servei d'analítica, per entendre com es fa servir l'aplicació i per trobar errors. Registra les pàgines que obres, on fas clic, les opcions que tries (com ara la forma, el tipus de lletra, el format de fitxer i l'idioma) i els errors que es produeixen. També rep dades tècniques del teu navegador i del teu dispositiu (com ara el tipus de navegador i la mida de la pantalla), la pàgina des de la qual has arribat i la teva adreça IP, a partir de la qual es calcula una ubicació aproximada.",
+      "cookie": "Per reconèixer el mateix navegador en una visita posterior, PostHog desa un identificador aleatori en una galeta i a l'emmagatzematge local, amb noms que comencen per <code>ph_</code>. Es desa tan bon punt obres el lloc i es conserva durant un any com a màxim.",
+      "limits": "No vinculem l'analítica amb el teu nom, la teva adreça electrònica ni el teu compte, i no la fem servir per a publicitat.",
+      "refuse": "Perquè l'analítica no s'executi, activa la protecció contra el seguiment del teu navegador o fes servir un bloquejador de contingut. L'aplicació funciona igual sense l'analítica."
+    },
+    "ads": {
+      "title": "Publicitat",
+      "what": "Anunciem aquest lloc amb Google Ads i fem servir la seva etiqueta per saber si els anuncis funcionen. L'etiqueta es carrega a totes les pàgines i comunica a Google quina pàgina has obert, què hi fas (com ara seguir un enllaç o baixar un fitxer), dades tècniques del teu navegador i del teu dispositiu, i la teva adreça IP.",
+      "cookie": "Per relacionar una visita amb l'anunci que l'ha originada, l'etiqueta desa identificadors en galetes i a l'emmagatzematge local, amb noms que comencen per <code>_gcl_</code>, durant 90 dies com a màxim. Google també pot instal·lar galetes pròpies. Un bloquejador de contingut impedeix que l'etiqueta es carregui, i l'aplicació funciona igual sense ella."
+    },
+    "online": {
+      "title": "Què emmagatzemem quan fas servir les funcions en línia",
+      "anonymous": "La primera vegada que deses un disseny o crees una forma amb IA, l'aplicació crea un compte anònim per al teu navegador, perquè la teva feina es pugui emmagatzemar i mantenir privada. No conté cap nom ni cap adreça electrònica.",
+      "designs": "Dissenys desats: el disseny mateix (la forma, la configuració, el text, els colors i, si n'hi ha, el dibuix personalitzat), el nom, i quan es va desar i quan es va modificar per última vegada.",
+      "share": "Enllaços per compartir: qualsevol persona que tingui l'enllaç pot veure el disseny, inclòs el text, però res sobre qui l'ha fet. Quan deixes de compartir, l'enllaç deixa de funcionar.",
+      "ai": "Formes creades amb IA: la teva descripció i les opcions triades amb ella s'envien a un servei d'IA (Google Gemini o QuiverAI), que dibuixa la forma. Emmagatzemem la descripció i el resultat, i és possible que els revisem per evitar-ne un ús indegut, així que no posis dades personals a la descripció. Per aplicar els límits diaris també emmagatzemem un hash unidireccional de la teva adreça IP, no l'adreça mateixa.",
+      "account": "El teu compte, si inicies la sessió: la teva adreça electrònica i, amb l'inici de sessió amb Google, el nom i la foto de perfil que ens dona Google. Les contrasenyes només s'emmagatzemen en forma de hash. T'enviem correus per confirmar la teva adreça i, quan ho demanes, per restablir la contrasenya."
+    },
+    "where": {
+      "title": "On s'emmagatzema",
+      "body": "Els comptes, els dissenys desats i les formes s'emmagatzemen a Supabase, i el nostre servidor funciona a Google Cloud, tots dos als Estats Units. Si ets a Europa, això vol dir que les teves dades s'emmagatzemen fora de l'Espai Econòmic Europeu. Els correus sobre el teu compte s'envien a través de Resend."
+    },
+    "keep": {
+      "title": "Quant de temps ho conservem",
+      "anonymous": "Un compte anònim se suprimeix, amb tot el que s'hi ha desat, després de 90 dies sense ús.",
+      "ai": "Una forma creada amb IA que no has desat ni has fet servir en un disseny desat se suprimeix al cap de 30 dies.",
+      "account": "Un compte amb sessió iniciada i el que hi ha desat es conserven fins que els suprimeixes.",
+      "stats": "Un cop se suprimeix alguna cosa, només en conservem xifres per a les nostres estadístiques, com ara quant s'ha trigat a crear una forma, i res del seu contingut."
+    },
+    "why": {
+      "title": "Per què ho fem servir",
+      "intro": "La normativa europea de protecció de dades demana un motiu, anomenat base jurídica, per a cada ús de les teves dades. Aquests són els nostres.",
+      "service": "Per oferir-te el que demanes: desar i compartir dissenys, iniciar la sessió i crear formes amb IA. La base és que cal per prestar el servei que has demanat.",
+      "protect": "Per mantenir el servei segur i fer complir els seus límits. La base és el nostre interès legítim a protegir-lo.",
+      "improve": "Per entendre com es fa servir l'aplicació i arreglar el que falla. La base és el nostre interès legítim a millorar-la."
+    },
+    "rights": {
+      "title": "Els teus drets",
+      "body": "Ens pots demanar una còpia de les dades que tenim sobre tu, que les corregim o les suprimim, que deixem de fer-ne un ús o el limitem, o que te les donem en un format que et puguis emportar a un altre lloc. Per fer-ho, escriu a l'adreça indicada més amunt. Si vius a l'Espai Econòmic Europeu o al Regne Unit, també pots presentar una reclamació davant la teva autoritat de protecció de dades.",
+      "delete": "També pots suprimir el compte directament, des del menú del compte. Això suprimeix immediatament el compte, els teus dissenys desats, les teves formes i els teus enllaços per compartir."
+    },
+    "changes": {
+      "title": "Canvis en aquesta pàgina",
+      "body": "Quan canvia el que fem amb les teves dades, aquesta pàgina s'actualitza i la data de la part superior canvia també."
+    }
   }
 }

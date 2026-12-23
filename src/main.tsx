@@ -4,13 +4,17 @@ import '@fontsource/barlow/600.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/600.css';
 import '@fontsource/barlow-semi-condensed/700.css';
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import posthog from 'posthog-js';
 import { App } from './App';
-import i18n, { initI18n, wantedLanguage } from './i18n';
+import i18n, { currentPage, initI18n, wantedLanguage } from './i18n';
 import { useStore } from './state/store';
 import './styles/app.css';
+
+/** The privacy page is at an address of its own, and is fetched only there. */
+const PrivacyPage = lazy(() => import('./ui/PrivacyPage'));
+const page = currentPage();
 
 const posthogKey = import.meta.env.VITE_POSTHOG_KEY;
 const posthogHost = import.meta.env.VITE_POSTHOG_HOST;
@@ -46,8 +50,11 @@ async function start(): Promise<void> {
   try {
     const language = await initI18n();
     // A design nobody has touched yet shows its sample in the visitor's language, and follows a change of language.
-    useStore.getState().reseed();
-    i18n.on('languageChanged', () => useStore.getState().reseed());
+    // Only in the app: giving the design its sample stores it, and reading the privacy page should store nothing.
+    if (page === 'app') {
+      useStore.getState().reseed();
+      i18n.on('languageChanged', () => useStore.getState().reseed());
+    }
     if (posthogKey && posthogHost) {
       // Again, in case the language wanted could not be loaded and the app started in English.
       posthog.register({ ui_language: language });
@@ -59,7 +66,13 @@ async function start(): Promise<void> {
   }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      {page === 'privacy' ? (
+        <Suspense fallback={null}>
+          <PrivacyPage />
+        </Suspense>
+      ) : (
+        <App />
+      )}
     </StrictMode>,
   );
 }

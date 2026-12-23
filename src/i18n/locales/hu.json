@@ -484,5 +484,130 @@
     "openBodyUnnamed": "A megosztott terv megnyitása lecseréli a jelenlegi piszkozatodat.",
     "keepDraft": "Piszkozat megtartása",
     "replaceDraft": "Piszkozat lecserélése"
+  },
+  "tour": {
+    "replay": "Bemutató indítása",
+    "welcome": {
+      "title": "Üdvözlünk itt: {{name}}",
+      "body": "Tervezz címkét, nézd meg 3D-ben, és tölts le egy fájlt a szeletelődhöz. Ez a rövid bemutató megmutatja, mit hol találsz.",
+      "start": "Bemutató indítása"
+    },
+    "stepCount_one": "{{count}} lépés",
+    "stepCount_other": "{{count}} lépés",
+    "duration_one": "Kb. {{count}} másodperc",
+    "duration_other": "Kb. {{count}} másodperc",
+    "progress": "Lépés: {{current}} / {{total}}",
+    "skip": "Kihagyás",
+    "back": "Vissza",
+    "next": "Tovább",
+    "done": "Tervezés indítása",
+    "steps": {
+      "shape": {
+        "title": "Válassz formát",
+        "body": "Válassz formát a lapokon, majd a csúszkákkal állítsd be a méretét."
+      },
+      "text": {
+        "title": "Add meg a szöveget",
+        "body": "Írd be, mi álljon a címkén, és válassz betűtípust. Az előnézet gépelés közben frissül."
+      },
+      "extras": {
+        "title": "Adj hozzá extrákat",
+        "body": "Kapcsolj be rögzítőfuratot vagy domború keretet. A címke tükrözhető is, ha bélyegzőt készítenél belőle."
+      },
+      "colours": {
+        "title": "Próbáld ki a színeket",
+        "body": "Kattints egy színre, és nézd meg a címkét a filamented színeiben. A letöltött 3MF-fájlok megőrzik őket."
+      },
+      "library": {
+        "title": "Őrizd meg a terveidet",
+        "body": "A „{{save}}” gomb elteszi ezt a címkét későbbre. A „{{mine}}” megnyitja azokat, amelyeket már elmentettél."
+      },
+      "ai": {
+        "title": "Készíts formát MI-vel",
+        "body": "Nyisd meg az „{{tab}}” lapot, és írj le egy formát. A program megrajzolja, és már mehet is rá a szöveged."
+      },
+      "viewer": {
+        "title": "Nézz körül 3D-ben",
+        "body": "Húzd a forgatáshoz, görgess a nagyításhoz, a jobb gombbal húzva pedig mozgathatod. Próbáld ki most! A nézetet a „{{reset}}” gomb állítja vissza."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Adatvédelem és sütik",
+    "title": "Adatvédelem és sütik",
+    "description": "Mit őriz meg ez a weboldal a böngésződben, mit tárol, amikor tervet mentesz vagy bejelentkezel, milyen sütiket állít be, és hogyan töröltetheted az adataidat.",
+    "back": "Vissza a tervezőhöz",
+    "updated": "Utoljára frissítve: {{date}}",
+    "intro": {
+      "local": "{{name}}: eszköz 3D nyomtatható címkék tervezéséhez. A címke tervezése, előnézete és a fájl letöltése mind a böngésződben történik.",
+      "static": "Amit tervezel, abból semmi sem jut el hozzánk.",
+      "online": "Amit készítesz, csak akkor jut el hozzánk, ha úgy döntesz, hogy elküldöd: ha mentesz vagy megosztasz egy tervet, vagy ha MI-vel készítesz formát."
+    },
+    "who": {
+      "title": "Ki a felelős",
+      "body": "Az alkalmazás ({{name}}) üzemeltetője: {{operator}}. Ha az adataidról kérdeznél, vagy élnél az alább felsorolt jogok valamelyikével, írj erre a címre: <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Mi marad meg a böngésződben",
+      "intro": "Az alkalmazás a böngésződ helyi tárolójában őrzi meg az alábbiakat, hogy a munkád és a választásaid megmaradjanak, amikor visszatérsz. Ezek nem sütik, és egyiket sem használjuk a követésedre.",
+      "items": {
+        "design": "A jelenlegi terved: a formája, szövege, színei és a sorozat listája, valamint a világos vagy sötét mód és a legutóbb választott fájlformátum.",
+        "language": "A menüben választott nyelv.",
+        "tour": "Az, hogy már láttad a bemutatót, így az nem jelenik meg újra.",
+        "artworks": "A legutóbb használt egyéni formáid, hogy a velük készült tervek továbbra is megnyíljanak.",
+        "library": "A formakönyvtár egy másolata, hogy akkor is meglegyen, amikor a szerver nem érhető el.",
+        "session": "A munkameneted, akár névtelen, akár bejelentkezett. Akkor jön létre, amikor először mentesz tervet, készítesz formát MI-vel vagy bejelentkezel.",
+        "ticket": "Egy óráig érvényes jegy, amely a bejelentkezés előtt mentett terveidet átviszi a fiókodba."
+      },
+      "clear": "Mindezt bármikor eltávolíthatod, ha a böngésződ beállításaiban törlöd ennek a weboldalnak az adatait."
+    },
+    "analytics": {
+      "title": "Sütik és analitika",
+      "none": "Ez a weboldal nem állít be sütiket, és nem használ analitikát.",
+      "what": "A PostHog analitikai szolgáltatást használjuk, hogy megértsük, hogyan használják az alkalmazást, és megtaláljuk a hibákat. Rögzíti, hogy mely oldalakat nyitod meg, mire kattintasz, milyen beállításokat választasz (például formát, betűtípust, fájlformátumot és nyelvet), és milyen hibák történnek. Megkapja a böngésződ és az eszközöd technikai adatait is (például a böngésző típusát és a képernyő méretét), azt az oldalt, ahonnan érkeztél, valamint az IP-címedet, amelyből hozzávetőleges helyet határoz meg.",
+      "cookie": "Hogy egy későbbi látogatáskor felismerje ugyanazt a böngészőt, a PostHog véletlenszerű azonosítót tárol egy sütiben és a helyi tárolóban, <code>ph_</code> kezdetű neveken. Ezt azonnal beállítja, amint megnyitod a weboldalt, és legfeljebb egy évig őrzi meg.",
+      "limits": "Az analitikát nem kapcsoljuk össze a neveddel, az e-mail-címeddel vagy a fiókoddal, és nem használjuk hirdetésre.",
+      "refuse": "Ha nem szeretnéd, hogy az analitika fusson, kapcsold be a böngésződ követés elleni védelmét, vagy használj tartalomblokkolót. Az alkalmazás nélküle is ugyanúgy működik."
+    },
+    "ads": {
+      "title": "Hirdetés",
+      "what": "Ezt a weboldalt a Google Ads segítségével hirdetjük, és a hozzá tartozó címkével nézzük meg, hogy működnek-e a hirdetések. A címke minden oldalon betöltődik, és közli a Google-lel, hogy melyik oldalt nyitottad meg, mit csinálsz rajta (például megnyitsz egy linket vagy letöltesz egy fájlt), valamint a böngésződ és az eszközöd technikai adatait és az IP-címedet.",
+      "cookie": "Hogy egy látogatást össze lehessen kötni azzal a hirdetéssel, amelyik ide vezetett, a címke azonosítókat tárol sütikben és a helyi tárolóban, <code>_gcl_</code> kezdetű neveken, legfeljebb 90 napig. A Google saját sütiket is beállíthat. Egy tartalomblokkoló megakadályozza a címke betöltését, és az alkalmazás nélküle is ugyanúgy működik."
+    },
+    "online": {
+      "title": "Mit tárolunk, amikor az online funkciókat használod",
+      "anonymous": "Amikor először mentesz tervet vagy készítesz formát MI-vel, az alkalmazás névtelen fiókot hoz létre a böngésződnek, hogy a munkádat tárolni lehessen, és az privát maradjon. Ebben nincs se név, se e-mail-cím.",
+      "designs": "Mentett tervek: maga a terv (a formája, beállításai, szövege, színei és az esetleges egyéni grafika), a neve, valamint a mentés és az utolsó módosítás időpontja.",
+      "share": "Megosztási linkek: a link birtokában bárki láthatja a tervet, a szövegével együtt, de arról semmit, hogy ki készítette. Ha leállítod a megosztást, a link nem működik tovább.",
+      "ai": "MI-vel készített formák: a leírásodat és a hozzá választott beállításokat átadjuk egy MI-szolgáltatásnak (Google Gemini vagy QuiverAI), amely megrajzolja a formát. A leírást és az eredményt tároljuk, és a visszaélések megelőzése érdekében megnézhetjük őket, ezért a leírásba ne írj személyes adatokat. A napi korlátok betartatásához az IP-címed egyirányú hashértékét is tároljuk, magát a címet nem.",
+      "account": "A fiókod, ha bejelentkezel: az e-mail-címed, Google-bejelentkezés esetén pedig a neved és a profilképed is, amelyeket a Google ad át nekünk. A jelszót csak hashelt formában tároljuk. E-mailt küldünk, hogy megerősítsd a címedet, és – ha kéred – a jelszavad visszaállításához."
+    },
+    "where": {
+      "title": "Hol tároljuk",
+      "body": "A fiókokat, a mentett terveket és a formákat a Supabase szolgáltatásnál tároljuk, a szerverünk pedig a Google Cloud rendszerében fut; mindkettő az Egyesült Államokban. Ha Európában vagy, ez azt jelenti, hogy az adataidat az Európai Gazdasági Térségen kívül tároljuk. A fiókoddal kapcsolatos e-maileket a Resend szolgáltatáson keresztül küldjük."
+    },
+    "keep": {
+      "title": "Meddig őrizzük meg",
+      "anonymous": "A névtelen fiókot 90 nap használat nélkül töröljük, mindennel együtt, ami benne van mentve.",
+      "ai": "Azt az MI-vel készített formát, amelyet nem mentettél el, és mentett tervben sem használtál, 30 nap után töröljük.",
+      "account": "A bejelentkezéssel használt fiókot és azt, ami benne van mentve, addig őrizzük meg, amíg nem törlöd őket.",
+      "stats": "Ha valami törlődik, csak számadatokat tartunk meg róla a statisztikáinkhoz, például azt, hogy mennyi ideig tartott egy forma elkészítése; a tartalmából semmit."
+    },
+    "why": {
+      "title": "Miért használjuk",
+      "intro": "Az európai adatvédelmi jog az adataid minden felhasználásához megkövetel egy okot, amelyet jogalapnak neveznek. A mieink ezek.",
+      "service": "Hogy megadjuk, amit kérsz: a tervek mentését és megosztását, a bejelentkezést és a formák készítését MI-vel. A jogalap az, hogy erre szükség van az általad kért szolgáltatás nyújtásához.",
+      "protect": "Hogy a szolgáltatást biztonságban tartsuk, és betartassuk a korlátait. A jogalap a védelméhez fűződő jogos érdekünk.",
+      "improve": "Hogy megértsük, hogyan használják az alkalmazást, és kijavítsuk, ami elromlik. A jogalap a fejlesztéséhez fűződő jogos érdekünk."
+    },
+    "rights": {
+      "title": "A jogaid",
+      "body": "Kérheted tőlünk a rólad tárolt adatok másolatát, a helyesbítésüket vagy törlésüket, valamelyik felhasználásuk leállítását vagy korlátozását, illetve azt, hogy olyan formában adjuk át őket, amelyet máshová is magaddal vihetsz. Ehhez írj a fenti címre. Ha az Európai Gazdasági Térségben vagy az Egyesült Királyságban élsz, panaszt is tehetsz az adatvédelmi hatóságodnál.",
+      "delete": "A fiókodat magad is törölheted a fiókmenüből. Ez azonnal eltávolítja a fiókot, a mentett terveidet, a formáidat és a megosztási linkjeidet."
+    },
+    "changes": {
+      "title": "Az oldal változásai",
+      "body": "Ha megváltozik, hogy mit teszünk az adataiddal, frissítjük ezt az oldalt, és vele együtt a tetején lévő dátum is megváltozik."
+    }
   }
 }

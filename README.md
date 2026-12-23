@@ -55,6 +55,58 @@ A file is treated as untrusted when it is opened. Its settings go through
 design file, is over 1 MB, or needs a newer version of the app is refused with
 a message and the current design is left alone. See `src/model/document.ts`.
 
+## The tour
+
+A visitor who has never used the app in their browser gets a short tour on
+arrival: a welcome over the whole app that says how many steps there are and
+how long they take, then one step per part, with the rest of the page in
+shadow. It can be skipped at any point (the button, or Escape) and taken again
+from the "?" button in the header. It is for desktops only: a narrow window or
+a touch screen gets neither the tour nor the button.
+
+- **Steps.** Shape, text, extras, colours and the 3D preview; connected builds
+  add saved designs and the AI creator. The list is in `src/state/tour.ts`, and
+  the time shown on the welcome is counted from it.
+- **What a step points at.** Whatever carries `data-tour="<step>"` on the page.
+  How the light and the card are set for each step is in `src/ui/Tour.tsx`.
+- **Once only.** Showing the tour is remembered under `tag-generator:tour:v1`.
+  A browser that already holds a design from before the tour existed is not
+  shown it either.
+
+## The privacy page
+
+"Privacy and cookies", under the settings, leads to a page at an address of its
+own: `/privacy/`, and `/de/privacy/` and so on for the other languages. The
+build writes an `index.html` for each, as it does for the languages. The page
+is `src/ui/PrivacyPage.tsx`, and its words are under `privacy` in the language
+files.
+
+- **It follows the build.** A static build has no section about accounts and
+  saved designs, and a build without the PostHog settings says it uses no
+  analytics. The section about advertising is there only when
+  `VITE_GOOGLE_TAG_ID` is set.
+- **Who runs the site.** `operator` and `contactEmail` in
+  [`brand.config.json`](brand.config.json) are shown on the page. They start as
+  placeholders, and the build warns while they still are.
+- **What the browser keeps.** The page lists it from `src/state/stored.ts`. A
+  test reads the source and fails when the app stores something under a key
+  that is not listed there.
+- **When what the app does changes**, change the page with it: the words in
+  every language file, and the date in `PrivacyPage.tsx`. What it says about
+  the backend (where data is stored, how long it is kept, which services it is
+  passed to) is written out by hand and has to be kept true by hand.
+
+The page is a description of what the code does, not legal advice.
+
+## Google Ads
+
+Set `VITE_GOOGLE_TAG_ID` (`AW-...`) when building, and the Google tag is put in
+the `<head>` of every page. Without it no tag is loaded. It is a build setting
+and not part of `brand.config.json` so that forks and local development do not
+report to the site's Google Ads account. The deploy workflow reads it from the
+repository variable of the same name. The code is `googleTag` in
+`vite.config.ts`.
+
 ## Renaming the product
 
 The name, short name, tagline and description live in

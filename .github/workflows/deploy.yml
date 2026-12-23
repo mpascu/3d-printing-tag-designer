@@ -45,6 +45,7 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }}
           VITE_POSTHOG_HOST: ${{ vars.VITE_POSTHOG_HOST }}
+          VITE_GOOGLE_TAG_ID: ${{ vars.VITE_GOOGLE_TAG_ID }}
         run: npm run build
 
       - name: Upload build artifact
@@ -91,6 +92,9 @@ jobs:
             --cache-control="public, max-age=0, must-revalidate"
           # Each language has a page of its own in a folder (de/index.html, ...): the same rule applies.
           gcloud storage objects update "gs://${{ vars.GCS_BUCKET }}/*/index.html" \
+            --cache-control="public, max-age=0, must-revalidate"
+          # So has the privacy page in every language but English, one folder further in (de/privacy/index.html, ...).
+          gcloud storage objects update "gs://${{ vars.GCS_BUCKET }}/*/*/index.html" \
             --cache-control="public, max-age=0, must-revalidate"
           gcloud storage objects update "gs://${{ vars.GCS_BUCKET }}/assets/**" \
             --cache-control="public, max-age=31536000, immutable"

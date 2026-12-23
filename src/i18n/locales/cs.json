@@ -504,5 +504,134 @@
     "openBodyUnnamed": "Otevřením tohoto sdíleného návrhu nahradíte svůj aktuální koncept.",
     "keepDraft": "Ponechat můj koncept",
     "replaceDraft": "Nahradit koncept"
+  },
+  "tour": {
+    "replay": "Spustit prohlídku",
+    "welcome": {
+      "title": "Vítejte v aplikaci {{name}}",
+      "body": "Navrhněte štítek, prohlédněte si ho ve 3D a stáhněte soubor připravený pro slicer. Tahle krátká prohlídka vám ukáže, kde co najdete.",
+      "start": "Spustit prohlídku"
+    },
+    "stepCount_one": "{{count}} krok",
+    "stepCount_few": "{{count}} kroky",
+    "stepCount_many": "{{count}} kroku",
+    "stepCount_other": "{{count}} kroků",
+    "duration_one": "Asi {{count}} sekunda",
+    "duration_few": "Asi {{count}} sekundy",
+    "duration_many": "Asi {{count}} sekundy",
+    "duration_other": "Asi {{count}} sekund",
+    "progress": "Krok {{current}} z {{total}}",
+    "skip": "Přeskočit prohlídku",
+    "back": "Zpět",
+    "next": "Další",
+    "done": "Začít navrhovat",
+    "steps": {
+      "shape": {
+        "title": "Vyberte tvar",
+        "body": "Vyberte tvar na kartách a posuvníky nastavte jeho velikost."
+      },
+      "text": {
+        "title": "Přidejte text",
+        "body": "Napište, co má na štítku být, a vyberte písmo. Náhled se mění během psaní."
+      },
+      "extras": {
+        "title": "Přidejte doplňky",
+        "body": "Zapněte montážní otvor nebo vystouplý rámeček. Štítek lze také zrcadlit a vyrobit z něj razítko."
+      },
+      "colours": {
+        "title": "Vyzkoušejte barvy",
+        "body": "Kliknutím na barvu si štítek prohlédnete v barvách svého filamentu. Stažené soubory 3MF si je zachovají."
+      },
+      "library": {
+        "title": "Uschovejte si návrhy",
+        "body": "„{{save}}“ uloží tento štítek na později. „{{mine}}“ otevře ty, které už máte uložené."
+      },
+      "ai": {
+        "title": "Vytvořte tvar pomocí AI",
+        "body": "Otevřete „{{tab}}“ a popište tvar. Nakreslí se za vás a je připravený na váš text."
+      },
+      "viewer": {
+        "title": "Rozhlédněte se ve 3D",
+        "body": "Tažením otočíte, rolováním přiblížíte a tažením pravým tlačítkem posunete. Zkuste to hned: „{{reset}}“ vrátí pohled zpět."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Soukromí a cookies",
+    "title": "Soukromí a cookies",
+    "description": "Co tento web uchovává ve vašem prohlížeči, co ukládá, když uložíte návrh nebo se přihlásíte, jaké cookies nastavuje a jak si můžete nechat smazat svá data.",
+    "back": "Zpět do návrháře",
+    "updated": "Naposledy aktualizováno {{date}}",
+    "intro": {
+      "local": "{{name}} je nástroj k navrhování štítků pro 3D tisk. Navrhování štítku, jeho náhled i stažení souboru probíhají ve vašem prohlížeči.",
+      "static": "Nic z toho, co navrhnete, se nám neodesílá.",
+      "online": "To, co vytvoříte, se k nám dostane jen tehdy, když se to rozhodnete odeslat: uložením nebo sdílením návrhu nebo vytvořením tvaru pomocí AI."
+    },
+    "who": {
+      "title": "Kdo za to odpovídá",
+      "body": "Aplikaci {{name}} provozuje {{operator}}. Chcete-li se zeptat na svá data nebo využít některé z níže uvedených práv, napište na adresu <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Co se uchovává ve vašem prohlížeči",
+      "intro": "Aplikace si do místního úložiště vašeho prohlížeče ukládá níže uvedené údaje, aby vaše práce a vaše volby zůstaly na místě, až se vrátíte. Nejsou to cookies a nic z toho neslouží k vašemu sledování.",
+      "items": {
+        "design": "Váš aktuální návrh: jeho tvar, text, barvy a seznam štítků v sérii, spolu se světlým nebo tmavým režimem a formátem souboru, který jste zvolili naposledy.",
+        "language": "Jazyk, který jste vybrali v nabídce.",
+        "tour": "Informace o tom, že se vám už zobrazila prohlídka, aby se nezobrazovala znovu.",
+        "artworks": "Naposledy použité vlastní tvary, aby se návrhy, které je používají, daly i nadále otevřít.",
+        "library": "Kopie knihovny tvarů, aby byla k dispozici, i když se nepodaří spojit se serverem.",
+        "session": "Vaše relace, ať už anonymní, nebo přihlášená. Vytvoří se, když poprvé uložíte návrh, vytvoříte tvar pomocí AI nebo se přihlásíte.",
+        "ticket": "Lístek platný jednu hodinu, který přenese návrhy uložené před přihlášením do vašeho účtu."
+      },
+      "clear": "Všechno to můžete kdykoli odstranit vymazáním dat tohoto webu v nastavení prohlížeče."
+    },
+    "analytics": {
+      "title": "Cookies a analytika",
+      "none": "Tento web nenastavuje žádné cookies a nepoužívá žádnou analytiku.",
+      "what": "Používáme analytickou službu PostHog, abychom porozuměli tomu, jak se aplikace používá, a nacházeli chyby. Zaznamenává stránky, které otevřete, na co kliknete, možnosti, které zvolíte (například tvar, písmo, formát souboru a jazyk), a chyby, ke kterým dojde. Dostává také technické údaje o vašem prohlížeči a zařízení (například typ prohlížeče a velikost obrazovky), stránku, ze které jste přišli, a vaši IP adresu, ze které se určuje přibližná poloha.",
+      "cookie": "Aby PostHog při další návštěvě poznal stejný prohlížeč, ukládá náhodný identifikátor do souboru cookie a do místního úložiště pod názvy, které začínají na <code>ph_</code>. Nastaví se hned, jak web otevřete, a uchovává se nejdéle jeden rok.",
+      "limits": "Analytiku nespojujeme s vaším jménem, e-mailovou adresou ani účtem a nepoužíváme ji k reklamě.",
+      "refuse": "Aby se analytika nespouštěla, zapněte v prohlížeči ochranu proti sledování nebo použijte blokovač obsahu. Aplikace funguje stejně i bez ní."
+    },
+    "ads": {
+      "title": "Reklama",
+      "what": "Tento web propagujeme prostřednictvím Google Ads a pomocí jejich značky zjišťujeme, zda reklamy fungují. Značka se načítá na každé stránce a sděluje společnosti Google, kterou stránku jste otevřeli, co na ní děláte (například že kliknete na odkaz nebo stáhnete soubor), technické údaje o vašem prohlížeči a zařízení a vaši IP adresu.",
+      "cookie": "Aby bylo možné spojit návštěvu s reklamou, která k ní vedla, ukládá značka identifikátory do souborů cookie a do místního úložiště pod názvy, které začínají na <code>_gcl_</code>, nejdéle na 90 dní. Google může nastavit i vlastní cookies. Blokovač obsahu načtení značky zabrání a aplikace funguje stejně i bez ní."
+    },
+    "online": {
+      "title": "Co ukládáme, když používáte online funkce",
+      "anonymous": "Když poprvé uložíte návrh nebo vytvoříte tvar pomocí AI, aplikace vytvoří pro váš prohlížeč anonymní účet, aby bylo možné vaši práci uložit a uchovat v soukromí. Neobsahuje jméno ani e-mailovou adresu.",
+      "designs": "Uložené návrhy: samotný návrh (jeho tvar, nastavení, text, barvy a případná vlastní grafika), jeho název a to, kdy byl uložen a naposledy změněn.",
+      "share": "Odkazy ke sdílení: kdokoli, kdo má odkaz, uvidí návrh včetně jeho textu, ale nic o tom, kdo ho vytvořil. Když sdílení ukončíte, odkaz přestane fungovat.",
+      "ai": "Tvary vytvořené pomocí AI: váš popis a možnosti k němu zvolené se předávají službě AI (Google Gemini nebo QuiverAI), která tvar nakreslí. Popis a výsledek ukládáme a můžeme si je prohlédnout, abychom zabránili zneužití, proto do popisu neuvádějte osobní údaje. Abychom mohli vynucovat denní limity, ukládáme také jednosměrný hash vaší IP adresy, nikoli adresu samotnou.",
+      "account": "Váš účet, pokud se přihlásíte: vaše e-mailová adresa a při přihlášení přes Google také jméno a profilový obrázek, které nám Google poskytne. Heslo se ukládá pouze v hashované podobě. E-mail vám posíláme, abyste potvrdili svou adresu, a na vaši žádost také k obnovení hesla."
+    },
+    "where": {
+      "title": "Kde je to uloženo",
+      "body": "Účty, uložené návrhy a tvary jsou uloženy u služby Supabase a náš server běží ve službě Google Cloud, obojí ve Spojených státech. Pokud jste v Evropě, znamená to, že vaše data jsou uložena mimo Evropský hospodářský prostor. E-maily týkající se vašeho účtu se odesílají přes službu Resend."
+    },
+    "keep": {
+      "title": "Jak dlouho to uchováváme",
+      "anonymous": "Anonymní účet se po 90 dnech bez použití smaže se vším, co je pod ním uloženo.",
+      "ai": "Tvar vytvořený pomocí AI, který jste neuložili ani nepoužili v uloženém návrhu, se smaže po 30 dnech.",
+      "account": "Účet, ke kterému se přihlašujete, a to, co je v něm uloženo, uchováváme, dokud je nesmažete.",
+      "stats": "Jakmile se něco smaže, ponecháme si o tom pro naše statistiky jen číselné údaje, například jak dlouho trvalo vytvoření tvaru, a nic z obsahu."
+    },
+    "why": {
+      "title": "Proč to používáme",
+      "intro": "Evropské předpisy o ochraně osobních údajů vyžadují pro každé použití vašich dat důvod, kterému se říká právní základ. Naše jsou tyto.",
+      "service": "Abychom vám poskytli to, o co žádáte: ukládání a sdílení návrhů, přihlášení a vytváření tvarů pomocí AI. Základem je, že je to nezbytné k poskytnutí služby, o kterou jste požádali.",
+      "protect": "Abychom službu udrželi v bezpečí a vynucovali její limity. Základem je náš oprávněný zájem na její ochraně.",
+      "improve": "Abychom porozuměli tomu, jak se aplikace používá, a opravili, co se pokazí. Základem je náš oprávněný zájem na jejím zlepšování."
+    },
+    "rights": {
+      "title": "Vaše práva",
+      "body": "Můžete nás požádat o kopii dat, která o vás máme, o jejich opravu nebo smazání, o ukončení nebo omezení některého jejich použití nebo o jejich předání v podobě, kterou si můžete vzít jinam. V takovém případě napište na adresu uvedenou výše. Pokud žijete v Evropském hospodářském prostoru nebo ve Spojeném království, můžete také podat stížnost u svého úřadu pro ochranu osobních údajů.",
+      "delete": "Účet si také můžete smazat sami, v nabídce účtu. Tím se okamžitě odstraní účet, vaše uložené návrhy, vaše tvary a vaše odkazy ke sdílení."
+    },
+    "changes": {
+      "title": "Změny této stránky",
+      "body": "Když se změní to, co s vašimi daty děláme, tato stránka se aktualizuje a s ní se změní i datum nahoře."
+    }
   }
 }

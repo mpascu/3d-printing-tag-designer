@@ -79,6 +79,12 @@ const fresh = () => {
 
 export const SHAPE_MISSING_NOTICE: Notice = { key: 'notices.shapeMissing' };
 
+/**
+ * Where the design is kept in the browser. Deliberately not derived from the product name, so a rename keeps saved work.
+ * index.html reads the theme from this key before the app starts: change the two together.
+ */
+export const STORE_KEY = 'tag-generator:v1';
+
 export const useStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -166,9 +172,7 @@ export const useStore = create<AppState>()(
       },
     }),
     {
-      // Deliberately not derived from the product name, so a rename keeps saved work.
-      // index.html reads the theme from this key before the app starts: change the two together.
-      name: 'tag-generator:v1',
+      name: STORE_KEY,
       partialize: ({ spec, seed, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, seed, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<AppState>;

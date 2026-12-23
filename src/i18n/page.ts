@@ -1,5 +1,5 @@
 // The build script loads this file directly, which needs the extension spelled out.
-import { LANGUAGES, pathForLanguage, type LanguageId } from './languages.ts';
+import { LANGUAGES, pathForLanguage, type LanguageId, type PageId } from './languages.ts';
 
 /**
  * Rewrites the app's HTML page for one language, so that each language can be
@@ -11,7 +11,7 @@ export interface PageCopy {
   id: LanguageId;
   /** The product name, which is the same in every language. */
   name: string;
-  /** What the product is, in the words people search with. Follows the name in the tab title. */
+  /** What the page is, in the words people search with: for the app, what the product is. Follows the name in the tab title. */
   title: string;
   description: string;
 }
@@ -28,9 +28,10 @@ const escapeHtml = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<
  * true address of this language and lists every other language's, which is
  * what tells a search engine they are the same page in different languages.
  * Links of that kind already in the page are replaced, so the result of one
- * language can be turned into another's.
+ * language can be turned into another's. `pageId` says which of the
+ * site's pages this is: its addresses are the ones named.
  */
-export function localizePage(html: string, copy: PageCopy, siteUrl: string | null, base = '/'): string {
+export function localizePage(html: string, copy: PageCopy, siteUrl: string | null, base = '/', pageId: PageId = 'app'): string {
   // Functions as replacements, so that a "$" in the text is not read as a pattern.
   let page = html
     .replace(/<html\b([^>]*?)\s+lang="[^"]*"/, (_, rest: string) => `<html${rest} lang="${copy.id}"`)
@@ -40,7 +41,7 @@ export function localizePage(html: string, copy: PageCopy, siteUrl: string | nul
   if (siteUrl === null) return page;
 
   const origin = siteUrl.replace(/\/+$/, '');
-  const address = (id: LanguageId) => `${origin}${pathForLanguage(id, base)}`;
+  const address = (id: LanguageId) => `${origin}${pathForLanguage(id, base, pageId)}`;
   const tags = [
     `<link rel="canonical" href="${address(copy.id)}" />`,
     ...LANGUAGES.map((l) => `<link rel="alternate" hreflang="${l.id}" href="${address(l.id)}" />`),

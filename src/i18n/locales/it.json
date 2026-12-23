@@ -494,5 +494,132 @@
     "openBodyUnnamed": "Aprendo questo progetto condiviso sostituirai la bozza attuale.",
     "keepDraft": "Tieni la mia bozza",
     "replaceDraft": "Sostituisci bozza"
+  },
+  "tour": {
+    "replay": "Fai il tour",
+    "welcome": {
+      "title": "Ti diamo il benvenuto in {{name}}",
+      "body": "Crea una targhetta, guardala in 3D e scarica un file pronto per il tuo slicer. Questo breve tour ti mostra dove trovare tutto.",
+      "start": "Inizia il tour"
+    },
+    "stepCount_one": "{{count}} passaggio",
+    "stepCount_many": "{{count}} passaggi",
+    "stepCount_other": "{{count}} passaggi",
+    "duration_one": "Circa {{count}} secondo",
+    "duration_many": "Circa {{count}} secondi",
+    "duration_other": "Circa {{count}} secondi",
+    "progress": "Passaggio {{current}} di {{total}}",
+    "skip": "Salta il tour",
+    "back": "Indietro",
+    "next": "Avanti",
+    "done": "Inizia a creare",
+    "steps": {
+      "shape": {
+        "title": "Scegli una forma",
+        "body": "Scegli una forma dalle schede, poi regolane le dimensioni con i cursori."
+      },
+      "text": {
+        "title": "Aggiungi il testo",
+        "body": "Scrivi cosa deve dire la targhetta e scegli un font. L'anteprima cambia mentre scrivi."
+      },
+      "extras": {
+        "title": "Aggiungi gli extra",
+        "body": "Attiva un foro di fissaggio o un bordo in rilievo. Puoi anche specchiare la targhetta per farne un timbro."
+      },
+      "colours": {
+        "title": "Prova i tuoi colori",
+        "body": "Fai clic su un colore per vedere la targhetta nei colori del tuo filamento. I file 3MF scaricati li conservano."
+      },
+      "library": {
+        "title": "Conserva i tuoi progetti",
+        "body": "«{{save}}» tiene da parte questa targhetta. «{{mine}}» apre quelle che hai salvato."
+      },
+      "ai": {
+        "title": "Crea una forma con l'IA",
+        "body": "Apri «{{tab}}» e descrivi una forma. Viene disegnata per te, pronta per il tuo testo."
+      },
+      "viewer": {
+        "title": "Guardala in 3D",
+        "body": "Trascina per ruotare, scorri per lo zoom e trascina con il tasto destro per spostare. Prova subito: «{{reset}}» riporta la vista al suo posto."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Privacy e cookie",
+    "title": "Privacy e cookie",
+    "description": "Cosa conserva questo sito nel tuo browser, cosa memorizza quando salvi un progetto o accedi, quali cookie imposta e come far eliminare i tuoi dati.",
+    "back": "Torna all'editor di targhette",
+    "updated": "Ultimo aggiornamento il {{date}}",
+    "intro": {
+      "local": "{{name}} è uno strumento per creare targhette da stampare in 3D. La creazione di una targhetta, l'anteprima e il download del file avvengono tutti nel tuo browser.",
+      "static": "Niente di ciò che crei viene inviato a noi.",
+      "online": "Ciò che crei ci arriva solo quando scegli di inviarlo: salvando o condividendo un progetto, oppure creando una forma con l'IA."
+    },
+    "who": {
+      "title": "Chi è responsabile",
+      "body": "{{name}} è gestito da {{operator}}. Per fare domande sui tuoi dati, o per esercitare uno dei diritti elencati qui sotto, scrivi a <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Cosa viene conservato nel tuo browser",
+      "intro": "L'app conserva quanto segue nell'archiviazione locale del browser, così il tuo lavoro e le tue scelte ci sono ancora quando torni. Non sono cookie e nessuno di questi dati viene usato per tracciarti.",
+      "items": {
+        "design": "Il progetto attuale: forma, testo, colori ed elenco della serie, insieme alla modalità chiara o scura e al formato del file che hai scelto per ultimi.",
+        "language": "La lingua che hai scelto dal menu.",
+        "tour": "Il fatto che ti è già stato mostrato il tour, così non viene mostrato di nuovo.",
+        "artworks": "Le forme personalizzate che hai usato più di recente, così i progetti creati con quelle forme si aprono ancora.",
+        "library": "Una copia della libreria di forme, così è disponibile quando il server non è raggiungibile.",
+        "session": "La tua sessione, anonima o con accesso. Viene creata la prima volta che salvi un progetto, crei una forma con l'IA o accedi.",
+        "ticket": "Un ticket, valido per un'ora, che porta nel tuo account i progetti salvati prima di accedere."
+      },
+      "clear": "Puoi rimuovere tutto in qualsiasi momento cancellando i dati di questo sito nelle impostazioni del browser."
+    },
+    "analytics": {
+      "title": "Cookie e strumenti di analisi",
+      "none": "Questo sito non imposta cookie e non usa strumenti di analisi.",
+      "what": "Usiamo PostHog, un servizio di analisi, per capire come viene usata l'app e per trovare gli errori. Registra le pagine che apri, gli elementi su cui fai clic, le opzioni che scegli (come forma, font, formato del file e lingua) e gli errori che si verificano. Riceve anche dati tecnici sul tuo browser e sul tuo dispositivo (come il tipo di browser e le dimensioni dello schermo), la pagina da cui arrivi e il tuo indirizzo IP, da cui viene ricavata una posizione approssimativa.",
+      "cookie": "Per riconoscere lo stesso browser in una visita successiva, PostHog salva un identificatore casuale in un cookie e nell'archiviazione locale, con nomi che iniziano per <code>ph_</code>. Viene impostato non appena apri il sito e viene conservato per un massimo di un anno.",
+      "limits": "Non colleghiamo i dati di analisi al tuo nome, al tuo indirizzo email o al tuo account, e non li usiamo per la pubblicità.",
+      "refuse": "Per impedire il funzionamento degli strumenti di analisi, attiva la protezione antitracciamento del browser o usa uno strumento di blocco dei contenuti. L'app funziona allo stesso modo anche senza."
+    },
+    "ads": {
+      "title": "Pubblicità",
+      "what": "Promuoviamo questo sito con Google Ads e usiamo il suo tag per capire se gli annunci funzionano. Il tag si carica in ogni pagina e comunica a Google quale pagina hai aperto, cosa fai al suo interno (come seguire un link o scaricare un file), dati tecnici sul tuo browser e sul tuo dispositivo e il tuo indirizzo IP.",
+      "cookie": "Per collegare una visita all'annuncio che l'ha generata, il tag salva degli identificatori nei cookie e nell'archiviazione locale, con nomi che iniziano per <code>_gcl_</code>, per un massimo di 90 giorni. Google può anche impostare cookie propri. Uno strumento di blocco dei contenuti impedisce il caricamento del tag, e l'app funziona allo stesso modo anche senza."
+    },
+    "online": {
+      "title": "Cosa memorizziamo quando usi le funzioni online",
+      "anonymous": "La prima volta che salvi un progetto o crei una forma con l'IA, l'app crea un account anonimo per il tuo browser, così il tuo lavoro può essere memorizzato e restare privato. L'account non contiene né nome né indirizzo email.",
+      "designs": "Progetti salvati: il progetto stesso (forma, impostazioni, testo, colori ed eventuale grafica personalizzata), il suo nome e quando è stato salvato e modificato l'ultima volta.",
+      "share": "Link di condivisione: chiunque abbia il link può vedere il progetto, testo compreso, ma niente su chi l'ha creato. Quando interrompi la condivisione, il link smette di funzionare.",
+      "ai": "Forme create con l'IA: la tua descrizione e le opzioni scelte insieme a essa vengono passate a un servizio di IA (Google Gemini o QuiverAI), che disegna la forma. Memorizziamo la descrizione e il risultato e possiamo esaminarli per prevenire gli abusi, quindi non inserire dati personali nella descrizione. Per far rispettare i limiti giornalieri memorizziamo anche un hash unidirezionale del tuo indirizzo IP, non l'indirizzo stesso.",
+      "account": "Il tuo account, se accedi: il tuo indirizzo email e, con l'accesso tramite Google, il nome e l'immagine del profilo che Google ci fornisce. La password viene memorizzata solo in forma di hash. Ti inviamo email per confermare il tuo indirizzo e, quando lo chiedi, per reimpostare la password."
+    },
+    "where": {
+      "title": "Dove sono memorizzati i dati",
+      "body": "Account, progetti salvati e forme sono memorizzati presso Supabase e il nostro server funziona su Google Cloud, entrambi negli Stati Uniti. Se ti trovi in Europa, questo significa che i tuoi dati sono memorizzati al di fuori dello Spazio economico europeo. Le email relative al tuo account vengono inviate tramite Resend."
+    },
+    "keep": {
+      "title": "Per quanto tempo li conserviamo",
+      "anonymous": "Un account anonimo viene eliminato, con tutto ciò che vi è salvato, dopo 90 giorni di inutilizzo.",
+      "ai": "Una forma creata con l'IA che non hai salvato né usato in un progetto salvato viene eliminata dopo 30 giorni.",
+      "account": "Un account con accesso e ciò che vi è salvato vengono conservati finché non li elimini.",
+      "stats": "Quando qualcosa viene eliminato, ne conserviamo solo alcuni numeri per le nostre statistiche, ad esempio quanto tempo è servito per creare una forma, e niente del suo contenuto."
+    },
+    "why": {
+      "title": "Perché li usiamo",
+      "intro": "La normativa europea sulla protezione dei dati richiede un motivo, chiamato base giuridica, per ogni uso dei tuoi dati. Ecco le nostre.",
+      "service": "Per fornirti ciò che chiedi: salvare e condividere progetti, accedere e creare forme con l'IA. La base è che è necessario per fornire il servizio che hai richiesto.",
+      "protect": "Per mantenere sicuro il servizio e farne rispettare i limiti. La base è il nostro legittimo interesse a proteggerlo.",
+      "improve": "Per capire come viene usata l'app e correggere ciò che non funziona. La base è il nostro legittimo interesse a migliorarla."
+    },
+    "rights": {
+      "title": "I tuoi diritti",
+      "body": "Puoi chiederci una copia dei dati che abbiamo su di te, di correggerli o eliminarli, di interromperne o limitarne un uso, oppure di consegnarteli in un formato che puoi portare altrove. Per farlo, scrivi all'indirizzo indicato sopra. Se vivi nello Spazio economico europeo o nel Regno Unito, puoi anche presentare un reclamo alla tua autorità per la protezione dei dati.",
+      "delete": "Puoi anche eliminare il tuo account in autonomia, dal menu dell'account. In questo modo vengono rimossi subito l'account, i progetti salvati, le tue forme e i link di condivisione."
+    },
+    "changes": {
+      "title": "Modifiche a questa pagina",
+      "body": "Quando cambia ciò che facciamo con i tuoi dati, questa pagina viene aggiornata e con essa cambia la data in alto."
+    }
   }
 }

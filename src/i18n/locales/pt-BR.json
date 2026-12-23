@@ -494,5 +494,132 @@
     "openBodyUnnamed": "Abrir este projeto compartilhado vai substituir seu rascunho atual.",
     "keepDraft": "Manter meu rascunho",
     "replaceDraft": "Substituir rascunho"
+  },
+  "tour": {
+    "replay": "Fazer o tour",
+    "welcome": {
+      "title": "Boas-vindas ao {{name}}",
+      "body": "Crie uma etiqueta, veja em 3D e baixe um arquivo pronto para o seu fatiador. Este tour rápido mostra onde fica cada coisa.",
+      "start": "Começar o tour"
+    },
+    "stepCount_one": "{{count}} etapa",
+    "stepCount_many": "{{count}} etapas",
+    "stepCount_other": "{{count}} etapas",
+    "duration_one": "Cerca de {{count}} segundo",
+    "duration_many": "Cerca de {{count}} segundos",
+    "duration_other": "Cerca de {{count}} segundos",
+    "progress": "Etapa {{current}} de {{total}}",
+    "skip": "Pular o tour",
+    "back": "Voltar",
+    "next": "Avançar",
+    "done": "Começar a criar",
+    "steps": {
+      "shape": {
+        "title": "Escolha uma forma",
+        "body": "Escolha uma forma nas abas e ajuste o tamanho com os controles deslizantes."
+      },
+      "text": {
+        "title": "Adicione seu texto",
+        "body": "Digite o que a etiqueta deve dizer e escolha uma fonte. A prévia muda enquanto você digita."
+      },
+      "extras": {
+        "title": "Adicione os extras",
+        "body": "Ative um furo de fixação ou uma borda em relevo. Também dá para espelhar a etiqueta e fazer um carimbo."
+      },
+      "colours": {
+        "title": "Teste suas cores",
+        "body": "Clique em uma cor para ver a etiqueta nas cores do seu filamento. Os downloads em 3MF mantêm as cores."
+      },
+      "library": {
+        "title": "Guarde seus projetos",
+        "body": "“{{save}}” guarda esta etiqueta para depois. “{{mine}}” abre as que você já salvou."
+      },
+      "ai": {
+        "title": "Crie uma forma com IA",
+        "body": "Abra “{{tab}}” e descreva uma forma. Ela é desenhada para você, pronta para receber seu texto."
+      },
+      "viewer": {
+        "title": "Explore em 3D",
+        "body": "Arraste para girar, role para dar zoom e arraste com o botão direito para mover. Experimente agora: “{{reset}}” coloca a vista de volta no lugar."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Privacidade e cookies",
+    "title": "Privacidade e cookies",
+    "description": "O que este site guarda no seu navegador, o que armazena quando você salva um projeto ou entra na conta, quais cookies ele grava e como ter seus dados excluídos.",
+    "back": "Voltar para o editor",
+    "updated": "Última atualização: {{date}}",
+    "intro": {
+      "local": "O {{name}} é uma ferramenta para criar etiquetas para impressão 3D. Criar uma etiqueta, ver a prévia e baixar o arquivo: tudo isso acontece no seu navegador.",
+      "static": "Nada do que você cria é enviado para nós.",
+      "online": "O que você faz só chega até nós quando você decide enviar: ao salvar ou compartilhar um projeto, ou ao criar uma forma com IA."
+    },
+    "who": {
+      "title": "Quem é o responsável",
+      "body": "O {{name}} é mantido por {{operator}}. Para tirar dúvidas sobre seus dados ou para exercer qualquer um dos direitos listados abaixo, escreva para <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "O que fica guardado no seu navegador",
+      "intro": "O app guarda os itens abaixo no armazenamento local do seu navegador, para que seu trabalho e suas escolhas continuem lá quando você voltar. Eles não são cookies, e nenhum deles é usado para rastrear você.",
+      "items": {
+        "design": "Seu projeto atual: a forma, o texto, as cores e a lista do lote, além do modo claro ou escuro e do formato de arquivo que você escolheu por último.",
+        "language": "O idioma que você escolheu no menu.",
+        "tour": "Que o tour já foi mostrado a você, para que ele não apareça de novo.",
+        "artworks": "As formas personalizadas que você usou mais recentemente, para que os projetos feitos com elas continuem abrindo.",
+        "library": "Uma cópia da biblioteca de formas, para que ela esteja lá quando não for possível conectar ao servidor.",
+        "session": "Sua sessão, seja ela anônima ou com login. Ela é criada na primeira vez que você salva um projeto, cria uma forma com IA ou entra na sua conta.",
+        "ticket": "Um tíquete, válido por uma hora, que traz para a sua conta os projetos que você salvou antes de entrar."
+      },
+      "clear": "Você pode remover tudo isso a qualquer momento limpando os dados deste site nas configurações do seu navegador."
+    },
+    "analytics": {
+      "title": "Cookies e análise de uso",
+      "none": "Este site não grava cookies e não usa análise de uso.",
+      "what": "Usamos o PostHog, um serviço de análise de uso, para entender como o app é usado e para encontrar erros. Ele registra as páginas que você abre, onde você clica, as opções que você escolhe (como a forma, a fonte, o formato do arquivo e o idioma) e os erros que acontecem. Ele também recebe detalhes técnicos do seu navegador e do seu dispositivo (como o tipo de navegador e o tamanho da tela), a página de onde você veio e seu endereço IP, a partir do qual é calculada uma localização aproximada.",
+      "cookie": "Para reconhecer o mesmo navegador em uma visita posterior, o PostHog guarda um identificador aleatório em um cookie e no armazenamento local, com nomes que começam com <code>ph_</code>. Ele é gravado assim que você abre o site e fica guardado por até um ano.",
+      "limits": "Não vinculamos a análise de uso ao seu nome, ao seu endereço de e-mail nem à sua conta, e não a usamos para publicidade.",
+      "refuse": "Para impedir que a análise de uso seja executada, ative a proteção contra rastreamento do seu navegador ou use um bloqueador de conteúdo. O app funciona do mesmo jeito sem ela."
+    },
+    "ads": {
+      "title": "Publicidade",
+      "what": "Anunciamos este site com o Google Ads e usamos a tag dele para saber se os anúncios funcionam. A tag é carregada em todas as páginas e informa ao Google qual página você abriu, o que você faz nela (como seguir um link ou baixar um arquivo), detalhes técnicos do seu navegador e do seu dispositivo, e seu endereço IP.",
+      "cookie": "Para relacionar uma visita ao anúncio que a gerou, a tag guarda identificadores em cookies e no armazenamento local, com nomes que começam com <code>_gcl_</code>, por até 90 dias. O Google também pode gravar cookies próprios. Um bloqueador de conteúdo impede que a tag seja carregada, e o app funciona do mesmo jeito sem ela."
+    },
+    "online": {
+      "title": "O que armazenamos quando você usa os recursos online",
+      "anonymous": "Na primeira vez que você salva um projeto ou cria uma forma com IA, o app cria uma conta anônima para o seu navegador, para que seu trabalho possa ser armazenado e mantido privado. Ela não tem nome nem endereço de e-mail.",
+      "designs": "Projetos salvos: o projeto em si (a forma, as configurações, o texto, as cores e a arte personalizada, se houver), o nome dele e quando foi salvo e alterado pela última vez.",
+      "share": "Links de compartilhamento: qualquer pessoa que tenha o link pode ver o projeto, inclusive o texto, mas nada sobre quem o criou. Quando você para de compartilhar, o link deixa de funcionar.",
+      "ai": "Formas criadas com IA: sua descrição e as opções escolhidas com ela são enviadas a um serviço de IA (Google Gemini ou QuiverAI), que desenha a forma. Armazenamos a descrição e o resultado, e podemos consultá-los para evitar uso indevido; por isso, não coloque dados pessoais na descrição. Para aplicar os limites diários, também armazenamos um hash unidirecional do seu endereço IP, e não o endereço em si.",
+      "account": "Sua conta, se você entrar: seu endereço de e-mail e, no login com o Google, o nome e a foto de perfil que o Google nos fornece. Senhas são armazenadas somente em forma de hash. Enviamos e-mails para confirmar seu endereço e, quando você pede, para redefinir sua senha."
+    },
+    "where": {
+      "title": "Onde fica armazenado",
+      "body": "Contas, projetos salvos e formas ficam armazenados no Supabase, e nosso servidor roda no Google Cloud, ambos nos Estados Unidos. Se você está na Europa, isso significa que seus dados ficam armazenados fora do Espaço Econômico Europeu. Os e-mails sobre a sua conta são enviados pelo Resend."
+    },
+    "keep": {
+      "title": "Por quanto tempo guardamos",
+      "anonymous": "Uma conta anônima é excluída, com tudo o que foi salvo nela, após 90 dias sem uso.",
+      "ai": "Uma forma criada com IA que você não salvou nem usou em um projeto salvo é excluída após 30 dias.",
+      "account": "Uma conta com login e o que está salvo nela ficam guardados até você excluí-los.",
+      "stats": "Depois que algo é excluído, guardamos apenas números sobre isso para nossas estatísticas, como o tempo que uma forma levou para ser criada, e nada do conteúdo."
+    },
+    "why": {
+      "title": "Por que usamos",
+      "intro": "A legislação europeia de proteção de dados pede um motivo, chamado de base legal, para cada uso dos seus dados. Estes são os nossos.",
+      "service": "Para oferecer o que você pede: salvar e compartilhar projetos, entrar na conta e criar formas com IA. A base é que isso é necessário para prestar o serviço que você pediu.",
+      "protect": "Para manter o serviço seguro e fazer valer os limites dele. A base é o nosso legítimo interesse em protegê-lo.",
+      "improve": "Para entender como o app é usado e corrigir o que dá errado. A base é o nosso legítimo interesse em melhorá-lo."
+    },
+    "rights": {
+      "title": "Seus direitos",
+      "body": "Você pode nos pedir uma cópia dos dados que temos sobre você, que eles sejam corrigidos ou excluídos, que paremos ou limitemos um uso deles, ou que eles sejam entregues a você em um formato que dê para levar para outro lugar. Para isso, escreva para o endereço acima. Se você mora no Espaço Econômico Europeu ou no Reino Unido, também pode apresentar uma reclamação à sua autoridade de proteção de dados.",
+      "delete": "Você também pode excluir sua conta diretamente, pelo menu da conta. Isso remove na hora a conta, seus projetos salvos, suas formas e seus links de compartilhamento."
+    },
+    "changes": {
+      "title": "Mudanças nesta página",
+      "body": "Quando o que fazemos com seus dados muda, esta página é atualizada e a data no topo muda junto."
+    }
   }
 }

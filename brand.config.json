@@ -5,6 +5,8 @@
   "title": "Free 3D printable tag and label maker",
   "tagline": "Design a printable tag, preview it in 3D, download the 3MF/STL.",
   "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files.",
+  "operator": "Marc",
+  "contactEmail": "admin@3dtag.app",
   "palette": {
     "light": {
       "primary": "#85CED1",

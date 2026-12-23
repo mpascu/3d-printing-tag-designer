@@ -484,5 +484,130 @@
     "openBodyUnnamed": "Als je dit gedeelde ontwerp opent, wordt je huidige concept vervangen.",
     "keepDraft": "Mijn concept behouden",
     "replaceDraft": "Concept vervangen"
+  },
+  "tour": {
+    "replay": "Rondleiding volgen",
+    "welcome": {
+      "title": "Welkom bij {{name}}",
+      "body": "Ontwerp een label, bekijk het in 3D en download een bestand dat klaar is voor je slicer. Deze korte rondleiding laat zien waar alles zit.",
+      "start": "Rondleiding starten"
+    },
+    "stepCount_one": "{{count}} stap",
+    "stepCount_other": "{{count}} stappen",
+    "duration_one": "Ongeveer {{count}} seconde",
+    "duration_other": "Ongeveer {{count}} seconden",
+    "progress": "Stap {{current}} van {{total}}",
+    "skip": "Overslaan",
+    "back": "Terug",
+    "next": "Volgende",
+    "done": "Begin met ontwerpen",
+    "steps": {
+      "shape": {
+        "title": "Kies een vorm",
+        "body": "Kies een vorm uit de tabbladen en stel de grootte in met de schuifregelaars."
+      },
+      "text": {
+        "title": "Voeg je tekst toe",
+        "body": "Typ wat er op het label moet staan en kies een lettertype. Het voorbeeld verandert terwijl je typt."
+      },
+      "extras": {
+        "title": "Voeg extra’s toe",
+        "body": "Zet een bevestigingsgat of een verhoogde rand aan. Je kunt het label ook spiegelen om er een stempel van te maken."
+      },
+      "colours": {
+        "title": "Probeer je kleuren",
+        "body": "Klik op een kleurvakje om het label in je filamentkleuren te zien. 3MF-downloads bewaren ze."
+      },
+      "library": {
+        "title": "Bewaar je ontwerpen",
+        "body": "“{{save}}” bewaart dit label voor later. “{{mine}}” opent de ontwerpen die je hebt opgeslagen."
+      },
+      "ai": {
+        "title": "Maak een vorm met AI",
+        "body": "Open “{{tab}}” en beschrijf een vorm. Die wordt voor je getekend, klaar voor je tekst."
+      },
+      "viewer": {
+        "title": "Kijk rond in 3D",
+        "body": "Sleep om te draaien, scrol om te zoomen en sleep met de rechtermuisknop om te verplaatsen. Probeer het nu: “{{reset}}” zet de weergave terug."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Privacy en cookies",
+    "title": "Privacy en cookies",
+    "description": "Wat deze site in je browser bewaart, wat er wordt opgeslagen als je een ontwerp opslaat of inlogt, welke cookies de site plaatst en hoe je je gegevens laat verwijderen.",
+    "back": "Terug naar de ontwerptool",
+    "updated": "Laatst bijgewerkt op {{date}}",
+    "intro": {
+      "local": "{{name}} is een tool om labels te ontwerpen voor 3D-printen. Een label ontwerpen, het voorbeeld bekijken en het bestand downloaden gebeurt allemaal in je browser.",
+      "static": "Niets van wat je ontwerpt wordt naar ons verstuurd.",
+      "online": "Wat je maakt, komt alleen bij ons terecht als je ervoor kiest het te versturen: door een ontwerp op te slaan of te delen, of door een vorm te maken met AI."
+    },
+    "who": {
+      "title": "Wie verantwoordelijk is",
+      "body": "{{name}} wordt beheerd door {{operator}}. Als je iets wilt vragen over je gegevens of een van de onderstaande rechten wilt uitoefenen, schrijf dan naar <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Wat er in je browser wordt bewaard",
+      "intro": "De app bewaart het volgende in de lokale opslag van je browser, zodat je werk en je keuzes er nog zijn als je terugkomt. Dit zijn geen cookies en niets hiervan wordt gebruikt om je te volgen.",
+      "items": {
+        "design": "Je huidige ontwerp: de vorm, de tekst, de kleuren en de lijst voor de serie, plus de lichte of donkere modus en het bestandsformaat die je het laatst hebt gekozen.",
+        "language": "De taal die je in het menu hebt gekozen.",
+        "tour": "Dat je de rondleiding al hebt gezien, zodat die niet opnieuw wordt getoond.",
+        "artworks": "De eigen vormen die je het laatst hebt gebruikt, zodat ontwerpen die ermee zijn gemaakt nog steeds kunnen worden geopend.",
+        "library": "Een kopie van de vormenbibliotheek, zodat die er is als de server niet bereikbaar is.",
+        "session": "Je sessie, anoniem of ingelogd. Die wordt aangemaakt als je voor het eerst een ontwerp opslaat, een vorm maakt met AI of inlogt.",
+        "ticket": "Een ticket dat één uur geldig is en waarmee de ontwerpen die je vóór het inloggen hebt opgeslagen naar je account worden overgezet."
+      },
+      "clear": "Je kunt alles op elk moment verwijderen door de gegevens van deze site te wissen in de instellingen van je browser."
+    },
+    "analytics": {
+      "title": "Cookies en analytics",
+      "none": "Deze site plaatst geen cookies en gebruikt geen analytics.",
+      "what": "We gebruiken PostHog, een analyticsdienst, om te begrijpen hoe de app wordt gebruikt en om fouten op te sporen. PostHog legt vast welke pagina’s je opent, waar je op klikt, welke opties je kiest (zoals de vorm, het lettertype, het bestandsformaat en de taal) en welke fouten er optreden. De dienst ontvangt ook technische gegevens over je browser en apparaat (zoals het type browser en de schermgrootte), de pagina waar je vandaan kwam en je IP-adres, waaruit een locatie bij benadering wordt afgeleid.",
+      "cookie": "Om dezelfde browser bij een later bezoek te herkennen, slaat PostHog een willekeurige identificatiecode op in een cookie en in de lokale opslag, onder namen die beginnen met <code>ph_</code>. Die wordt geplaatst zodra je de site opent en wordt maximaal één jaar bewaard.",
+      "limits": "We koppelen analyticsgegevens niet aan je naam, je e-mailadres of je account, en we gebruiken ze niet voor reclame.",
+      "refuse": "Wil je niet dat analytics wordt uitgevoerd, zet dan de bescherming tegen volgen van je browser aan of gebruik een contentblocker. De app werkt zonder analytics precies hetzelfde."
+    },
+    "ads": {
+      "title": "Reclame",
+      "what": "We adverteren voor deze site met Google Ads en gebruiken de bijbehorende tag om te zien of die advertenties werken. De tag wordt op elke pagina geladen en vertelt Google welke pagina je hebt geopend, wat je daar doet (zoals een link volgen of een bestand downloaden), technische gegevens over je browser en apparaat, en je IP-adres.",
+      "cookie": "Om een bezoek te koppelen aan de advertentie die ertoe leidde, slaat de tag identificatiecodes op in cookies en in de lokale opslag, onder namen die beginnen met <code>_gcl_</code>, maximaal 90 dagen lang. Google kan ook eigen cookies plaatsen. Een contentblocker voorkomt dat de tag wordt geladen, en de app werkt zonder de tag precies hetzelfde."
+    },
+    "online": {
+      "title": "Wat we opslaan als je de onlinefuncties gebruikt",
+      "anonymous": "Als je voor het eerst een ontwerp opslaat of een vorm maakt met AI, maakt de app een anoniem account aan voor je browser, zodat je werk kan worden opgeslagen en privé blijft. Het bevat geen naam en geen e-mailadres.",
+      "designs": "Opgeslagen ontwerpen: het ontwerp zelf (de vorm, de instellingen, de tekst, de kleuren en een eventuele eigen tekening), de naam ervan, en wanneer het is opgeslagen en voor het laatst is gewijzigd.",
+      "share": "Deellinks: iedereen met de link kan het ontwerp zien, inclusief de tekst, maar niets over wie het heeft gemaakt. Als je stopt met delen, werkt de link niet meer.",
+      "ai": "Vormen gemaakt met AI: je beschrijving en de opties die je erbij hebt gekozen, worden doorgegeven aan een AI-dienst (Google Gemini of QuiverAI), die de vorm tekent. We slaan de beschrijving en het resultaat op en kunnen ze bekijken om misbruik te voorkomen, dus zet geen persoonlijke gegevens in een beschrijving. Om de daglimieten te handhaven slaan we ook een eenrichtingshash van je IP-adres op, niet het adres zelf.",
+      "account": "Je account, als je inlogt: je e-mailadres en, bij inloggen met Google, de naam en profielfoto die Google ons geeft. Een wachtwoord wordt alleen in gehashte vorm opgeslagen. We mailen je om je adres te bevestigen en, als je daarom vraagt, om je wachtwoord te herstellen."
+    },
+    "where": {
+      "title": "Waar het wordt opgeslagen",
+      "body": "Accounts, opgeslagen ontwerpen en vormen worden opgeslagen bij Supabase en onze server draait op Google Cloud, allebei in de Verenigde Staten. Als je in Europa bent, betekent dit dat je gegevens buiten de Europese Economische Ruimte worden opgeslagen. E-mails over je account worden verstuurd via Resend."
+    },
+    "keep": {
+      "title": "Hoe lang we het bewaren",
+      "anonymous": "Een anoniem account wordt, met alles wat erin is opgeslagen, verwijderd na 90 dagen zonder gebruik.",
+      "ai": "Een met AI gemaakte vorm die je niet hebt opgeslagen en ook niet in een opgeslagen ontwerp hebt gebruikt, wordt na 30 dagen verwijderd.",
+      "account": "Een account waarmee je inlogt en wat erin is opgeslagen, blijven bewaard totdat je ze verwijdert.",
+      "stats": "Als iets is verwijderd, bewaren we daarover alleen cijfers voor onze statistieken, zoals hoe lang het maken van een vorm duurde, en niets van de inhoud."
+    },
+    "why": {
+      "title": "Waarom we het gebruiken",
+      "intro": "De Europese wetgeving voor gegevensbescherming vraagt voor elk gebruik van je gegevens om een reden, een zogeheten wettelijke grondslag. Dit zijn de onze.",
+      "service": "Om te leveren waar je om vraagt: ontwerpen opslaan en delen, inloggen en vormen maken met AI. De grondslag is dat dit nodig is om de dienst te leveren waar je om hebt gevraagd.",
+      "protect": "Om de dienst veilig te houden en de limieten ervan te handhaven. De grondslag is ons gerechtvaardigd belang bij het beschermen van de dienst.",
+      "improve": "Om te begrijpen hoe de app wordt gebruikt en om te herstellen wat er misgaat. De grondslag is ons gerechtvaardigd belang bij het verbeteren van de app."
+    },
+    "rights": {
+      "title": "Je rechten",
+      "body": "Je kunt ons vragen om een kopie van de gegevens die we over je hebben, om ze te corrigeren of te verwijderen, om een gebruik ervan te stoppen of te beperken, of om ze aan je te geven in een formaat dat je ergens anders mee naartoe kunt nemen. Schrijf daarvoor naar het adres hierboven. Als je in de Europese Economische Ruimte of het Verenigd Koninkrijk woont, kun je ook een klacht indienen bij je gegevensbeschermingsautoriteit.",
+      "delete": "Je kunt je account ook zelf verwijderen, via het accountmenu. Daarmee worden het account, je opgeslagen ontwerpen, je vormen en je deellinks meteen verwijderd."
+    },
+    "changes": {
+      "title": "Wijzigingen op deze pagina",
+      "body": "Als verandert wat we met je gegevens doen, wordt deze pagina bijgewerkt en verandert de datum bovenaan mee."
+    }
   }
 }

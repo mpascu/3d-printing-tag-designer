@@ -4,8 +4,9 @@
  * can use it as well as the app.
  *
  * Each language has its own address: English at the root, every other one in
- * a folder named by its slug. `name` is the language's own name for itself,
- * which is what the language menu shows.
+ * a folder named by its slug. A page beside the app is a folder inside that.
+ * `name` is the language's own name for itself, which is what the language
+ * menu shows.
  */
 export interface Language {
   id: string;
@@ -62,17 +63,41 @@ export function matchLanguage(tags: readonly string[]): LanguageId | null {
   return null;
 }
 
+/**
+ * The pages of the site. The app is the site itself; any other page is a
+ * folder inside each language's own: `/privacy/`, `/de/privacy/`.
+ */
+export const PAGES = [
+  { id: 'app', slug: '' },
+  { id: 'privacy', slug: 'privacy' },
+] as const;
+
+export type PageId = (typeof PAGES)[number]['id'];
+
+/** The folders an address names, in lower case, with the folder the site is served from left off. */
+function folders(pathname: string, base: string): string[] {
+  const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\/+/, '');
+  return rest.toLowerCase().split('/');
+}
+
 /** The language an address names by its first folder, or null when it names none (the root is English). */
 export function languageFromPath(pathname: string, base = '/'): LanguageId | null {
-  const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\/+/, '');
-  const segment = rest.split('/')[0].toLowerCase();
+  const segment = folders(pathname, base)[0];
   if (!segment) return null;
   return LANGUAGES.find((l) => l.slug === segment)?.id ?? null;
 }
 
-export function pathForLanguage(id: LanguageId, base = '/'): string {
-  const slug = LANGUAGES.find((l) => l.id === id)?.slug ?? '';
-  return slug ? `${base}${slug}/` : base;
+/** The page an address names by the folder after its language's, which is the first folder for English. */
+export function pageFromPath(pathname: string, base = '/'): PageId {
+  const [first, second] = folders(pathname, base);
+  const segment = LANGUAGES.some((l) => l.slug && l.slug === first) ? second : first;
+  return PAGES.find((p) => p.slug && p.slug === segment)?.id ?? 'app';
+}
+
+export function pathForLanguage(id: LanguageId, base = '/', page: PageId = 'app'): string {
+  const language = LANGUAGES.find((l) => l.id === id)?.slug ?? '';
+  const folder = PAGES.find((p) => p.id === page)?.slug ?? '';
+  return `${base}${language ? `${language}/` : ''}${folder ? `${folder}/` : ''}`;
 }
 
 /**
@@ -90,12 +115,12 @@ export function resolveLanguage(input: { pathname: string; base?: string; saved:
 }
 
 /**
- * The address to move to so that it names the given language, with the query
- * string and hash kept (a share link or a sign-in return carries both), or
- * null when the address is already that language's.
+ * The address to move to so that it names the given language, on the same
+ * page and with the query string and hash kept (a share link or a sign-in
+ * return carries both), or null when the address is already that language's.
  */
 export function addressFor(id: LanguageId, location: { pathname: string; search: string; hash: string }, base = '/'): string | null {
-  const target = pathForLanguage(id, base);
+  const target = pathForLanguage(id, base, pageFromPath(location.pathname, base));
   if (location.pathname === target) return null;
   return `${target}${location.search}${location.hash}`;
 }

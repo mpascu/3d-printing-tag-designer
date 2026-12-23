@@ -18,7 +18,7 @@ export function ColourPickers({ showText }: { showText: boolean }) {
   const { setColour } = useStore.getState();
 
   return (
-    <div className="viewer-colours" role="group" aria-label={t('colours.label')} title={t('colours.hint')}>
+    <div className="viewer-colours" data-tour="colours" role="group" aria-label={t('colours.label')} title={t('colours.hint')}>
       {PARTS.filter((part) => part === 'plate' || showText).map((part) => (
         <label key={part}>
           <input type="color" value={partColour(theme, part, colours[part], shapeId)} onChange={(e) => setColour(part, e.target.value)} />

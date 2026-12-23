@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
-import { currentLanguage, setLanguage } from '../i18n';
+import { currentLanguage, currentPage, setLanguage } from '../i18n';
 import { LANGUAGES, pathForLanguage, type LanguageId } from '../i18n/languages';
 
 /**
  * The language menu in the top bar. Each language is listed under its own
  * name and is a real link to its own address, so it can be opened in a new
  * tab, copied, or followed by a search engine. An ordinary click switches in
- * place instead: nothing reloads and the design stays as it is.
+ * place instead: nothing reloads and the design stays as it is. On a page
+ * beside the app, the links are to that page in each language.
  */
 export function LanguageMenu() {
   const { t } = useTranslation();
@@ -92,7 +93,7 @@ export function LanguageMenu() {
               role="menuitemradio"
               aria-checked={language.id === active}
               className={language.id === active ? 'active' : ''}
-              href={pathForLanguage(language.id, import.meta.env.BASE_URL)}
+              href={pathForLanguage(language.id, import.meta.env.BASE_URL, currentPage())}
               lang={language.id}
               hrefLang={language.id}
               onClick={(e) => onPick(e, language.id)}

@@ -55,6 +55,17 @@ describe('a page for one language', () => {
     expect(links(html, 'canonical')).toEqual(['<link rel="canonical" href="https://example.org/tags/de/" />']);
     expect(links(html, 'alternate')).toContain('<link rel="alternate" hreflang="x-default" href="https://example.org/tags/" />');
   });
+  it('names the addresses of the page it is, in every language', () => {
+    const html = localizePage(PAGE, GERMAN, SITE, '/', 'privacy');
+    expect(links(html, 'canonical')).toEqual(['<link rel="canonical" href="https://3dtag.app/de/privacy/" />']);
+    const alternates = links(html, 'alternate');
+    expect(alternates).toHaveLength(LANGUAGES.length + 1);
+    expect(alternates).toContain('<link rel="alternate" hreflang="en" href="https://3dtag.app/privacy/" />');
+    expect(alternates).toContain('<link rel="alternate" hreflang="pt-BR" href="https://3dtag.app/pt-br/privacy/" />');
+    expect(alternates).toContain('<link rel="alternate" hreflang="x-default" href="https://3dtag.app/privacy/" />');
+    // The app's page can be turned into the privacy page's: this is how the build makes it.
+    expect(localizePage(localizePage(PAGE, GERMAN, SITE), GERMAN, SITE, '/', 'privacy')).toBe(html);
+  });
   it('leaves the links out when the site has no address of its own', () => {
     const html = localizePage(PAGE, GERMAN, null);
     expect(html).toContain('<html lang="de">');

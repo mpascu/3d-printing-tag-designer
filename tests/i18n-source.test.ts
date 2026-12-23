@@ -20,7 +20,7 @@ const SILENT_ATTRIBUTES = new Set([
   'aria-haspopup', 'aria-current', 'fillRule', 'textAnchor', 'collapseGroup',
 ]);
 /** Strings that are not language: keyboard keys and the like. */
-const NOT_WORDS = new Set(['Enter', 'Escape', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Tab']);
+const NOT_WORDS = new Set(['Enter', 'Escape', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Tab']);
 
 const isKey = (text: string) => /^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9_-]+)+$/.test(text);
 /** Prose: a capitalised word, or two words side by side. */

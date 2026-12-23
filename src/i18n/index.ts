@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { brand } from '../brand';
-import { addressFor, DEFAULT_LANGUAGE, isLanguageId, LANGUAGES, resolveLanguage, type LanguageId } from './languages';
+import { addressFor, DEFAULT_LANGUAGE, isLanguageId, LANGUAGES, pageFromPath, resolveLanguage, type LanguageId, type PageId } from './languages';
 import en from './locales/en.json';
 import { pageTitle } from './page';
 
@@ -116,12 +116,22 @@ export function wantedLanguage(): LanguageId {
   }
 }
 
+/** The page the address names: the app, or a page of text beside it. The app when the browser cannot be asked. */
+export function currentPage(): PageId {
+  try {
+    return pageFromPath(window.location.pathname, import.meta.env.BASE_URL);
+  } catch {
+    return 'app';
+  }
+}
+
 /** Keeps the page itself in step with the language: its `lang`, its tab title, its description and, when asked, its address. */
 function applyPage(id: LanguageId, moveAddress: boolean): void {
   if (typeof document === 'undefined') return;
+  const privacy = currentPage() === 'privacy';
   document.documentElement.lang = id;
-  document.title = pageTitle({ name: brand.name, title: i18n.t('brand.title') });
-  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t('brand.description'));
+  document.title = pageTitle({ name: brand.name, title: i18n.t(privacy ? 'privacy.title' : 'brand.title') });
+  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t(privacy ? 'privacy.description' : 'brand.description'));
   if (!moveAddress) return;
   const next = addressFor(id, window.location, import.meta.env.BASE_URL);
   // Replaced, not pushed: a change of language is not a step to go back through.

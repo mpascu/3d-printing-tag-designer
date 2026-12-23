@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string;
   /** Supabase publishable key, for sign-in in connected builds. */
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
+  /** Google tag ID (AW-...), for measuring Google Ads. Leave unset to load no tag. */
+  readonly VITE_GOOGLE_TAG_ID?: string;
 }
 
 declare module 'virtual:font-previews' {

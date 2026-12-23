@@ -517,13 +517,13 @@ export default function CloudControls() {
       {footerSlot &&
         createPortal(
           <>
-            <button type="button" className="ghost" disabled={saving} onClick={onSave} aria-label={t('designs.save')} title={t('designs.save')}>
+            <button type="button" className="ghost" data-tour="library" disabled={saving} onClick={onSave} aria-label={t('designs.save')} title={t('designs.save')}>
               <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.57A4 4 0 0 0 4.3 5.6 2.7 2.7 0 0 0 4.5 12.5Z" />
               </svg>
               <span className="ghost-label">{saving ? t('designs.saving') : savedFlash ? t('designs.saved') : t('designs.save')}</span>
             </button>
-            <button type="button" className="ghost" onClick={onOpenList} aria-label={t('designs.mine')} title={t('designs.mine')}>
+            <button type="button" className="ghost" data-tour="library" onClick={onOpenList} aria-label={t('designs.mine')} title={t('designs.mine')}>
               <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7.5" />
               </svg>

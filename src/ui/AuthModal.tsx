@@ -13,6 +13,8 @@ import {
   type AuthUser,
 } from '../backend/auth';
 import { createClaimTicket } from '../backend/client';
+import { currentLanguage } from '../i18n';
+import { pathForLanguage } from '../i18n/languages';
 import { Dialog } from './Dialog';
 
 export type AuthModalMode = 'signin' | 'signup' | 'forgot' | 'reset';
@@ -324,7 +326,13 @@ export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordU
                 {mode === 'signup' && <p className="hint">{t('auth.passwordMin', { count: MIN_PASSWORD_LENGTH })}</p>}
               </div>
               {mode === 'signup' && (
-                <p className="hint">{t('auth.deleteAnytime')}</p>
+                <p className="hint">
+                  {t('auth.deleteAnytime')}{' '}
+                  {/* In a new tab, so that what has been typed here is not lost. */}
+                  <a className="text-link" href={pathForLanguage(currentLanguage(), import.meta.env.BASE_URL, 'privacy')} target="_blank" rel="noopener">
+                    {t('privacy.link')}
+                  </a>
+                </p>
               )}
               <button type="submit" className="primary auth-submit" disabled={busy}>
                 {busy ? (mode === 'signup' ? t('auth.creating') : t('auth.signingIn')) : t(`auth.titles.${mode}`)}

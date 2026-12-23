@@ -504,5 +504,134 @@
     "openBodyUnnamed": "Otwarcie tego udostępnionego projektu zastąpi Twój bieżący szkic.",
     "keepDraft": "Zachowaj mój szkic",
     "replaceDraft": "Zastąp szkic"
+  },
+  "tour": {
+    "replay": "Zobacz przewodnik",
+    "welcome": {
+      "title": "Witamy w {{name}}",
+      "body": "Zaprojektuj plakietkę, obejrzyj ją w 3D i pobierz plik gotowy dla slicera. Ten krótki przewodnik pokaże Ci, gdzie co jest.",
+      "start": "Rozpocznij przewodnik"
+    },
+    "stepCount_one": "{{count}} krok",
+    "stepCount_few": "{{count}} kroki",
+    "stepCount_many": "{{count}} kroków",
+    "stepCount_other": "{{count}} kroku",
+    "duration_one": "Około {{count}} sekundy",
+    "duration_few": "Około {{count}} sekund",
+    "duration_many": "Około {{count}} sekund",
+    "duration_other": "Około {{count}} sekundy",
+    "progress": "Krok {{current}} z {{total}}",
+    "skip": "Pomiń przewodnik",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "done": "Zacznij projektować",
+    "steps": {
+      "shape": {
+        "title": "Wybierz kształt",
+        "body": "Wybierz kształt na kartach, a potem ustaw jego rozmiar suwakami."
+      },
+      "text": {
+        "title": "Dodaj tekst",
+        "body": "Wpisz, co ma być na plakietce, i wybierz czcionkę. Podgląd zmienia się w trakcie pisania."
+      },
+      "extras": {
+        "title": "Włącz dodatki",
+        "body": "Włącz otwór montażowy albo wypukłą ramkę. Plakietkę można też odbić lustrzanie, żeby zrobić z niej pieczątkę."
+      },
+      "colours": {
+        "title": "Wypróbuj kolory",
+        "body": "Kliknij kolor, aby zobaczyć plakietkę w kolorach Twojego filamentu. Pobierane pliki 3MF je zachowują."
+      },
+      "library": {
+        "title": "Zachowaj projekty",
+        "body": "„{{save}}” odkłada tę plakietkę na później. „{{mine}}” otwiera te, które już masz zapisane."
+      },
+      "ai": {
+        "title": "Stwórz kształt z AI",
+        "body": "Otwórz „{{tab}}” i opisz kształt. Zostanie narysowany za Ciebie, gotowy na Twój tekst."
+      },
+      "viewer": {
+        "title": "Rozejrzyj się w 3D",
+        "body": "Przeciągnij, aby obrócić, przewiń, aby powiększyć, a przeciągnij prawym przyciskiem myszy, aby przesunąć. Spróbuj teraz: „{{reset}}” przywraca widok."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Prywatność i pliki cookie",
+    "title": "Prywatność i pliki cookie",
+    "description": "Co ta witryna przechowuje w Twojej przeglądarce, co zapisuje, gdy zapiszesz projekt lub się zalogujesz, jakie pliki cookie ustawia i jak zlecić usunięcie swoich danych.",
+    "back": "Wróć do kreatora",
+    "updated": "Ostatnia aktualizacja: {{date}}",
+    "intro": {
+      "local": "{{name}} to narzędzie do projektowania plakietek do druku 3D. Projektowanie plakietki, jej podgląd i pobieranie pliku odbywają się w Twojej przeglądarce.",
+      "static": "Nic z tego, co projektujesz, nie jest do nas wysyłane.",
+      "online": "To, co tworzysz, trafia do nas tylko wtedy, gdy zdecydujesz się to wysłać: zapisując lub udostępniając projekt albo tworząc kształt z AI."
+    },
+    "who": {
+      "title": "Kto za to odpowiada",
+      "body": "Aplikację {{name}} prowadzi {{operator}}. Aby zapytać o swoje dane lub skorzystać z któregokolwiek z praw wymienionych poniżej, napisz na adres <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Co jest przechowywane w Twojej przeglądarce",
+      "intro": "Aplikacja przechowuje w pamięci lokalnej Twojej przeglądarki poniższe informacje, aby Twoja praca i Twoje wybory nadal tam były, gdy wrócisz. Nie są to pliki cookie i żadna z nich nie służy do śledzenia Cię.",
+      "items": {
+        "design": "Twój bieżący projekt: jego kształt, tekst, kolory i lista plakietek w serii, a także tryb jasny lub ciemny i ostatnio wybrany format pliku.",
+        "language": "Język wybrany w menu.",
+        "tour": "Informacja, że przewodnik został Ci już pokazany, aby nie wyświetlał się ponownie.",
+        "artworks": "Ostatnio używane własne kształty, aby projekty, w których ich użyto, nadal się otwierały.",
+        "library": "Kopia biblioteki kształtów, aby była dostępna, gdy nie można połączyć się z serwerem.",
+        "session": "Twoja sesja, anonimowa lub zalogowana. Powstaje, gdy pierwszy raz zapisujesz projekt, tworzysz kształt z AI lub się logujesz.",
+        "ticket": "Bilet ważny przez jedną godzinę, który przenosi na Twoje konto projekty zapisane przed zalogowaniem."
+      },
+      "clear": "Wszystko to możesz w każdej chwili usunąć, czyszcząc dane tej witryny w ustawieniach przeglądarki."
+    },
+    "analytics": {
+      "title": "Pliki cookie i analityka",
+      "none": "Ta witryna nie ustawia żadnych plików cookie i nie korzysta z analityki.",
+      "what": "Korzystamy z usługi analitycznej PostHog, aby rozumieć, jak aplikacja jest używana, i znajdować błędy. Rejestruje ona otwierane przez Ciebie strony, to, co klikasz, wybierane opcje (takie jak kształt, czcionka, format pliku i język) oraz występujące błędy. Otrzymuje też dane techniczne o Twojej przeglądarce i urządzeniu (takie jak typ przeglądarki i rozmiar ekranu), stronę, z której przychodzisz, oraz Twój adres IP, na podstawie którego ustalana jest przybliżona lokalizacja.",
+      "cookie": "Aby rozpoznać tę samą przeglądarkę przy kolejnej wizycie, PostHog zapisuje losowy identyfikator w pliku cookie i w pamięci lokalnej, pod nazwami zaczynającymi się od <code>ph_</code>. Jest on ustawiany od razu po otwarciu witryny i przechowywany nie dłużej niż jeden rok.",
+      "limits": "Nie łączymy danych analitycznych z Twoim imieniem i nazwiskiem, adresem e-mail ani kontem i nie używamy ich do celów reklamowych.",
+      "refuse": "Aby analityka nie działała, włącz w przeglądarce ochronę przed śledzeniem albo użyj blokera treści. Aplikacja działa bez niej tak samo."
+    },
+    "ads": {
+      "title": "Reklama",
+      "what": "Reklamujemy tę witrynę w Google Ads i używamy tagu tej usługi, aby sprawdzać, czy reklamy działają. Tag wczytuje się na każdej stronie i przekazuje Google, którą stronę otwierasz, co na niej robisz (na przykład że klikasz link lub pobierasz plik), dane techniczne o Twojej przeglądarce i urządzeniu oraz Twój adres IP.",
+      "cookie": "Aby powiązać wizytę z reklamą, która do niej doprowadziła, tag zapisuje identyfikatory w plikach cookie i w pamięci lokalnej, pod nazwami zaczynającymi się od <code>_gcl_</code>, na nie dłużej niż 90 dni. Google może też ustawiać własne pliki cookie. Bloker treści zapobiega wczytaniu tagu, a aplikacja działa bez niego tak samo."
+    },
+    "online": {
+      "title": "Co przechowujemy, gdy korzystasz z funkcji online",
+      "anonymous": "Gdy pierwszy raz zapisujesz projekt lub tworzysz kształt z AI, aplikacja zakłada dla Twojej przeglądarki anonimowe konto, aby Twoją pracę można było przechowywać i zachować jako prywatną. Nie zawiera ono imienia i nazwiska ani adresu e-mail.",
+      "designs": "Zapisane projekty: sam projekt (jego kształt, ustawienia, tekst, kolory i ewentualna własna grafika), jego nazwa oraz to, kiedy został zapisany i ostatnio zmieniony.",
+      "share": "Linki do udostępniania: każdy, kto ma link, może zobaczyć projekt wraz z jego tekstem, ale nic o tym, kto go stworzył. Gdy zakończysz udostępnianie, link przestaje działać.",
+      "ai": "Kształty tworzone z AI: Twój opis i wybrane do niego opcje są przekazywane usłudze AI (Google Gemini lub QuiverAI), która rysuje kształt. Przechowujemy opis i wynik i możemy je przeglądać, aby zapobiegać nadużyciom, więc nie podawaj w opisie danych osobowych. Aby egzekwować dzienne limity, przechowujemy też jednokierunkowy skrót (hash) Twojego adresu IP, a nie sam adres.",
+      "account": "Twoje konto, jeśli się zalogujesz: Twój adres e-mail, a przy logowaniu przez Google także imię i nazwisko oraz zdjęcie profilowe, które przekazuje nam Google. Hasło jest przechowywane wyłącznie w postaci skrótu (hash). Wysyłamy Ci e-maile, aby potwierdzić Twój adres oraz, na Twoją prośbę, aby zresetować hasło."
+    },
+    "where": {
+      "title": "Gdzie to jest przechowywane",
+      "body": "Konta, zapisane projekty i kształty są przechowywane w usłudze Supabase, a nasz serwer działa w usłudze Google Cloud – jedno i drugie w Stanach Zjednoczonych. Jeśli jesteś w Europie, oznacza to, że Twoje dane są przechowywane poza Europejskim Obszarem Gospodarczym. E-maile dotyczące Twojego konta są wysyłane za pośrednictwem usługi Resend."
+    },
+    "keep": {
+      "title": "Jak długo to przechowujemy",
+      "anonymous": "Anonimowe konto jest usuwane wraz ze wszystkim, co na nim zapisano, po 90 dniach nieużywania.",
+      "ai": "Kształt stworzony z AI, którego nie zapisano ani nie użyto w zapisanym projekcie, jest usuwany po 30 dniach.",
+      "account": "Konto, na które się logujesz, i to, co jest na nim zapisane, przechowujemy, dopóki ich nie usuniesz.",
+      "stats": "Gdy coś zostanie usunięte, zachowujemy do naszych statystyk wyłącznie dane liczbowe na ten temat, na przykład to, ile trwało tworzenie kształtu, i nic z samej treści."
+    },
+    "why": {
+      "title": "Dlaczego tego używamy",
+      "intro": "Europejskie prawo o ochronie danych wymaga, aby każde użycie Twoich danych miało powód, nazywany podstawą prawną. Oto nasze.",
+      "service": "Aby zapewnić to, o co prosisz: zapisywanie i udostępnianie projektów, logowanie i tworzenie kształtów z AI. Podstawą jest to, że jest to niezbędne do świadczenia usługi, o którą prosisz.",
+      "protect": "Aby dbać o bezpieczeństwo usługi i egzekwować jej limity. Podstawą jest nasz prawnie uzasadniony interes polegający na jej ochronie.",
+      "improve": "Aby rozumieć, jak aplikacja jest używana, i naprawiać to, co nie działa. Podstawą jest nasz prawnie uzasadniony interes polegający na jej ulepszaniu."
+    },
+    "rights": {
+      "title": "Twoje prawa",
+      "body": "Możesz poprosić nas o kopię danych, które o Tobie mamy, o ich poprawienie lub usunięcie, o zaprzestanie lub ograniczenie któregoś ze sposobów ich użycia albo o przekazanie ich w formie, którą można zabrać gdzie indziej. W tym celu napisz na adres podany powyżej. Jeśli mieszkasz w Europejskim Obszarze Gospodarczym lub w Zjednoczonym Królestwie, możesz też złożyć skargę do swojego organu ochrony danych.",
+      "delete": "Możesz też samodzielnie usunąć swoje konto w menu konta. Powoduje to natychmiastowe usunięcie konta, Twoich zapisanych projektów, Twoich kształtów i Twoich linków do udostępniania."
+    },
+    "changes": {
+      "title": "Zmiany na tej stronie",
+      "body": "Gdy zmienia się to, co robimy z Twoimi danymi, aktualizujemy tę stronę, a wraz z nią zmienia się data u góry."
+    }
   }
 }

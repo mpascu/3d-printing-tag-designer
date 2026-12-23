@@ -494,5 +494,132 @@
     "openBodyUnnamed": "Al abrir este diseño compartido se reemplazará tu borrador actual.",
     "keepDraft": "Conservar mi borrador",
     "replaceDraft": "Reemplazar borrador"
+  },
+  "tour": {
+    "replay": "Hacer el recorrido",
+    "welcome": {
+      "title": "Te damos la bienvenida a {{name}}",
+      "body": "Diseña una etiqueta, mírala en 3D y descarga un archivo listo para tu laminador. Este recorrido rápido te enseña dónde está cada cosa.",
+      "start": "Empezar el recorrido"
+    },
+    "stepCount_one": "{{count}} paso",
+    "stepCount_many": "{{count}} pasos",
+    "stepCount_other": "{{count}} pasos",
+    "duration_one": "Aproximadamente {{count}} segundo",
+    "duration_many": "Aproximadamente {{count}} segundos",
+    "duration_other": "Aproximadamente {{count}} segundos",
+    "progress": "Paso {{current}} de {{total}}",
+    "skip": "Omitir recorrido",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Empezar a diseñar",
+    "steps": {
+      "shape": {
+        "title": "Elige una forma",
+        "body": "Elige una forma en las pestañas y ajusta su tamaño con los controles deslizantes."
+      },
+      "text": {
+        "title": "Añade tu texto",
+        "body": "Escribe lo que debe decir la etiqueta y elige una fuente. La vista previa cambia mientras escribes."
+      },
+      "extras": {
+        "title": "Añade los extras",
+        "body": "Activa un agujero de montaje o un borde en relieve. También hay un modo espejo para hacer sellos."
+      },
+      "colours": {
+        "title": "Prueba tus colores",
+        "body": "Haz clic en un color para ver la etiqueta con los colores de tu filamento. Las descargas 3MF los conservan."
+      },
+      "library": {
+        "title": "Conserva tus diseños",
+        "body": "«{{save}}» guarda esta etiqueta para más adelante. «{{mine}}» abre las que ya has guardado."
+      },
+      "ai": {
+        "title": "Crea una forma con IA",
+        "body": "Abre «{{tab}}» y describe una forma. Se dibuja por ti, lista para llevar tu texto."
+      },
+      "viewer": {
+        "title": "Mírala en 3D",
+        "body": "Arrastra para girar, desplázate para hacer zoom y arrastra con el botón derecho para mover. Pruébalo ahora: «{{reset}}» devuelve la vista a su sitio."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Privacidad y cookies",
+    "title": "Privacidad y cookies",
+    "description": "Qué guarda este sitio en tu navegador, qué almacena cuando guardas un diseño o inicias sesión, qué cookies instala y cómo hacer que se eliminen tus datos.",
+    "back": "Volver al diseñador",
+    "updated": "Última actualización: {{date}}",
+    "intro": {
+      "local": "{{name}} es una herramienta para diseñar etiquetas para imprimir en 3D. Diseñar una etiqueta, previsualizarla y descargar su archivo: todo eso ocurre en tu navegador.",
+      "static": "No se nos envía nada de lo que diseñas.",
+      "online": "Lo que haces solo nos llega cuando decides enviarlo: al guardar o compartir un diseño, o al crear una forma con IA."
+    },
+    "who": {
+      "title": "Quién es el responsable",
+      "body": "{{operator}} gestiona {{name}}. Para hacer cualquier consulta sobre tus datos o para ejercer alguno de los derechos que se indican más abajo, escribe a <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Qué se guarda en tu navegador",
+      "intro": "La aplicación guarda lo siguiente en el almacenamiento local de tu navegador para que tu trabajo y las opciones que has elegido sigan ahí cuando vuelvas. No son cookies, y nada de esto se usa para rastrearte.",
+      "items": {
+        "design": "Tu diseño actual: su forma, texto, colores y lista del lote, además del modo claro u oscuro y del formato de archivo que elegiste la última vez.",
+        "language": "El idioma que has elegido en el menú.",
+        "tour": "Que ya se te ha mostrado el recorrido, para que no se vuelva a mostrar.",
+        "artworks": "Las formas personalizadas que has usado más recientemente, para que los diseños hechos con ellas se puedan seguir abriendo.",
+        "library": "Una copia de la biblioteca de formas, para que esté ahí cuando no se pueda conectar con el servidor.",
+        "session": "Tu sesión, tanto si es anónima como si has iniciado sesión. Se crea la primera vez que guardas un diseño, creas una forma con IA o inicias sesión.",
+        "ticket": "Un ticket, válido durante una hora, que lleva a tu cuenta los diseños que habías guardado antes de iniciar sesión."
+      },
+      "clear": "Puedes eliminarlo todo en cualquier momento borrando los datos de este sitio en la configuración de tu navegador."
+    },
+    "analytics": {
+      "title": "Cookies y analítica",
+      "none": "Este sitio no instala cookies ni usa analítica.",
+      "what": "Usamos PostHog, un servicio de analítica, para entender cómo se usa la aplicación y para encontrar errores. Registra las páginas que abres, dónde haces clic, las opciones que eliges (como la forma, la fuente, el formato de archivo y el idioma) y los errores que se producen. También recibe datos técnicos de tu navegador y de tu dispositivo (como el tipo de navegador y el tamaño de la pantalla), la página desde la que has llegado y tu dirección IP, a partir de la cual se calcula una ubicación aproximada.",
+      "cookie": "Para reconocer el mismo navegador en una visita posterior, PostHog guarda un identificador aleatorio en una cookie y en el almacenamiento local, con nombres que empiezan por <code>ph_</code>. Se guarda en cuanto abres el sitio y se conserva durante un año como máximo.",
+      "limits": "No vinculamos la analítica con tu nombre, tu dirección de correo electrónico ni tu cuenta, y no la usamos para publicidad.",
+      "refuse": "Para que la analítica no se ejecute, activa la protección contra el rastreo de tu navegador o usa un bloqueador de contenido. La aplicación funciona igual sin la analítica."
+    },
+    "ads": {
+      "title": "Publicidad",
+      "what": "Anunciamos este sitio con Google Ads y usamos su etiqueta para saber si los anuncios funcionan. La etiqueta se carga en todas las páginas y comunica a Google qué página has abierto, qué haces en ella (como seguir un enlace o descargar un archivo), datos técnicos de tu navegador y de tu dispositivo, y tu dirección IP.",
+      "cookie": "Para relacionar una visita con el anuncio que la originó, la etiqueta guarda identificadores en cookies y en el almacenamiento local, con nombres que empiezan por <code>_gcl_</code>, durante 90 días como máximo. Google también puede instalar cookies propias. Un bloqueador de contenido impide que la etiqueta se cargue, y la aplicación funciona igual sin ella."
+    },
+    "online": {
+      "title": "Qué almacenamos cuando usas las funciones en línea",
+      "anonymous": "La primera vez que guardas un diseño o creas una forma con IA, la aplicación crea una cuenta anónima para tu navegador, para que tu trabajo se pueda almacenar y mantener privado. No contiene ningún nombre ni ninguna dirección de correo electrónico.",
+      "designs": "Diseños guardados: el diseño en sí (su forma, configuración, texto, colores y, si lo hay, el dibujo personalizado), su nombre, y cuándo se guardó y cuándo se modificó por última vez.",
+      "share": "Enlaces para compartir: cualquier persona que tenga el enlace puede ver el diseño, incluido su texto, pero nada sobre quién lo hizo. Cuando dejas de compartir, el enlace deja de funcionar.",
+      "ai": "Formas creadas con IA: tu descripción y las opciones elegidas con ella se envían a un servicio de IA (Google Gemini o QuiverAI), que dibuja la forma. Almacenamos la descripción y el resultado, y es posible que los revisemos para evitar usos indebidos, así que no incluyas datos personales en la descripción. Para aplicar los límites diarios también almacenamos un hash unidireccional de tu dirección IP, no la dirección en sí.",
+      "account": "Tu cuenta, si inicias sesión: tu dirección de correo electrónico y, con el inicio de sesión con Google, el nombre y la foto de perfil que nos da Google. Las contraseñas solo se almacenan en forma de hash. Te enviamos correos para confirmar tu dirección y, cuando lo pides, para restablecer tu contraseña."
+    },
+    "where": {
+      "title": "Dónde se almacena",
+      "body": "Las cuentas, los diseños guardados y las formas se almacenan en Supabase, y nuestro servidor funciona en Google Cloud, ambos en Estados Unidos. Si estás en Europa, esto significa que tus datos se almacenan fuera del Espacio Económico Europeo. Los correos sobre tu cuenta se envían a través de Resend."
+    },
+    "keep": {
+      "title": "Cuánto tiempo lo conservamos",
+      "anonymous": "Una cuenta anónima se elimina, con todo lo guardado en ella, tras 90 días sin uso.",
+      "ai": "Una forma creada con IA que no has guardado ni usado en un diseño guardado se elimina a los 30 días.",
+      "account": "Una cuenta con sesión iniciada y lo que hay guardado en ella se conservan hasta que los eliminas.",
+      "stats": "Una vez que algo se elimina, solo conservamos cifras sobre ello para nuestras estadísticas, como cuánto se tardó en crear una forma, y nada de su contenido."
+    },
+    "why": {
+      "title": "Por qué lo usamos",
+      "intro": "La normativa europea de protección de datos pide un motivo, llamado base jurídica, para cada uso de tus datos. Estos son los nuestros.",
+      "service": "Para ofrecerte lo que pides: guardar y compartir diseños, iniciar sesión y crear formas con IA. La base es que es necesario para prestar el servicio que has pedido.",
+      "protect": "Para mantener el servicio seguro y hacer cumplir sus límites. La base es nuestro interés legítimo en protegerlo.",
+      "improve": "Para entender cómo se usa la aplicación y arreglar lo que falla. La base es nuestro interés legítimo en mejorarla."
+    },
+    "rights": {
+      "title": "Tus derechos",
+      "body": "Puedes pedirnos una copia de los datos que tenemos sobre ti, que los corrijamos o los eliminemos, que dejemos de darles un uso o lo limitemos, o que te los entreguemos en un formato que puedas llevarte a otro sitio. Para hacerlo, escribe a la dirección indicada más arriba. Si vives en el Espacio Económico Europeo o en el Reino Unido, también puedes presentar una reclamación ante tu autoridad de protección de datos.",
+      "delete": "También puedes eliminar tu cuenta directamente, desde el menú de la cuenta. Esto elimina de inmediato la cuenta, tus diseños guardados, tus formas y tus enlaces para compartir."
+    },
+    "changes": {
+      "title": "Cambios en esta página",
+      "body": "Cuando cambia lo que hacemos con tus datos, esta página se actualiza y la fecha de la parte superior cambia también."
+    }
   }
 }

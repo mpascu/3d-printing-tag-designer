@@ -484,5 +484,130 @@
     "openBodyUnnamed": "Hvis du åpner dette delte designet, erstattes det gjeldende utkastet ditt.",
     "keepDraft": "Behold utkastet mitt",
     "replaceDraft": "Erstatt utkastet"
+  },
+  "tour": {
+    "replay": "Ta omvisningen",
+    "welcome": {
+      "title": "Velkommen til {{name}}",
+      "body": "Design et skilt, se det i 3D og last ned en fil som er klar for sliceren din. Denne korte omvisningen viser deg hvor alt er.",
+      "start": "Start omvisningen"
+    },
+    "stepCount_one": "{{count}} trinn",
+    "stepCount_other": "{{count}} trinn",
+    "duration_one": "Omtrent {{count}} sekund",
+    "duration_other": "Omtrent {{count}} sekunder",
+    "progress": "Trinn {{current}} av {{total}}",
+    "skip": "Hopp over",
+    "back": "Tilbake",
+    "next": "Neste",
+    "done": "Begynn å designe",
+    "steps": {
+      "shape": {
+        "title": "Velg en form",
+        "body": "Velg en form fra fanene, og still inn størrelsen med glidebryterne."
+      },
+      "text": {
+        "title": "Legg til teksten din",
+        "body": "Skriv det som skal stå på skiltet, og velg en skrifttype. Forhåndsvisningen endrer seg mens du skriver."
+      },
+      "extras": {
+        "title": "Legg til tilvalg",
+        "body": "Slå på et monteringshull eller en opphøyd kant. Skiltet kan også speilvendes for å lage et stempel."
+      },
+      "colours": {
+        "title": "Prøv fargene dine",
+        "body": "Klikk på en fargerute for å se skiltet i filamentfargene dine. Nedlastede 3MF-filer beholder dem."
+      },
+      "library": {
+        "title": "Ta vare på designene dine",
+        "body": "«{{save}}» tar vare på dette skiltet til senere. «{{mine}}» åpner dem du har lagret."
+      },
+      "ai": {
+        "title": "Lag en form med KI",
+        "body": "Åpne «{{tab}}» og beskriv en form. Den tegnes for deg, klar for teksten din."
+      },
+      "viewer": {
+        "title": "Se deg rundt i 3D",
+        "body": "Dra for å rotere, rull for å zoome og dra med høyre museknapp for å flytte. Prøv det nå: «{{reset}}» setter visningen tilbake."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Personvern og informasjonskapsler",
+    "title": "Personvern og informasjonskapsler",
+    "description": "Hva som lagres i nettleseren din, hva vi lagrer når du lagrer et design eller logger inn, hvilke informasjonskapsler som settes, og hvordan du får slettet dataene dine.",
+    "back": "Tilbake til designverktøyet",
+    "updated": "Sist oppdatert {{date}}",
+    "intro": {
+      "local": "{{name}} er et verktøy for å designe skilt til 3D-printing. Å designe et skilt, forhåndsvise det og laste ned filen skjer alt sammen i nettleseren din.",
+      "static": "Ingenting av det du designer, sendes til oss.",
+      "online": "Det du lager, kommer bare til oss når du velger å sende det: ved å lagre eller dele et design, eller ved å lage en form med KI."
+    },
+    "who": {
+      "title": "Hvem som er ansvarlig",
+      "body": "{{name}} drives av {{operator}}. Hvis du har spørsmål om dataene dine eller vil bruke noen av rettighetene nedenfor, kan du skrive til <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Hva som lagres i nettleseren din",
+      "intro": "Appen lagrer følgende i nettleserens lokale lagring, slik at arbeidet ditt og valgene dine fortsatt er der når du kommer tilbake. Dette er ikke informasjonskapsler, og ingenting av det brukes til å spore deg.",
+      "items": {
+        "design": "Det gjeldende designet ditt: form, tekst, farger og listen med skilttekster, sammen med lys eller mørk modus og filformatet du valgte sist.",
+        "language": "Språket du valgte i menyen.",
+        "tour": "At du har fått se omvisningen, slik at den ikke vises igjen.",
+        "artworks": "De egne formene du brukte sist, slik at design som er laget med dem, fortsatt kan åpnes.",
+        "library": "En kopi av formbiblioteket, slik at det er der når serveren ikke kan nås.",
+        "session": "Økten din, enten den er anonym eller innlogget. Den opprettes første gang du lagrer et design, lager en form med KI eller logger inn.",
+        "ticket": "En billett som er gyldig i én time, og som tar designene du lagret før du logget inn, med over til kontoen din."
+      },
+      "clear": "Du kan når som helst fjerne alt sammen ved å slette dataene for dette nettstedet i innstillingene i nettleseren."
+    },
+    "analytics": {
+      "title": "Informasjonskapsler og analyse",
+      "none": "Dette nettstedet setter ingen informasjonskapsler og bruker ingen analyseverktøy.",
+      "what": "Vi bruker PostHog, en analysetjeneste, for å forstå hvordan appen brukes, og for å finne feil. Den registrerer hvilke sider du åpner, hva du klikker på, hvilke valg du gjør (for eksempel form, skrifttype, filformat og språk), og hvilke feil som oppstår. Den mottar også tekniske opplysninger om nettleseren og enheten din (for eksempel nettlesertype og skjermstørrelse), siden du kom fra, og IP-adressen din, som en omtrentlig plassering beregnes ut fra.",
+      "cookie": "For å kjenne igjen den samme nettleseren ved et senere besøk lagrer PostHog en tilfeldig identifikator i en informasjonskapsel og i lokal lagring, under navn som begynner med <code>ph_</code>. Den settes så snart du åpner nettstedet, og beholdes i opptil ett år.",
+      "limits": "Vi kobler ikke analysedata til navnet ditt, e-postadressen din eller kontoen din, og vi bruker dem ikke til reklame.",
+      "refuse": "Hvis du vil hindre at analysen kjører, kan du slå på sporingsbeskyttelsen i nettleseren eller bruke en innholdsblokkerer. Appen fungerer på samme måte uten den."
+    },
+    "ads": {
+      "title": "Annonsering",
+      "what": "Vi annonserer for dette nettstedet med Google Ads og bruker taggen derfra for å se om annonsene virker. Taggen lastes inn på hver side og forteller Google hvilken side du åpnet, hva du gjør der (for eksempel følger en lenke eller laster ned en fil), tekniske opplysninger om nettleseren og enheten din, og IP-adressen din.",
+      "cookie": "For å knytte et besøk til annonsen som førte til det, lagrer taggen identifikatorer i informasjonskapsler og i lokal lagring, under navn som begynner med <code>_gcl_</code>, i opptil 90 dager. Google kan også sette egne informasjonskapsler. En innholdsblokkerer hindrer at taggen lastes inn, og appen fungerer på samme måte uten den."
+    },
+    "online": {
+      "title": "Hva vi lagrer når du bruker nettfunksjonene",
+      "anonymous": "Første gang du lagrer et design eller lager en form med KI, oppretter appen en anonym konto for nettleseren din, slik at arbeidet ditt kan lagres og holdes privat. Den inneholder verken navn eller e-postadresse.",
+      "designs": "Lagrede design: selve designet (form, innstillinger, tekst, farger og eventuell egen grafikk), navnet på det og når det ble lagret og sist endret.",
+      "share": "Delingslenker: alle som har lenken, kan se designet, inkludert teksten, men ingenting om hvem som laget det. Når du slutter å dele, slutter lenken å virke.",
+      "ai": "Former laget med KI: beskrivelsen din og valgene som er gjort sammen med den, sendes videre til en KI-tjeneste (Google Gemini eller QuiverAI), som tegner formen. Vi lagrer beskrivelsen og resultatet, og vi kan komme til å se på dem for å hindre misbruk, så ikke ta med personlige opplysninger i en beskrivelse. For å håndheve de daglige grensene lagrer vi også en enveis-hash av IP-adressen din, ikke selve adressen.",
+      "account": "Kontoen din, hvis du logger inn: e-postadressen din og, ved innlogging med Google, navnet og profilbildet Google gir oss. Et passord lagres bare i hashet form. Vi sender deg e-post for å bekrefte adressen din og, når du ber om det, for å tilbakestille passordet ditt."
+    },
+    "where": {
+      "title": "Hvor det lagres",
+      "body": "Kontoer, lagrede design og former lagres hos Supabase, og serveren vår kjører på Google Cloud, begge deler i USA. Hvis du er i Europa, betyr det at dataene dine lagres utenfor Det europeiske økonomiske samarbeidsområdet. E-post om kontoen din sendes gjennom Resend."
+    },
+    "keep": {
+      "title": "Hvor lenge vi beholder det",
+      "anonymous": "En anonym konto slettes, sammen med alt som er lagret under den, etter 90 dager uten bruk.",
+      "ai": "En form laget med KI som du verken har lagret eller brukt i et lagret design, slettes etter 30 dager.",
+      "account": "En konto du logger inn på, og det som er lagret i den, beholdes til du sletter dem.",
+      "stats": "Når noe er slettet, beholder vi bare tall om det til statistikken vår, for eksempel hvor lang tid det tok å lage en form, og ingenting av innholdet."
+    },
+    "why": {
+      "title": "Hvorfor vi bruker det",
+      "intro": "Europeisk personvernlovgivning krever en grunn, kalt et rettslig grunnlag, for hver bruk av dataene dine. Dette er våre.",
+      "service": "For å gi deg det du ber om: lagre og dele design, logge inn og lage former med KI. Grunnlaget er at det er nødvendig for å levere tjenesten du har bedt om.",
+      "protect": "For å holde tjenesten sikker og håndheve grensene i den. Grunnlaget er vår berettigede interesse i å beskytte den.",
+      "improve": "For å forstå hvordan appen brukes, og for å rette det som går galt. Grunnlaget er vår berettigede interesse i å forbedre den."
+    },
+    "rights": {
+      "title": "Rettighetene dine",
+      "body": "Du kan be oss om en kopi av dataene vi har om deg, om å rette eller slette dem, om å stanse eller begrense en bruk av dem, eller om å gi deg dem i en form du kan ta med deg et annet sted. Skriv i så fall til adressen ovenfor. Hvis du bor i Det europeiske økonomiske samarbeidsområdet eller Storbritannia, kan du også klage til datatilsynsmyndigheten der du bor.",
+      "delete": "Du kan også slette kontoen din selv, fra kontomenyen. Da fjernes kontoen, de lagrede designene dine, formene dine og delingslenkene dine med en gang."
+    },
+    "changes": {
+      "title": "Endringer på denne siden",
+      "body": "Når det vi gjør med dataene dine, endres, blir denne siden oppdatert, og datoen øverst endres samtidig."
+    }
   }
 }

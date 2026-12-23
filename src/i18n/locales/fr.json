@@ -494,5 +494,132 @@
     "openBodyUnnamed": "L’ouverture de ce projet partagé remplacera votre brouillon actuel.",
     "keepDraft": "Garder mon brouillon",
     "replaceDraft": "Remplacer le brouillon"
+  },
+  "tour": {
+    "replay": "Suivre la visite guidée",
+    "welcome": {
+      "title": "Bienvenue dans {{name}}",
+      "body": "Créez une étiquette, regardez-la en 3D et téléchargez un fichier prêt pour votre slicer. Cette visite rapide vous montre où tout se trouve.",
+      "start": "Commencer la visite"
+    },
+    "stepCount_one": "{{count}} étape",
+    "stepCount_many": "{{count}} étapes",
+    "stepCount_other": "{{count}} étapes",
+    "duration_one": "Environ {{count}} seconde",
+    "duration_many": "Environ {{count}} secondes",
+    "duration_other": "Environ {{count}} secondes",
+    "progress": "Étape {{current}} sur {{total}}",
+    "skip": "Passer la visite",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Commencer à créer",
+    "steps": {
+      "shape": {
+        "title": "Choisissez une forme",
+        "body": "Choisissez une forme dans les onglets, puis réglez sa taille avec les curseurs."
+      },
+      "text": {
+        "title": "Ajoutez votre texte",
+        "body": "Saisissez le texte de l’étiquette et choisissez une police. L’aperçu change pendant la saisie."
+      },
+      "extras": {
+        "title": "Ajoutez des extras",
+        "body": "Activez un trou de fixation ou une bordure en relief. L’étiquette peut aussi être inversée pour fabriquer un tampon."
+      },
+      "colours": {
+        "title": "Essayez vos couleurs",
+        "body": "Cliquez sur une couleur pour voir l’étiquette aux couleurs de votre filament. Les fichiers 3MF téléchargés les conservent."
+      },
+      "library": {
+        "title": "Conservez vos projets",
+        "body": "« {{save}} » garde cette étiquette pour plus tard. « {{mine}} » ouvre celles que vous avez enregistrées."
+      },
+      "ai": {
+        "title": "Créez une forme avec l’IA",
+        "body": "Ouvrez « {{tab}} » et décrivez une forme. Elle est dessinée pour vous, prête à recevoir votre texte."
+      },
+      "viewer": {
+        "title": "Explorez en 3D",
+        "body": "Faites glisser pour pivoter, faites défiler pour zoomer et faites glisser avec le bouton droit pour déplacer. Essayez maintenant : « {{reset}} » remet la vue en place."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Confidentialité et cookies",
+    "title": "Confidentialité et cookies",
+    "description": "Ce que ce site garde dans votre navigateur et stocke quand vous enregistrez un projet ou vous connectez, les cookies qu’il dépose et comment faire supprimer vos données.",
+    "back": "Retour à l’éditeur d’étiquettes",
+    "updated": "Dernière mise à jour le {{date}}",
+    "intro": {
+      "local": "{{name}} est un outil pour créer des étiquettes à imprimer en 3D. La création d’une étiquette, son aperçu et le téléchargement de son fichier se font tous dans votre navigateur.",
+      "static": "Rien de ce que vous créez ne nous est envoyé.",
+      "online": "Ce que vous créez ne nous parvient que si vous choisissez de l’envoyer : en enregistrant ou en partageant un projet, ou en créant une forme avec l’IA."
+    },
+    "who": {
+      "title": "Qui est responsable",
+      "body": "{{name}} est géré par {{operator}}. Pour toute question sur vos données, ou pour exercer l’un des droits indiqués ci-dessous, écrivez à <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Ce qui est conservé dans votre navigateur",
+      "intro": "L’application conserve les éléments suivants dans le stockage local de votre navigateur, afin que votre travail et vos choix soient toujours là à votre retour. Ce ne sont pas des cookies, et aucun d’eux ne sert à vous pister.",
+      "items": {
+        "design": "Votre projet en cours : sa forme, son texte, ses couleurs et la liste du lot, ainsi que le mode clair ou sombre et le format de fichier choisis en dernier.",
+        "language": "La langue que vous avez choisie dans le menu.",
+        "tour": "Le fait que la visite guidée vous a déjà été présentée, pour qu’elle ne s’affiche plus.",
+        "artworks": "Les formes personnalisées que vous avez utilisées le plus récemment, pour que les projets créés avec elles s’ouvrent toujours.",
+        "library": "Une copie de la bibliothèque de formes, pour qu’elle reste disponible quand le serveur est injoignable.",
+        "session": "Votre session, anonyme ou connectée. Elle est créée la première fois que vous enregistrez un projet, créez une forme avec l’IA ou vous connectez.",
+        "ticket": "Un ticket, valable une heure, qui transfère sur votre compte les projets enregistrés avant votre connexion."
+      },
+      "clear": "Vous pouvez tout supprimer à tout moment en effaçant les données de ce site dans les réglages de votre navigateur."
+    },
+    "analytics": {
+      "title": "Cookies et mesure d’audience",
+      "none": "Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.",
+      "what": "Nous utilisons PostHog, un service de mesure d’audience, pour comprendre comment l’application est utilisée et pour repérer les erreurs. Il enregistre les pages que vous ouvrez, ce sur quoi vous cliquez, les options que vous choisissez (comme la forme, la police, le format de fichier et la langue) et les erreurs qui se produisent. Il reçoit aussi des informations techniques sur votre navigateur et votre appareil (comme le type de navigateur et la taille de l’écran), la page d’où vous venez et votre adresse IP, à partir de laquelle une localisation approximative est déterminée.",
+      "cookie": "Pour reconnaître le même navigateur lors d’une visite ultérieure, PostHog stocke un identifiant aléatoire dans un cookie et dans le stockage local, sous des noms qui commencent par <code>ph_</code>. Il est déposé dès que vous ouvrez le site et conservé pendant un an au maximum.",
+      "limits": "Nous ne relions les données de mesure d’audience ni à votre nom, ni à votre adresse e-mail, ni à votre compte, et nous ne les utilisons pas pour la publicité.",
+      "refuse": "Pour empêcher la mesure d’audience de fonctionner, activez la protection contre le pistage de votre navigateur ou utilisez un bloqueur de contenu. L’application fonctionne de la même façon sans elle."
+    },
+    "ads": {
+      "title": "Publicité",
+      "what": "Nous faisons la promotion de ce site avec Google Ads et utilisons sa balise pour savoir si ces annonces sont efficaces. La balise se charge sur chaque page et indique à Google la page que vous avez ouverte, ce que vous y faites (comme suivre un lien ou télécharger un fichier), des informations techniques sur votre navigateur et votre appareil, ainsi que votre adresse IP.",
+      "cookie": "Pour relier une visite à l’annonce qui l’a amenée, la balise stocke des identifiants dans des cookies et dans le stockage local, sous des noms qui commencent par <code>_gcl_</code>, pendant 90 jours au maximum. Google peut aussi déposer ses propres cookies. Un bloqueur de contenu empêche la balise de se charger, et l’application fonctionne de la même façon sans elle."
+    },
+    "online": {
+      "title": "Ce que nous stockons quand vous utilisez les fonctions en ligne",
+      "anonymous": "La première fois que vous enregistrez un projet ou créez une forme avec l’IA, l’application crée un compte anonyme pour votre navigateur, afin que votre travail puisse être stocké et rester privé. Ce compte ne contient ni nom ni adresse e-mail.",
+      "designs": "Projets enregistrés : le projet lui-même (sa forme, ses réglages, son texte, ses couleurs et tout dessin personnalisé), son nom, et quand il a été enregistré et modifié pour la dernière fois.",
+      "share": "Liens de partage : toute personne disposant du lien peut voir le projet, y compris son texte, mais rien sur la personne qui l’a créé. Quand vous arrêtez le partage, le lien cesse de fonctionner.",
+      "ai": "Formes créées avec l’IA : votre description et les options choisies avec elle sont transmises à un service d’IA (Google Gemini ou QuiverAI), qui dessine la forme. Nous stockons la description et le résultat, et nous pouvons les consulter pour prévenir les abus ; n’indiquez donc aucune information personnelle dans une description. Pour faire respecter les limites quotidiennes, nous stockons aussi un hachage à sens unique de votre adresse IP, et non l’adresse elle-même.",
+      "account": "Votre compte, si vous vous connectez : votre adresse e-mail et, avec la connexion Google, le nom et la photo de profil que Google nous communique. Un mot de passe n’est stocké que sous forme hachée. Nous vous envoyons un e-mail pour confirmer votre adresse et, quand vous le demandez, pour réinitialiser votre mot de passe."
+    },
+    "where": {
+      "title": "Où vos données sont stockées",
+      "body": "Les comptes, les projets enregistrés et les formes sont stockés chez Supabase, et notre serveur fonctionne sur Google Cloud, tous deux aux États-Unis. Si vous êtes en Europe, cela signifie que vos données sont stockées en dehors de l’Espace économique européen. Les e-mails concernant votre compte sont envoyés par l’intermédiaire de Resend."
+    },
+    "keep": {
+      "title": "Combien de temps nous les conservons",
+      "anonymous": "Un compte anonyme est supprimé, avec tout ce qui y est enregistré, après 90 jours sans utilisation.",
+      "ai": "Une forme créée avec l’IA que vous n’avez ni enregistrée ni utilisée dans un projet enregistré est supprimée au bout de 30 jours.",
+      "account": "Un compte connecté et ce qui y est enregistré sont conservés jusqu’à ce que vous les supprimiez.",
+      "stats": "Une fois un élément supprimé, nous n’en conservons que des chiffres pour nos statistiques, comme le temps qu’a pris la création d’une forme, et rien de son contenu."
+    },
+    "why": {
+      "title": "Pourquoi nous les utilisons",
+      "intro": "Le droit européen de la protection des données exige une raison, appelée base légale, pour chaque utilisation de vos données. Voici les nôtres.",
+      "service": "Pour fournir ce que vous demandez : enregistrer et partager des projets, vous connecter et créer des formes avec l’IA. La base est que c’est nécessaire pour fournir le service que vous avez demandé.",
+      "protect": "Pour assurer la sécurité du service et faire respecter ses limites. La base est notre intérêt légitime à le protéger.",
+      "improve": "Pour comprendre comment l’application est utilisée et corriger ce qui ne fonctionne pas. La base est notre intérêt légitime à l’améliorer."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "body": "Vous pouvez nous demander une copie des données que nous détenons sur vous, de les corriger ou de les supprimer, d’arrêter ou de limiter une utilisation de ces données, ou de vous les remettre dans un format que vous pouvez emporter ailleurs. Pour cela, écrivez à l’adresse ci-dessus. Si vous vivez dans l’Espace économique européen ou au Royaume-Uni, vous pouvez aussi déposer une réclamation auprès de votre autorité de protection des données.",
+      "delete": "Vous pouvez aussi supprimer vous-même votre compte, depuis le menu du compte. Cela supprime immédiatement le compte, vos projets enregistrés, vos formes et vos liens de partage."
+    },
+    "changes": {
+      "title": "Modifications de cette page",
+      "body": "Quand ce que nous faisons de vos données change, cette page est mise à jour et la date en haut de page change avec elle."
+    }
   }
 }

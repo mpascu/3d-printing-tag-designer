@@ -6,6 +6,8 @@ import {
   languageFromPath,
   LANGUAGES,
   matchLanguage,
+  pageFromPath,
+  PAGES,
   pathForLanguage,
   resolveLanguage,
 } from '../src/i18n/languages';
@@ -50,6 +52,38 @@ describe('addresses', () => {
     expect(pathForLanguage('uk', '/app/')).toBe('/app/uk/');
     for (const l of LANGUAGES) expect(languageFromPath(pathForLanguage(l.id)) ?? 'en', l.id).toBe(l.id);
   });
+  it('reads the page from the address, after the language', () => {
+    expect(pageFromPath('/')).toBe('app');
+    expect(pageFromPath('/de/')).toBe('app');
+    expect(pageFromPath('/privacy/')).toBe('privacy');
+    expect(pageFromPath('/privacy')).toBe('privacy');
+    expect(pageFromPath('/Privacy/index.html')).toBe('privacy');
+    expect(pageFromPath('/de/privacy/')).toBe('privacy');
+    expect(pageFromPath('/pt-br/privacy')).toBe('privacy');
+    expect(pageFromPath('/app/no/privacy/', '/app/')).toBe('privacy');
+    // Not a page: a folder nobody made, or the word somewhere it does not belong.
+    expect(pageFromPath('/design/')).toBe('app');
+    expect(pageFromPath('/design/privacy/')).toBe('app');
+    expect(pageFromPath('/de/fr/privacy/')).toBe('app');
+    // A page is not mistaken for a language.
+    expect(languageFromPath('/privacy/')).toBeNull();
+  });
+  it('gives each page a folder inside its language', () => {
+    expect(pathForLanguage('en', '/', 'privacy')).toBe('/privacy/');
+    expect(pathForLanguage('de', '/', 'privacy')).toBe('/de/privacy/');
+    expect(pathForLanguage('pt-BR', '/app/', 'privacy')).toBe('/app/pt-br/privacy/');
+    expect(pathForLanguage('de', '/', 'app')).toBe('/de/');
+    const languageSlugs: string[] = LANGUAGES.map((l) => l.slug);
+    for (const page of PAGES) {
+      // A page named like a language would be read as that language.
+      expect(languageSlugs.filter(Boolean), page.id).not.toContain(page.slug);
+      for (const l of LANGUAGES) {
+        const path = pathForLanguage(l.id, '/', page.id);
+        expect(pageFromPath(path), path).toBe(page.id);
+        expect(languageFromPath(path) ?? 'en', path).toBe(l.id);
+      }
+    }
+  });
   it('builds the address to move to, keeping query and hash', () => {
     expect(addressFor('de', { pathname: '/', search: '?d=abc', hash: '#x' })).toBe('/de/?d=abc#x');
     expect(addressFor('de', { pathname: '/', search: '?code=1', hash: '#access_token=t' })).toBe('/de/?code=1#access_token=t');
@@ -57,6 +91,12 @@ describe('addresses', () => {
     expect(addressFor('de', { pathname: '/de/', search: '?d=1', hash: '' })).toBeNull();
     expect(addressFor('de', { pathname: '/de', search: '', hash: '' })).toBe('/de/');
     expect(addressFor('en', { pathname: '/', search: '?d=1', hash: '' })).toBeNull();
+  });
+  it('stays on the same page when the language changes', () => {
+    expect(addressFor('de', { pathname: '/privacy/', search: '', hash: '' })).toBe('/de/privacy/');
+    expect(addressFor('en', { pathname: '/de/privacy/', search: '', hash: '#rights' })).toBe('/privacy/#rights');
+    expect(addressFor('fr', { pathname: '/de/privacy', search: '', hash: '' })).toBe('/fr/privacy/');
+    expect(addressFor('de', { pathname: '/de/privacy/', search: '', hash: '' })).toBeNull();
   });
 });
 

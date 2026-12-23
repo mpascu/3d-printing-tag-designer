@@ -124,11 +124,17 @@ export function Switch({ label, checked, onChange, hint, disabled }: SwitchProps
   );
 }
 
-const collapseListeners = new Set<(group: string) => void>();
+/** Told to open (every section) or to close (the sections of one group). */
+const sectionListeners = new Set<(open: boolean, group?: string) => void>();
 
 /** Closes every open section that belongs to `group`. The user can open them again as usual. */
 export function collapseSections(group: string): void {
-  collapseListeners.forEach((listener) => listener(group));
+  sectionListeners.forEach((listener) => listener(false, group));
+}
+
+/** Opens every section, whatever its group. The user can close them again as usual. */
+export function openSections(): void {
+  sectionListeners.forEach((listener) => listener(true));
 }
 
 export function Section({
@@ -136,6 +142,7 @@ export function Section({
   step,
   defaultOpen = true,
   collapseGroup,
+  tour,
   children,
 }: {
   title: string;
@@ -143,21 +150,23 @@ export function Section({
   defaultOpen?: boolean;
   /** Sections sharing a group can be closed together with `collapseSections`. */
   collapseGroup?: string;
+  /** The step of the tour that points at this section (see `Tour.tsx`). */
+  tour?: string;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   useEffect(() => {
-    if (!collapseGroup) return;
-    const listener = (group: string) => {
-      if (group === collapseGroup) setOpen(false);
+    const listener = (wanted: boolean, group?: string) => {
+      if (wanted) setOpen(true);
+      else if (collapseGroup && group === collapseGroup) setOpen(false);
     };
-    collapseListeners.add(listener);
+    sectionListeners.add(listener);
     return () => {
-      collapseListeners.delete(listener);
+      sectionListeners.delete(listener);
     };
   }, [collapseGroup]);
   return (
-    <section className={`panel${open ? '' : ' collapsed'}`}>
+    <section className={`panel${open ? '' : ' collapsed'}`} data-tour={tour}>
       <h2>
         <button type="button" className="panel-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <span className="panel-title">

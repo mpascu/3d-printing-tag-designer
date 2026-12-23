@@ -116,6 +116,9 @@ describe('language files', () => {
         const messages = load(id);
         expect(pageTitle({ name: brand.name, title: messages['brand.title'] }).length).toBeLessThanOrEqual(65);
         expect(messages['brand.description'].length).toBeLessThanOrEqual(170);
+        // The privacy page is a page of its own, with a title and description of its own.
+        expect(pageTitle({ name: brand.name, title: messages['privacy.title'] }).length).toBeLessThanOrEqual(65);
+        expect(messages['privacy.description'].length).toBeLessThanOrEqual(170);
       });
       it('has a sample tag that fits and that its font can draw', () => {
         const messages = load(id);

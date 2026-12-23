@@ -484,5 +484,130 @@
     "openBodyUnnamed": "Opening this shared design will replace your current draft.",
     "keepDraft": "Keep my draft",
     "replaceDraft": "Replace draft"
+  },
+  "tour": {
+    "replay": "Take the tour",
+    "welcome": {
+      "title": "Welcome to {{name}}",
+      "body": "Design a tag, check it in 3D and download a file ready for your slicer. This quick tour shows you where everything is.",
+      "start": "Start the tour"
+    },
+    "stepCount_one": "{{count}} step",
+    "stepCount_other": "{{count}} steps",
+    "duration_one": "About {{count}} second",
+    "duration_other": "About {{count}} seconds",
+    "progress": "Step {{current}} of {{total}}",
+    "skip": "Skip tour",
+    "back": "Back",
+    "next": "Next",
+    "done": "Start designing",
+    "steps": {
+      "shape": {
+        "title": "Pick a shape",
+        "body": "Choose a shape from the tabs, then set its size with the sliders."
+      },
+      "text": {
+        "title": "Add your text",
+        "body": "Type what the tag should say and choose a font. The preview updates as you type."
+      },
+      "extras": {
+        "title": "Add the extras",
+        "body": "Switch on a mounting hole or a raised border. A tag can also be mirrored to make a stamp."
+      },
+      "colours": {
+        "title": "Try your colours",
+        "body": "Click a swatch to see the tag in your filament colours. 3MF downloads keep them."
+      },
+      "library": {
+        "title": "Keep your designs",
+        "body": "“{{save}}” stores this tag for later. “{{mine}}” opens the ones you have saved."
+      },
+      "ai": {
+        "title": "Create a shape with AI",
+        "body": "Open “{{tab}}” and describe a shape. It is drawn for you, ready to carry your text."
+      },
+      "viewer": {
+        "title": "Look around in 3D",
+        "body": "Drag to rotate, scroll to zoom and right-click drag to move. Try it now: “{{reset}}” puts the view back."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Privacy and cookies",
+    "title": "Privacy and cookies",
+    "description": "What this site keeps in your browser, what it stores when you save a design or sign in, which cookies it sets, and how to have your data deleted.",
+    "back": "Back to the designer",
+    "updated": "Last updated on {{date}}",
+    "intro": {
+      "local": "{{name}} is a tool for designing tags to 3D print. Designing a tag, previewing it and downloading its file all happen in your browser.",
+      "static": "Nothing you design is sent to us.",
+      "online": "What you make reaches us only when you choose to send it: by saving or sharing a design, or by creating a shape with AI."
+    },
+    "who": {
+      "title": "Who is responsible",
+      "body": "{{name}} is run by {{operator}}. To ask about your data, or to use any of the rights listed below, write to <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "What is kept in your browser",
+      "intro": "The app keeps the following in your browser's local storage, so that your work and your choices are still there when you come back. These are not cookies, and none of them is used to track you.",
+      "items": {
+        "design": "Your current design: its shape, text, colours and batch list, along with the light or dark theme and the file format you last chose.",
+        "language": "The language you chose from the menu.",
+        "tour": "That you have been shown the tour, so that it is not shown again.",
+        "artworks": "The custom shapes you used most recently, so that designs made with them still open.",
+        "library": "A copy of the shape library, so that it is there when the server cannot be reached.",
+        "session": "Your session, whether anonymous or signed in. It is created the first time you save a design, create a shape with AI or sign in.",
+        "ticket": "A ticket, valid for one hour, that brings the designs you saved before signing in into your account."
+      },
+      "clear": "You can remove all of it at any time by clearing this site's data in your browser's settings."
+    },
+    "analytics": {
+      "title": "Cookies and analytics",
+      "none": "This site sets no cookies and uses no analytics.",
+      "what": "We use PostHog, an analytics service, to understand how the app is used and to find errors. It records the pages you open, what you click, the options you choose (such as the shape, font, file format and language) and the errors that happen. It also receives technical details about your browser and device (such as the browser type and screen size), the page you came from and your IP address, from which an approximate location is worked out.",
+      "cookie": "To recognise the same browser on a later visit, PostHog stores a random identifier in a cookie and in local storage, under names that begin with <code>ph_</code>. It is set as soon as you open the site and is kept for up to one year.",
+      "limits": "We do not link analytics to your name, your email address or your account, and we do not use them for advertising.",
+      "refuse": "To keep analytics from running, turn on your browser's tracking protection or use a content blocker. The app works the same without them."
+    },
+    "ads": {
+      "title": "Advertising",
+      "what": "We advertise this site with Google Ads, and use its tag to see whether those ads work. The tag loads on every page and tells Google which page you opened, what you do there (such as following a link or downloading a file), technical details about your browser and device, and your IP address.",
+      "cookie": "To connect a visit with the ad that led to it, the tag stores identifiers in cookies and in local storage, under names that begin with <code>_gcl_</code>, for up to 90 days. Google may also set cookies of its own. A content blocker keeps the tag from loading, and the app works the same without it."
+    },
+    "online": {
+      "title": "What we store when you use the online features",
+      "anonymous": "The first time you save a design or create a shape with AI, the app makes an anonymous account for your browser, so that your work can be stored and kept private. It holds no name and no email address.",
+      "designs": "Saved designs: the design itself (its shape, settings, text, colours and any custom artwork), its name, and when it was saved and last changed.",
+      "share": "Share links: anyone who has the link can see the design, including its text, but nothing about who made it. When you stop sharing, the link stops working.",
+      "ai": "Shapes created with AI: your description and the options chosen with it are passed to an AI service (Google Gemini or QuiverAI), which draws the shape. We store the description and the result, and we may look at them to prevent misuse, so leave personal details out of a description. To enforce the daily limits we also store a one-way hash of your IP address, not the address itself.",
+      "account": "Your account, if you sign in: your email address and, with Google sign-in, the name and profile picture Google gives us. A password is stored only in hashed form. We email you to confirm your address and, when you ask, to reset your password."
+    },
+    "where": {
+      "title": "Where it is stored",
+      "body": "Accounts, saved designs and shapes are stored with Supabase, and our server runs on Google Cloud, both in the United States. If you are in Europe, this means your data is stored outside the European Economic Area. Emails about your account are sent through Resend."
+    },
+    "keep": {
+      "title": "How long we keep it",
+      "anonymous": "An anonymous account is deleted, with everything saved under it, after 90 days without use.",
+      "ai": "A shape created with AI that you neither saved nor used in a saved design is deleted after 30 days.",
+      "account": "A signed-in account and what is saved in it are kept until you delete them.",
+      "stats": "Once something is deleted, we keep only figures about it for our statistics, such as how long a shape took to create, and none of its content."
+    },
+    "why": {
+      "title": "Why we use it",
+      "intro": "European data protection law asks for a reason, called a legal basis, for each use of your data. These are ours.",
+      "service": "To provide what you ask for: saving and sharing designs, signing in and creating shapes with AI. The basis is that it is needed to provide the service you asked for.",
+      "protect": "To keep the service secure and to enforce its limits. The basis is our legitimate interest in protecting it.",
+      "improve": "To understand how the app is used and to fix what goes wrong. The basis is our legitimate interest in improving it."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "You can ask us for a copy of the data we hold about you, to correct or delete it, to stop or limit a use of it, or to give it to you in a form you can take elsewhere. To do so, write to the address above. If you live in the European Economic Area or the United Kingdom, you can also complain to your data protection authority.",
+      "delete": "You can also delete your account yourself, from the account menu. This removes the account, your saved designs, your shapes and your share links straight away."
+    },
+    "changes": {
+      "title": "Changes to this page",
+      "body": "When what we do with your data changes, this page is updated and the date at the top changes with it."
+    }
   }
 }

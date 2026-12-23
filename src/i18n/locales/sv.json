@@ -484,5 +484,130 @@
     "openBodyUnnamed": "Om du öppnar den här delade designen ersätts ditt nuvarande utkast.",
     "keepDraft": "Behåll mitt utkast",
     "replaceDraft": "Ersätt utkastet"
+  },
+  "tour": {
+    "replay": "Ta rundturen",
+    "welcome": {
+      "title": "Välkommen till {{name}}",
+      "body": "Designa en skylt, se den i 3D och ladda ner en fil som är klar för ditt slicerprogram. Den här korta rundturen visar var allt finns.",
+      "start": "Starta rundturen"
+    },
+    "stepCount_one": "{{count}} steg",
+    "stepCount_other": "{{count}} steg",
+    "duration_one": "Ungefär {{count}} sekund",
+    "duration_other": "Ungefär {{count}} sekunder",
+    "progress": "Steg {{current}} av {{total}}",
+    "skip": "Hoppa över",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "done": "Börja designa",
+    "steps": {
+      "shape": {
+        "title": "Välj en form",
+        "body": "Välj en form bland flikarna och ställ in storleken med reglagen."
+      },
+      "text": {
+        "title": "Lägg till din text",
+        "body": "Skriv vad som ska stå på skylten och välj ett typsnitt. Förhandsgranskningen ändras medan du skriver."
+      },
+      "extras": {
+        "title": "Lägg till tillval",
+        "body": "Slå på ett monteringshål eller en upphöjd kant. Skylten kan också spegelvändas för att göra en stämpel."
+      },
+      "colours": {
+        "title": "Prova dina färger",
+        "body": "Klicka på en färgruta för att se skylten i dina filamentfärger. Nedladdade 3MF-filer behåller dem."
+      },
+      "library": {
+        "title": "Spara dina designer",
+        "body": "”{{save}}” sparar den här skylten till senare. ”{{mine}}” öppnar dem du har sparat."
+      },
+      "ai": {
+        "title": "Skapa en form med AI",
+        "body": "Öppna ”{{tab}}” och beskriv en form. Den ritas åt dig, redo för din text."
+      },
+      "viewer": {
+        "title": "Se dig omkring i 3D",
+        "body": "Dra för att rotera, scrolla för att zooma och dra med höger musknapp för att flytta. Prova nu: ”{{reset}}” ställer tillbaka vyn."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Integritet och kakor",
+    "title": "Integritet och kakor",
+    "description": "Vad den här webbplatsen sparar i din webbläsare, vad den lagrar när du sparar en design eller loggar in, vilka kakor den sätter och hur du får dina uppgifter raderade.",
+    "back": "Tillbaka till designverktyget",
+    "updated": "Senast uppdaterad den {{date}}",
+    "intro": {
+      "local": "{{name}} är ett verktyg för att designa skyltar för 3D-utskrift. Att designa en skylt, förhandsgranska den och ladda ner filen sker alltihop i din webbläsare.",
+      "static": "Inget av det du designar skickas till oss.",
+      "online": "Det du skapar når oss bara när du väljer att skicka det: genom att spara eller dela en design, eller genom att skapa en form med AI."
+    },
+    "who": {
+      "title": "Vem som är ansvarig",
+      "body": "{{name}} drivs av {{operator}}. Om du har frågor om dina uppgifter eller vill använda någon av rättigheterna nedan, skriv till <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Vad som sparas i din webbläsare",
+      "intro": "Appen sparar följande i webbläsarens lokala lagring, så att ditt arbete och dina val finns kvar när du kommer tillbaka. Det här är inte kakor, och inget av det används för att spåra dig.",
+      "items": {
+        "design": "Din nuvarande design: form, text, färger och listan med skylttexter, samt ljust eller mörkt läge och det filformat du senast valde.",
+        "language": "Språket du valde i menyn.",
+        "tour": "Att du har fått se rundturen, så att den inte visas igen.",
+        "artworks": "De egna former du använde senast, så att designer som gjorts med dem fortfarande går att öppna.",
+        "library": "En kopia av formbiblioteket, så att det finns där när servern inte går att nå.",
+        "session": "Din session, oavsett om den är anonym eller inloggad. Den skapas första gången du sparar en design, skapar en form med AI eller loggar in.",
+        "ticket": "En biljett som gäller i en timme och som för över de designer du sparade innan du loggade in till ditt konto."
+      },
+      "clear": "Du kan när som helst ta bort alltihop genom att rensa webbplatsens data i webbläsarens inställningar."
+    },
+    "analytics": {
+      "title": "Kakor och analys",
+      "none": "Den här webbplatsen sätter inga kakor och använder inga analysverktyg.",
+      "what": "Vi använder PostHog, en analystjänst, för att förstå hur appen används och för att hitta fel. Den registrerar vilka sidor du öppnar, vad du klickar på, vilka alternativ du väljer (till exempel form, typsnitt, filformat och språk) och vilka fel som uppstår. Den får också tekniska uppgifter om din webbläsare och enhet (till exempel webbläsartyp och skärmstorlek), sidan du kom från och din IP-adress, som en ungefärlig plats räknas ut från.",
+      "cookie": "För att känna igen samma webbläsare vid ett senare besök sparar PostHog en slumpmässig identifierare i en kaka och i den lokala lagringen, under namn som börjar med <code>ph_</code>. Den sätts så fort du öppnar webbplatsen och sparas i upp till ett år.",
+      "limits": "Vi kopplar inte analysdata till ditt namn, din e-postadress eller ditt konto, och vi använder dem inte för reklam.",
+      "refuse": "Om du vill hindra att analysen körs kan du slå på webbläsarens spårningsskydd eller använda en innehållsblockerare. Appen fungerar likadant utan den."
+    },
+    "ads": {
+      "title": "Annonsering",
+      "what": "Vi annonserar för den här webbplatsen med Google Ads och använder dess tagg för att se om annonserna fungerar. Taggen läses in på varje sida och talar om för Google vilken sida du öppnade, vad du gör där (till exempel följer en länk eller laddar ner en fil), tekniska uppgifter om din webbläsare och enhet samt din IP-adress.",
+      "cookie": "För att koppla ett besök till annonsen som ledde till det sparar taggen identifierare i kakor och i den lokala lagringen, under namn som börjar med <code>_gcl_</code>, i upp till 90 dagar. Google kan också sätta egna kakor. En innehållsblockerare hindrar taggen från att läsas in, och appen fungerar likadant utan den."
+    },
+    "online": {
+      "title": "Vad vi lagrar när du använder onlinefunktionerna",
+      "anonymous": "Första gången du sparar en design eller skapar en form med AI skapar appen ett anonymt konto för din webbläsare, så att ditt arbete kan lagras och hållas privat. Det innehåller varken namn eller e-postadress.",
+      "designs": "Sparade designer: själva designen (form, inställningar, text, färger och eventuell egen grafik), dess namn och när den sparades och senast ändrades.",
+      "share": "Delningslänkar: alla som har länken kan se designen, inklusive texten, men ingenting om vem som gjorde den. När du slutar dela slutar länken att fungera.",
+      "ai": "Former skapade med AI: din beskrivning och de alternativ som valts till den skickas vidare till en AI-tjänst (Google Gemini eller QuiverAI), som ritar formen. Vi lagrar beskrivningen och resultatet, och vi kan komma att titta på dem för att förhindra missbruk, så ta inte med personliga uppgifter i en beskrivning. För att upprätthålla de dagliga gränserna lagrar vi också en envägshash av din IP-adress, inte själva adressen.",
+      "account": "Ditt konto, om du loggar in: din e-postadress och, vid inloggning med Google, det namn och den profilbild som Google ger oss. Ett lösenord lagras bara i hashad form. Vi mejlar dig för att bekräfta din adress och, när du ber om det, för att återställa ditt lösenord."
+    },
+    "where": {
+      "title": "Var det lagras",
+      "body": "Konton, sparade designer och former lagras hos Supabase, och vår server körs på Google Cloud, i båda fallen i USA. Om du befinner dig i Europa innebär det att dina uppgifter lagras utanför Europeiska ekonomiska samarbetsområdet. Mejl om ditt konto skickas via Resend."
+    },
+    "keep": {
+      "title": "Hur länge vi sparar det",
+      "anonymous": "Ett anonymt konto raderas, tillsammans med allt som sparats under det, efter 90 dagar utan användning.",
+      "ai": "En form skapad med AI som du varken har sparat eller använt i en sparad design raderas efter 30 dagar.",
+      "account": "Ett konto som du loggar in på, och det som sparats i det, finns kvar tills du raderar dem.",
+      "stats": "När något har raderats behåller vi bara siffror om det för vår statistik, till exempel hur lång tid det tog att skapa en form, och inget av innehållet."
+    },
+    "why": {
+      "title": "Varför vi använder det",
+      "intro": "Europeisk dataskyddslagstiftning kräver ett skäl, en så kallad rättslig grund, för varje användning av dina uppgifter. Det här är våra.",
+      "service": "För att ge dig det du ber om: spara och dela designer, logga in och skapa former med AI. Grunden är att det behövs för att tillhandahålla den tjänst du har bett om.",
+      "protect": "För att hålla tjänsten säker och upprätthålla dess gränser. Grunden är vårt berättigade intresse av att skydda den.",
+      "improve": "För att förstå hur appen används och rätta till det som går fel. Grunden är vårt berättigade intresse av att förbättra den."
+    },
+    "rights": {
+      "title": "Dina rättigheter",
+      "body": "Du kan be oss om en kopia av de uppgifter vi har om dig, be oss rätta eller radera dem, stoppa eller begränsa en användning av dem, eller ge dig dem i en form som du kan ta med dig någon annanstans. Skriv i så fall till adressen ovan. Om du bor i Europeiska ekonomiska samarbetsområdet eller Storbritannien kan du också klaga hos din dataskyddsmyndighet.",
+      "delete": "Du kan också radera ditt konto själv, från kontomenyn. Då tas kontot, dina sparade designer, dina former och dina delningslänkar bort direkt."
+    },
+    "changes": {
+      "title": "Ändringar på den här sidan",
+      "body": "När det vi gör med dina uppgifter ändras uppdateras den här sidan, och datumet högst upp ändras samtidigt."
+    }
   }
 }

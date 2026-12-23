@@ -3,10 +3,13 @@ import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
 import { brand, logoDataUri } from './brand';
 import { triangleCount } from './export/stl';
+import { currentLanguage } from './i18n';
 import { formatNumber } from './i18n/format';
+import { pathForLanguage } from './i18n/languages';
 import { usePreview } from './state/hooks';
 import { usePalette } from './state/palette';
 import { useStore } from './state/store';
+import { shouldOfferTour, useDesktop, useTour } from './state/tour';
 import { ColourPickers } from './ui/ColourPickers';
 import { ExportBar } from './ui/ExportBar';
 import { LanguageMenu } from './ui/LanguageMenu';
@@ -18,6 +21,10 @@ import { Viewer } from './viewer/Viewer';
 const PaletteTool = import.meta.env.DEV ? lazy(() => import('./dev/PaletteTool')) : null;
 /** Connected-mode controls (Save, My designs, share links). Static builds leave them out. */
 const CloudControls = import.meta.env.VITE_API_URL ? lazy(() => import('./ui/CloudControls')) : null;
+/** The tour of the app. Fetched when it opens, which for most visits is never. */
+const Tour = lazy(() => import('./ui/Tour'));
+/** How long a first-time visitor looks at the app as it is before the tour offers itself. */
+const TOUR_DELAY_MS = 700;
 
 export function App() {
   const { t } = useTranslation();
@@ -36,6 +43,12 @@ export function App() {
   // way the model has no text yet: the swatch keeps its place instead of dropping out and coming back.
   const engraved = useStore((s) => s.spec.text.mode === 'engraved');
   const showTextColour = preview.model.bodies.some((body) => body.name === 'text') || (preview.font.loading && !engraved);
+  const desktop = useDesktop();
+  const tourOpen = useTour((s) => s.open);
+  const startTour = (trigger: 'first_visit' | 'help_button') => {
+    useTour.getState().start();
+    if (posthogEnabled) posthog.capture('tour_started', { trigger });
+  };
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -44,6 +57,16 @@ export function App() {
   useEffect(() => {
     document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute('href', logoDataUri(themePalette));
   }, [themePalette]);
+
+  // A first visit on a desktop opens with the tour, once the app itself has been seen.
+  useEffect(() => {
+    if (!shouldOfferTour()) return;
+    const timer = setTimeout(() => {
+      // A dialog that opened on arrival, such as one to set a new password, has the visitor's attention first.
+      if (shouldOfferTour() && !document.querySelector('.modal-backdrop')) startTour('first_visit');
+    }, TOUR_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="app">
@@ -57,6 +80,15 @@ export function App() {
           </div>
         </div>
         <div className="topbar-actions">
+          {desktop && (
+            <button type="button" className="ghost icon-only" onClick={() => startTour('help_button')} aria-label={t('tour.replay')} title={t('tour.replay')}>
+              <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" />
+                <path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.9c-.5.2-.8.6-.8 1.2" />
+                <path d="M8 11.4v.1" />
+              </svg>
+            </button>
+          )}
           <LanguageMenu />
           <button
             type="button"
@@ -116,9 +148,12 @@ export function App() {
           <ShapePanel />
           <TextPanel preview={preview} />
           <ExtrasPanel />
+          <footer className="sidebar-foot">
+            <a href={pathForLanguage(currentLanguage(), import.meta.env.BASE_URL, 'privacy')}>{t('privacy.link')}</a>
+          </footer>
         </aside>
         <section className="stage" aria-label={t('layout.stage')}>
-          <div className="viewer">
+          <div className="viewer" data-tour="viewer">
             <Viewer
               model={preview.model}
               theme={theme}
@@ -143,6 +178,11 @@ export function App() {
           <ExportBar preview={preview} />
         </section>
       </main>
+      {tourOpen && (
+        <Suspense fallback={null}>
+          <Tour />
+        </Suspense>
+      )}
       {PaletteTool && (
         <Suspense fallback={null}>
           <PaletteTool />

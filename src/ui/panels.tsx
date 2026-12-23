@@ -111,7 +111,7 @@ export function ShapePanel() {
         : [...listShapes().filter((s) => categoryOfShape(s.id) === activeCategory), ...listLibraryShapes(activeCategory)];
 
   return (
-    <Section title={t('shape.title')} step={1}>
+    <Section title={t('shape.title')} step={1} tour="shape">
       <div className="shape-tabs" role="tablist" aria-label={t('shape.categoryLabel')}>
         {categories.map((cat) => (
           <button
@@ -120,6 +120,7 @@ export function ShapePanel() {
             role="tab"
             aria-selected={activeCategory === cat}
             className={[cat === 'ai' ? 'tab-ai' : '', activeCategory === cat ? 'active' : ''].filter(Boolean).join(' ')}
+            data-tour={cat === 'ai' ? 'ai' : undefined}
             onClick={() => {
               setCategory(cat);
               // The AI creator needs the room: the panels below it step aside.
@@ -259,7 +260,7 @@ export function TextPanel({ preview }: { preview: Preview }) {
         }}
       />
       {batch.enabled ? (
-        <div className="field">
+        <div className="field" data-tour="text">
           <label htmlFor="batch-text">{t('text.batchLabel')}</label>
           <textarea
             id="batch-text"
@@ -283,7 +284,7 @@ export function TextPanel({ preview }: { preview: Preview }) {
           )}
         </div>
       ) : (
-        <div className="field">
+        <div className="field" data-tour="text">
           <label htmlFor="label-text">{t('text.label')}</label>
           <input
             id="label-text"
@@ -295,11 +296,11 @@ export function TextPanel({ preview }: { preview: Preview }) {
           />
         </div>
       )}
-      <p className="hint">
+      <p className="hint" data-tour="text">
         <Trans i18nKey="text.lineSyntax" components={{ code: <code /> }} />
       </p>
 
-      <div className="field">
+      <div className="field" data-tour="text">
         <label htmlFor="font">{t('text.font')}</label>
         <FontPicker
           id="font"
@@ -387,7 +388,7 @@ export function ExtrasPanel() {
   const holeOptions = ANCHOR_ORDER.filter((a) => def.holeAnchors.includes(a)).map((a) => ({ value: a, label: t(`extras.anchors.${a}`) }));
 
   return (
-    <Section title={t('extras.title')} step={3} collapseGroup="details">
+    <Section title={t('extras.title')} step={3} collapseGroup="details" tour="extras">
       <Switch
         label={t('extras.hole')}
         checked={hole.enabled && canHole}

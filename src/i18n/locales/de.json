@@ -484,5 +484,130 @@
     "openBodyUnnamed": "Wenn du dieses geteilte Design öffnest, wird dein aktueller Entwurf ersetzt.",
     "keepDraft": "Entwurf behalten",
     "replaceDraft": "Entwurf ersetzen"
+  },
+  "tour": {
+    "replay": "Tour starten",
+    "welcome": {
+      "title": "Willkommen bei {{name}}",
+      "body": "Gestalte ein Schild, sieh es dir in 3D an und lade eine Datei für deinen Slicer herunter. Diese kurze Tour zeigt dir, wo du alles findest.",
+      "start": "Tour starten"
+    },
+    "stepCount_one": "{{count}} Schritt",
+    "stepCount_other": "{{count}} Schritte",
+    "duration_one": "Etwa {{count}} Sekunde",
+    "duration_other": "Etwa {{count}} Sekunden",
+    "progress": "Schritt {{current}} von {{total}}",
+    "skip": "Überspringen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "done": "Loslegen",
+    "steps": {
+      "shape": {
+        "title": "Form wählen",
+        "body": "Wähle eine Form aus den Tabs und stelle ihre Größe mit den Schiebereglern ein."
+      },
+      "text": {
+        "title": "Text eingeben",
+        "body": "Schreib, was auf dem Schild stehen soll, und wähle eine Schriftart. Die Vorschau ändert sich beim Tippen."
+      },
+      "extras": {
+        "title": "Extras hinzufügen",
+        "body": "Schalte ein Befestigungsloch oder einen erhabenen Rand ein. Für Stempel lässt sich das Schild auch spiegeln."
+      },
+      "colours": {
+        "title": "Farben ausprobieren",
+        "body": "Klick auf ein Farbfeld, um das Schild in deinen Filamentfarben zu sehen. 3MF-Downloads behalten sie bei."
+      },
+      "library": {
+        "title": "Designs aufbewahren",
+        "body": "„{{save}}“ hebt dieses Schild für später auf. „{{mine}}“ öffnet alle, die du gespeichert hast."
+      },
+      "ai": {
+        "title": "Form mit KI erstellen",
+        "body": "Öffne „{{tab}}“ und beschreibe eine Form. Sie wird für dich gezeichnet und ist bereit für deinen Text."
+      },
+      "viewer": {
+        "title": "In 3D umsehen",
+        "body": "Ziehen zum Drehen, Scrollen zum Zoomen, mit der rechten Maustaste ziehen zum Verschieben. Probier es gleich aus: „{{reset}}“ stellt die Ansicht wieder her."
+      }
+    }
+  },
+  "privacy": {
+    "link": "Datenschutz und Cookies",
+    "title": "Datenschutz und Cookies",
+    "description": "Was diese Website in deinem Browser ablegt, was sie beim Speichern eines Designs oder Anmelden speichert, welche Cookies sie setzt und wie du deine Daten löschen lässt.",
+    "back": "Zurück zum Designer",
+    "updated": "Zuletzt aktualisiert am {{date}}",
+    "intro": {
+      "local": "{{name}} ist ein Werkzeug zum Gestalten von Schildern für den 3D-Druck. Ein Schild gestalten, es in der Vorschau ansehen und seine Datei herunterladen: All das geschieht in deinem Browser.",
+      "static": "Nichts von dem, was du gestaltest, wird an uns gesendet.",
+      "online": "Was du erstellst, gelangt nur dann zu uns, wenn du dich entscheidest, es zu senden: indem du ein Design speicherst oder teilst oder eine Form mit KI erstellst."
+    },
+    "who": {
+      "title": "Wer verantwortlich ist",
+      "body": "{{name}} wird von {{operator}} betrieben. Wenn du Fragen zu deinen Daten hast oder eines der unten aufgeführten Rechte nutzen möchtest, schreib an <a>{{email}}</a>."
+    },
+    "device": {
+      "title": "Was in deinem Browser gespeichert wird",
+      "intro": "Die App legt Folgendes im lokalen Speicher deines Browsers ab, damit deine Arbeit und deine Auswahl noch da sind, wenn du wiederkommst. Das sind keine Cookies, und nichts davon wird verwendet, um dich zu tracken.",
+      "items": {
+        "design": "Dein aktuelles Design: Form, Text, Farben und die Liste der Schildtexte, dazu der helle oder dunkle Modus und das Dateiformat, das du zuletzt gewählt hast.",
+        "language": "Die Sprache, die du im Menü gewählt hast.",
+        "tour": "Dass dir die Tour schon gezeigt wurde, damit sie nicht noch einmal gezeigt wird.",
+        "artworks": "Die eigenen Formen, die du zuletzt verwendet hast, damit sich Designs mit diesen Formen weiterhin öffnen lassen.",
+        "library": "Eine Kopie der Formenbibliothek, damit sie auch dann da ist, wenn der Server nicht erreichbar ist.",
+        "session": "Deine Sitzung, ob anonym oder angemeldet. Sie wird angelegt, wenn du zum ersten Mal ein Design speicherst, eine Form mit KI erstellst oder dich anmeldest.",
+        "ticket": "Ein Ticket, das eine Stunde lang gültig ist und die Designs, die du vor der Anmeldung gespeichert hast, in dein Konto übernimmt."
+      },
+      "clear": "Du kannst das alles jederzeit entfernen, indem du in den Einstellungen deines Browsers die Daten dieser Website löschst."
+    },
+    "analytics": {
+      "title": "Cookies und Nutzungsanalyse",
+      "none": "Diese Website setzt keine Cookies und verwendet keine Nutzungsanalyse.",
+      "what": "Wir verwenden PostHog, einen Analysedienst, um zu verstehen, wie die App genutzt wird, und um Fehler zu finden. Er erfasst, welche Seiten du öffnest, worauf du klickst, welche Optionen du wählst (etwa Form, Schriftart, Dateiformat und Sprache) und welche Fehler auftreten. Außerdem erhält er technische Angaben zu deinem Browser und Gerät (etwa Browsertyp und Bildschirmgröße), die Seite, von der du gekommen bist, und deine IP-Adresse, aus der ein ungefährer Standort ermittelt wird.",
+      "cookie": "Um denselben Browser bei einem späteren Besuch wiederzuerkennen, speichert PostHog eine zufällige Kennung in einem Cookie und im lokalen Speicher, unter Namen, die mit <code>ph_</code> beginnen. Sie wird gesetzt, sobald du die Website öffnest, und bis zu einem Jahr aufbewahrt.",
+      "limits": "Wir verknüpfen die Analysedaten nicht mit deinem Namen, deiner E-Mail-Adresse oder deinem Konto, und wir verwenden sie nicht für Werbung.",
+      "refuse": "Wenn du verhindern möchtest, dass die Nutzungsanalyse läuft, schalte den Tracking-Schutz deines Browsers ein oder verwende einen Inhaltsblocker. Die App funktioniert ohne die Analyse genauso."
+    },
+    "ads": {
+      "title": "Werbung",
+      "what": "Wir bewerben diese Website mit Google Ads und verwenden das zugehörige Tag, um zu sehen, ob die Anzeigen wirken. Das Tag wird auf jeder Seite geladen und teilt Google mit, welche Seite du geöffnet hast, was du dort tust (etwa einem Link folgen oder eine Datei herunterladen), technische Angaben zu deinem Browser und Gerät sowie deine IP-Adresse.",
+      "cookie": "Um einen Besuch der Anzeige zuzuordnen, die zu ihm geführt hat, speichert das Tag Kennungen in Cookies und im lokalen Speicher, unter Namen, die mit <code>_gcl_</code> beginnen, für bis zu 90 Tage. Google kann außerdem eigene Cookies setzen. Ein Inhaltsblocker verhindert, dass das Tag geladen wird, und die App funktioniert ohne es genauso."
+    },
+    "online": {
+      "title": "Was wir speichern, wenn du die Online-Funktionen nutzt",
+      "anonymous": "Wenn du zum ersten Mal ein Design speicherst oder eine Form mit KI erstellst, legt die App ein anonymes Konto für deinen Browser an, damit deine Arbeit gespeichert werden kann und privat bleibt. Es enthält weder einen Namen noch eine E-Mail-Adresse.",
+      "designs": "Gespeicherte Designs: das Design selbst (Form, Einstellungen, Text, Farben und gegebenenfalls eigene Grafiken), sein Name und wann es gespeichert und zuletzt geändert wurde.",
+      "share": "Links zum Teilen: Jeder, der den Link hat, kann das Design sehen, auch den Text darauf, aber nichts darüber, wer es erstellt hat. Wenn du das Teilen beendest, funktioniert der Link nicht mehr.",
+      "ai": "Mit KI erstellte Formen: Deine Beschreibung und die dazu gewählten Optionen werden an einen KI-Dienst (Google Gemini oder QuiverAI) weitergegeben, der die Form zeichnet. Wir speichern die Beschreibung und das Ergebnis und sehen sie uns möglicherweise an, um Missbrauch zu verhindern. Schreib deshalb keine persönlichen Angaben in eine Beschreibung. Um die Tageslimits durchzusetzen, speichern wir außerdem einen Einweg-Hash deiner IP-Adresse, nicht die Adresse selbst.",
+      "account": "Dein Konto, falls du dich anmeldest: deine E-Mail-Adresse und, bei der Anmeldung mit Google, der Name und das Profilbild, die Google uns gibt. Ein Passwort wird nur in gehashter Form gespeichert. Wir schicken dir E-Mails, um deine Adresse zu bestätigen und, wenn du es anforderst, um dein Passwort zurückzusetzen."
+    },
+    "where": {
+      "title": "Wo es gespeichert wird",
+      "body": "Konten, gespeicherte Designs und Formen werden bei Supabase gespeichert, und unser Server läuft bei Google Cloud, beides in den USA. Wenn du in Europa bist, bedeutet das, dass deine Daten außerhalb des Europäischen Wirtschaftsraums gespeichert werden. E-Mails zu deinem Konto werden über Resend versendet."
+    },
+    "keep": {
+      "title": "Wie lange wir es aufbewahren",
+      "anonymous": "Ein anonymes Konto wird mit allem, was darunter gespeichert ist, gelöscht, wenn es 90 Tage lang nicht genutzt wurde.",
+      "ai": "Eine mit KI erstellte Form, die du weder gespeichert noch in einem gespeicherten Design verwendet hast, wird nach 30 Tagen gelöscht.",
+      "account": "Ein Konto, bei dem du dich anmeldest, und alles, was darin gespeichert ist, bleiben erhalten, bis du sie löschst.",
+      "stats": "Sobald etwas gelöscht ist, behalten wir für unsere Statistik nur Zahlen dazu, etwa wie lange das Erstellen einer Form gedauert hat, und nichts von seinem Inhalt."
+    },
+    "why": {
+      "title": "Warum wir es verwenden",
+      "intro": "Das europäische Datenschutzrecht verlangt für jede Verwendung deiner Daten einen Grund, die sogenannte Rechtsgrundlage. Das sind unsere.",
+      "service": "Um bereitzustellen, was du anforderst: Designs speichern und teilen, anmelden und Formen mit KI erstellen. Die Grundlage ist, dass dies nötig ist, um den Dienst zu erbringen, den du angefordert hast.",
+      "protect": "Um den Dienst sicher zu halten und seine Limits durchzusetzen. Die Grundlage ist unser berechtigtes Interesse, ihn zu schützen.",
+      "improve": "Um zu verstehen, wie die App genutzt wird, und um zu beheben, was schiefgeht. Die Grundlage ist unser berechtigtes Interesse, sie zu verbessern."
+    },
+    "rights": {
+      "title": "Deine Rechte",
+      "body": "Du kannst von uns eine Kopie der Daten verlangen, die wir über dich gespeichert haben, sie berichtigen oder löschen lassen, eine Verwendung stoppen oder einschränken lassen oder die Daten in einer Form erhalten, die du woandershin mitnehmen kannst. Schreib dazu an die oben genannte Adresse. Wenn du im Europäischen Wirtschaftsraum oder im Vereinigten Königreich lebst, kannst du dich außerdem bei deiner Datenschutzaufsichtsbehörde beschweren.",
+      "delete": "Du kannst dein Konto auch selbst löschen, im Kontomenü. Damit werden das Konto, deine gespeicherten Designs, deine Formen und deine Links zum Teilen sofort entfernt."
+    },
+    "changes": {
+      "title": "Änderungen an dieser Seite",
+      "body": "Wenn sich ändert, was wir mit deinen Daten tun, wird diese Seite aktualisiert, und das Datum oben ändert sich mit."
+    }
   }
 }
