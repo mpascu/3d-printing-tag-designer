@@ -118,8 +118,9 @@
     "text-no-room": "Mit den aktuellen Einstellungen ist auf dieser Form kein Platz für Text.",
     "lines-too-thin": "Einige Linien in diesem Design sind bei dieser Größe dünner als 0,8 mm und werden womöglich nicht gedruckt. Probiere eine größere Breite.",
     "text-not-solid": "Aus diesem Text ließ sich kein Volumenkörper erzeugen; angezeigt wird nur die Grundplatte.",
-    "plate-too-thin": "Die Grundplatte ist zu dünn für eine Einlage auf der Rückseite, daher wurde sie weggelassen.",
-    "qr-too-small": "Dieses Schild ist zu klein für den QR-Code auf der Rückseite, daher wurde nur der Text eingefügt."
+    "plate-too-thin": "Die Grundplatte ist zu dünn für etwas auf der Rückseite, daher blieb sie leer.",
+    "back-text-no-room": "Auf der Rückseite ist kein Platz für den Text, daher wurde er weggelassen.",
+    "qr-too-small": "Auf der Rückseite ist kein Platz für diesen QR-Code, daher wurde er weggelassen. Versuch es mit einem größeren Schild oder einem kürzeren Link."
   },
   "document": {
     "not-a-design": "Diese Datei ist keine Designdatei.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "3D-Vorschau des Schilds. Ziehen zum Drehen, Scrollen zum Zoomen.",
     "reset": "Ansicht zurücksetzen",
+    "showBack": "Rückseite zeigen",
+    "showFront": "Vorderseite zeigen",
     "noWebgl": "Die 3D-Vorschau benötigt WebGL, das in diesem Browser deaktiviert ist. Die STL-Datei lässt sich trotzdem herunterladen.",
     "dimensionsLabel": "Modellabmessungen",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Dicke"
   },
   "text": {
-    "title": "Text",
+    "title": "Text vorne",
     "make": "Erstellen",
     "oneTag": "Ein Schild",
     "batch": "Mehrere",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} Schilder (nur die ersten {{limit}} werden verwendet).",
     "batchFitted": "Textgröße {{size}} mm, damit „{{text}}“ passt.",
     "label": "Schildtext",
-    "sample": "Titel | Zusatz",
     "samplePlaceholder": "Titel | Untertitel",
     "lineSyntax": "Mit <code>|</code> eine kleine zweite Zeile hinzufügen, mit <code>//</code> eine in voller Größe.",
     "font": "Schriftart",
@@ -239,6 +241,20 @@
     "padding": "Seitenabstand",
     "offset": "Nach oben / unten"
   },
+  "back": {
+    "title": "Text und QR hinten",
+    "qr": "QR-Code",
+    "qrContent": "Link oder Text",
+    "qrHint": "Beim Scannen öffnet sich der Link oder der Text wird angezeigt. Je kürzer, desto leichter zu scannen.",
+    "qrSize": "Größe des QR-Codes",
+    "qrResized": "Mit {{size}} mm erstellt, der nächsten Größe, die passt und sich scannen lässt.",
+    "text": "Text auf der Rückseite",
+    "label": "Rückseitentext",
+    "modeHints": {
+      "inlay": "Sitzt als eigenes Teil bündig in der Unterseite – für Mehrfarbdrucker.",
+      "engraved": "In die Unterseite eingraviert. Ein einfarbiger QR-Code kann schwer zu scannen sein."
+    }
+  },
   "extras": {
     "title": "Extras",
     "hole": "Befestigungsloch",
@@ -260,9 +276,7 @@
     "borderHeight": "Randhöhe",
     "matchTextColour": "Textfarbe übernehmen",
     "mirror": "Für Stempel spiegeln",
-    "mirrorHint": "Spiegelt das Schild horizontal, sodass ein daraus gefertigter Stempel lesbaren Text druckt.",
-    "watermark": "3dtag.app auf der Rückseite",
-    "watermarkHint": "Legt den Namen der Website bündig in die Unterseite der Grundplatte ein."
+    "mirrorHint": "Spiegelt das Schild horizontal, sodass ein daraus gefertigter Stempel lesbaren Text druckt."
   },
   "export": {
     "formatLabel": "Dateiformat",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Text eingeben",
         "body": "Schreib, was auf dem Schild stehen soll, und wähle eine Schriftart. Die Vorschau ändert sich beim Tippen."
+      },
+      "back": {
+        "title": "Nutze auch die Rückseite",
+        "body": "Setz einen QR-Code, einen Text oder beides auf die Rückseite, mit deinem eigenen Link und deinen Worten. Die Vorschau dreht sich um und zeigt sie."
       },
       "extras": {
         "title": "Extras hinzufügen",

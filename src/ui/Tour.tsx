@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { secondsSince, track } from '../analytics';
 import { brand } from '../brand';
 import { tourSeconds, tourSteps, useDesktop, useTour, type TourStepId } from '../state/tour';
+import { useStore } from '../state/store';
+import { useView } from '../state/view';
 import { openSections } from './controls';
 import { centreCard, clip, inflate, placeCard, union, type Box, type Side, type Size } from './tourLayout';
 
@@ -14,11 +16,14 @@ interface StepView {
   pad: number;
   /** The lit part can be used while the step is shown. Everywhere else the page is out of reach. */
   live?: boolean;
+  /** Another step's part that is lit too, without the frame around it. */
+  also?: TourStepId;
 }
 
 const VIEWS: Record<TourStepId, StepView> = {
   shape: { side: 'right', pad: -6 },
   text: { side: 'right', pad: 10 },
+  back: { side: 'right', pad: -6, also: 'viewer' },
   extras: { side: 'right', pad: -6 },
   colours: { side: 'bottom', pad: 7 },
   library: { side: 'top', pad: 7 },
@@ -85,31 +90,35 @@ function bringIntoView(step: TourStepId, moved: Map<HTMLElement, number>): void 
  */
 export default function Tour() {
   const { t } = useTranslation();
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const close = useTour((s) => s.close);
+  const trigger = useTour((s) => s.trigger);
   const desktop = useDesktop();
   const [steps, setSteps] = useState(() => tourSteps());
   /** The step being shown, counted from 0. Before the first one, at -1, is the welcome. */
   const [at, setAt] = useState(-1);
   const [viewport, setViewport] = useState<Size>(() => ({ width: window.innerWidth, height: window.innerHeight }));
   const [lit, setLit] = useState<Box | null>(null);
+  /** The second lit part. It stays where it last was while its light fades. */
+  const [opening, setOpening] = useState<Box | null>(null);
   const [cardSize, setCardSize] = useState<Size | null>(null);
   /** The card is where it belongs and has been drawn there, so from now on it may glide. */
   const [settled, setSettled] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
   const moved = useRef(new Map<HTMLElement, number>());
+  const [openedAt] = useState(() => Date.now());
   const step: TourStepId | null = at >= 0 ? (steps[at] ?? null) : null;
   const last = at === steps.length - 1;
   const placed = cardSize !== null;
 
-  const skip = () => {
-    if (posthogEnabled) posthog.capture('tour_skipped', { step: step ?? 'welcome', steps: steps.length });
+  const position = { step: step ?? ('welcome' as const), step_number: at + 1, steps: steps.length, trigger };
+  const skip = (method: 'button' | 'escape' | 'window_narrowed') => {
+    track('tour_skipped', { ...position, method, seconds: secondsSince(openedAt) });
     close();
   };
   const next = () => {
     if (!last) return setAt(at + 1);
-    if (posthogEnabled) posthog.capture('tour_completed', { steps: steps.length });
+    track('tour_completed', { steps: steps.length, trigger, seconds: secondsSince(openedAt) });
     close();
   };
   const back = () => setAt(Math.max(0, at - 1));
@@ -133,8 +142,8 @@ export default function Tour() {
 
   // The tour is not for a narrow window: one dragged narrow while it is open loses it.
   useEffect(() => {
-    if (!desktop) close();
-  }, [desktop, close]);
+    if (!desktop) skip('window_narrowed');
+  }, [desktop]);
 
   // A step whose part never turned up is left out, which can leave the count short of where the tour was.
   useEffect(() => {
@@ -151,15 +160,22 @@ export default function Tour() {
     bringIntoView(step, moved.current);
     let frame = 0;
     let missed = 0;
+    let seen = false;
     let was = '';
     const look = () => {
       const box = litBox(step);
       if (box) {
         missed = 0;
-        const now = [box.left, box.top, box.width, box.height].map(Math.round).join();
+        // Reported once it is lit, so a step that is left out does not count as seen.
+        if (!seen) track('tour_step_viewed', position);
+        seen = true;
+        const also = VIEWS[step].also;
+        const second = also ? litBox(also) : null;
+        const now = [box, second].map((b) => b && [b.left, b.top, b.width, b.height].map(Math.round).join()).join('|');
         if (now !== was) {
           was = now;
           setLit(box);
+          if (second) setOpening(second);
         }
       } else if (++missed > PATIENCE) {
         setSteps((list) => list.filter((id) => id !== step));
@@ -169,6 +185,15 @@ export default function Tour() {
     };
     look();
     return () => cancelAnimationFrame(frame);
+  }, [step]);
+
+  // The back of the tag is out of sight, so its step turns the tag over, and turns it back when it is done.
+  useEffect(() => {
+    const { text, qr } = useStore.getState().spec.back;
+    if (step !== 'back' || !(text.enabled || qr.enabled)) return;
+    const { side, show } = useView.getState();
+    show('back');
+    return () => show(side);
   }, [step]);
 
   // The card's size depends on its words, so it is measured, and measured again whenever it changes.
@@ -201,7 +226,7 @@ export default function Tour() {
       if (!card) return;
       if (e.key === 'Escape') {
         e.preventDefault();
-        skip();
+        skip('escape');
         return;
       }
       const active = document.activeElement;
@@ -234,6 +259,9 @@ export default function Tour() {
   const target = view && lit;
   // On the welcome the light is the whole window, so the shadow of the first step closes in from the edges.
   const spot: Box = target ?? { left: 0, top: 0, ...viewport };
+  const shadeStyle: CSSProperties = opening
+    ? { maskPosition: `${opening.left}px ${opening.top}px, 0 0`, maskSize: `${opening.width}px ${opening.height}px, 100% 100%` }
+    : { maskImage: 'none' };
   const place = cardSize && (target ? placeCard(target, cardSize, viewport, view.side) : centreCard(cardSize, viewport));
   const cardStyle: CSSProperties = place ? { transform: `translate3d(${Math.round(place.left)}px, ${Math.round(place.top)}px, 0)` } : {};
   // A part that can be used is cut out of the sheet that keeps the pointer off the page.
@@ -247,7 +275,9 @@ export default function Tour() {
   return (
     <div className="tour" data-phase={step ? 'step' : 'welcome'}>
       <div className="tour-veil" style={veilStyle} onMouseDown={(e) => e.preventDefault()} />
-      <div className="tour-spot" style={{ left: spot.left, top: spot.top, width: spot.width, height: spot.height }} />
+      <div className={`tour-shade${view?.also ? ' open' : ''}`} style={shadeStyle}>
+        <div className="tour-spot" style={{ left: spot.left, top: spot.top, width: spot.width, height: spot.height }} />
+      </div>
       <div
         ref={cardRef}
         className={['tour-card', placed ? 'placed' : '', settled ? 'settled' : ''].filter(Boolean).join(' ')}
@@ -291,7 +321,7 @@ export default function Tour() {
           </div>
           <div className="tour-actions">
             {!(step && last) && (
-              <button type="button" className="tour-skip" onClick={skip}>
+              <button type="button" className="tour-skip" onClick={() => skip('button')}>
                 {t('tour.skip')}
               </button>
             )}

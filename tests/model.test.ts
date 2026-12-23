@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { modelToStl, toAsciiStl, toBinaryStl } from '../src/export/stl';
 import { bounds, distanceToBoundary, isSimple, pointInPolygon, signedArea } from '../src/geometry/polygon';
+import { qrMatrix } from '../src/geometry/qr';
 import { countOpenEdges } from '../src/geometry/solid';
 import { batchScale, buildLabel, frameOf, ISSUE_TEXT, placeText } from '../src/model/build';
 import { defaultSpec, sanitizeSpec, type LabelSpec, type TextMode } from '../src/model/spec';
@@ -26,10 +27,29 @@ const zRange = (tris: Float32Array) => {
   return { min, max };
 };
 
+/** The back as the "3dtag.app on back" switch used to make it. */
+const bothOnBack = (s: LabelSpec) => {
+  s.back.text.enabled = true;
+  s.back.qr.enabled = true;
+};
+
 describe('sanitizeSpec', () => {
   it('returns defaults for junk', () => {
     expect(sanitizeSpec(null)).toEqual(defaultSpec());
     expect(sanitizeSpec('nope')).toEqual(defaultSpec());
+  });
+  it('reads the back, and turns the switch from older designs into the text and QR code it stood for', () => {
+    const on = defaultSpec();
+    bothOnBack(on);
+    expect(sanitizeSpec({ backWatermark: true }).back).toEqual(on.back);
+    expect(sanitizeSpec({ backWatermark: false }).back).toEqual(defaultSpec().back);
+    expect(sanitizeSpec({ backWatermark: true, back: {} }).back).toEqual(defaultSpec().back);
+    expect(sanitizeSpec(on)).toEqual(on);
+    const odd = sanitizeSpec({ back: { text: { enabled: 1, content: 'x'.repeat(500), font: 'nope', size: 900 }, qr: { enabled: true, content: 7, size: 1 }, mode: 'raised', depth: 50 } }, ['poppins']).back;
+    expect(odd.text).toMatchObject({ enabled: false, font: 'poppins', size: 40 });
+    expect(odd.text.content).toHaveLength(200);
+    expect(odd.qr).toEqual({ enabled: true, content: 'https://3dtag.app', size: 15 });
+    expect(odd).toMatchObject({ mode: 'inlay', depth: 3 });
   });
   it('clamps numbers and rejects unknown shapes, fonts and modes', () => {
     const spec = sanitizeSpec(
@@ -225,7 +245,7 @@ describe('buildLabel', () => {
   });
   it('inlays a QR code over 3dtag.app flat into the back of the plate as closed solids', () => {
     const tall = (patch: (s: LabelSpec) => void = () => {}) =>
-      specFor('rectangle', (s) => { s.shape.params.height = 30; s.backWatermark = true; patch(s); });
+      specFor('rectangle', (s) => { s.shape.params.height = 30; bothOnBack(s); patch(s); });
     for (const mode of ['raised', 'inlay', 'engraved'] as TextMode[]) {
       const model = buildLabel(tall((s) => { s.text.mode = mode; }), font);
       expect(model.warnings).toEqual([]);
@@ -253,17 +273,108 @@ describe('buildLabel', () => {
     expect(minX + maxX).toBeCloseTo(0, 1);
   });
   it('leaves the QR code off a tag that is too small for it, and says so', () => {
-    const model = buildLabel(specFor('rectangle', (s) => { s.backWatermark = true; }), font);
-    expect(model.warnings).toEqual(['This tag is too small for the QR code on the back, so only the text was added.']);
+    const model = buildLabel(specFor('rectangle', (s) => { bothOnBack(s); }), font);
+    expect(model.warnings).toEqual([ISSUE_TEXT['qr-too-small']]);
     expect(model.issues).toEqual([{ code: 'qr-too-small' }]);
     expect(model.bodies.map((b) => b.name)).toEqual(['plate', 'text']);
     for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
 
-    const tooThin = buildLabel(specFor('rectangle', (s) => { s.thickness = 0.4; s.backWatermark = true; }), font);
+    const tooThin = buildLabel(specFor('rectangle', (s) => { s.thickness = 0.4; bothOnBack(s); }), font);
     expect(tooThin.warnings).toHaveLength(1);
     expect(tooThin.warnings[0]).toMatch(/too thin/);
     expect(tooThin.issues).toEqual([{ code: 'plate-too-thin' }]);
     expect(tooThin.bodies).toHaveLength(2);
+  });
+  describe('the back', () => {
+    /** A plain front, so that everything in the text body is on the back. */
+    const backOf = (patch: (back: LabelSpec['back']) => void, more: (s: LabelSpec) => void = () => {}) =>
+      specFor('rectangle', (s) => { s.shape.params.width = 80; s.shape.params.height = 60; s.text.content = ''; more(s); patch(s.back); });
+    const spread = (tris: Float32Array) => {
+      const xs = tris.filter((_, i) => i % 3 === 0), ys = tris.filter((_, i) => i % 3 === 1);
+      const range = (v: Float32Array) => v.reduce(([lo, hi], n) => [Math.min(lo, n), Math.max(hi, n)], [Infinity, -Infinity]);
+      return { x: range(xs), y: range(ys) };
+    };
+
+    it('is plain unless something is switched on and filled in', () => {
+      for (const patch of [() => {}, (b: LabelSpec['back']) => { b.text = { ...b.text, enabled: true, content: ' ' }; b.qr = { ...b.qr, enabled: true, content: '  ' }; }]) {
+        const model = buildLabel(backOf(patch), font);
+        expect(model.bodies.map((b) => b.name)).toEqual(['plate']);
+        expect(model.back).toEqual({ textSize: null, textShrunk: false, qrSize: null, missingGlyphs: [] });
+        expect(model.issues).toEqual([]);
+      }
+    });
+    it('takes the QR code or the text alone', () => {
+      const qr = buildLabel(backOf((b) => { b.qr.enabled = true; }), null);
+      expect(qr.back).toMatchObject({ textSize: null, qrSize: expect.closeTo(30) });
+      const text = buildLabel(backOf((b) => { b.text.enabled = true; }), font);
+      expect(text.back).toMatchObject({ textSize: 6, textShrunk: false, qrSize: null });
+      for (const model of [qr, text]) {
+        expect(model.issues).toEqual([]);
+        for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
+      }
+    });
+    it('makes the QR code the size asked for, as far as it fits and can be scanned', () => {
+      const sizeFor = (size: number) => buildLabel(backOf((b) => { b.qr = { ...b.qr, enabled: true, size }; }), font).back.qrSize!;
+      expect(sizeFor(40)).toBeCloseTo(40);
+      expect(sizeFor(15)).toBeCloseTo(21 * 0.8);
+      expect(sizeFor(100)).toBeLessThan(58);
+      expect(sizeFor(100)).toBeGreaterThan(45);
+    });
+    it('sets the text as asked: size, lines, side and height', () => {
+      const lettersOf = (patch: (b: LabelSpec['back']) => void) => spread(buildLabel(backOf((b) => { b.text.enabled = true; b.text.content = 'Ab'; patch(b); }), font).bodies[1].triangles);
+      const plain = lettersOf(() => {});
+      expect((lettersOf((b) => { b.text.size = 12; }).x[1]) / plain.x[1]).toBeCloseTo(2, 1);
+      const two = lettersOf((b) => { b.text.content = 'Ab // Ab'; });
+      expect(two.y[1] - two.y[0]).toBeGreaterThan(2 * (plain.y[1] - plain.y[0]));
+      // Seen from the front the back is mirrored: its left is on the right.
+      expect(lettersOf((b) => { b.text.align = 'left'; }).x[1]).toBeCloseTo(40 - 2, 0);
+      expect(lettersOf((b) => { b.offsetY = 5; }).y[1] - plain.y[1]).toBeCloseTo(5);
+      expect(buildLabel(backOf((b) => { b.text = { ...b.text, enabled: true, content: 'Чай' }; }), font).back.missingGlyphs).toEqual(['Ч', 'а', 'й']);
+    });
+    it('goes as deep as asked, but leaves a floor', () => {
+      const depthFor = (depth: number, thickness: number) => zRange(buildLabel(backOf((b) => { b.qr.enabled = true; b.depth = depth; }, (s) => { s.thickness = thickness; }), font).bodies[1].triangles).max;
+      expect(depthFor(1.5, 3)).toBeCloseTo(1.5);
+      expect(depthFor(3, 2)).toBeCloseTo(1.6);
+    });
+    it('can be cut into the plate, which leaves a single part', () => {
+      const model = buildLabel(backOf((b) => { b.qr.enabled = true; b.text.enabled = true; b.mode = 'engraved'; }), font);
+      expect(model.bodies.map((b) => b.name)).toEqual(['plate']);
+      expect(model.separateText).toBe(false);
+      expect(countOpenEdges(model.bodies[0].triangles)).toBe(0);
+      expect(zRange(model.overlay!).max).toBeCloseTo(0.38);
+    });
+    it('keeps the text when there is no room for the QR code, and the other way round', () => {
+      const long = buildLabel(backOf((b) => { b.qr = { ...b.qr, enabled: true, content: 'x'.repeat(300) }; b.text.enabled = true; }), font);
+      expect(long.back).toMatchObject({ textSize: 6, qrSize: null });
+      expect(long.issues).toEqual([{ code: 'qr-too-small' }]);
+      const narrow = buildLabel(backOf((b) => { b.qr.enabled = true; b.text = { ...b.text, enabled: true, padding: 20 }; }, (s) => { s.shape.params.width = 40; }), font);
+      expect(narrow.back).toMatchObject({ textSize: null, qrSize: expect.closeTo(30) });
+      expect(narrow.issues).toEqual([{ code: 'back-text-no-room' }]);
+    });
+    it('waits for its font, unless the front uses the same one', () => {
+      const spec = backOf((b) => { b.qr.enabled = true; b.text.enabled = true; b.text.font = 'roboto'; });
+      expect(buildLabel(spec, font).bodies).toHaveLength(1);
+      expect(buildLabel(spec, font, { backFont: loadFont('roboto') }).bodies).toHaveLength(2);
+    });
+    it('shows the QR code the right way round to someone who turns the tag over', () => {
+      const content = 'https://example.com/Path?q=1';
+      const model = buildLabel(backOf((b) => { b.qr = { ...b.qr, enabled: true, content }; }), font);
+      const matrix = qrMatrix(content)!;
+      const { x, y } = spread(model.bodies[1].triangles);
+      const n = matrix.length, m = (x[1] - x[0]) / n;
+      const tris = model.bodies[1].triangles;
+      const dark = (px: number, py: number) => {
+        for (let i = 0; i < tris.length; i += 9) {
+          if (tris[i + 2] > 1e-6 || tris[i + 5] > 1e-6 || tris[i + 8] > 1e-6) continue;
+          const corner = (k: number) => ({ x: tris[i + 3 * k], y: tris[i + 3 * k + 1] });
+          if (pointInPolygon({ x: px, y: py }, [corner(0), corner(1), corner(2)])) return true;
+        }
+        return false;
+      };
+      // Columns run from the right here, because this looks through the tag from the front.
+      const seen = matrix.map((row, r) => row.map((_, c) => dark(x[1] - (c + 0.45) * m, y[1] - (r + 0.45) * m)));
+      expect(seen).toEqual(matrix);
+    });
   });
   it('lists an issue code for every warning, in the same order', () => {
     let warned = 0;
@@ -274,7 +385,7 @@ describe('buildLabel', () => {
           s.border = { ...s.border, enabled: true, width: 6 };
           s.hole = { ...s.hole, enabled: true, style, diameter: 12 };
           s.thickness = 0.4;
-          s.backWatermark = true;
+          bothOnBack(s);
         });
         for (const built of [frameOf(spec, font), buildLabel(spec, font), buildLabel(spec, font, { text: '' })]) {
           expect(built.issues.map((issue) => ISSUE_TEXT[issue.code]), `${def.id} ${style}`).toEqual(built.warnings);
@@ -314,7 +425,7 @@ describe('buildLabel', () => {
   it('keeps the back inlay clear of a hole and inside every kind of shape', () => {
     for (const anchor of ['left', 'right'] as const) {
       const spec = specFor('rectangle', (s) => {
-        s.shape.params.height = 30; s.text.content = ''; s.backWatermark = true;
+        s.shape.params.height = 30; s.text.content = ''; bothOnBack(s);
         s.hole.enabled = true; s.hole.anchor = anchor;
       });
       const model = buildLabel(spec, font);
@@ -327,7 +438,7 @@ describe('buildLabel', () => {
       for (const body of model.bodies) expect(countOpenEdges(body.triangles)).toBe(0);
     }
     for (const def of listShapes()) {
-      const spec = specFor(def.id, (s) => { s.backWatermark = true; s.text.mode = 'inlay'; });
+      const spec = specFor(def.id, (s) => { bothOnBack(s); s.text.mode = 'inlay'; });
       const model = buildLabel(spec, font);
       const outline = frameOf(spec, font).outline;
       for (const body of model.bodies) expect(countOpenEdges(body.triangles), `${def.id} ${body.name}`).toBe(0);

@@ -64,7 +64,7 @@ shadow. It can be skipped at any point (the button, or Escape) and taken again
 from the "?" button in the header. It is for desktops only: a narrow window or
 a touch screen gets neither the tour nor the button.
 
-- **Steps.** Shape, text, extras, colours and the 3D preview; connected builds
+- **Steps.** Shape, front text, back, extras, colours and the 3D preview; connected builds
   add saved designs and the AI creator. The list is in `src/state/tour.ts`, and
   the time shown on the welcome is counted from it.
 - **What a step points at.** Whatever carries `data-tour="<step>"` on the page.
@@ -250,7 +250,9 @@ outlining and always returns a single piece.
 
 A shape can carry its own decoration, raised (or inlaid, or engraved) together
 with the text and in the same colour. These are drawn as SVG files, one per
-design, in `src/shapes/artwork/`. The Christmas sweater is the first.
+design, in `src/shapes/artwork/`. The Christmas sweater is the first. The
+extruder that a new design starts with is there too; the starting design itself
+is `freshSpec` in `src/state/fresh.ts`.
 
 To add one:
 

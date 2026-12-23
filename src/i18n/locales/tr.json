@@ -118,8 +118,9 @@
     "text-no-room": "Geçerli ayarlarla bu şekle metin sığmıyor.",
     "lines-too-thin": "Bu tasarımdaki bazı çizgiler bu boyutta 0,8 mm'den ince ve basılamayabilir. Daha büyük bir genişlik deneyin.",
     "text-not-solid": "Bu metin katı modele dönüştürülemedi; yalnızca taban gösteriliyor.",
-    "plate-too-thin": "Taban, arka yüz kakması için çok ince; bu yüzden kakma eklenmedi.",
-    "qr-too-small": "Bu etiket arkadaki QR kodu için çok küçük, bu yüzden yalnızca metin eklendi."
+    "plate-too-thin": "Taban, arka yüze bir şey koymak için çok ince; bu yüzden arka yüz boş bırakıldı.",
+    "back-text-no-room": "Arka yüzde metne yer yok, bu yüzden eklenmedi.",
+    "qr-too-small": "Arka yüzde bu QR koduna yer yok, bu yüzden eklenmedi. Daha büyük bir etiket veya daha kısa bir bağlantı deneyin."
   },
   "document": {
     "not-a-design": "Bu dosya bir tasarım dosyası değil.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Etiketin 3D önizlemesi. Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.",
     "reset": "Görünümü sıfırla",
+    "showBack": "Arkayı göster",
+    "showFront": "Önü göster",
     "noWebgl": "3D önizleme için WebGL gerekir, ancak bu tarayıcıda kapalı. STL dosyasını yine de indirebilirsiniz.",
     "dimensionsLabel": "Model boyutları",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Kalınlık"
   },
   "text": {
-    "title": "Metin",
+    "title": "Ön yüz metni",
     "make": "Oluştur",
     "oneTag": "Tek etiket",
     "batch": "Toplu",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} etiket (yalnızca ilk {{limit}} tanesi kullanılır).",
     "batchFitted": "Metin {{size}} mm; “{{text}}” sığacak şekilde ayarlandı.",
     "label": "Etiket metni",
-    "sample": "Başlık | Altyazı",
     "samplePlaceholder": "Başlık | Altyazı",
     "lineSyntax": "<code>|</code> ile küçük bir ikinci satır, <code>//</code> ile tam boyutlu bir satır ekleyin.",
     "font": "Yazı tipi",
@@ -239,6 +241,20 @@
     "padding": "Yan boşluk",
     "offset": "Yukarı / aşağı taşı"
   },
+  "back": {
+    "title": "Arka yüz metni ve QR",
+    "qr": "QR kodu",
+    "qrContent": "Bağlantı veya metin",
+    "qrHint": "Kod taranınca bağlantı açılır veya metin görünür. Ne kadar kısaysa taraması o kadar kolaydır.",
+    "qrSize": "QR kodu boyutu",
+    "qrResized": "{{size}} mm olarak yapıldı: sığan ve taranabilen en yakın boyut.",
+    "text": "Arkada metin",
+    "label": "Arka metin",
+    "modeHints": {
+      "inlay": "Alt yüzle aynı hizada ayrı bir parça olarak yer alır; çok renkli yazıcılar içindir.",
+      "engraved": "Alt yüze kazınır. Tek renkli bir QR kodunu taramak zor olabilir."
+    }
+  },
   "extras": {
     "title": "Ekstralar",
     "hole": "Montaj deliği",
@@ -260,9 +276,7 @@
     "borderHeight": "Kenarlık yüksekliği",
     "matchTextColour": "Metin rengini kullan",
     "mirror": "Damga için aynala",
-    "mirrorHint": "Etiketi yatay olarak çevirir; böylece ondan yapılan damga metni okunur şekilde basar.",
-    "watermark": "Arkada 3dtag.app",
-    "watermarkHint": "Site adını tabanın alt yüzüne düz bir kakma olarak ekler."
+    "mirrorHint": "Etiketi yatay olarak çevirir; böylece ondan yapılan damga metni okunur şekilde basar."
   },
   "export": {
     "formatLabel": "Dosya biçimi",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Metninizi ekleyin",
         "body": "Etikette ne yazacağını girin ve bir yazı tipi seçin. Önizleme siz yazdıkça değişir."
+      },
+      "back": {
+        "title": "Arka yüzü de kullanın",
+        "body": "Arka yüze kendi bağlantınız ve sözlerinizle bir QR kodu, bir metin veya ikisini birden koyun. Önizleme bunları göstermek için ters döner."
       },
       "extras": {
         "title": "Ekstraları ekleyin",

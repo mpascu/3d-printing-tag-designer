@@ -6,7 +6,6 @@ import en from '../src/i18n/locales/en.json';
 import { artworkProblemText, documentProblemText, fontGroupLabel, issueText, paramLabel, shapeHint, shapeName, unitLabel } from '../src/i18n/text';
 import { ISSUE_TEXT, type IssueCode } from '../src/model/build';
 import { DOCUMENT_FORMAT, parseDocument } from '../src/model/document';
-import { defaultSpec } from '../src/model/spec';
 import { artworkShape, checkArtwork, NO_PLATE } from '../src/shapes/artwork';
 import { listShapes } from '../src/shapes/registry';
 
@@ -79,9 +78,6 @@ describe('the English file and the shared code', () => {
     ];
     expect(refused.map((r) => !r.ok && r.reason)).toEqual(['not-a-design', 'newer-version', 'bad-artwork', 'bad-artwork']);
     for (const parsed of refused) if (!parsed.ok) expect(documentProblemText(t, parsed), parsed.reason).toBe(parsed.message);
-  });
-  it('uses the default design\'s text as its sample', () => {
-    expect(en.text.sample).toBe(defaultSpec().text.content);
   });
   it('matches the product copy in brand.config.json', () => {
     expect(en.brand.tagline).toBe(brand.tagline);

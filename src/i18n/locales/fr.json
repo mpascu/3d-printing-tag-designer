@@ -118,8 +118,9 @@
     "text-no-room": "Il n’y a pas de place pour le texte sur cette forme avec les réglages actuels.",
     "lines-too-thin": "Certains traits de ce dessin font moins de 0,8 mm à cette taille et risquent de ne pas s’imprimer. Essayez une largeur plus grande.",
     "text-not-solid": "Ce texte n’a pas pu être transformé en solide ; seule la base est affichée.",
-    "plate-too-thin": "La base est trop fine pour une incrustation au dos ; celle-ci n’a donc pas été ajoutée.",
-    "qr-too-small": "Cette étiquette est trop petite pour le code QR au dos ; seul le texte a donc été ajouté."
+    "plate-too-thin": "La base est trop fine pour recevoir quoi que ce soit au dos ; il est donc resté vierge.",
+    "back-text-no-room": "Il n’y a pas de place pour le texte au dos ; il n’a donc pas été ajouté.",
+    "qr-too-small": "Il n’y a pas de place pour ce code QR au dos ; il n’a donc pas été ajouté. Essayez une étiquette plus grande ou un lien plus court."
   },
   "document": {
     "not-a-design": "Ce fichier n’est pas un fichier de projet.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Aperçu 3D de l’étiquette. Faites glisser pour la faire pivoter, faites défiler pour zoomer.",
     "reset": "Réinitialiser la vue",
+    "showBack": "Voir le dos",
+    "showFront": "Voir le recto",
     "noWebgl": "L’aperçu 3D nécessite WebGL, qui est désactivé dans ce navigateur. Vous pouvez tout de même télécharger le STL.",
     "dimensionsLabel": "Dimensions du modèle",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -188,7 +191,7 @@
     "thickness": "Épaisseur"
   },
   "text": {
-    "title": "Texte",
+    "title": "Texte au recto",
     "make": "Créer",
     "oneTag": "Une étiquette",
     "batch": "Un lot",
@@ -205,7 +208,6 @@
     "batchCountTruncated_other": "{{count}} étiquettes (seules les {{limit}} premières sont utilisées).",
     "batchFitted": "Taille du texte : {{size}} mm, ajustée à « {{text}} ».",
     "label": "Texte de l’étiquette",
-    "sample": "Titre | Détails",
     "samplePlaceholder": "Titre | Détails",
     "lineSyntax": "Ajoutez une deuxième ligne plus petite avec <code>|</code>, ou de même taille avec <code>//</code>.",
     "font": "Police",
@@ -243,6 +245,20 @@
     "padding": "Marge latérale",
     "offset": "Décalage vertical"
   },
+  "back": {
+    "title": "Texte et QR au dos",
+    "qr": "Code QR",
+    "qrContent": "Lien ou texte",
+    "qrHint": "Scanner le code ouvre le lien ou affiche le texte. Plus il est court, plus il est facile à scanner.",
+    "qrSize": "Taille du code QR",
+    "qrResized": "Réalisé à {{size}} mm, la taille la plus proche qui tient et reste lisible.",
+    "text": "Texte au dos",
+    "label": "Texte du dos",
+    "modeHints": {
+      "inlay": "Affleure le dessous et forme une pièce distincte, pour les imprimantes multicolores.",
+      "engraved": "Creusé dans le dessous. Un code QR d’une seule couleur peut être difficile à scanner."
+    }
+  },
   "extras": {
     "title": "Extras",
     "hole": "Trou de fixation",
@@ -264,9 +280,7 @@
     "borderHeight": "Hauteur de la bordure",
     "matchTextColour": "Même couleur que le texte",
     "mirror": "Miroir pour tampons",
-    "mirrorHint": "Inverse l’étiquette de gauche à droite pour qu’un tampon fabriqué à partir d’elle imprime un texte lisible.",
-    "watermark": "3dtag.app au dos",
-    "watermarkHint": "Incruste le nom du site à plat dans le dessous de la base."
+    "mirrorHint": "Inverse l’étiquette de gauche à droite pour qu’un tampon fabriqué à partir d’elle imprime un texte lisible."
   },
   "export": {
     "formatLabel": "Format de fichier",
@@ -521,6 +535,10 @@
       "text": {
         "title": "Ajoutez votre texte",
         "body": "Saisissez le texte de l’étiquette et choisissez une police. L’aperçu change pendant la saisie."
+      },
+      "back": {
+        "title": "Utilisez aussi le dos",
+        "body": "Mettez au dos un code QR, un texte ou les deux, avec votre lien et vos mots. L’aperçu se retourne pour les montrer."
       },
       "extras": {
         "title": "Ajoutez des extras",

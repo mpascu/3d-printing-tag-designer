@@ -71,7 +71,7 @@ export function logoSvg(palette: ThemePalette = brand.palette.light): string {
   );
 }
 
-/** The logo as a data URI, usable as an image source or as the browser tab icon. */
+/** The logo as a data URI, usable as an image source. */
 export function logoDataUri(palette: ThemePalette = brand.palette.light): string {
   return `data:image/svg+xml,${encodeURIComponent(logoSvg(palette))}`;
 }

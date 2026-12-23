@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
+import { analyticsEnabled, designProperties, track } from '../analytics';
 import { brand } from '../brand';
 import { downloadBatch, downloadModel, type ExportFormat, type ExportOptions, type ExportResult } from '../export/download';
 import { formatNumber } from '../i18n/format';
@@ -23,7 +24,6 @@ export function ExportBar({ preview }: { preview: Preview }) {
     bytes < 1024 * 1024
       ? t('export.sizeKb', { value: formatNumber(Math.max(1, Math.round(bytes / 1024))) })
       : t('export.sizeMb', { value: formatNumber(bytes / 1024 / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { model, font, batch } = preview;
   const format = useStore((s) => s.exportFormat);
   const { setExportFormat, reset } = useStore.getState();
@@ -47,6 +47,7 @@ export function ExportBar({ preview }: { preview: Preview }) {
         text: partColour(theme, 'text', colours.text, spec.shape.id),
       },
     };
+    const design = designProperties(spec, colours, batch?.entries);
     setError(null);
     setResult(null);
     try {
@@ -59,14 +60,15 @@ export function ExportBar({ preview }: { preview: Preview }) {
         exported = await downloadModel(model, batch ? batch.entries[0] : spec.text.content, options);
       }
       setResult(exported);
-      if (posthogEnabled) {
-        posthog.capture('design_downloaded', {
-          format,
-          is_batch: many,
-          tag_count: batch?.entries.length ?? 1,
-          file_count: exported.files,
-          file_size_bytes: exported.bytes,
-        });
+      track('design_downloaded', {
+        ...design,
+        format,
+        is_batch: many,
+        tag_count: batch?.entries.length ?? 1,
+        file_count: exported.files,
+        file_size_bytes: exported.bytes,
+      });
+      if (analyticsEnabled) {
         posthog.logger.info('design export completed', {
           format,
           is_batch: many,
@@ -78,10 +80,10 @@ export function ExportBar({ preview }: { preview: Preview }) {
     } catch (err) {
       setError(t('export.failed'));
       if (import.meta.env.DEV) console.error(err);
-      if (posthogEnabled) {
+      track('design_download_failed', { ...design, format, is_batch: many });
+      if (analyticsEnabled) {
         // The visitor is shown a plain sentence; what actually went wrong is kept here.
         const reason = err instanceof Error ? err.message : String(err);
-        posthog.capture('design_download_failed', { format, is_batch: many });
         posthog.logger.warn('design export failed', { format, is_batch: many, reason });
       }
     } finally {
@@ -103,7 +105,7 @@ export function ExportBar({ preview }: { preview: Preview }) {
             className="ghost"
             onClick={() => {
               reset();
-              if (posthogEnabled) posthog.capture('design_reset');
+              track('design_reset');
             }}
             aria-label={t('export.startOver')}
             title={t('export.startOver')}
@@ -150,7 +152,7 @@ export function ExportBar({ preview }: { preview: Preview }) {
               className={f.value === format ? 'active' : ''}
               onClick={() => {
                 setExportFormat(f.value);
-                if (posthogEnabled) posthog.capture('export_format_selected', { format: f.value });
+                track('export_format_selected', { format: f.value });
               }}
             >
               {f.label}

@@ -41,6 +41,13 @@ export function qrMatrix(text: string): boolean[][] | null {
 }
 
 /**
+ * The same link in the form that makes the smallest code. The site's name
+ * works in capitals too, and capitals pack tighter. Only for a link to a site
+ * as a whole: in what comes after the name, capitals can matter.
+ */
+export const compactLink = (text: string): string => (/^https?:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(text) ? text.toUpperCase() : text);
+
+/**
  * The dark modules of a QR code as flat regions filling a square (the code
  * itself, without the clear margin a scanner needs around it), ready to be
  * extruded like lettering.

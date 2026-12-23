@@ -3,14 +3,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { brand, logoDataUri, paletteCss } from './src/brand.ts';
+import { brand, paletteCss } from './src/brand.ts';
 import { FONTS } from './src/fonts/catalog.ts';
 import { fontPreview } from './src/fonts/preview.ts';
 import type { Typeface } from './src/fonts/typeface.ts';
 import { LANGUAGES, PAGES, pathForLanguage, type LanguageId, type PageId } from './src/i18n/languages.ts';
 import { localizePage, type PageCopy } from './src/i18n/page.ts';
 
-/** Fills %BRAND_*% placeholders in index.html (name, copy, tab icon, palette) from brand.config.json. */
+/** Fills %BRAND_*% placeholders in index.html (name, copy, palette) from brand.config.json. */
 function brandHtml(): Plugin {
   return {
     name: 'brand-html',
@@ -22,7 +22,6 @@ function brandHtml(): Plugin {
           .replaceAll('%BRAND_NAME%', brand.name)
           .replaceAll('%BRAND_SHORT_NAME%', brand.shortName)
           .replaceAll('%BRAND_DESCRIPTION%', brand.description)
-          .replaceAll('%BRAND_ICON%', logoDataUri())
           .replaceAll('%BRAND_PALETTE%', paletteCss()),
     },
   };

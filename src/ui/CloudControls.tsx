@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { designProperties, track } from '../analytics';
 import {
   clearClaimTicket,
   getCurrentUser,
@@ -17,6 +17,7 @@ import {
   type AuthUser,
 } from '../backend/auth';
 import {
+  ApiError,
   claimAccount,
   createClaimTicket,
   deleteAccount,
@@ -40,17 +41,16 @@ import { documentProblemText } from '../i18n/text';
 import { toDocument, type DesignDocument } from '../model/document';
 import { forgetArtwork, keepArtwork as keepArtworkLocally } from '../shapes/custom';
 import { artworkOf, customShapeId, registerArtwork, setLibraryShapes, unregisterArtwork } from '../shapes/registry';
-import { isFreshSpec } from '../state/fresh';
+import { isFresh } from '../state/fresh';
 import { useStore } from '../state/store';
 import { AuthModal, type AuthModalMode } from './AuthModal';
 import { DesignPreview } from './DesignPreview';
 import { Dialog } from './Dialog';
 
 function isDraftEdited(): boolean {
-  const { spec, seed, colours, batch } = useStore.getState();
-  if (colours.plate !== null || colours.text !== null) return true;
+  const { spec, colours, batch } = useStore.getState();
   if (batch.enabled && batch.raw.trim().length > 0) return true;
-  return !isFreshSpec(spec, seed);
+  return !isFresh(spec, colours);
 }
 
 function errorMessage(err: unknown, fallback: string): string {
@@ -87,7 +87,6 @@ async function syncAllAiArtworks(): Promise<void> {
 export default function CloudControls() {
   const { t } = useTranslation();
   const accountLabel = (account: AuthUser) => account.name || account.email || t('account.fallbackName');
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const { loadDocument, setDesignId, setNotice } = useStore.getState();
 
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -144,9 +143,7 @@ export default function CloudControls() {
       try {
         const { claimedDesigns } = await claimAccount(ticket);
         clearClaimTicket();
-        if (claimedDesigns > 0 && posthogEnabled) {
-          posthog.capture('account_merged', { claimed_designs: claimedDesigns });
-        }
+        if (claimedDesigns > 0) track('account_merged', { claimed_designs: claimedDesigns });
       } catch {
         // Clear expired or already-used tickets so we don't retry them on every reload.
         clearClaimTicket();
@@ -156,7 +153,7 @@ export default function CloudControls() {
     })();
     claiming.current = run;
     return run;
-  }, [posthogEnabled]);
+  }, []);
 
   const attachAuthListener = useCallback(() => {
     if (authSubscribed.current) return;
@@ -208,9 +205,7 @@ export default function CloudControls() {
       let current = await getCurrentUser();
       if (hadAuthParams && current) {
         current = await refreshSession();
-        if (current && !current.anonymous && posthogEnabled) {
-          posthog.capture('user_signed_in', { provider: current.provider ?? 'google' });
-        }
+        if (current && !current.anonymous) track('user_signed_in', { provider: current.provider ?? 'google' });
       }
       setUser(current);
       if (current && !current.anonymous) {
@@ -218,7 +213,7 @@ export default function CloudControls() {
         void syncAllAiArtworks().catch(() => {});
       }
     })();
-  }, [attachAuthListener, finishPendingClaim, posthogEnabled, setNotice]);
+  }, [attachAuthListener, finishPendingClaim, setNotice]);
 
   // Fetch published library shapes and sync any saved AI shapes once at startup in connected mode.
   useEffect(() => {
@@ -250,9 +245,11 @@ export default function CloudControls() {
         } else {
           const opened = loadDocument(doc);
           if (!opened.ok) setNotice(documentProblemText(t, opened));
+          track('share_link_visited', { result: opened.ok ? 'opened' : 'failed' });
         }
       } catch (err) {
         setNotice(errorMessage(err, t('share.notFound')));
+        track('share_link_visited', { result: 'failed' });
       }
     })();
   }, [loadDocument, setNotice]);
@@ -264,7 +261,7 @@ export default function CloudControls() {
       if (e.key !== 'Escape') return;
       if (deleteAccountOpen && !deletingAccount) setDeleteAccountOpen(false);
       else if (authModalMode) setAuthModalMode(null);
-      else if (pendingShare) setPendingShare(null);
+      else if (pendingShare) onDeclineShared();
       else if (dialogOpen) setDialogOpen(false);
       else if (accountMenuOpen) {
         setAccountMenuOpen(false);
@@ -304,6 +301,7 @@ export default function CloudControls() {
     const designId = asNew ? null : currentId;
     const doc = toDocument(spec, colours);
     const isNew = designId === null;
+    const design = designProperties(spec, colours);
     setSaving(true);
     setSavedFlash(false);
     setNotice(null);
@@ -317,11 +315,10 @@ export default function CloudControls() {
       }
       setSavedFlash(true);
       setTimeout(() => setSavedFlash(false), 2000);
-      if (posthogEnabled) {
-        posthog.capture('design_saved', { is_new: isNew, shape_id: spec.shape.id, has_artwork: doc.artwork !== undefined });
-      }
+      track('design_saved', { ...design, is_new: isNew });
     } catch (err) {
       setNotice(errorMessage(err, t('errors.save')));
+      track('design_save_failed', { reason: err instanceof ApiError ? err.code : 'network' });
     } finally {
       setSaving(false);
     }
@@ -343,6 +340,7 @@ export default function CloudControls() {
 
   const onOpenList = () => {
     setDialogOpen(true);
+    track('my_designs_opened');
     setRenamingId(null);
     setDeletingId(null);
     setSharingId(null);
@@ -365,9 +363,7 @@ export default function CloudControls() {
       }
       savedShapeId.current = opened.document.spec.shape.id;
       setDialogOpen(false);
-      if (posthogEnabled) {
-        posthog.capture('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
-      }
+      track('design_opened', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
     } catch (err) {
       setListError(errorMessage(err, t('errors.openDesign')));
     } finally {
@@ -384,6 +380,7 @@ export default function CloudControls() {
       const updated = await renameDesign(id, trimmed);
       setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, name: updated.name, updatedAt: updated.updatedAt } : d)));
       setRenamingId(null);
+      track('design_renamed');
     } catch (err) {
       setListError(errorMessage(err, t('errors.rename')));
     } finally {
@@ -400,7 +397,7 @@ export default function CloudControls() {
       setDeletingId(null);
       if (sharingId === id) setSharingId(null);
       if (useStore.getState().designId === id) setDesignId(null);
-      if (posthogEnabled) posthog.capture('design_deleted');
+      track('design_deleted');
     } catch (err) {
       setListError(errorMessage(err, t('errors.deleteDesign')));
     } finally {
@@ -414,12 +411,7 @@ export default function CloudControls() {
     try {
       const saved = await getDesign(id);
       downloadDesign(saved.document);
-      if (posthogEnabled) {
-        posthog.capture('saved_design_downloaded', {
-          shape_id: saved.document.spec.shape.id,
-          has_artwork: saved.document.artwork !== undefined,
-        });
-      }
+      track('saved_design_downloaded', { shape_id: saved.document.spec.shape.id, has_artwork: saved.document.artwork !== undefined });
     } catch (err) {
       setListError(errorMessage(err, t('errors.downloadDesign')));
     } finally {
@@ -433,6 +425,7 @@ export default function CloudControls() {
     try {
       const shareId = await shareDesign(id);
       setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, shareId } : d)));
+      track('share_link_created');
     } catch (err) {
       setListError(errorMessage(err, t('errors.share')));
     } finally {
@@ -448,6 +441,7 @@ export default function CloudControls() {
       setDesigns((prev) => prev.map((d) => (d.id === id ? { ...d, shareId: null } : d)));
       setSharingId(null);
       setCopiedId(null);
+      track('share_link_removed');
     } catch (err) {
       setListError(errorMessage(err, t('errors.unshare')));
     } finally {
@@ -459,6 +453,7 @@ export default function CloudControls() {
     const link = shareUrl(shareId);
     try {
       await navigator.clipboard.writeText(link);
+      track('share_link_copied');
       setCopiedId(id);
       setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
     } catch {
@@ -471,12 +466,18 @@ export default function CloudControls() {
     const opened = loadDocument(pendingShare);
     if (!opened.ok) setNotice(documentProblemText(t, opened));
     setPendingShare(null);
+    track('share_link_visited', { result: opened.ok ? 'opened' : 'failed' });
+  };
+
+  const onDeclineShared = () => {
+    setPendingShare(null);
+    track('share_link_visited', { result: 'declined' });
   };
 
   const onSignedIn = async (signedInUser: AuthUser, provider: 'google' | 'email') => {
     setUser(signedInUser);
     await finishPendingClaim();
-    if (posthogEnabled) posthog.capture('user_signed_in', { provider });
+    track('user_signed_in', { provider });
   };
 
   const onSignOut = async () => {
@@ -486,7 +487,7 @@ export default function CloudControls() {
     setDesigns([]);
     await signOut();
     setUser(null);
-    if (posthogEnabled) posthog.capture('user_signed_out');
+    track('user_signed_out');
   };
 
   const onDeleteAccountConfirm = async () => {
@@ -501,7 +502,7 @@ export default function CloudControls() {
       setDeleteAccountOpen(false);
       setAccountMenuOpen(false);
       setDialogOpen(false);
-      if (posthogEnabled) posthog.capture('account_deleted');
+      track('account_deleted');
     } catch (err) {
       setNotice(errorMessage(err, t('errors.deleteAccount')));
     } finally {
@@ -613,6 +614,7 @@ export default function CloudControls() {
           onClick={() => {
             attachAuthListener();
             setAuthModalMode('signin');
+            track('sign_in_opened');
           }}
           aria-label={t('auth.titles.signin')}
           title={t('auth.titles.signin')}
@@ -846,7 +848,7 @@ export default function CloudControls() {
                 : t('share.openBodyUnnamed')}
             </p>
             <div className="modal-footer">
-              <button type="button" className="ghost" onClick={() => setPendingShare(null)}>
+              <button type="button" className="ghost" onClick={onDeclineShared}>
                 {t('share.keepDraft')}
               </button>
               <button type="button" className="primary" onClick={onAcceptShared}>

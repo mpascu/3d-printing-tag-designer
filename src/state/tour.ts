@@ -10,9 +10,9 @@ import { STORE_KEY } from './store';
  */
 
 /** The parts of the app the tour points at, in the order a tag is designed. */
-export type TourStepId = 'shape' | 'text' | 'extras' | 'colours' | 'library' | 'ai' | 'viewer';
+export type TourStepId = 'shape' | 'text' | 'back' | 'extras' | 'colours' | 'library' | 'ai' | 'viewer';
 
-const STEPS: TourStepId[] = ['shape', 'text', 'extras', 'colours', 'library', 'ai', 'viewer'];
+const STEPS: TourStepId[] = ['shape', 'text', 'back', 'extras', 'colours', 'library', 'ai', 'viewer'];
 /** Saved designs and the AI creator are only there with a backend. */
 const NEEDS_BACKEND: TourStepId[] = ['library', 'ai'];
 
@@ -92,18 +92,23 @@ export function useDesktop(): boolean {
   );
 }
 
+/** What opened the tour: the app itself, or the visitor asking for it. */
+export type TourTrigger = 'first_visit' | 'help_button';
+
 interface TourState {
   open: boolean;
+  trigger: TourTrigger;
   /** Opens the tour at its welcome. From then on it is not offered by itself again. */
-  start(): void;
+  start(trigger?: TourTrigger): void;
   close(): void;
 }
 
 export const useTour = create<TourState>()((set) => ({
   open: false,
-  start: () => {
+  trigger: 'help_button',
+  start: (trigger = 'help_button') => {
     remember();
-    set({ open: true });
+    set({ open: true, trigger });
   },
   close: () => set({ open: false }),
 }));

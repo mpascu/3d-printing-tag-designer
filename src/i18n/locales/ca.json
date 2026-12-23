@@ -118,8 +118,9 @@
     "text-no-room": "Amb la configuració actual no hi ha espai per al text en aquesta forma.",
     "lines-too-thin": "Amb aquesta mida, algunes línies del disseny fan menys de 0,8 mm i pot ser que no s'imprimeixin. Prova amb una amplada més gran.",
     "text-not-solid": "No s'ha pogut convertir aquest text en un sòlid; només es mostra la base.",
-    "plate-too-thin": "La base és massa prima per a una incrustació al revers, així que no s'ha inclòs.",
-    "qr-too-small": "Aquesta etiqueta és massa petita per al codi QR del revers, així que només s'hi ha inclòs el text."
+    "plate-too-thin": "La base és massa prima per posar res al revers, així que s'ha deixat llis.",
+    "back-text-no-room": "No hi ha espai per al text al revers, així que no s'ha inclòs.",
+    "qr-too-small": "No hi ha espai per a aquest codi QR al revers, així que no s'ha inclòs. Prova una etiqueta més gran o un enllaç més curt."
   },
   "document": {
     "not-a-design": "Aquest fitxer no és un fitxer de disseny.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Previsualització 3D de l'etiqueta. Arrossega per girar i desplaça't per fer zoom.",
     "reset": "Restableix la vista",
+    "showBack": "Mostra el revers",
+    "showFront": "Mostra l'anvers",
     "noWebgl": "La previsualització 3D necessita WebGL, que està desactivat en aquest navegador. Tot i això, pots baixar l'STL.",
     "dimensionsLabel": "Dimensions del model",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -188,7 +191,7 @@
     "thickness": "Gruix"
   },
   "text": {
-    "title": "Text",
+    "title": "Text de l'anvers",
     "make": "Crea",
     "oneTag": "Una etiqueta",
     "batch": "Un lot",
@@ -205,7 +208,6 @@
     "batchCountTruncated_other": "{{count}} etiquetes (només se'n fan servir les primeres {{limit}}).",
     "batchFitted": "El text fa {{size}} mm, ajustat perquè hi càpiga «{{text}}».",
     "label": "Text de l'etiqueta",
-    "sample": "Títol | Subtítol",
     "samplePlaceholder": "Títol | Subtítol",
     "lineSyntax": "Afegeix una segona línia petita amb <code>|</code> o una de mida completa amb <code>//</code>.",
     "font": "Tipus de lletra",
@@ -243,6 +245,20 @@
     "padding": "Marge lateral",
     "offset": "Mou amunt / avall"
   },
+  "back": {
+    "title": "Text i QR del revers",
+    "qr": "Codi QR",
+    "qrContent": "Enllaç o text",
+    "qrHint": "En escanejar el codi s'obre l'enllaç o es mostra el text. Com més curt, més fàcil d'escanejar.",
+    "qrSize": "Mida del codi QR",
+    "qrResized": "Fet a {{size}} mm, la mida més propera que hi cap i es pot escanejar.",
+    "text": "Text al revers",
+    "label": "Text del revers",
+    "modeHints": {
+      "inlay": "Queda enrasat a la cara inferior, com una peça a part, per a impressores multicolor.",
+      "engraved": "Queda enfonsat a la cara inferior. Un codi QR d'un sol color pot costar d'escanejar."
+    }
+  },
   "extras": {
     "title": "Extres",
     "hole": "Forat de muntatge",
@@ -264,9 +280,7 @@
     "borderHeight": "Alçada de la vora",
     "matchTextColour": "Mateix color que el text",
     "mirror": "Mode mirall per a segells",
-    "mirrorHint": "Inverteix l'etiqueta d'esquerra a dreta perquè un segell fet amb ella estampi el text llegible.",
-    "watermark": "3dtag.app al revers",
-    "watermarkHint": "Incrusta el nom del lloc web, enrasat, a la cara inferior de la base."
+    "mirrorHint": "Inverteix l'etiqueta d'esquerra a dreta perquè un segell fet amb ella estampi el text llegible."
   },
   "export": {
     "formatLabel": "Format de fitxer",
@@ -521,6 +535,10 @@
       "text": {
         "title": "Afegeix el text",
         "body": "Escriu què ha de dir l'etiqueta i tria un tipus de lletra. La previsualització canvia mentre escrius."
+      },
+      "back": {
+        "title": "Aprofita també el revers",
+        "body": "Posa un codi QR, un text o tots dos al revers, amb el teu enllaç i les teves paraules. La previsualització es gira per mostrar-los."
       },
       "extras": {
         "title": "Afegeix els extres",

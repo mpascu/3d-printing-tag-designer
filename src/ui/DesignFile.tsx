@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { track } from '../analytics';
 import { downloadDesign } from '../export/download';
 import { documentProblemText } from '../i18n/text';
 import { MAX_DOCUMENT_BYTES, toDocument } from '../model/document';
@@ -12,7 +12,6 @@ import { useStore } from '../state/store';
  */
 export function DesignFile() {
   const { t } = useTranslation();
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const picker = useRef<HTMLInputElement>(null);
   const { loadDocument, setNotice } = useStore.getState();
 
@@ -20,12 +19,13 @@ export function DesignFile() {
     const { spec, colours } = useStore.getState();
     const design = toDocument(spec, colours);
     downloadDesign(design);
-    if (posthogEnabled) posthog.capture('design_file_exported', { shape_id: spec.shape.id, has_artwork: design.artwork !== undefined });
+    track('design_file_exported', { shape_id: spec.shape.id, has_artwork: design.artwork !== undefined });
   };
 
   const onOpen = async (file: File) => {
     if (file.size > MAX_DOCUMENT_BYTES) {
       setNotice(t('file.tooLarge'));
+      track('design_file_import_failed', { reason: 'too-large' });
       return;
     }
     let contents: unknown;
@@ -33,16 +33,16 @@ export function DesignFile() {
       contents = JSON.parse(await file.text());
     } catch {
       setNotice(t('document.not-a-design'));
+      track('design_file_import_failed', { reason: 'not-a-design' });
       return;
     }
     const opened = loadDocument(contents);
     if (!opened.ok) {
       setNotice(documentProblemText(t, opened));
+      track('design_file_import_failed', { reason: opened.reason });
       return;
     }
-    if (posthogEnabled) {
-      posthog.capture('design_file_imported', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
-    }
+    track('design_file_imported', { shape_id: opened.document.spec.shape.id, has_artwork: opened.document.artwork !== undefined });
   };
 
   return (

@@ -76,7 +76,7 @@ export async function downloadBatch(
 ): Promise<ExportResult> {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
-  const backFont = spec.backWatermark ? (spec.text.font === 'poppins' ? font : await loadTypeface('poppins')) : null;
+  const backFont = spec.back.text.enabled ? await loadTypeface(spec.back.text.font) : null;
   const names = uniqueFilenames(entries, options.format);
   let triangles = 0;
   for (let i = 0; i < entries.length; i++) {

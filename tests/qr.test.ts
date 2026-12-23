@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bounds, signedArea } from '../src/geometry/polygon';
-import { qrMatrix, qrRegions } from '../src/geometry/qr';
+import { compactLink, qrMatrix, qrRegions } from '../src/geometry/qr';
 import { countOpenEdges, Mesh } from '../src/geometry/solid';
 
 const FINDER = ['1111111', '1000001', '1011101', '1011101', '1011101', '1000001', '1111111'];
@@ -30,6 +30,14 @@ describe('qrMatrix', () => {
   it('returns null when there is nothing to encode or too much', () => {
     expect(qrMatrix('')).toBeNull();
     expect(qrMatrix('x'.repeat(5000))).toBeNull();
+  });
+});
+
+describe('compactLink', () => {
+  it('capitalises a link to a whole site, and nothing where capitals could matter', () => {
+    expect(compactLink('https://3dtag.app')).toBe('HTTPS://3DTAG.APP');
+    expect(compactLink('http://shop.example.com:8080/')).toBe('HTTP://SHOP.EXAMPLE.COM:8080/');
+    for (const kept of ['https://3dtag.app/de', 'https://3dtag.app?d=aB', 'https://user@3dtag.app', 'Hello', 'WIFI:S:home;;']) expect(compactLink(kept)).toBe(kept);
   });
 });
 

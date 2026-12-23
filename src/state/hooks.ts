@@ -40,6 +40,8 @@ export interface Preview {
   drawn: string;
   /** Characters of `drawn` that the font cannot draw, each once. Empty while the font is loading. */
   missing: string[];
+  /** The same three for the text on the back. */
+  back: { font: FontState; drawn: string; missing: string[] };
 }
 
 /** The words of some tag texts as they are drawn: without the separators between lines. */
@@ -54,17 +56,20 @@ export function usePreview(): Preview {
   const spec = useDeferredValue(liveSpec);
   const raw = useDeferredValue(batchState.raw);
   const font = useTypeface(spec.text.font);
-  const needBackFont = spec.backWatermark && spec.text.font !== 'poppins';
-  const backFontState = useTypeface(needBackFont ? 'poppins' : null);
-  const backFont = needBackFont ? backFontState.font : font.font;
+  const backFontState = useTypeface(spec.back.text.enabled ? spec.back.text.font : null);
+  const backFont = backFontState.font;
 
   return useMemo(() => {
     const lacking = (drawn: string) => ({ drawn, missing: font.font ? missingGlyphs(font.font, drawn) : [] });
-    if (!batchState.enabled) return { model: buildLabel(spec, font.font, { backFont }), font, batch: null, ...lacking(drawnText([spec.text.content])) };
+    const backOf = (model: LabelModel) => ({ font: backFontState, drawn: drawnText([spec.back.text.content]), missing: model.back.missingGlyphs });
+    if (!batchState.enabled) {
+      const model = buildLabel(spec, font.font, { backFont });
+      return { model, font, batch: null, ...lacking(drawnText([spec.text.content])), back: backOf(model) };
+    }
     const { entries, truncated } = parseBatch(raw);
     const fit = font.font ? batchScale(spec, font.font, entries) : { scale: 1, tightest: null };
     // Show the entry that needs the smallest text; the rest will only look roomier.
     const model = buildLabel(spec, font.font, { text: fit.tightest ?? entries[0] ?? '', maxTextScale: fit.scale, backFont });
-    return { model, font, batch: { entries, truncated, ...fit }, ...lacking(drawnText(entries)) };
-  }, [spec, raw, batchState.enabled, font, backFont]);
+    return { model, font, batch: { entries, truncated, ...fit }, ...lacking(drawnText(entries)), back: backOf(model) };
+  }, [spec, raw, batchState.enabled, font, backFontState]);
 }

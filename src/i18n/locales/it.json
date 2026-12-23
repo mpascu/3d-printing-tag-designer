@@ -118,8 +118,9 @@
     "text-no-room": "Con le impostazioni attuali non c'è spazio per il testo su questa forma.",
     "lines-too-thin": "A questa dimensione alcune linee del progetto sono più sottili di 0,8 mm e potrebbero non essere stampate. Prova ad aumentare la larghezza.",
     "text-not-solid": "Impossibile trasformare questo testo in un solido; viene mostrata solo la base.",
-    "plate-too-thin": "La base è troppo sottile per un intarsio sul retro, quindi è stato omesso.",
-    "qr-too-small": "Questa targhetta è troppo piccola per il codice QR sul retro, quindi è stato aggiunto solo il testo."
+    "plate-too-thin": "La base è troppo sottile per mettere qualcosa sul retro, quindi è rimasto vuoto.",
+    "back-text-no-room": "Sul retro non c'è spazio per il testo, quindi è stato omesso.",
+    "qr-too-small": "Sul retro non c'è spazio per questo codice QR, quindi è stato omesso. Prova una targhetta più grande o un link più corto."
   },
   "document": {
     "not-a-design": "Questo file non è un file di progetto.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Anteprima 3D della targhetta. Trascina per ruotare, scorri per lo zoom.",
     "reset": "Reimposta vista",
+    "showBack": "Mostra il retro",
+    "showFront": "Mostra il fronte",
     "noWebgl": "L'anteprima 3D richiede WebGL, che in questo browser è disattivato. Puoi comunque scaricare il file STL.",
     "dimensionsLabel": "Dimensioni del modello",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -188,7 +191,7 @@
     "thickness": "Spessore"
   },
   "text": {
-    "title": "Testo",
+    "title": "Testo sul fronte",
     "make": "Crea",
     "oneTag": "Una targhetta",
     "batch": "Una serie",
@@ -205,7 +208,6 @@
     "batchCountTruncated_other": "{{count}} targhette (vengono usate solo le prime {{limit}}).",
     "batchFitted": "Il testo è di {{size}} mm, per far stare «{{text}}».",
     "label": "Testo della targhetta",
-    "sample": "Titolo | Testo",
     "samplePlaceholder": "Titolo | Sottotitolo",
     "lineSyntax": "Aggiungi una seconda riga più piccola con <code>|</code> oppure una a dimensione normale con <code>//</code>.",
     "font": "Font",
@@ -243,6 +245,20 @@
     "padding": "Margine laterale",
     "offset": "Sposta su / giù"
   },
+  "back": {
+    "title": "Testo e QR sul retro",
+    "qr": "Codice QR",
+    "qrContent": "Link o testo",
+    "qrHint": "La scansione apre il link o mostra il testo. Più è corto, più è facile da scansionare.",
+    "qrSize": "Dimensione del codice QR",
+    "qrResized": "Realizzato a {{size}} mm, la misura più vicina che ci sta e si può scansionare.",
+    "text": "Testo sul retro",
+    "label": "Testo del retro",
+    "modeHints": {
+      "inlay": "A filo con il lato inferiore, come parte separata, per stampanti multicolore.",
+      "engraved": "Scavato nel lato inferiore. Un codice QR di un solo colore può essere difficile da scansionare."
+    }
+  },
   "extras": {
     "title": "Extra",
     "hole": "Foro di fissaggio",
@@ -264,9 +280,7 @@
     "borderHeight": "Altezza del bordo",
     "matchTextColour": "Stesso colore del testo",
     "mirror": "Specchia per timbri",
-    "mirrorHint": "Ribalta la targhetta da sinistra a destra, così il timbro che ne ricavi stampa un testo leggibile.",
-    "watermark": "3dtag.app sul retro",
-    "watermarkHint": "Inserisce il nome del sito come intarsio a filo sul lato inferiore della base."
+    "mirrorHint": "Ribalta la targhetta da sinistra a destra, così il timbro che ne ricavi stampa un testo leggibile."
   },
   "export": {
     "formatLabel": "Formato del file",
@@ -521,6 +535,10 @@
       "text": {
         "title": "Aggiungi il testo",
         "body": "Scrivi cosa deve dire la targhetta e scegli un font. L'anteprima cambia mentre scrivi."
+      },
+      "back": {
+        "title": "Usa anche il retro",
+        "body": "Metti sul retro un codice QR, un testo o entrambi, con il tuo link e le tue parole. L'anteprima si gira per mostrarli."
       },
       "extras": {
         "title": "Aggiungi gli extra",

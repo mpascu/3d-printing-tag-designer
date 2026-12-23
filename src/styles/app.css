@@ -1853,13 +1853,19 @@ button.primary.ai-generate-btn.is-loading::after {
 }
 
 .viewer-hud-items > *,
-button.viewer-reset {
+.viewer-actions > * {
   pointer-events: auto;
 }
 
-button.viewer-reset {
-  flex-shrink: 0;
+.viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
   margin-left: auto;
+}
+
+.viewer-actions button {
   background: var(--paper);
   box-shadow: var(--shadow-float);
 }
@@ -2161,6 +2167,31 @@ button.primary .progress {
 
 .tour[data-phase='step'] .tour-veil {
   background: transparent;
+}
+
+/*
+ * Holds the light, and can have a second opening cut into its shadow, for a
+ * step that shows what a setting does as well as where it is. The script says
+ * where the opening is; how open it is fades with --tour-opening.
+ */
+@property --tour-opening {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.tour-shade {
+  position: absolute;
+  inset: 0;
+  --tour-opening: 0;
+  mask-image: linear-gradient(rgb(0 0 0 / var(--tour-opening)) 0 0), linear-gradient(#000 0 0);
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+  transition: --tour-opening 0.45s ease-out;
+}
+
+.tour-shade.open {
+  --tour-opening: 1;
 }
 
 /*

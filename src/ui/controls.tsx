@@ -143,6 +143,7 @@ export function Section({
   defaultOpen = true,
   collapseGroup,
   tour,
+  onUse,
   children,
 }: {
   title: string;
@@ -152,6 +153,8 @@ export function Section({
   collapseGroup?: string;
   /** The step of the tour that points at this section (see `Tour.tsx`). */
   tour?: string;
+  /** Called when anything in the section is clicked, takes the focus or is changed. */
+  onUse?(): void;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -182,7 +185,11 @@ export function Section({
           </svg>
         </button>
       </h2>
-      {open && <div className="panel-body">{children}</div>}
+      {open && (
+        <div className="panel-body" onClick={onUse} onFocus={onUse} onInput={onUse}>
+          {children}
+        </div>
+      )}
     </section>
   );
 }

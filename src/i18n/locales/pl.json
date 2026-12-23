@@ -118,8 +118,9 @@
     "text-no-room": "Przy obecnych ustawieniach na tym kształcie nie ma miejsca na tekst.",
     "lines-too-thin": "Przy tym rozmiarze niektóre linie w projekcie mają mniej niż 0,8 mm i mogą się nie wydrukować. Spróbuj zwiększyć szerokość.",
     "text-not-solid": "Nie udało się zamienić tego tekstu w bryłę; pokazano samą podstawę.",
-    "plate-too-thin": "Podstawa jest za cienka na wtopiony napis na odwrocie, więc go pominięto.",
-    "qr-too-small": "Ta plakietka jest za mała na kod QR na odwrocie, więc dodano tylko tekst."
+    "plate-too-thin": "Podstawa jest za cienka, żeby umieścić coś na odwrocie, więc pozostał pusty.",
+    "back-text-no-room": "Na odwrocie nie ma miejsca na tekst, więc go pominięto.",
+    "qr-too-small": "Na odwrocie nie ma miejsca na ten kod QR, więc go pominięto. Spróbuj większej plakietki albo krótszego linku."
   },
   "document": {
     "not-a-design": "Ten plik nie jest plikiem projektu.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Podgląd 3D plakietki. Przeciągnij, aby obrócić; przewiń, aby powiększyć.",
     "reset": "Resetuj widok",
+    "showBack": "Pokaż tył",
+    "showFront": "Pokaż przód",
     "noWebgl": "Podgląd 3D wymaga WebGL, który w tej przeglądarce jest wyłączony. Plik STL nadal możesz pobrać.",
     "dimensionsLabel": "Wymiary modelu",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -189,7 +192,7 @@
     "thickness": "Grubość"
   },
   "text": {
-    "title": "Tekst",
+    "title": "Tekst z przodu",
     "make": "Utwórz",
     "oneTag": "Jedną plakietkę",
     "batch": "Serię",
@@ -208,7 +211,6 @@
     "batchCountTruncated_other": "{{count}} plakietki (uwzględniono tylko pierwsze {{limit}}).",
     "batchFitted": "Tekst ma {{size}} mm, tak aby zmieścił się napis „{{text}}”.",
     "label": "Tekst plakietki",
-    "sample": "Tytuł | Podtytuł",
     "samplePlaceholder": "Tytuł | Podtytuł",
     "lineSyntax": "Dodaj mniejszy drugi wiersz znakiem <code>|</code> albo wiersz pełnej wielkości znakami <code>//</code>.",
     "font": "Czcionka",
@@ -247,6 +249,20 @@
     "padding": "Marginesy boczne",
     "offset": "Przesuń w górę / w dół"
   },
+  "back": {
+    "title": "Tekst i QR z tyłu",
+    "qr": "Kod QR",
+    "qrContent": "Link lub tekst",
+    "qrHint": "Zeskanowanie kodu otwiera link lub pokazuje tekst. Im krótszy, tym łatwiej go zeskanować.",
+    "qrSize": "Rozmiar kodu QR",
+    "qrResized": "Wykonano w rozmiarze {{size}} mm – najbliższym, który się mieści i da się zeskanować.",
+    "text": "Tekst na odwrocie",
+    "label": "Tekst z tyłu",
+    "modeHints": {
+      "inlay": "Osadzony równo ze spodem jako osobna część – dla drukarek wielokolorowych.",
+      "engraved": "Wygrawerowany w spodzie. Jednokolorowy kod QR może być trudny do zeskanowania."
+    }
+  },
   "extras": {
     "title": "Dodatki",
     "hole": "Otwór montażowy",
@@ -268,9 +284,7 @@
     "borderHeight": "Wysokość ramki",
     "matchTextColour": "W kolorze tekstu",
     "mirror": "Odbicie lustrzane do pieczątek",
-    "mirrorHint": "Odwraca plakietkę w poziomie, aby zrobiona z niej pieczątka odbijała czytelny tekst.",
-    "watermark": "3dtag.app na odwrocie",
-    "watermarkHint": "Wtapia nazwę strony w spód podstawy, równo z powierzchnią."
+    "mirrorHint": "Odwraca plakietkę w poziomie, aby zrobiona z niej pieczątka odbijała czytelny tekst."
   },
   "export": {
     "formatLabel": "Format pliku",
@@ -533,6 +547,10 @@
       "text": {
         "title": "Dodaj tekst",
         "body": "Wpisz, co ma być na plakietce, i wybierz czcionkę. Podgląd zmienia się w trakcie pisania."
+      },
+      "back": {
+        "title": "Wykorzystaj też odwrót",
+        "body": "Umieść na odwrocie kod QR, tekst albo jedno i drugie, z własnym linkiem i słowami. Podgląd się odwraca, żeby je pokazać."
       },
       "extras": {
         "title": "Włącz dodatki",

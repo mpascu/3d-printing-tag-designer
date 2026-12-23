@@ -1,107 +1,97 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import type { FontEntry } from '../src/fonts/catalog';
-import i18n, { startLanguage } from '../src/i18n';
-import { DEFAULT_FONT, defaultSpec } from '../src/model/spec';
-import { cleanSeed, freshSeed, isFreshSpec, seededSpec } from '../src/state/fresh';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildLabel } from '../src/model/build';
+import { parseDocument, toDocument } from '../src/model/document';
+import { defaultSpec, sanitizeSpec, type LabelSpec } from '../src/model/spec';
+import { artworkOf, listCustomShapes, listLibraryShapes } from '../src/shapes/registry';
+import { FRESH_COLOURS, freshSpec, isFormerFreshSpec, isFresh } from '../src/state/fresh';
 import { useStore } from '../src/state/store';
+import { loadFont } from './helpers';
 
-const FONTS_WITH_CYRILLIC: FontEntry[] = [
-  { id: 'poppins', name: 'Poppins', style: 'sans' },
-  { id: 'roboto', name: 'Roboto', style: 'sans', cyrillic: true },
-  { id: 'lora', name: 'Lora', style: 'serif', cyrillic: true },
-];
+const NO_COLOURS = { plate: null, text: null };
 
 describe('a fresh design', () => {
-  beforeEach(async () => {
-    // Languages get their sample text here; the real files come later and are not needed.
-    i18n.addResourceBundle('de', 'translation', { text: { sample: 'Titel | Text' } }, true, true);
-    i18n.addResourceBundle('ru', 'translation', { text: { sample: 'Имя | Подпись' } }, true, true);
-    await startLanguage('en');
-    useStore.getState().reset();
-  });
-  afterAll(async () => {
-    await startLanguage('en');
-    useStore.getState().reset();
-  });
+  beforeEach(() => useStore.getState().reset());
 
-  it('is the default design in English', () => {
-    expect(freshSeed()).toEqual({ content: defaultSpec().text.content, font: DEFAULT_FONT });
-    expect(seededSpec(freshSeed())).toEqual(defaultSpec());
+  it('is what the app starts with and what Start over gives back', () => {
+    expect(useStore.getInitialState()).toMatchObject({ spec: freshSpec(), colours: FRESH_COLOURS });
+    useStore.getState().setText({ content: 'Basil' });
+    useStore.getState().setColour('plate', '#000000');
+    useStore.getState().reset();
+    expect(useStore.getState()).toMatchObject({ spec: freshSpec(), colours: FRESH_COLOURS });
   });
-  it('carries the sample text of the language in use', async () => {
-    await startLanguage('de');
-    expect(freshSeed()).toEqual({ content: 'Titel | Text', font: DEFAULT_FONT });
+  it('is within the limits and uses a shape that comes with the app', () => {
+    expect(sanitizeSpec(freshSpec())).toEqual(freshSpec());
+    expect(listLibraryShapes('objects').map((s) => s.id)).toContain(freshSpec().shape.id);
+    expect(listCustomShapes()).toEqual([]);
   });
-  it('uses a font that has the letters when the sample is in Cyrillic', async () => {
-    await startLanguage('ru');
-    expect(freshSeed(FONTS_WITH_CYRILLIC)).toEqual({ content: 'Имя | Подпись', font: 'roboto' });
-    // With no such font it still starts, in the default one.
-    expect(freshSeed(FONTS_WITH_CYRILLIC.slice(0, 1))).toEqual({ content: 'Имя | Подпись', font: DEFAULT_FONT });
+  it('can be made, with nothing to warn about but the fine lines of its drawing', () => {
+    const model = buildLabel(freshSpec(), loadFont('bungee'), { backFont: loadFont('poppins') });
+    expect(model.issues.map((issue) => issue.code)).toEqual(['lines-too-thin']);
+    expect(model.missingGlyphs).toEqual([]);
+    expect(model.bodies.map((body) => body.name)).toContain('text');
   });
-  it('tells an untouched design from an edited one', () => {
-    const seed = { content: 'Titel | Text', font: DEFAULT_FONT };
-    expect(isFreshSpec(defaultSpec(), null)).toBe(true);
-    expect(isFreshSpec(defaultSpec(), seed)).toBe(true);
-    expect(isFreshSpec(seededSpec(seed), seed)).toBe(true);
-    expect(isFreshSpec(seededSpec(seed), null)).toBe(false);
-    expect(isFreshSpec({ ...seededSpec(seed), thickness: 4 }, seed)).toBe(false);
-    const retyped = seededSpec(seed);
-    retyped.text.content = 'Anna';
-    expect(isFreshSpec(retyped, seed)).toBe(false);
+  it('takes its artwork along in a design document', () => {
+    const document = toDocument(freshSpec(), FRESH_COLOURS);
+    expect(document.artwork).toEqual(artworkOf(freshSpec().shape.id));
+    expect(parseDocument(document)).toMatchObject({ ok: true, shapeMissing: false, document: { spec: freshSpec(), colours: FRESH_COLOURS } });
   });
-  it('only accepts a stored seed that makes sense', () => {
-    expect(cleanSeed({ content: 'Titel | Text', font: 'poppins' })).toEqual({ content: 'Titel | Text', font: 'poppins' });
-    for (const bad of [null, undefined, 'x', {}, { content: 3, font: 'poppins' }, { content: 'a', font: 'no-such-font' }, { content: 'x'.repeat(300), font: 'poppins' }]) {
-      expect(cleanSeed(bad)).toBeNull();
-    }
+  it('is told from an edited one', () => {
+    expect(isFresh(freshSpec(), FRESH_COLOURS)).toBe(true);
+    expect(isFresh({ ...freshSpec(), thickness: 4 }, FRESH_COLOURS)).toBe(false);
+    expect(isFresh(freshSpec(), NO_COLOURS)).toBe(false);
+    expect(isFresh(defaultSpec(), FRESH_COLOURS)).toBe(false);
+  });
+  it('gives way to the colours of a shape that has its own, unless a colour was picked', () => {
+    useStore.getState().setShape('circle');
+    expect(useStore.getState().colours).toEqual(FRESH_COLOURS);
+    useStore.getState().setShape('sweater');
+    expect(useStore.getState().colours).toEqual(NO_COLOURS);
+
+    useStore.getState().reset();
+    useStore.getState().setColour('plate', '#123456');
+    useStore.getState().setShape('sweater');
+    expect(useStore.getState().colours.plate).toBe('#123456');
   });
 });
 
-describe('the design on screen', () => {
-  beforeEach(async () => {
-    i18n.addResourceBundle('de', 'translation', { text: { sample: 'Titel | Text' } }, true, true);
-    i18n.addResourceBundle('fr', 'translation', { text: { sample: 'Titre | Texte' } }, true, true);
-    await startLanguage('en');
-    useStore.getState().reset();
-  });
-  afterAll(async () => {
-    await startLanguage('en');
-    useStore.getState().reset();
-  });
+describe('a design from before', () => {
+  const seed = { content: 'Titel | Zusatz', font: 'poppins' };
+  const seeded = (): LabelSpec => ({ ...defaultSpec(), text: { ...defaultSpec().text, ...seed } });
 
-  it('starts over in the language in use', async () => {
-    await startLanguage('de');
-    useStore.getState().setText({ content: 'Basilikum' });
-    useStore.getState().reset();
-    expect(useStore.getState().spec.text.content).toBe('Titel | Text');
-    expect(useStore.getState().seed).toEqual({ content: 'Titel | Text', font: DEFAULT_FONT });
-  });
-  it('swaps an untouched sample when the language changes', async () => {
-    await startLanguage('de');
-    useStore.getState().reseed();
-    expect(useStore.getState().spec.text.content).toBe('Titel | Text');
-    await startLanguage('fr');
-    useStore.getState().reseed();
-    expect(useStore.getState().spec.text.content).toBe('Titre | Texte');
-  });
-  it('leaves an edited design alone when the language changes', async () => {
-    useStore.getState().setText({ content: 'Basil' });
-    await startLanguage('de');
-    useStore.getState().reseed();
-    expect(useStore.getState().spec.text.content).toBe('Basil');
+  beforeEach(() => vi.resetModules());
+  afterEach(() => vi.unstubAllGlobals());
 
-    useStore.getState().reset();
-    useStore.getState().setThickness(4);
-    await startLanguage('fr');
-    useStore.getState().reseed();
-    expect(useStore.getState().spec.text.content).toBe('Titel | Text');
-    expect(useStore.getState().spec.thickness).toBe(4);
+  /** The design the app shows when this is what the browser kept. */
+  async function restored(state: Record<string, unknown> | null) {
+    const data = new Map(state ? [['tag-generator:v1', JSON.stringify({ state, version: 0 })]] : []);
+    const localStorage = { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => void data.set(key, value), removeItem: (key: string) => void data.delete(key) };
+    vi.stubGlobal('localStorage', localStorage);
+    vi.stubGlobal('window', { localStorage });
+    const store = (await import('../src/state/store')).useStore.getState();
+    return { spec: store.spec, colours: store.colours, stored: data.size };
+  }
+
+  it('is recognised when nobody touched it', () => {
+    expect(isFormerFreshSpec(defaultSpec(), null)).toBe(true);
+    expect(isFormerFreshSpec(defaultSpec(), seed)).toBe(true);
+    expect(isFormerFreshSpec(seeded(), seed)).toBe(true);
+    expect(isFormerFreshSpec(seeded(), null)).toBe(false);
+    expect(isFormerFreshSpec({ ...seeded(), thickness: 4 }, seed)).toBe(false);
+    for (const bad of ['x', {}, { content: 3, font: null }]) expect(isFormerFreshSpec(seeded(), bad)).toBe(false);
   });
-  it('leaves a saved design alone even when it looks untouched', async () => {
-    useStore.getState().setDesignId('design-1');
-    await startLanguage('de');
-    useStore.getState().reseed();
-    expect(useStore.getState().spec.text.content).toBe(defaultSpec().text.content);
-    expect(useStore.getState().designId).toBe('design-1');
+  it('is not there on a first visit, which stores nothing', async () => {
+    expect(await restored(null)).toEqual({ spec: freshSpec(), colours: FRESH_COLOURS, stored: 0 });
+  });
+  it('makes way for the fresh one when nobody touched it', async () => {
+    expect(await restored({ spec: seeded(), seed, colours: NO_COLOURS })).toMatchObject({ spec: freshSpec(), colours: FRESH_COLOURS });
+  });
+  it.each([
+    ['edited', { spec: { ...seeded(), thickness: 4 } }],
+    ['saved', { designId: 'design-1' }],
+    ['coloured', { colours: { plate: '#123456', text: null } }],
+    ['used for a batch', { batch: { enabled: true, raw: 'Salt, Pepper' } }],
+  ])('is kept when it was %s', async (_, patch) => {
+    const state = { spec: seeded(), seed, colours: NO_COLOURS, ...patch };
+    expect(await restored(state)).toMatchObject({ spec: state.spec, colours: state.colours });
   });
 });

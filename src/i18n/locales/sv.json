@@ -118,8 +118,9 @@
     "text-no-room": "Det finns inte plats för text på den här formen med nuvarande inställningar.",
     "lines-too-thin": "Vissa linjer i den här designen är tunnare än 0,8 mm i den här storleken och kanske inte går att skriva ut. Prova en större bredd.",
     "text-not-solid": "Texten kunde inte göras om till en solid kropp; bara bottenplattan visas.",
-    "plate-too-thin": "Bottenplattan är för tunn för en infällning på baksidan, så den utelämnades.",
-    "qr-too-small": "Skylten är för liten för QR-koden på baksidan, så bara texten lades till."
+    "plate-too-thin": "Bottenplattan är för tunn för att ha något på baksidan, så den lämnades tom.",
+    "back-text-no-room": "Det finns inte plats för texten på baksidan, så den utelämnades.",
+    "qr-too-small": "Det finns inte plats för den här QR-koden på baksidan, så den utelämnades. Prova en större skylt eller en kortare länk."
   },
   "document": {
     "not-a-design": "Den här filen är ingen designfil.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "3D-förhandsgranskning av skylten. Dra för att rotera, scrolla för att zooma.",
     "reset": "Återställ vyn",
+    "showBack": "Visa baksidan",
+    "showFront": "Visa framsidan",
     "noWebgl": "3D-förhandsgranskningen kräver WebGL, som är avstängt i den här webbläsaren. Du kan fortfarande ladda ner STL-filen.",
     "dimensionsLabel": "Modellens mått",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Tjocklek"
   },
   "text": {
-    "title": "Text",
+    "title": "Text på framsidan",
     "make": "Skapa",
     "oneTag": "En skylt",
     "batch": "Flera",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} skyltar (bara de första {{limit}} används).",
     "batchFitted": "Texten är {{size}} mm, anpassad så att ”{{text}}” får plats.",
     "label": "Skylttext",
-    "sample": "Titel | Underrad",
     "samplePlaceholder": "Titel | Undertitel",
     "lineSyntax": "Lägg till en liten andra rad med <code>|</code> eller en i full storlek med <code>//</code>.",
     "font": "Typsnitt",
@@ -239,6 +241,20 @@
     "padding": "Sidmarginal",
     "offset": "Flytta upp / ner"
   },
+  "back": {
+    "title": "Text och QR på baksidan",
+    "qr": "QR-kod",
+    "qrContent": "Länk eller text",
+    "qrHint": "När koden skannas öppnas länken eller visas texten. Ju kortare, desto lättare att skanna.",
+    "qrSize": "QR-kodens storlek",
+    "qrResized": "Gjord i {{size}} mm, den närmaste storleken som får plats och går att skanna.",
+    "text": "Text på baksidan",
+    "label": "Baksidestext",
+    "modeHints": {
+      "inlay": "Ligger i nivå med undersidan som en separat del, för flerfärgsskrivare.",
+      "engraved": "Nedsänkt i undersidan. En enfärgad QR-kod kan vara svår att skanna."
+    }
+  },
   "extras": {
     "title": "Tillval",
     "hole": "Monteringshål",
@@ -260,9 +276,7 @@
     "borderHeight": "Kanthöjd",
     "matchTextColour": "Samma färg som texten",
     "mirror": "Spegelvänd för stämplar",
-    "mirrorHint": "Vänder skylten vänster–höger, så att en stämpel gjord av den ger läsbar text.",
-    "watermark": "3dtag.app på baksidan",
-    "watermarkHint": "Fäller in webbplatsens namn plant i bottenplattans undersida."
+    "mirrorHint": "Vänder skylten vänster–höger, så att en stämpel gjord av den ger läsbar text."
   },
   "export": {
     "formatLabel": "Filformat",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Lägg till din text",
         "body": "Skriv vad som ska stå på skylten och välj ett typsnitt. Förhandsgranskningen ändras medan du skriver."
+      },
+      "back": {
+        "title": "Använd baksidan också",
+        "body": "Sätt en QR-kod, en text eller båda på baksidan, med din egen länk och dina egna ord. Förhandsgranskningen vänder sig för att visa dem."
       },
       "extras": {
         "title": "Lägg till tillval",

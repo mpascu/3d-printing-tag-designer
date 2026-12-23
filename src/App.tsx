@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { track, trackPreview } from './analytics';
 import { brand, logoDataUri } from './brand';
 import { triangleCount } from './export/stl';
 import { currentLanguage } from './i18n';
@@ -9,11 +9,12 @@ import { pathForLanguage } from './i18n/languages';
 import { usePreview } from './state/hooks';
 import { usePalette } from './state/palette';
 import { useStore } from './state/store';
-import { shouldOfferTour, useDesktop, useTour } from './state/tour';
+import { shouldOfferTour, useDesktop, useTour, type TourTrigger } from './state/tour';
+import { useView } from './state/view';
 import { ColourPickers } from './ui/ColourPickers';
 import { ExportBar } from './ui/ExportBar';
 import { LanguageMenu } from './ui/LanguageMenu';
-import { ExtrasPanel, ShapePanel, TextPanel } from './ui/panels';
+import { BackPanel, ExtrasPanel, ShapePanel, TextPanel } from './ui/panels';
 import { partColour } from './viewer/palette';
 import { Viewer } from './viewer/Viewer';
 
@@ -29,7 +30,6 @@ const TOUR_DELAY_MS = 700;
 export function App() {
   const { t } = useTranslation();
   const mm = (v: number) => formatNumber(v, { maximumFractionDigits: 1 });
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const theme = useStore((s) => s.theme);
   // Fixed outside development, where the palette tool can change it live.
   const palette = usePalette((s) => s.palette);
@@ -43,20 +43,17 @@ export function App() {
   // way the model has no text yet: the swatch keeps its place instead of dropping out and coming back.
   const engraved = useStore((s) => s.spec.text.mode === 'engraved');
   const showTextColour = preview.model.bodies.some((body) => body.name === 'text') || (preview.font.loading && !engraved);
+  const side = useView((s) => s.side);
   const desktop = useDesktop();
   const tourOpen = useTour((s) => s.open);
-  const startTour = (trigger: 'first_visit' | 'help_button') => {
-    useTour.getState().start();
-    if (posthogEnabled) posthog.capture('tour_started', { trigger });
+  const startTour = (trigger: TourTrigger) => {
+    useTour.getState().start(trigger);
+    track('tour_started', { trigger });
   };
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  useEffect(() => {
-    document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute('href', logoDataUri(themePalette));
-  }, [themePalette]);
 
   // A first visit on a desktop opens with the tour, once the app itself has been seen.
   useEffect(() => {
@@ -72,7 +69,6 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <div className="brandmark">
-          {/* The same drawing as the browser tab icon, so the two always match. */}
           <img className="logo" src={logoDataUri(themePalette)} alt="" width={40} height={40} />
           <div>
             <h1>{brand.name}</h1>
@@ -96,7 +92,7 @@ export function App() {
             onClick={() => {
               const nextTheme = theme === 'dark' ? 'light' : 'dark';
               toggleTheme();
-              if (posthogEnabled) posthog.capture('theme_changed', { theme: nextTheme });
+              track('theme_changed', { theme: nextTheme });
             }}
             aria-pressed={theme === 'dark'}
             aria-label={theme === 'dark' ? t('topbar.switchToLight') : t('topbar.switchToDark')}
@@ -147,6 +143,7 @@ export function App() {
         <aside className="sidebar" aria-label={t('layout.settings')}>
           <ShapePanel />
           <TextPanel preview={preview} />
+          <BackPanel preview={preview} />
           <ExtrasPanel />
           <footer className="sidebar-foot">
             <a href={pathForLanguage(currentLanguage(), import.meta.env.BASE_URL, 'privacy')}>{t('privacy.link')}</a>
@@ -159,7 +156,16 @@ export function App() {
               theme={theme}
               plateColour={partColour(theme, 'plate', colours.plate, shapeId)}
               textColour={partColour(theme, 'text', colours.text, shapeId)}
-              labels={{ canvas: t('viewer.canvasLabel'), reset: t('viewer.reset'), noWebgl: t('viewer.noWebgl') }}
+              labels={{
+                canvas: t('viewer.canvasLabel'),
+                reset: t('viewer.reset'),
+                showBack: t('viewer.showBack'),
+                showFront: t('viewer.showFront'),
+                noWebgl: t('viewer.noWebgl'),
+              }}
+              side={side}
+              onSideChange={useView.getState().show}
+              onInteract={trackPreview}
             >
               <ColourPickers showText={showTextColour} />
               <div className="viewer-stats" aria-label={t('viewer.dimensionsLabel')}>

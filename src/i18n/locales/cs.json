@@ -118,8 +118,9 @@
     "text-no-room": "Při aktuálním nastavení není na tomto tvaru místo pro text.",
     "lines-too-thin": "Některé čáry v tomto návrhu jsou při této velikosti tenčí než 0,8 mm a nemusí se vytisknout. Zkuste větší šířku.",
     "text-not-solid": "Tento text se nepodařilo převést na těleso; zobrazuje se jen základna.",
-    "plate-too-thin": "Základna je příliš tenká na vsazený nápis na zadní straně, proto byl vynechán.",
-    "qr-too-small": "Tento štítek je příliš malý na QR kód na zadní straně, proto byl přidán jen text."
+    "plate-too-thin": "Základna je příliš tenká, aby na zadní straně něco bylo, proto zůstala prázdná.",
+    "back-text-no-room": "Na zadní straně není místo pro text, proto byl vynechán.",
+    "qr-too-small": "Na zadní straně není místo pro tento QR kód, proto byl vynechán. Zkuste větší štítek nebo kratší odkaz."
   },
   "document": {
     "not-a-design": "Tento soubor není soubor návrhu.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "3D náhled štítku. Tažením otočíte, rolováním přiblížíte.",
     "reset": "Výchozí pohled",
+    "showBack": "Ukázat zadní stranu",
+    "showFront": "Ukázat přední stranu",
     "noWebgl": "3D náhled vyžaduje WebGL, které je v tomto prohlížeči vypnuté. Soubor STL si přesto můžete stáhnout.",
     "dimensionsLabel": "Rozměry modelu",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -189,7 +192,7 @@
     "thickness": "Tloušťka"
   },
   "text": {
-    "title": "Text",
+    "title": "Text vpředu",
     "make": "Vytvořit",
     "oneTag": "Jeden štítek",
     "batch": "Sérii",
@@ -208,7 +211,6 @@
     "batchCountTruncated_other": "{{count}} štítků (použije se jen prvních {{limit}}).",
     "batchFitted": "Text má {{size}} mm, aby se vešel nápis „{{text}}“.",
     "label": "Text štítku",
-    "sample": "Nadpis | Popisek",
     "samplePlaceholder": "Nadpis | Popisek",
     "lineSyntax": "Menší druhý řádek přidáte znakem <code>|</code>, řádek v plné velikosti znaky <code>//</code>.",
     "font": "Písmo",
@@ -247,6 +249,20 @@
     "padding": "Boční okraje",
     "offset": "Posun nahoru / dolů"
   },
+  "back": {
+    "title": "Text a QR vzadu",
+    "qr": "QR kód",
+    "qrContent": "Odkaz nebo text",
+    "qrHint": "Po naskenování se otevře odkaz nebo zobrazí text. Čím kratší, tím snáze se skenuje.",
+    "qrSize": "Velikost QR kódu",
+    "qrResized": "Vytvořeno ve velikosti {{size}} mm, nejbližší, která se vejde a dá se naskenovat.",
+    "text": "Text na zadní straně",
+    "label": "Text vzadu",
+    "modeHints": {
+      "inlay": "Je vsazený v rovině se spodní stranou jako samostatný díl, pro vícebarevné tiskárny.",
+      "engraved": "Je vyrytý do spodní strany. Jednobarevný QR kód se může špatně skenovat."
+    }
+  },
   "extras": {
     "title": "Doplňky",
     "hole": "Montážní otvor",
@@ -268,9 +284,7 @@
     "borderHeight": "Výška rámečku",
     "matchTextColour": "V barvě textu",
     "mirror": "Zrcadlit pro razítka",
-    "mirrorHint": "Převrátí štítek zleva doprava, takže razítko z něj vyrobené otiskne čitelný text.",
-    "watermark": "3dtag.app na zadní straně",
-    "watermarkHint": "Vsadí název webu do spodní strany základny, v rovině s povrchem."
+    "mirrorHint": "Převrátí štítek zleva doprava, takže razítko z něj vyrobené otiskne čitelný text."
   },
   "export": {
     "formatLabel": "Formát souboru",
@@ -533,6 +547,10 @@
       "text": {
         "title": "Přidejte text",
         "body": "Napište, co má na štítku být, a vyberte písmo. Náhled se mění během psaní."
+      },
+      "back": {
+        "title": "Využijte i zadní stranu",
+        "body": "Dejte na zadní stranu QR kód, text nebo obojí, s vlastním odkazem a slovy. Náhled se otočí, aby je ukázal."
       },
       "extras": {
         "title": "Přidejte doplňky",

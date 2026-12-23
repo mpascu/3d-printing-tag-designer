@@ -118,8 +118,9 @@
     "text-no-room": "Não há espaço para o texto nesta forma com as configurações atuais.",
     "lines-too-thin": "Algumas linhas deste projeto têm menos de 0,8 mm neste tamanho e podem não sair na impressão. Tente uma largura maior.",
     "text-not-solid": "Não foi possível transformar este texto em um sólido; mostrando só a base.",
-    "plate-too-thin": "A base é fina demais para um embutido no verso, então ele ficou de fora.",
-    "qr-too-small": "Esta etiqueta é pequena demais para o QR code no verso, então só o texto foi adicionado."
+    "plate-too-thin": "A base é fina demais para ter algo no verso, então ele ficou liso.",
+    "back-text-no-room": "Não há espaço para o texto no verso, então ele ficou de fora.",
+    "qr-too-small": "Não há espaço para este QR code no verso, então ele ficou de fora. Tente uma etiqueta maior ou um link mais curto."
   },
   "document": {
     "not-a-design": "Este arquivo não é um arquivo de projeto.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Prévia 3D da etiqueta. Arraste para girar, role para dar zoom.",
     "reset": "Redefinir vista",
+    "showBack": "Mostrar o verso",
+    "showFront": "Mostrar a frente",
     "noWebgl": "A prévia 3D precisa do WebGL, que está desativado neste navegador. Você ainda pode baixar o STL.",
     "dimensionsLabel": "Dimensões do modelo",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -188,7 +191,7 @@
     "thickness": "Espessura"
   },
   "text": {
-    "title": "Texto",
+    "title": "Texto da frente",
     "make": "Criar",
     "oneTag": "Uma etiqueta",
     "batch": "Um lote",
@@ -205,7 +208,6 @@
     "batchCountTruncated_other": "{{count}} etiquetas (só as primeiras {{limit}} são usadas).",
     "batchFitted": "O texto tem {{size}} mm, ajustado para caber “{{text}}”.",
     "label": "Texto da etiqueta",
-    "sample": "Título | Texto",
     "samplePlaceholder": "Título | Subtítulo",
     "lineSyntax": "Adicione uma segunda linha menor com <code>|</code> ou uma de tamanho normal com <code>//</code>.",
     "font": "Fonte",
@@ -243,6 +245,20 @@
     "padding": "Margem lateral",
     "offset": "Mover para cima / baixo"
   },
+  "back": {
+    "title": "Texto e QR do verso",
+    "qr": "QR code",
+    "qrContent": "Link ou texto",
+    "qrHint": "Escanear o código abre o link ou mostra o texto. Quanto mais curto, mais fácil de escanear.",
+    "qrSize": "Tamanho do QR code",
+    "qrResized": "Feito com {{size}} mm, o tamanho mais próximo que cabe e pode ser escaneado.",
+    "text": "Texto no verso",
+    "label": "Texto do verso",
+    "modeHints": {
+      "inlay": "Fica rente à parte de baixo, como uma peça separada, para impressoras multicoloridas.",
+      "engraved": "Fica rebaixado na parte de baixo. Um QR code de uma cor só pode ser difícil de escanear."
+    }
+  },
   "extras": {
     "title": "Extras",
     "hole": "Furo de fixação",
@@ -264,9 +280,7 @@
     "borderHeight": "Altura da borda",
     "matchTextColour": "Usar a cor do texto",
     "mirror": "Espelhar para carimbos",
-    "mirrorHint": "Inverte a etiqueta da esquerda para a direita, para que um carimbo feito com ela imprima o texto legível.",
-    "watermark": "3dtag.app no verso",
-    "watermarkHint": "Embute o nome do site, rente à superfície, na parte de baixo da base."
+    "mirrorHint": "Inverte a etiqueta da esquerda para a direita, para que um carimbo feito com ela imprima o texto legível."
   },
   "export": {
     "formatLabel": "Formato do arquivo",
@@ -521,6 +535,10 @@
       "text": {
         "title": "Adicione seu texto",
         "body": "Digite o que a etiqueta deve dizer e escolha uma fonte. A prévia muda enquanto você digita."
+      },
+      "back": {
+        "title": "Use o verso também",
+        "body": "Coloque um QR code, um texto ou os dois no verso, com seu próprio link e suas palavras. A prévia vira para mostrar."
       },
       "extras": {
         "title": "Adicione os extras",

@@ -7,9 +7,9 @@ import '@fontsource/barlow-semi-condensed/700.css';
 import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import posthog from 'posthog-js';
+import { markInternalVisitor } from './analytics';
 import { App } from './App';
 import i18n, { currentPage, initI18n, wantedLanguage } from './i18n';
-import { useStore } from './state/store';
 import './styles/app.css';
 
 /** The privacy page is at an address of its own, and is fetched only there. */
@@ -34,6 +34,7 @@ if (posthogKey && posthogHost) {
   });
   // Straight away, before the first page view is sent, so that it carries the language too.
   posthog.register({ ui_language: wantedLanguage() });
+  markInternalVisitor();
 } else if (import.meta.env.DEV) {
   const missingVariable = posthogKey ? 'VITE_POSTHOG_HOST' : 'VITE_POSTHOG_KEY';
   console.error(
@@ -49,12 +50,6 @@ if (posthogKey && posthogHost) {
 async function start(): Promise<void> {
   try {
     const language = await initI18n();
-    // A design nobody has touched yet shows its sample in the visitor's language, and follows a change of language.
-    // Only in the app: giving the design its sample stores it, and reading the privacy page should store nothing.
-    if (page === 'app') {
-      useStore.getState().reseed();
-      i18n.on('languageChanged', () => useStore.getState().reseed());
-    }
     if (posthogKey && posthogHost) {
       // Again, in case the language wanted could not be loaded and the app started in English.
       posthog.register({ ui_language: language });

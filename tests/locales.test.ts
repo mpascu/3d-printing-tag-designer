@@ -1,13 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { brand } from '../src/brand';
-import { FONTS } from '../src/fonts/catalog';
-import { missingGlyphs } from '../src/fonts/typeface';
 import { LANGUAGES } from '../src/i18n/languages';
 import en from '../src/i18n/locales/en.json';
 import { pageTitle } from '../src/i18n/page';
-import { DEFAULT_FONT } from '../src/model/spec';
-import { loadFont } from './helpers';
 
 /**
  * Every language file has to say everything the English one says, in a form
@@ -37,7 +33,6 @@ const tags = (text: string) => [...text.matchAll(/<\/?[a-z]+>/g)].map((m) => m[0
 const inCode = (text: string) => [...text.matchAll(/<code>(.*?)<\/code>/g)].map((m) => m[1]);
 /** Names that are the same in every language. */
 const KEPT = ['3MF', 'STL', 'SVG', 'ZIP', 'QR', 'Google', 'GitHub', 'WebGL', '3dtag.app'];
-const CYRILLIC = /[\u0400-\u04FF]/;
 
 const load = (id: string): Messages => flatten(JSON.parse(readFileSync(`src/i18n/locales/${id}.json`, 'utf8')));
 
@@ -120,15 +115,8 @@ describe('language files', () => {
         expect(pageTitle({ name: brand.name, title: messages['privacy.title'] }).length).toBeLessThanOrEqual(65);
         expect(messages['privacy.description'].length).toBeLessThanOrEqual(170);
       });
-      it('has a sample tag that fits and that its font can draw', () => {
+      it('keeps the syntax that the hints for the text boxes explain', () => {
         const messages = load(id);
-        const sample = messages['text.sample'];
-        expect(sample.length).toBeLessThanOrEqual(16);
-        expect(sample).toMatch(/^\S.* \| .*\S$/);
-        expect(CYRILLIC.test(sample)).toBe(id === 'ru' || id === 'uk');
-        const font = CYRILLIC.test(sample) ? FONTS.find((f) => f.cyrillic)!.id : DEFAULT_FONT;
-        expect(missingGlyphs(loadFont(font), sample)).toEqual([]);
-        // The hints for the text boxes keep the syntax they explain.
         expect(messages['text.samplePlaceholder']).toContain(' | ');
         expect(messages['text.batchPlaceholder']).toMatch(/,.*\|.*\n.*\/\//s);
       });

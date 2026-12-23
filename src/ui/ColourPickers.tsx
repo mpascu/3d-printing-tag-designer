@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { trackSetting } from '../analytics';
 import { usePalette } from '../state/palette';
 import { useStore } from '../state/store';
 import { partColour, type ModelPart } from '../viewer/palette';
@@ -21,7 +22,14 @@ export function ColourPickers({ showText }: { showText: boolean }) {
     <div className="viewer-colours" data-tour="colours" role="group" aria-label={t('colours.label')} title={t('colours.hint')}>
       {PARTS.filter((part) => part === 'plate' || showText).map((part) => (
         <label key={part}>
-          <input type="color" value={partColour(theme, part, colours[part], shapeId)} onChange={(e) => setColour(part, e.target.value)} />
+          <input
+            type="color"
+            value={partColour(theme, part, colours[part], shapeId)}
+            onChange={(e) => {
+              setColour(part, e.target.value);
+              trackSetting('colours', part);
+            }}
+          />
           {t(`colours.${part}`)}
         </label>
       ))}

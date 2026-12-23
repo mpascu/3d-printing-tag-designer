@@ -118,8 +118,9 @@
     "text-no-room": "Met de huidige instellingen is er op deze vorm geen ruimte voor tekst.",
     "lines-too-thin": "Sommige lijnen in deze tekening zijn bij deze grootte dunner dan 0,8 mm en worden mogelijk niet geprint. Probeer een grotere breedte.",
     "text-not-solid": "Van deze tekst kon geen 3D-model worden gemaakt; alleen de basis wordt getoond.",
-    "plate-too-thin": "De basis is te dun voor inleg op de achterkant, dus die is weggelaten.",
-    "qr-too-small": "Dit label is te klein voor de QR-code op de achterkant, dus is alleen de tekst toegevoegd."
+    "plate-too-thin": "De basis is te dun voor iets op de achterkant, dus die is leeg gelaten.",
+    "back-text-no-room": "Er is op de achterkant geen ruimte voor de tekst, dus die is weggelaten.",
+    "qr-too-small": "Er is op de achterkant geen ruimte voor deze QR-code, dus die is weggelaten. Probeer een groter label of een kortere link."
   },
   "document": {
     "not-a-design": "Dit bestand is geen ontwerpbestand.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "3D-voorbeeld van het label. Sleep om te draaien, scrol om te zoomen.",
     "reset": "Weergave herstellen",
+    "showBack": "Toon achterkant",
+    "showFront": "Toon voorkant",
     "noWebgl": "Het 3D-voorbeeld heeft WebGL nodig, maar dat staat uit in deze browser. Je kunt de STL nog wel downloaden.",
     "dimensionsLabel": "Afmetingen van het model",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Dikte"
   },
   "text": {
-    "title": "Tekst",
+    "title": "Tekst op de voorkant",
     "make": "Maken",
     "oneTag": "Eén label",
     "batch": "Een serie",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} labels (alleen de eerste {{limit}} worden gebruikt).",
     "batchFitted": "De tekst is {{size}} mm, zodat “{{text}}” past.",
     "label": "Labeltekst",
-    "sample": "Titel | Subtitel",
     "samplePlaceholder": "Titel | Subtitel",
     "lineSyntax": "Voeg een kleine tweede regel toe met <code>|</code> of een regel op volle grootte met <code>//</code>.",
     "font": "Lettertype",
@@ -239,6 +241,20 @@
     "padding": "Zijmarge",
     "offset": "Omhoog / omlaag"
   },
+  "back": {
+    "title": "Tekst en QR achterop",
+    "qr": "QR-code",
+    "qrContent": "Link of tekst",
+    "qrHint": "De code scannen opent de link of toont de tekst. Hoe korter, hoe makkelijker te scannen.",
+    "qrSize": "Grootte van de QR-code",
+    "qrResized": "Gemaakt op {{size}} mm, de dichtstbijzijnde maat die past en te scannen is.",
+    "text": "Tekst op de achterkant",
+    "label": "Tekst achterop",
+    "modeHints": {
+      "inlay": "Ligt als apart onderdeel gelijk met de onderkant, voor meerkleurenprinters.",
+      "engraved": "Verzonken in de onderkant. Een QR-code in één kleur kan lastig te scannen zijn."
+    }
+  },
   "extras": {
     "title": "Extra’s",
     "hole": "Bevestigingsgat",
@@ -260,9 +276,7 @@
     "borderHeight": "Randhoogte",
     "matchTextColour": "Zelfde kleur als tekst",
     "mirror": "Spiegelen voor stempels",
-    "mirrorHint": "Spiegelt het label van links naar rechts, zodat een stempel die je ervan maakt leesbare tekst afdrukt.",
-    "watermark": "3dtag.app op achterkant",
-    "watermarkHint": "Zet de naam van de website als vlakke inleg in de onderkant van de basis."
+    "mirrorHint": "Spiegelt het label van links naar rechts, zodat een stempel die je ervan maakt leesbare tekst afdrukt."
   },
   "export": {
     "formatLabel": "Bestandsformaat",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Voeg je tekst toe",
         "body": "Typ wat er op het label moet staan en kies een lettertype. Het voorbeeld verandert terwijl je typt."
+      },
+      "back": {
+        "title": "Gebruik ook de achterkant",
+        "body": "Zet een QR-code, een tekst of allebei op de achterkant, met je eigen link en woorden. Het voorbeeld draait om en laat ze zien."
       },
       "extras": {
         "title": "Voeg extra’s toe",

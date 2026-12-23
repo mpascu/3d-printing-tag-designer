@@ -8,17 +8,17 @@ const storageWith = (items: Record<string, string>) => ({ getItem: (key: string)
 
 describe('what the tour covers', () => {
   it('follows the order a tag is designed in, and ends in the preview', () => {
-    expect(tourSteps(true)).toEqual(['shape', 'text', 'extras', 'colours', 'library', 'ai', 'viewer']);
+    expect(tourSteps(true)).toEqual(['shape', 'text', 'back', 'extras', 'colours', 'library', 'ai', 'viewer']);
   });
   it('leaves out what a build with no backend does not have', () => {
-    expect(tourSteps(false)).toEqual(['shape', 'text', 'extras', 'colours', 'viewer']);
+    expect(tourSteps(false)).toEqual(['shape', 'text', 'back', 'extras', 'colours', 'viewer']);
   });
   it('has words for every step', () => {
     expect(Object.keys(en.tour.steps).sort()).toEqual([...tourSteps(true)].sort());
   });
   it('tells the visitor a time that grows with the number of steps', () => {
-    expect(tourSeconds(tourSteps(true).length)).toBe(7 * SECONDS_PER_STEP);
-    expect(tourSeconds(tourSteps(false).length)).toBe(5 * SECONDS_PER_STEP);
+    expect(tourSeconds(tourSteps(true).length)).toBe(8 * SECONDS_PER_STEP);
+    expect(tourSeconds(tourSteps(false).length)).toBe(6 * SECONDS_PER_STEP);
   });
 });
 

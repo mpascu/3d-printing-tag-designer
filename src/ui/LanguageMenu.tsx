@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { track } from '../analytics';
 import { currentLanguage, currentPage, setLanguage } from '../i18n';
 import { LANGUAGES, pathForLanguage, type LanguageId } from '../i18n/languages';
 
@@ -13,7 +13,6 @@ import { LANGUAGES, pathForLanguage, type LanguageId } from '../i18n/languages';
  */
 export function LanguageMenu() {
   const { t } = useTranslation();
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -59,7 +58,7 @@ export function LanguageMenu() {
     const address = e.currentTarget.href;
     void setLanguage(id, { remember: true }).then((now) => {
       if (now === id) {
-        if (posthogEnabled && now !== active) posthog.capture('language_changed', { from: active, to: now });
+        if (now !== active) track('language_changed', { from: active, to: now });
       } else if (navigator.onLine) {
         // The language's file could not be fetched, which is what happens to a page left open across a new release.
         // Going to the language's own address loads the app afresh, with the files that exist now.

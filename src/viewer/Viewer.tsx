@@ -24,17 +24,32 @@ import type { Theme } from '../brand';
 import { usePalette } from '../state/palette';
 import { previewColours } from './palette';
 
+/** The side of the tag that faces up. */
+export type Side = 'front' | 'back';
+
+const TURN_MS = 900;
+
 interface Stage {
   renderer: WebGLRenderer;
   scene: Scene;
   camera: PerspectiveCamera;
   controls: OrbitControls;
   label: Group;
+  /** Holds the label, and turns it over about its own middle. */
+  pivot: Group;
+  size: LabelModel['size'];
+  /** How far the tag has turned: 0 shows the front, π the back. */
+  angle: number;
+  turn: { from: number; to: number; start: number } | null;
   grid: GridHelper | null;
   materials: { plate: MeshStandardMaterial; text: MeshStandardMaterial; floor: MeshStandardMaterial };
   /** Longest side of the model last framed, to refit only when the size changes. */
   framed: number;
   frame(size: LabelModel['size'], keepAngle: boolean): void;
+  /** Starts turning the tag over, like a page, to show a side. */
+  show(side: Side): void;
+  /** Puts the tag where it is at this moment of the turn, standing on the ground. */
+  pose(now: number): void;
 }
 
 function createStage(canvas: HTMLCanvasElement): Stage {
@@ -69,7 +84,9 @@ function createStage(canvas: HTMLCanvasElement): Stage {
   // Models are built z-up (as they print); the scene is y-up.
   const label = new Group();
   label.rotation.x = -Math.PI / 2;
-  scene.add(label);
+  const pivot = new Group();
+  pivot.add(label);
+  scene.add(pivot);
 
   const material = () => new MeshStandardMaterial({ roughness: 0.55, metalness: 0.02, flatShading: true });
   const materials = { plate: material(), text: material(), floor: material() };
@@ -80,6 +97,10 @@ function createStage(canvas: HTMLCanvasElement): Stage {
     camera,
     controls,
     label,
+    pivot,
+    size: { x: 0, y: 0, z: 0 },
+    angle: 0,
+    turn: null,
     grid: null,
     materials,
     framed: 0,
@@ -100,6 +121,32 @@ function createStage(canvas: HTMLCanvasElement): Stage {
       key.shadow.camera.updateProjectionMatrix();
       stage.framed = longest;
     },
+    show(side) {
+      const to = side === 'back' ? Math.PI : 0;
+      if ((stage.turn?.to ?? stage.angle) === to) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stage.angle = to;
+        stage.turn = null;
+      } else {
+        stage.turn = { from: stage.angle, to, start: performance.now() };
+      }
+    },
+    pose(now) {
+      if (stage.turn) {
+        const { from, to, start } = stage.turn;
+        const k = Math.min(1, Math.max(0, (now - start) / TURN_MS));
+        const eased = k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+        stage.angle = from + (to - from) * eased;
+        if (k === 1) {
+          stage.angle = to;
+          stage.turn = null;
+        }
+      }
+      const { x, z } = stage.size;
+      label.position.y = -z / 2;
+      pivot.rotation.z = stage.angle;
+      pivot.position.y = (z * Math.abs(Math.cos(stage.angle)) + x * Math.abs(Math.sin(stage.angle))) / 2;
+    },
   };
   return stage;
 }
@@ -116,6 +163,8 @@ export interface ViewerLabels {
   /** Read out for the canvas. */
   canvas: string;
   reset: string;
+  showBack: string;
+  showFront: string;
   /** Shown in place of the preview when WebGL is not available. */
   noWebgl: string;
 }
@@ -123,6 +172,8 @@ export interface ViewerLabels {
 const ENGLISH_LABELS: ViewerLabels = {
   canvas: '3D preview of the tag. Drag to rotate, scroll to zoom.',
   reset: 'Reset view',
+  showBack: 'Show back',
+  showFront: 'Show front',
   noWebgl: 'The 3D preview needs WebGL, which this browser has turned off. You can still download the STL.',
 };
 
@@ -133,16 +184,24 @@ interface Props {
   plateColour: string;
   textColour: string;
   labels?: Partial<ViewerLabels>;
+  /** The side to show. The tag turns over when it changes. */
+  side?: Side;
+  /** Asked for the other side. Without this there is no button to turn the tag over. */
+  onSideChange?(side: Side): void;
+  /** Told when the visitor turns or zooms the preview, puts it back, or flips the tag. */
+  onInteract?(action: 'moved' | 'reset' | 'flipped'): void;
   /** Shown over the top left of the preview, beside the reset button. */
   children?: ReactNode;
 }
 
-export function Viewer({ model, theme, plateColour, textColour, labels, children }: Props) {
+export function Viewer({ model, theme, plateColour, textColour, labels, side = 'front', onSideChange, onInteract, children }: Props) {
   const words = { ...ENGLISH_LABELS, ...labels };
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<Stage | null>(null);
   const modelRef = useRef(model);
   modelRef.current = model;
+  const onInteractRef = useRef(onInteract);
+  onInteractRef.current = onInteract;
   const [failed, setFailed] = useState(false);
 
   // Set up the scene once.
@@ -157,6 +216,7 @@ export function Viewer({ model, theme, plateColour, textColour, labels, children
       return;
     }
     stageRef.current = stage;
+    stage.controls.addEventListener('start', () => onInteractRef.current?.('moved'));
 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = canvas.parentElement!;
@@ -173,6 +233,7 @@ export function Viewer({ model, theme, plateColour, textColour, labels, children
     let raf = 0;
     const tick = () => {
       stage.controls.update();
+      stage.pose(performance.now());
       stage.renderer.render(stage.scene, stage.camera);
       raf = requestAnimationFrame(tick);
     };
@@ -209,6 +270,8 @@ export function Viewer({ model, theme, plateColour, textColour, labels, children
     stage.scene.add(stage.grid);
   }, [theme, palette, plateColour, textColour, failed]);
 
+  useEffect(() => stageRef.current?.show(side), [side, failed]);
+
   // Swap in the new meshes whenever the model changes.
   useEffect(() => {
     const stage = stageRef.current;
@@ -225,6 +288,7 @@ export function Viewer({ model, theme, plateColour, textColour, labels, children
     }
     if (model.overlay) stage.label.add(new Mesh(geometryFrom(model.overlay), stage.materials.floor));
 
+    stage.size = model.size;
     const longest = Math.max(model.size.x, model.size.y, 10);
     if (Math.abs(longest - stage.framed) > stage.framed * 0.02) stage.frame(model.size, stage.framed !== 0);
   }, [model, failed]);
@@ -246,9 +310,31 @@ export function Viewer({ model, theme, plateColour, textColour, labels, children
       <canvas ref={canvasRef} className="viewer-canvas" aria-label={words.canvas} />
       <div className="viewer-hud">
         <div className="viewer-hud-items">{children}</div>
-        <button type="button" className="ghost viewer-reset" onClick={() => stageRef.current?.frame(model.size, false)}>
-          {words.reset}
-        </button>
+        <div className="viewer-actions">
+          {onSideChange && (
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => {
+                onSideChange(side === 'front' ? 'back' : 'front');
+                onInteract?.('flipped');
+              }}
+            >
+              {side === 'front' ? words.showBack : words.showFront}
+            </button>
+          )}
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => {
+              stageRef.current?.frame(model.size, false);
+              onSideChange?.('front');
+              onInteract?.('reset');
+            }}
+          >
+            {words.reset}
+          </button>
+        </div>
       </div>
     </>
   );

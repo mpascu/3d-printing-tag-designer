@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { track } from '../analytics';
 import {
   isCurrentSessionAnonymous,
   MIN_PASSWORD_LENGTH,
@@ -34,7 +34,6 @@ interface AuthModalProps {
  */
 export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordUpdated }: AuthModalProps) {
   const { t } = useTranslation();
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -95,7 +94,7 @@ export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordU
       await prepareClaimTicket();
       if (mode === 'signup') {
         const result = await registerWithEmail(trimmedEmail, password);
-        if (posthogEnabled) posthog.capture('user_registered', { provider: 'email' });
+        track('user_registered', { provider: 'email' });
         if (result.needsConfirmation) {
           setConfirmationEmail(trimmedEmail);
         } else if (result.user) {

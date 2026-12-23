@@ -118,8 +118,9 @@
     "text-no-room": "Det er ikke plass til tekst på denne formen med gjeldende innstillinger.",
     "lines-too-thin": "Noen linjer i dette designet er tynnere enn 0,8 mm i denne størrelsen og lar seg kanskje ikke printe. Prøv en større bredde.",
     "text-not-solid": "Teksten kunne ikke gjøres om til et solid legeme; bare bunnplaten vises.",
-    "plate-too-thin": "Bunnplaten er for tynn for en innfelling på baksiden, så den ble utelatt.",
-    "qr-too-small": "Skiltet er for lite for QR-koden på baksiden, så bare teksten ble lagt til."
+    "plate-too-thin": "Bunnplaten er for tynn til å ha noe på baksiden, så den ble stående tom.",
+    "back-text-no-room": "Det er ikke plass til teksten på baksiden, så den ble utelatt.",
+    "qr-too-small": "Det er ikke plass til denne QR-koden på baksiden, så den ble utelatt. Prøv et større skilt eller en kortere lenke."
   },
   "document": {
     "not-a-design": "Denne filen er ikke en designfil.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "3D-forhåndsvisning av skiltet. Dra for å rotere, rull for å zoome.",
     "reset": "Tilbakestill visningen",
+    "showBack": "Vis baksiden",
+    "showFront": "Vis forsiden",
     "noWebgl": "3D-forhåndsvisningen krever WebGL, som er slått av i denne nettleseren. Du kan fortsatt laste ned STL-filen.",
     "dimensionsLabel": "Modellens mål",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Tykkelse"
   },
   "text": {
-    "title": "Tekst",
+    "title": "Tekst på forsiden",
     "make": "Lag",
     "oneTag": "Ett skilt",
     "batch": "Flere",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} skilt (bare de første {{limit}} brukes).",
     "batchFitted": "Teksten er {{size}} mm, tilpasset slik at «{{text}}» får plass.",
     "label": "Skilttekst",
-    "sample": "Tittel | Linje 2",
     "samplePlaceholder": "Tittel | Undertittel",
     "lineSyntax": "Legg til en liten andre linje med <code>|</code> eller en i full størrelse med <code>//</code>.",
     "font": "Skrifttype",
@@ -239,6 +241,20 @@
     "padding": "Sidemarg",
     "offset": "Flytt opp / ned"
   },
+  "back": {
+    "title": "Tekst og QR på baksiden",
+    "qr": "QR-kode",
+    "qrContent": "Lenke eller tekst",
+    "qrHint": "Skanning av koden åpner lenken eller viser teksten. Jo kortere, desto lettere å skanne.",
+    "qrSize": "Størrelse på QR-koden",
+    "qrResized": "Laget i {{size}} mm, den nærmeste størrelsen som får plass og kan skannes.",
+    "text": "Tekst på baksiden",
+    "label": "Baksidetekst",
+    "modeHints": {
+      "inlay": "Ligger i flukt med undersiden som en egen del, for flerfargeprintere.",
+      "engraved": "Senket ned i undersiden. En ensfarget QR-kode kan være vanskelig å skanne."
+    }
+  },
   "extras": {
     "title": "Tilvalg",
     "hole": "Monteringshull",
@@ -260,9 +276,7 @@
     "borderHeight": "Kanthøyde",
     "matchTextColour": "Samme farge som teksten",
     "mirror": "Speilvend for stempler",
-    "mirrorHint": "Snur skiltet fra venstre mot høyre, slik at et stempel laget av det gir lesbar tekst.",
-    "watermark": "3dtag.app på baksiden",
-    "watermarkHint": "Feller nettstedets navn flatt inn i undersiden av bunnplaten."
+    "mirrorHint": "Snur skiltet fra venstre mot høyre, slik at et stempel laget av det gir lesbar tekst."
   },
   "export": {
     "formatLabel": "Filformat",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Legg til teksten din",
         "body": "Skriv det som skal stå på skiltet, og velg en skrifttype. Forhåndsvisningen endrer seg mens du skriver."
+      },
+      "back": {
+        "title": "Bruk baksiden også",
+        "body": "Sett en QR-kode, en tekst eller begge deler på baksiden, med din egen lenke og dine egne ord. Forhåndsvisningen snur seg for å vise dem."
       },
       "extras": {
         "title": "Legg til tilvalg",

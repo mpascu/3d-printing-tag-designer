@@ -118,8 +118,9 @@
     "text-no-room": "There is no room for text on this shape with the current settings.",
     "lines-too-thin": "Some lines in this design are under 0.8 mm at this size and may not print. Try a larger width.",
     "text-not-solid": "This text could not be turned into a solid; showing the plate only.",
-    "plate-too-thin": "The plate is too thin for a back inlay, so it was left off.",
-    "qr-too-small": "This tag is too small for the QR code on the back, so only the text was added."
+    "plate-too-thin": "The plate is too thin for anything on the back, so the back was left plain.",
+    "back-text-no-room": "There is no room for the text on the back, so it was left off.",
+    "qr-too-small": "There is no room for this QR code on the back, so it was left off. Try a larger tag or a shorter link."
   },
   "document": {
     "not-a-design": "This file is not a design file.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "3D preview of the tag. Drag to rotate, scroll to zoom.",
     "reset": "Reset view",
+    "showBack": "Show back",
+    "showFront": "Show front",
     "noWebgl": "The 3D preview needs WebGL, which this browser has turned off. You can still download the STL.",
     "dimensionsLabel": "Model dimensions",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Thickness"
   },
   "text": {
-    "title": "Text",
+    "title": "Front text",
     "make": "Make",
     "oneTag": "One tag",
     "batch": "A batch",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} tags (only the first {{limit}} are used).",
     "batchFitted": "Text is {{size}} mm, sized to fit “{{text}}”.",
     "label": "Tag text",
-    "sample": "Title | Subtitle",
     "samplePlaceholder": "Title | Subtitle",
     "lineSyntax": "Add a small second line with <code>|</code> or a full-size one with <code>//</code>.",
     "font": "Font",
@@ -239,6 +241,20 @@
     "padding": "Side padding",
     "offset": "Move up / down"
   },
+  "back": {
+    "title": "Back text and QR",
+    "qr": "QR code",
+    "qrContent": "Link or text",
+    "qrHint": "Scanning the code opens the link or shows the text. The shorter it is, the easier it scans.",
+    "qrSize": "QR code size",
+    "qrResized": "Made {{size}} mm, the closest size that fits and can be scanned.",
+    "text": "Text on the back",
+    "label": "Back text",
+    "modeHints": {
+      "inlay": "Sits flush in the underside as a separate part, for multi-colour printers.",
+      "engraved": "Cut into the underside. A QR code in a single colour can be hard to scan."
+    }
+  },
   "extras": {
     "title": "Extras",
     "hole": "Mounting hole",
@@ -260,9 +276,7 @@
     "borderHeight": "Border height",
     "matchTextColour": "Match text colour",
     "mirror": "Mirror for stamps",
-    "mirrorHint": "Flips the tag left to right, so a stamp made from it prints readable text.",
-    "watermark": "3dtag.app on back",
-    "watermarkHint": "Inlays the website name flat into the underside of the plate."
+    "mirrorHint": "Flips the tag left to right, so a stamp made from it prints readable text."
   },
   "export": {
     "formatLabel": "File format",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Add your text",
         "body": "Type what the tag should say and choose a font. The preview updates as you type."
+      },
+      "back": {
+        "title": "Use the back too",
+        "body": "Put a QR code, a text or both on the back, with your own link and words. The preview turns over to show them."
       },
       "extras": {
         "title": "Add the extras",

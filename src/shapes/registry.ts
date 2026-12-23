@@ -1,7 +1,7 @@
 import { clean, orient, toSvgPath, type Polygon } from '../geometry/polygon';
 import { artworkId, artworkShape, checkArtwork, type ArtworkRecord } from './artwork';
 import { forgetArtwork, storedArtworks } from './custom';
-import { sweater } from './library/artwork';
+import { extruder, sweater } from './library/artwork';
 import { readCachedLibrary, writeCachedLibrary, type LibraryCategory, type LibraryShapeRecord } from './libraryCache';
 import { circle, oval, rectangle } from './library/basic';
 import { contour } from './library/contour';
@@ -245,5 +245,7 @@ export function shapeIcon(id: string, box = 32): string {
 
 // Artwork and published library shapes kept in this browser from an earlier visit. This runs before the saved design is restored.
 for (const record of storedArtworks()) registerArtwork(record);
+// First, so that the published library replaces it where there is one. It stays usable even if that no longer lists it.
+loadLibraryRecords([extruder], false);
 const cachedLib = readCachedLibrary();
 if (cachedLib.length > 0) loadLibraryRecords(cachedLib, false);

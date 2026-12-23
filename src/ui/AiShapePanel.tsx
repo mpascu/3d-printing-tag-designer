@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import posthog from 'posthog-js';
+import { secondsSince, track } from '../analytics';
 import {
   ApiError,
   deleteGeneratedArtwork,
@@ -63,7 +63,6 @@ function formatReset(iso: string): string {
  */
 export default function AiShapePanel() {
   const { t } = useTranslation();
-  const posthogEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
   const activeShapeId = useStore((s) => s.spec.shape.id);
   const { setShape, setText, setBatch } = useStore.getState();
 
@@ -130,7 +129,9 @@ export default function AiShapePanel() {
 
     setGenerating(true);
     setMessage(null);
-    if (posthogEnabled) posthog.capture('ai_generation_requested', { prompt_length: trimmed.length, style, text_room: textRoom });
+    const request = { style, text_room: textRoom };
+    const startedAt = Date.now();
+    track('ai_generation_requested', { ...request, prompt_length: trimmed.length });
 
     try {
       const { artwork, quota: nextQuota } = await generateArtwork(trimmed, { style, textRoom });
@@ -144,13 +145,11 @@ export default function AiShapePanel() {
       setCurrent({ artwork, shapeId });
       setHistoryList((prev) => [artwork, ...prev.filter((item) => item.id !== artwork.id)]);
       setQuota(nextQuota);
-      if (posthogEnabled) posthog.capture('ai_generation_succeeded', { artwork_id: artwork.id });
+      track('ai_generation_succeeded', { ...request, artwork_id: artwork.id, seconds: secondsSince(startedAt) });
     } catch (err) {
       if (err instanceof ApiError) {
         const isRefusal = err.status === 429 || err.code === 'generation-disabled' || err.code === 'in-flight';
-        if (posthogEnabled) {
-          posthog.capture(isRefusal ? 'ai_generation_refused' : 'ai_generation_failed', { reason: err.code });
-        }
+        track(isRefusal ? 'ai_generation_refused' : 'ai_generation_failed', { ...request, reason: err.code, seconds: secondsSince(startedAt) });
         if (err.code === 'generation-disabled') {
           setQuota((q) => (q ? { ...q, enabled: false } : { enabled: false, limit: 0, used: 0, remaining: 0, resetAt: '' }));
         } else if (err.code === 'user-limit') {
@@ -160,7 +159,7 @@ export default function AiShapePanel() {
         const alreadyShown = err.code === 'generation-disabled' || (err.code === 'user-limit' && quota !== null);
         if (!alreadyShown) setMessage({ text: err.message, tone: 'warning' });
       } else {
-        if (posthogEnabled) posthog.capture('ai_generation_failed', { reason: 'network' });
+        track('ai_generation_failed', { ...request, reason: 'network', seconds: secondsSince(startedAt) });
         setMessage({ text: err instanceof Error ? err.message : t('ai.generateFailed'), tone: 'warning' });
       }
     } finally {
@@ -179,12 +178,14 @@ export default function AiShapePanel() {
         setCurrent({ artwork: removed, shapeId });
         setHistoryList((prev) => prev.map((item) => (item.id === removed.id ? removed : item)));
         setMessage({ text: t('ai.removed'), tone: 'info' });
+        track('ai_shape_unkept');
       } else {
         const saved = await keepGeneratedArtwork(current.artwork.id);
         const shapeId = syncArtwork(saved);
         setCurrent({ artwork: saved, shapeId });
         setHistoryList((prev) => prev.map((item) => (item.id === saved.id ? saved : item)));
         setMessage({ text: t('ai.saved'), tone: 'info' });
+        track('ai_shape_kept');
       }
     } catch (err) {
       setMessage({
@@ -200,6 +201,7 @@ export default function AiShapePanel() {
     const shapeId = syncArtwork(item);
     setShape(shapeId);
     setCurrent({ artwork: item, shapeId });
+    track('shape_selected', { shape_id: shapeId, shape_category: 'custom', source: 'ai_history' });
     if (message) setMessage(null);
   };
 
@@ -208,6 +210,7 @@ export default function AiShapePanel() {
     setMessage(null);
     try {
       await deleteGeneratedArtwork(item.id);
+      track('ai_shape_deleted');
       setHistoryList((prev) => prev.filter((x) => x.id !== item.id));
       if (current?.artwork.id === item.id) {
         setCurrent(null);

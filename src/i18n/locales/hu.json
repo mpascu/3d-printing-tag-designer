@@ -118,8 +118,9 @@
     "text-no-room": "A jelenlegi beállításokkal ezen a formán nincs hely a szövegnek.",
     "lines-too-thin": "A terv egyes vonalai ebben a méretben 0,8 mm-nél vékonyabbak, és lehet, hogy nem nyomtathatók ki. Próbálj nagyobb szélességet.",
     "text-not-solid": "A szövegből nem sikerült tömör testet készíteni; csak az alap látható.",
-    "plate-too-thin": "Az alap túl vékony a hátoldali berakáshoz, ezért az kimaradt.",
-    "qr-too-small": "A címke túl kicsi a hátoldali QR-kódhoz, ezért csak a szöveg került rá."
+    "plate-too-thin": "Az alap túl vékony ahhoz, hogy bármi kerüljön a hátoldalra, ezért az üres maradt.",
+    "back-text-no-room": "A hátoldalon nincs hely a szövegnek, ezért kimaradt.",
+    "qr-too-small": "A hátoldalon nincs hely ennek a QR-kódnak, ezért kimaradt. Próbálj nagyobb címkét vagy rövidebb linket."
   },
   "document": {
     "not-a-design": "Ez a fájl nem tervfájl.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "A címke 3D előnézete. Húzd a forgatáshoz, görgess a nagyításhoz.",
     "reset": "Nézet visszaállítása",
+    "showBack": "Hátoldal mutatása",
+    "showFront": "Előoldal mutatása",
     "noWebgl": "A 3D előnézethez WebGL szükséges, de az ebben a böngészőben ki van kapcsolva. Az STL-t így is letöltheted.",
     "dimensionsLabel": "A modell méretei",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -187,7 +190,7 @@
     "thickness": "Vastagság"
   },
   "text": {
-    "title": "Szöveg",
+    "title": "Elülső szöveg",
     "make": "Készítés",
     "oneTag": "Egy címke",
     "batch": "Sorozat",
@@ -202,7 +205,6 @@
     "batchCountTruncated_other": "{{count}} címke (csak az első {{limit}} készül el).",
     "batchFitted": "A szöveg {{size}} mm-es, hogy ez is elférjen: „{{text}}”.",
     "label": "Címke szövege",
-    "sample": "Cím | Alcím",
     "samplePlaceholder": "Cím | Alcím",
     "lineSyntax": "A <code>|</code> jellel kisebb második sort, a <code>//</code> jellel teljes méretű sort adhatsz hozzá.",
     "font": "Betűtípus",
@@ -239,6 +241,20 @@
     "padding": "Oldalsó térköz",
     "offset": "Mozgatás fel / le"
   },
+  "back": {
+    "title": "Hátoldali szöveg és QR",
+    "qr": "QR-kód",
+    "qrContent": "Link vagy szöveg",
+    "qrHint": "A kód beolvasása megnyitja a linket vagy megmutatja a szöveget. Minél rövidebb, annál könnyebb beolvasni.",
+    "qrSize": "QR-kód mérete",
+    "qrResized": "{{size}} mm-es lett: ez a legközelebbi méret, amely elfér és beolvasható.",
+    "text": "Szöveg a hátoldalon",
+    "label": "Hátoldali szöveg",
+    "modeHints": {
+      "inlay": "Külön alkatrészként, az aljával egy síkban ül – többszínű nyomtatókhoz.",
+      "engraved": "Az aljába van vésve. Az egyszínű QR-kódot nehéz lehet beolvasni."
+    }
+  },
   "extras": {
     "title": "Extrák",
     "hole": "Rögzítőfurat",
@@ -260,9 +276,7 @@
     "borderHeight": "Keret magassága",
     "matchTextColour": "A szöveg színében",
     "mirror": "Tükrözés bélyegzőhöz",
-    "mirrorHint": "Vízszintesen tükrözi a címkét, így a belőle készült bélyegző olvasható szöveget nyom.",
-    "watermark": "3dtag.app a hátoldalon",
-    "watermarkHint": "A weboldal neve sík berakásként kerül az alap aljára."
+    "mirrorHint": "Vízszintesen tükrözi a címkét, így a belőle készült bélyegző olvasható szöveget nyom."
   },
   "export": {
     "formatLabel": "Fájlformátum",
@@ -509,6 +523,10 @@
       "text": {
         "title": "Add meg a szöveget",
         "body": "Írd be, mi álljon a címkén, és válassz betűtípust. Az előnézet gépelés közben frissül."
+      },
+      "back": {
+        "title": "Használd a hátoldalt is",
+        "body": "Tegyél a hátoldalra QR-kódot, szöveget vagy mindkettőt, a saját linkeddel és szavaiddal. Az előnézet megfordul, hogy megmutassa őket."
       },
       "extras": {
         "title": "Adj hozzá extrákat",

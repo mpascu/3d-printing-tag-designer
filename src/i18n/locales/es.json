@@ -118,8 +118,9 @@
     "text-no-room": "Con la configuración actual no hay espacio para el texto en esta forma.",
     "lines-too-thin": "A este tamaño, algunas líneas del diseño miden menos de 0,8 mm y puede que no se impriman. Prueba con un ancho mayor.",
     "text-not-solid": "No se pudo convertir este texto en un sólido; solo se muestra la base.",
-    "plate-too-thin": "La base es demasiado delgada para una incrustación en el reverso, así que no se incluye.",
-    "qr-too-small": "Esta etiqueta es demasiado pequeña para el código QR del reverso, así que solo se incluye el texto."
+    "plate-too-thin": "La base es demasiado delgada para poner nada en el reverso, así que se ha dejado liso.",
+    "back-text-no-room": "No hay espacio para el texto en el reverso, así que no se incluye.",
+    "qr-too-small": "No hay espacio para este código QR en el reverso, así que no se incluye. Prueba una etiqueta más grande o un enlace más corto."
   },
   "document": {
     "not-a-design": "Este archivo no es un archivo de diseño.",
@@ -156,6 +157,8 @@
   "viewer": {
     "canvasLabel": "Vista previa 3D de la etiqueta. Arrastra para girar y desplázate para hacer zoom.",
     "reset": "Restablecer vista",
+    "showBack": "Ver el reverso",
+    "showFront": "Ver el anverso",
     "noWebgl": "La vista previa 3D necesita WebGL, que está desactivado en este navegador. Aun así, puedes descargar el STL.",
     "dimensionsLabel": "Dimensiones del modelo",
     "dimensions": "{{x}} × {{y}} × {{z}} mm",
@@ -188,7 +191,7 @@
     "thickness": "Grosor"
   },
   "text": {
-    "title": "Texto",
+    "title": "Texto del anverso",
     "make": "Crear",
     "oneTag": "Una etiqueta",
     "batch": "Un lote",
@@ -205,7 +208,6 @@
     "batchCountTruncated_other": "{{count}} etiquetas (solo se usan las primeras {{limit}}).",
     "batchFitted": "El texto mide {{size}} mm, ajustado para que quepa «{{text}}».",
     "label": "Texto de la etiqueta",
-    "sample": "Título | Detalle",
     "samplePlaceholder": "Título | Subtítulo",
     "lineSyntax": "Añade una segunda línea pequeña con <code>|</code> o una de tamaño completo con <code>//</code>.",
     "font": "Fuente",
@@ -243,6 +245,20 @@
     "padding": "Margen lateral",
     "offset": "Mover arriba / abajo"
   },
+  "back": {
+    "title": "Texto y QR del reverso",
+    "qr": "Código QR",
+    "qrContent": "Enlace o texto",
+    "qrHint": "Al escanear el código se abre el enlace o se muestra el texto. Cuanto más corto, más fácil de escanear.",
+    "qrSize": "Tamaño del código QR",
+    "qrResized": "Hecho a {{size}} mm, el tamaño más cercano que cabe y se puede escanear.",
+    "text": "Texto en el reverso",
+    "label": "Texto del reverso",
+    "modeHints": {
+      "inlay": "Queda al ras de la cara inferior, como una pieza aparte, para impresoras multicolor.",
+      "engraved": "Queda hundido en la cara inferior. Un código QR de un solo color puede costar de escanear."
+    }
+  },
   "extras": {
     "title": "Extras",
     "hole": "Agujero de montaje",
@@ -264,9 +280,7 @@
     "borderHeight": "Altura del borde",
     "matchTextColour": "Mismo color que el texto",
     "mirror": "Modo espejo para sellos",
-    "mirrorHint": "Invierte la etiqueta de izquierda a derecha para que un sello hecho con ella estampe el texto legible.",
-    "watermark": "3dtag.app en el reverso",
-    "watermarkHint": "Incrusta el nombre del sitio web, al ras, en la cara inferior de la base."
+    "mirrorHint": "Invierte la etiqueta de izquierda a derecha para que un sello hecho con ella estampe el texto legible."
   },
   "export": {
     "formatLabel": "Formato de archivo",
@@ -521,6 +535,10 @@
       "text": {
         "title": "Añade tu texto",
         "body": "Escribe lo que debe decir la etiqueta y elige una fuente. La vista previa cambia mientras escribes."
+      },
+      "back": {
+        "title": "Usa también el reverso",
+        "body": "Pon un código QR, un texto o ambos en el reverso, con tu enlace y tus palabras. La vista previa se gira para mostrarlos."
       },
       "extras": {
         "title": "Añade los extras",

@@ -10,6 +10,8 @@ import type { ShapeDefinition } from '../shapes/types';
  */
 export type TextMode = 'raised' | 'inlay' | 'engraved';
 export type TextAlign = 'left' | 'center' | 'right';
+/** The back lies on the print bed, so nothing can stand out from it. */
+export type BackMode = 'inlay' | 'engraved';
 /** A hole through the plate itself, or through a ring fused to its edge. */
 export type HoleStyle = 'inside' | 'loop';
 
@@ -37,8 +39,18 @@ export interface LabelSpec {
   border: { enabled: boolean; width: number; height: number; matchTextColour: boolean };
   /** Mirror left-to-right, for stamps that print a readable impression. */
   mirror: boolean;
-  /** Inlay "3dtag.app" flat into the underside of the plate in Poppins. */
-  backWatermark: boolean;
+  /** The underside of the plate: a QR code with text under it, or either one alone. */
+  back: {
+    /** The same settings as the front text has. */
+    text: { enabled: boolean; content: string; font: string; size: number; align: TextAlign; padding: number };
+    /** `size` is the side of the code in mm. It gives way when it does not fit or could not be scanned. */
+    qr: { enabled: boolean; content: string; size: number };
+    /** How the text and the QR code are made, and how deep they go into the plate, in mm. */
+    mode: BackMode;
+    depth: number;
+    /** Vertical nudge in mm for the two together; positive moves them up. */
+    offsetY: number;
+  };
 }
 
 export interface Limit {
@@ -57,11 +69,16 @@ export const LIMITS = {
   holeDiameter: { min: 2, max: 8, step: 0.5, default: 3 },
   borderWidth: { min: 0.5, max: 5, step: 0.5, default: 1.5 },
   borderHeight: { min: 0.3, max: 5, step: 0.1, default: 1.2 },
+  backTextSize: { min: 3, max: 40, step: 0.5, default: 6 },
+  backPadding: { min: 0, max: 20, step: 0.5, default: 2 },
+  backDepth: { min: 0.2, max: 3, step: 0.1, default: 0.4 },
+  qrSize: { min: 15, max: 100, step: 1, default: 30 },
 } satisfies Record<string, Limit>;
 
 export const DEFAULT_SHAPE = 'rectangle';
 export const DEFAULT_FONT = 'poppins';
 export const MAX_TEXT_LENGTH = 200;
+export const MAX_QR_LENGTH = 300;
 
 export function defaultSpec(): LabelSpec {
   return {
@@ -81,7 +98,20 @@ export function defaultSpec(): LabelSpec {
     hole: { enabled: false, diameter: LIMITS.holeDiameter.default, anchor: 'right', style: 'inside' },
     border: { enabled: false, width: LIMITS.borderWidth.default, height: LIMITS.borderHeight.default, matchTextColour: false },
     mirror: false,
-    backWatermark: false,
+    back: {
+      text: {
+        enabled: false,
+        content: '3dtag.app',
+        font: DEFAULT_FONT,
+        size: LIMITS.backTextSize.default,
+        align: 'center',
+        padding: LIMITS.backPadding.default,
+      },
+      qr: { enabled: false, content: 'https://3dtag.app', size: LIMITS.qrSize.default },
+      mode: 'inlay',
+      depth: LIMITS.backDepth.default,
+      offsetY: LIMITS.offsetY.default,
+    },
   };
 }
 
@@ -95,6 +125,34 @@ export function clampTo(value: unknown, limit: Limit): number {
 
 function oneOf<T extends string>(value: unknown, options: readonly T[], fallback: T): T {
   return options.includes(value as T) ? (value as T) : fallback;
+}
+
+const ALIGNS = ['left', 'center', 'right'] as const;
+
+/** `legacy` is the switch designs had before the back could be edited: it put the default text and QR code there. */
+function sanitizeBack(input: unknown, legacy: boolean, isFont: (id: unknown) => id is string): LabelSpec['back'] {
+  const base = defaultSpec().back;
+  if (!isRecord(input)) return { ...base, text: { ...base.text, enabled: legacy }, qr: { ...base.qr, enabled: legacy } };
+  const text = isRecord(input.text) ? input.text : {};
+  const qr = isRecord(input.qr) ? input.qr : {};
+  return {
+    text: {
+      enabled: text.enabled === true,
+      content: typeof text.content === 'string' ? text.content.slice(0, MAX_TEXT_LENGTH) : base.text.content,
+      font: isFont(text.font) ? text.font : DEFAULT_FONT,
+      size: clampTo(text.size, LIMITS.backTextSize),
+      align: oneOf(text.align, ALIGNS, 'center'),
+      padding: clampTo(text.padding, LIMITS.backPadding),
+    },
+    qr: {
+      enabled: qr.enabled === true,
+      content: typeof qr.content === 'string' ? qr.content.slice(0, MAX_QR_LENGTH) : base.qr.content,
+      size: clampTo(qr.size, LIMITS.qrSize),
+    },
+    mode: oneOf(input.mode, ['inlay', 'engraved'] as const, 'inlay'),
+    depth: clampTo(input.depth, LIMITS.backDepth),
+    offsetY: clampTo(input.offsetY, LIMITS.offsetY),
+  };
 }
 
 /**
@@ -122,7 +180,8 @@ export function sanitizeSpec(input: unknown, knownFonts?: readonly string[], ext
   const textIn = isRecord(input.text) ? input.text : {};
   const holeIn = isRecord(input.hole) ? input.hole : {};
   const borderIn = isRecord(input.border) ? input.border : {};
-  const font = typeof textIn.font === 'string' && (!knownFonts || knownFonts.includes(textIn.font)) ? textIn.font : DEFAULT_FONT;
+  const isFont = (id: unknown): id is string => typeof id === 'string' && (!knownFonts || knownFonts.includes(id));
+  const font = isFont(textIn.font) ? textIn.font : DEFAULT_FONT;
   const anchors = def.holeAnchors;
 
   return {
@@ -135,7 +194,7 @@ export function sanitizeSpec(input: unknown, knownFonts?: readonly string[], ext
       size: clampTo(textIn.size, LIMITS.textSize),
       height: clampTo(textIn.height, LIMITS.textHeight),
       mode: oneOf(textIn.mode, ['raised', 'inlay', 'engraved'] as const, 'raised'),
-      align: oneOf(textIn.align, ['left', 'center', 'right'] as const, 'center'),
+      align: oneOf(textIn.align, ALIGNS, 'center'),
       padding: clampTo(textIn.padding, LIMITS.padding),
       offsetY: clampTo(textIn.offsetY, LIMITS.offsetY),
     },
@@ -154,6 +213,6 @@ export function sanitizeSpec(input: unknown, knownFonts?: readonly string[], ext
       matchTextColour: borderIn.matchTextColour === true,
     },
     mirror: input.mirror === true,
-    backWatermark: input.backWatermark === true,
+    back: sanitizeBack(input.back, input.backWatermark === true, isFont),
   };
 }

@@ -4,10 +4,10 @@ import { persist } from 'zustand/middleware';
 import { FONT_IDS } from '../fonts/catalog';
 import type { ExportFormat } from '../export/download';
 import { hexColour, parseDocument, type ParsedDocument } from '../model/document';
-import { defaultSpec, sanitizeSpec, type LabelSpec } from '../model/spec';
+import { sanitizeSpec, type LabelSpec } from '../model/spec';
 import { keepArtwork, touchArtwork } from '../shapes/custom';
 import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, registerArtwork, unregisterArtwork } from '../shapes/registry';
-import { cleanSeed, freshSeed, isFreshSpec, seededSpec, type Seed } from './fresh';
+import { FRESH_COLOURS, freshSpec, hasFreshColours, isFormerFreshSpec } from './fresh';
 
 export type { Theme };
 
@@ -32,8 +32,6 @@ interface AppState {
   holeBeforePreset: Pick<LabelSpec['hole'], 'enabled' | 'style'> | null;
   /** The backend id of the currently open saved design, or null for an unsaved draft. */
   designId: string | null;
-  /** The sample text and font a fresh design was last given (see `fresh.ts`), or null if it never was. */
-  seed: Seed | null;
   /** Something the user should be told, such as why a file could not be opened. Not saved. */
   notice: Notice | null;
 
@@ -44,7 +42,9 @@ interface AppState {
   setHole(patch: Partial<LabelSpec['hole']>): void;
   setBorder(patch: Partial<LabelSpec['border']>): void;
   setMirror(value: boolean): void;
-  setBackWatermark(value: boolean): void;
+  setBack(patch: Partial<Omit<LabelSpec['back'], 'text' | 'qr'>>): void;
+  setBackText(patch: Partial<LabelSpec['back']['text']>): void;
+  setBackQr(patch: Partial<LabelSpec['back']['qr']>): void;
   setBatch(patch: Partial<AppState['batch']>): void;
   /** Replaces the whole spec, e.g. from an import or a generated design. */
   loadSpec(input: unknown): void;
@@ -59,23 +59,13 @@ interface AppState {
   setColour(part: 'plate' | 'text', value: string): void;
   setExportFormat(format: ExportFormat): void;
   toggleTheme(): void;
-  /** Starts over with a fresh design, in the language in use. */
+  /** Starts over with a fresh design. */
   reset(): void;
-  /**
-   * Puts the sample of the language in use into a design nobody has touched,
-   * as when the app starts or the language changes. An edited design, or one
-   * with a saved copy, is left as it is.
-   */
-  reseed(): void;
 }
 
 const clean = (spec: LabelSpec) => sanitizeSpec(spec, FONT_IDS);
 
-/** A fresh design for the language in use, with the note of what was put in it. */
-const fresh = () => {
-  const seed = freshSeed();
-  return { spec: clean(seededSpec(seed)), seed };
-};
+const fresh = () => ({ spec: clean(freshSpec()), colours: FRESH_COLOURS });
 
 export const SHAPE_MISSING_NOTICE: Notice = { key: 'notices.shapeMissing' };
 
@@ -87,16 +77,14 @@ export const STORE_KEY = 'tag-generator:v1';
 
 export const useStore = create<AppState>()(
   persist(
-    (set, get) => ({
-      spec: defaultSpec(),
-      seed: null,
+    (set) => ({
+      ...fresh(),
       shapeMemory: {},
       holeBeforePreset: null,
       designId: null,
       notice: null,
       batch: { enabled: false, raw: '' },
       theme: 'light',
-      colours: { plate: null, text: null },
       exportFormat: '3mf',
 
       setShape: (id) =>
@@ -122,7 +110,9 @@ export const useStore = create<AppState>()(
             holeBeforePreset = { enabled: hole.enabled, style: hole.style };
             hole = { ...hole, ...preset };
           }
-          return { shapeMemory, holeBeforePreset, spec: clean({ ...s.spec, shape: { id, params }, hole }) };
+          // The colours of the fresh design were not picked by anyone, so a shape with colours of its own gets to show them.
+          const colours = getShape(id).defaultColours && hasFreshColours(s.colours) ? { plate: null, text: null } : s.colours;
+          return { shapeMemory, holeBeforePreset, colours, spec: clean({ ...s.spec, shape: { id, params }, hole }) };
         }),
       setShapeParam: (key, value) =>
         set((s) => ({ spec: clean({ ...s.spec, shape: { ...s.spec.shape, params: { ...s.spec.shape.params, [key]: value } } }) })),
@@ -131,7 +121,9 @@ export const useStore = create<AppState>()(
       setHole: (patch) => set((s) => ({ spec: clean({ ...s.spec, hole: { ...s.spec.hole, ...patch } }) })),
       setBorder: (patch) => set((s) => ({ spec: clean({ ...s.spec, border: { ...s.spec.border, ...patch } }) })),
       setMirror: (value) => set((s) => ({ spec: { ...s.spec, mirror: value } })),
-      setBackWatermark: (value) => set((s) => ({ spec: { ...s.spec, backWatermark: value } })),
+      setBack: (patch) => set((s) => ({ spec: clean({ ...s.spec, back: { ...s.spec.back, ...patch } }) })),
+      setBackText: (patch) => set((s) => ({ spec: clean({ ...s.spec, back: { ...s.spec.back, text: { ...s.spec.back.text, ...patch } } }) })),
+      setBackQr: (patch) => set((s) => ({ spec: clean({ ...s.spec, back: { ...s.spec.back, qr: { ...s.spec.back.qr, ...patch } } }) })),
       setBatch: (patch) => set((s) => ({ batch: { ...s.batch, ...patch } })),
       loadSpec: (input) => set({ spec: sanitizeSpec(input, FONT_IDS) }),
       loadDocument: (input, options) => {
@@ -162,28 +154,26 @@ export const useStore = create<AppState>()(
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, notice: null, batch: { enabled: false, raw: '' }, colours: { plate: null, text: null } }),
-      reseed: () => {
-        const { spec, seed, designId } = get();
-        if (designId !== null || !isFreshSpec(spec, seed)) return;
-        const next = fresh();
-        // Nothing to do, and nothing to write to storage, when it is already in place.
-        if (JSON.stringify(next.spec) !== JSON.stringify(spec) || JSON.stringify(next.seed) !== JSON.stringify(seed)) set(next);
-      },
+      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, notice: null, batch: { enabled: false, raw: '' } }),
     }),
     {
       name: STORE_KEY,
-      partialize: ({ spec, seed, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, seed, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
+      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
       merge: (saved, current) => {
-        const s = (saved ?? {}) as Partial<AppState>;
+        if (!saved) return current;
+        const s = saved as Partial<AppState> & { seed?: unknown };
         const spec = sanitizeSpec(s.spec, FONT_IDS);
+        const colours = { plate: hexColour(s.colours?.plate), text: hexColour(s.colours?.text) };
+        const designId = typeof s.designId === 'string' && s.designId.length > 0 && s.designId.length <= 64 ? s.designId : null;
         const savedShape: unknown = s.spec?.shape?.id;
+        const shapeMissing = typeof savedShape === 'string' && isCustomShapeId(savedShape) && spec.shape.id !== savedShape;
+        const inUse = designId !== null || shapeMissing || colours.plate !== null || colours.text !== null || Boolean(s.batch?.raw);
+        const untouched = !inUse && isFormerFreshSpec(spec, s.seed);
         return {
           ...current,
-          spec,
-          seed: cleanSeed(s.seed),
-          designId: typeof s.designId === 'string' && s.designId.length > 0 && s.designId.length <= 64 ? s.designId : null,
-          notice: typeof savedShape === 'string' && isCustomShapeId(savedShape) && spec.shape.id !== savedShape ? SHAPE_MISSING_NOTICE : null,
+          ...(untouched ? fresh() : { spec, colours }),
+          designId,
+          notice: shapeMissing ? SHAPE_MISSING_NOTICE : null,
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},
           holeBeforePreset: s.holeBeforePreset
             ? { enabled: s.holeBeforePreset.enabled === true, style: s.holeBeforePreset.style === 'loop' ? 'loop' : 'inside' }
@@ -193,7 +183,6 @@ export const useStore = create<AppState>()(
             raw: typeof s.batch?.raw === 'string' ? s.batch.raw.slice(0, 20_000) : '',
           },
           theme: s.theme === 'dark' ? 'dark' : 'light',
-          colours: { plate: hexColour(s.colours?.plate), text: hexColour(s.colours?.text) },
           exportFormat: s.exportFormat === 'stl' ? 'stl' : '3mf',
         };
       },
