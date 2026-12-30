@@ -69,6 +69,29 @@ describe('artwork kept in the browser', () => {
     expect(stored(storage).map((entry) => [entry.record.id, entry.usedAt])).toEqual([['a', 50], ['b', 2], ['c', 60]]);
   });
 
+  it('holds the artwork of the open tag without listing it, one at a time', async () => {
+    const storage = fakeStorage({ [ARTWORKS]: entries('mine') });
+    vi.stubGlobal('localStorage', storage);
+    vi.stubGlobal('window', { localStorage: storage });
+    const { registerArtwork } = await import('../src/shapes/registry');
+    const { useStore } = await import('../src/state/store');
+    const { specFromPreset } = await import('../src/model/presets');
+    const first = registerArtwork(record('first'), { listed: false });
+    const second = registerArtwork(record('second'), { listed: false });
+    useStore.getState().startTag({ ...specFromPreset({}), shape: { id: first, params: {} } });
+    expect(stored(storage).map((entry) => entry.record.id)).toEqual(['mine', 'first']);
+    useStore.getState().setShape(second);
+    useStore.getState().setShape('art:mine');
+    useStore.getState().setShape(second);
+    expect(stored(storage).map((entry) => entry.record.id)).toEqual(['mine', 'second']);
+
+    vi.resetModules();
+    const { hasShape, listCustomShapes } = await import('../src/shapes/registry');
+    expect(hasShape('art:second')).toBe(true);
+    expect(listCustomShapes().map((shape) => shape.id)).toEqual(['art:mine']);
+    expect((await import('../src/state/store')).useStore.getState().spec.shape.id).toBe('art:second');
+  });
+
   it('drops the least recently used artwork when a twenty-first is added', async () => {
     const ids = Array.from({ length: 20 }, (_, i) => `a${i}`);
     const storage = fakeStorage({ [ARTWORKS]: entries(...ids) });

@@ -135,6 +135,7 @@ interface Events {
   user_registered: { provider: string };
   user_signed_in: { provider: string };
   user_signed_out: undefined;
+  username_chosen: undefined;
   account_merged: { claimed_designs: number };
   account_deleted: undefined;
 

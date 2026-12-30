@@ -543,6 +543,7 @@
     "publish": "No s'ha pogut publicar el disseny. Torna-ho a provar.",
     "report": "No s'ha pogut enviar la denúncia. Torna-ho a provar.",
     "unpublish": "No s'ha pogut treure el disseny. Torna-ho a provar.",
+    "username": "No s'ha pogut carregar o desar el nom d'usuari. Torna-ho a provar.",
     "api": {
       "design-limit": "Has arribat al límit de dissenys desats. Suprimeix-ne un per desar-ne un altre.",
       "design-limit-anonymous": "Has arribat al límit de dissenys desats. Inicia la sessió per desar-ne més o suprimeix-ne un per desar-ne un altre.",
@@ -570,9 +571,12 @@
       "photo-too-large": "Aquesta foto és massa gran.",
       "photos-unavailable": "Ara mateix no es pot dibuixar a partir d'una foto.",
       "waiting-limit": "Has arribat al màxim de dissenys pendents d'aprovació. Torna-ho a provar quan n'hàgim revisat algun.",
-      "bad-author": "Indica de qui és el disseny, amb un nom curt.",
       "invalid-preset": "Aquest tipus d'etiqueta ja no està disponible.",
-      "invalid-tags": "Un d'aquests estils ja no està disponible."
+      "invalid-tags": "Un d'aquests estils ja no està disponible.",
+      "bad-username": "Aquest nom d'usuari és massa curt o té caràcters no permesos.",
+      "username-taken": "Aquest nom d'usuari no està disponible. Prova'n un altre.",
+      "username-set": "Ja tens un nom d'usuari.",
+      "username-required": "Tria un nom d'usuari abans de publicar."
     },
     "status": {
       "401": "Inicia la sessió per fer això.",
@@ -726,6 +730,14 @@
     "deleteBody": "Això suprimeix de manera permanent el teu compte, tots els teus dissenys desats i publicats, els dibuixos personalitzats i els enllaços per compartir. No es pot desfer.",
     "deleting": "S'està suprimint…"
   },
+  "username": {
+    "title": "Tria un nom d'usuari",
+    "body": "La galeria el mostra al costat dels dissenys que publiques, en lloc del teu nom o la teva adreça electrònica.",
+    "label": "Nom d'usuari",
+    "hint": "De 3 a 20 lletres (a–z), números, punts, guions o guions baixos. No el podràs canviar més endavant.",
+    "save": "Desa el nom d'usuari",
+    "later": "Ara no"
+  },
   "designs": {
     "save": "Desa el disseny",
     "saving": "S'està desant…",
@@ -862,7 +874,7 @@
       "gallery": "Dissenys publicats: una còpia del disseny, el nom que li dones i el nom que tries mostrar com a autor. Un cop l'hem aprovat, qualsevol persona el pot veure i fer servir. El contingut d'un codi QR no es publica, i tu decideixes si es publica el teu text. També desem quins dissenys t'agraden o denuncies, cosa que els altres no poden veure.",
       "ai": "Formes creades amb IA: la teva descripció, els canvis que demanes i les opcions triades amb ells s'envien a un servei d'IA (Google Gemini o QuiverAI), que dibuixa la forma. Els emmagatzemem juntament amb el resultat, i és possible que els revisem per evitar-ne un ús indegut, així que no posis dades personals en una descripció. Per aplicar els límits diaris i per comptar quantes vegades es fa servir un disseny, també emmagatzemem un hash unidireccional de la teva adreça IP, no l'adreça mateixa.",
       "photo": "Fotos: la foto que tries es redueix al teu navegador i s'envia a Google Gemini només per a aquell dibuix. No l'emmagatzemem. No facis servir una foto d'una persona que no hi hagi donat el consentiment.",
-      "account": "El teu compte, si inicies la sessió: la teva adreça electrònica i, amb l'inici de sessió amb Google, el nom i la foto de perfil que ens dona Google. Les contrasenyes només s'emmagatzemen en forma de hash. T'enviem correus per confirmar la teva adreça i, quan ho demanes, per restablir la contrasenya."
+      "account": "El teu compte, si inicies la sessió: la teva adreça electrònica i, amb l'inici de sessió amb Google, el nom i la foto de perfil que ens dona Google. Les contrasenyes només s'emmagatzemen en forma de hash. T'enviem correus per confirmar la teva adreça i, quan ho demanes, per restablir la contrasenya. També desem el nom d'usuari que tries, que tothom pot veure als dissenys que publiques."
     },
     "where": {
       "title": "On s'emmagatzema",

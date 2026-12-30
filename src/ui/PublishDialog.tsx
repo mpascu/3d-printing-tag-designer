@@ -10,6 +10,7 @@ import { useAccount } from '../state/account';
 import { useCatalogue } from '../state/catalogue';
 import { useStore } from '../state/store';
 import { say } from '../state/toast';
+import { useDrawingStyles } from '../state/drawings';
 import { Bubbles, Switch } from './controls';
 import { Dialog } from './Dialog';
 import { DesignPicture } from './TagPicture';
@@ -24,12 +25,13 @@ export default function PublishDialog() {
   const startedFrom = useStore((s) => s.preset);
   const presets = useCatalogue((s) => s.presets);
   const styles = useCatalogue((s) => s.styles);
-  const user = useAccount((s) => s.user);
+  const username = useAccount((s) => s.username) ?? '';
+  const drawnIn = useDrawingStyles((s) => s.byShape[spec.shape.id]);
   const [name, setName] = useState(() => shapeName(t, getShape(spec.shape.id)));
-  // The first of their names, which is as much as most would want to show.
-  const [author, setAuthor] = useState(() => user?.name?.split(' ')[0] ?? '');
   const [preset, setPreset] = useState(startedFrom ?? '');
-  const [picked, setPicked] = useState<string[]>([]);
+  /** Null until the user picks: until then they are the ones the shape was drawn in, as far as those are still offered. */
+  const [chosen, setChosen] = useState<string[] | null>(null);
+  const picked = chosen ?? (drawnIn ?? []).filter((slug) => styles.some((s) => s.slug === slug)).slice(0, MAX_STYLES);
   const [hideText, setHideText] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +60,7 @@ export default function PublishDialog() {
       },
     };
   }, [spec, hideText, backWords, t]);
-  const ready = name.trim() !== '' && author.trim() !== '' && !sending;
+  const ready = name.trim() !== '' && !sending;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -66,7 +68,7 @@ export default function PublishDialog() {
     setSending(true);
     setError(null);
     try {
-      const design = await publishDesign({ document: toDocument(shown, colours), name: name.trim(), author: author.trim(), preset: preset || null, styles: picked });
+      const design = await publishDesign({ document: toDocument(shown, colours), name: name.trim(), preset: preset || null, styles: picked });
       useAccount.setState((s) => ({ publishing: false, revision: s.revision + 1 }));
       say(t('publish.sent', { name: design.name }), { label: t('publish.seeMine'), page: 'gallery', query: { show: 'mine' } });
       track('design_published', { has_preset: preset !== '', styles: picked.length, text_hidden: words !== '' && hideText });
@@ -96,8 +98,8 @@ export default function PublishDialog() {
             <input id="publish-name" type="text" required value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="field">
-            <label htmlFor="publish-author">{t('publish.author')}</label>
-            <input id="publish-author" type="text" required value={author} maxLength={30} onChange={(e) => setAuthor(e.target.value)} />
+            <span className="field-label">{t('publish.author')}</span>
+            <strong>{username}</strong>
           </div>
           <div className="field">
             <label htmlFor="publish-preset">{t('presets.label')}</label>
@@ -116,7 +118,7 @@ export default function PublishDialog() {
                 <span className="field-label">{t('styles.label')}</span>
                 <span className="hint">{t('styles.upTo', { count: MAX_STYLES })}</span>
               </div>
-              <Bubbles label={t('styles.label')} options={styles.map((s) => ({ value: s.slug, label: styleName(t, s) }))} picked={picked} max={MAX_STYLES} onChange={setPicked} />
+              <Bubbles label={t('styles.label')} options={styles.map((s) => ({ value: s.slug, label: styleName(t, s) }))} picked={picked} max={MAX_STYLES} onChange={setChosen} />
             </div>
           )}
           {(words || spec.back.qr.enabled) && (

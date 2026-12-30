@@ -550,6 +550,7 @@
     "publish": "Nie udało się opublikować projektu. Spróbuj ponownie.",
     "report": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
     "unpublish": "Nie udało się usunąć projektu z galerii. Spróbuj ponownie.",
+    "username": "Nie udało się wczytać lub zapisać nazwy użytkownika. Spróbuj ponownie.",
     "api": {
       "design-limit": "Osiągnięto limit zapisanych projektów. Usuń jeden, aby zapisać kolejny.",
       "design-limit-anonymous": "Osiągnięto limit zapisanych projektów. Zaloguj się, aby zapisać więcej, albo usuń jeden.",
@@ -577,9 +578,12 @@
       "photo-too-large": "To zdjęcie jest za duże.",
       "photos-unavailable": "Rysowanie ze zdjęcia jest chwilowo niedostępne.",
       "waiting-limit": "Osiągnięto limit projektów czekających na akceptację. Spróbuj ponownie, gdy część z nich zostanie sprawdzona.",
-      "bad-author": "Podaj krótką nazwę autora projektu.",
       "invalid-preset": "Ten rodzaj plakietki nie jest już dostępny.",
-      "invalid-tags": "Jeden z tych stylów nie jest już dostępny."
+      "invalid-tags": "Jeden z tych stylów nie jest już dostępny.",
+      "bad-username": "Ta nazwa użytkownika jest za krótka lub zawiera niedozwolone znaki.",
+      "username-taken": "Ta nazwa użytkownika jest niedostępna. Spróbuj innej.",
+      "username-set": "Masz już nazwę użytkownika.",
+      "username-required": "Wybierz nazwę użytkownika, zanim opublikujesz projekt."
     },
     "status": {
       "401": "Zaloguj się, aby to zrobić.",
@@ -736,6 +740,14 @@
     "deleteBody": "Spowoduje to trwałe usunięcie Twojego konta, wszystkich zapisanych i opublikowanych projektów, własnych grafik i linków do udostępniania. Tej operacji nie można cofnąć.",
     "deleting": "Usuwanie…"
   },
+  "username": {
+    "title": "Wybierz nazwę użytkownika",
+    "body": "Galeria pokazuje ją przy opublikowanych przez Ciebie projektach zamiast imienia i nazwiska lub adresu e-mail.",
+    "label": "Nazwa użytkownika",
+    "hint": "Od 3 do 20 liter (a–z), cyfr, kropek, łączników lub podkreśleń. Później nie można jej zmienić.",
+    "save": "Zapisz nazwę",
+    "later": "Nie teraz"
+  },
   "designs": {
     "save": "Zapisz projekt",
     "saving": "Zapisywanie…",
@@ -874,7 +886,7 @@
       "gallery": "Opublikowane projekty: kopia projektu, nazwa, którą mu nadajesz, oraz wybrana przez Ciebie nazwa, która ma być pokazywana jako autor. Gdy zatwierdzimy projekt, każdy może go zobaczyć i go użyć. Zawartość kodu QR nie jest publikowana, a o tym, czy publikowany jest Twój tekst, decydujesz Ty. Przechowujemy też informacje o tym, które projekty lubisz lub zgłaszasz; inni ich nie widzą.",
       "ai": "Kształty tworzone z AI: Twój opis, zmiany, o które prosisz, i wybrane do nich opcje są przekazywane usłudze AI (Google Gemini lub QuiverAI), która rysuje kształt. Przechowujemy je razem z wynikiem i możemy je przeglądać, aby zapobiegać nadużyciom, więc nie podawaj w opisie danych osobowych. Aby egzekwować dzienne limity i liczyć, jak często projekt jest używany, przechowujemy też jednokierunkowy skrót (hash) Twojego adresu IP, a nie sam adres.",
       "photo": "Zdjęcia: wybrane przez Ciebie zdjęcie jest zmniejszane w Twojej przeglądarce i przekazywane usłudze Google Gemini na potrzeby tego jednego rysunku. Nie przechowujemy go. Nie używaj zdjęcia osoby, która nie wyraziła na to zgody.",
-      "account": "Twoje konto, jeśli się zalogujesz: Twój adres e-mail, a przy logowaniu przez Google także imię i nazwisko oraz zdjęcie profilowe, które przekazuje nam Google. Hasło jest przechowywane wyłącznie w postaci skrótu (hash). Wysyłamy Ci e-maile, aby potwierdzić Twój adres oraz, na Twoją prośbę, aby zresetować hasło."
+      "account": "Twoje konto, jeśli się zalogujesz: Twój adres e-mail, a przy logowaniu przez Google także imię i nazwisko oraz zdjęcie profilowe, które przekazuje nam Google. Hasło jest przechowywane wyłącznie w postaci skrótu (hash). Wysyłamy Ci e-maile, aby potwierdzić Twój adres oraz, na Twoją prośbę, aby zresetować hasło. Przechowujemy też wybraną przez Ciebie nazwę użytkownika, którą każdy widzi przy opublikowanych przez Ciebie projektach."
     },
     "where": {
       "title": "Gdzie to jest przechowywane",

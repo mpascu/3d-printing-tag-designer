@@ -543,6 +543,7 @@
     "publish": "Le projet n’a pas pu être publié. Veuillez réessayer.",
     "report": "Le signalement n’a pas pu être envoyé. Veuillez réessayer.",
     "unpublish": "Le projet n’a pas pu être retiré. Veuillez réessayer.",
+    "username": "Le nom d’utilisateur n’a pas pu être chargé ou enregistré. Veuillez réessayer.",
     "api": {
       "design-limit": "Vous avez atteint la limite de projets enregistrés. Supprimez-en un pour en enregistrer un autre.",
       "design-limit-anonymous": "Vous avez atteint la limite de projets enregistrés. Connectez-vous pour en enregistrer davantage, ou supprimez-en un.",
@@ -570,9 +571,12 @@
       "photo-too-large": "Cette photo est trop volumineuse.",
       "photos-unavailable": "Le dessin à partir d’une photo n’est pas disponible pour le moment.",
       "waiting-limit": "Vous avez atteint le nombre maximal de projets en attente d’approbation. Réessayez quand certains auront été examinés.",
-      "bad-author": "Indiquez qui a créé le projet, avec un nom court.",
       "invalid-preset": "Ce type d’étiquette n’est plus disponible.",
-      "invalid-tags": "L’un de ces styles n’est plus disponible."
+      "invalid-tags": "L’un de ces styles n’est plus disponible.",
+      "bad-username": "Ce nom d’utilisateur est trop court ou contient des caractères non autorisés.",
+      "username-taken": "Ce nom d’utilisateur n’est pas disponible. Essayez-en un autre.",
+      "username-set": "Vous avez déjà un nom d’utilisateur.",
+      "username-required": "Choisissez un nom d’utilisateur avant de publier."
     },
     "status": {
       "401": "Connectez-vous pour effectuer cette action.",
@@ -726,6 +730,14 @@
     "deleteBody": "Cette action supprime définitivement votre compte, tous vos projets enregistrés et publiés, vos formes personnalisées et vos liens de partage. Elle est irréversible.",
     "deleting": "Suppression…"
   },
+  "username": {
+    "title": "Choisissez un nom d’utilisateur",
+    "body": "La galerie l’affiche à côté des projets que vous publiez, à la place de votre nom ou de votre adresse e-mail.",
+    "label": "Nom d’utilisateur",
+    "hint": "3 à 20 lettres (a–z), chiffres, points, tirets ou tirets bas. Vous ne pourrez pas le modifier ensuite.",
+    "save": "Enregistrer le nom",
+    "later": "Pas maintenant"
+  },
   "designs": {
     "save": "Enregistrer le projet",
     "saving": "Enregistrement…",
@@ -862,7 +874,7 @@
       "gallery": "Projets publiés : une copie du projet, le nom que vous lui donnez et le nom d’auteur sous lequel vous choisissez d’apparaître. Une fois que nous l’avons approuvé, tout le monde peut le voir et l’utiliser. Le contenu d’un code QR n’est pas publié, et c’est vous qui décidez si votre texte l’est. Nous conservons aussi la liste des projets que vous aimez ou signalez, que les autres ne peuvent pas voir.",
       "ai": "Formes créées avec l’IA : votre description, les modifications que vous demandez et les options choisies avec elles sont transmises à un service d’IA (Google Gemini ou QuiverAI), qui dessine la forme. Nous les stockons, ainsi que le résultat, et nous pouvons les consulter pour prévenir les abus ; n’indiquez donc aucune information personnelle dans une description. Pour faire respecter les limites quotidiennes et pour compter combien de fois un projet est utilisé, nous stockons aussi un hachage à sens unique de votre adresse IP, et non l’adresse elle-même.",
       "photo": "Photos : une photo que vous choisissez est réduite dans votre navigateur, puis transmise à Google Gemini pour ce seul dessin. Nous ne la stockons pas. N’utilisez pas la photo d’une personne qui n’a pas donné son accord.",
-      "account": "Votre compte, si vous vous connectez : votre adresse e-mail et, avec la connexion Google, le nom et la photo de profil que Google nous communique. Un mot de passe n’est stocké que sous forme hachée. Nous vous envoyons un e-mail pour confirmer votre adresse et, quand vous le demandez, pour réinitialiser votre mot de passe."
+      "account": "Votre compte, si vous vous connectez : votre adresse e-mail et, avec la connexion Google, le nom et la photo de profil que Google nous communique. Un mot de passe n’est stocké que sous forme hachée. Nous vous envoyons un e-mail pour confirmer votre adresse et, quand vous le demandez, pour réinitialiser votre mot de passe. Nous stockons aussi le nom d’utilisateur que vous choisissez, visible par tous sur les projets que vous publiez."
     },
     "where": {
       "title": "Où vos données sont stockées",

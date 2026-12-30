@@ -78,7 +78,9 @@ cannot be reached.
 
 Published designs are copies: changing or deleting your own does not change
 them. Your text can be replaced with sample text before publishing, and what a
-QR code holds is always left out. The pictures are drawn from outlines
+QR code holds is always left out. A design is shown under the username of
+whoever published it, which is asked for after signing in for the first time.
+The form starts with the style tags the tag's drawing was made with. The pictures are drawn from outlines
 (`src/model/flat.ts`), never from artwork as it arrived.
 
 ## Design files
@@ -342,7 +344,8 @@ otherwise behaves like the artwork shapes above. `registerArtwork` in
   the outlines the app works out, so a script or a link in the file does nothing.
 - The browser keeps the last 20 artworks used, up to 2 MB
   (`src/shapes/custom.ts`), so a design that uses one is still there after a
-  reload. If the artwork is gone, the design opens with the default shape and
+  reload. A drawing that was not saved as one of "My shapes" is held only while
+  the open design uses it. If the artwork is gone, the design opens with the default shape and
   says so.
 
 ## AI shape generation

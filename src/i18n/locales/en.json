@@ -536,6 +536,7 @@
     "publish": "The design could not be published. Please try again.",
     "report": "The report could not be sent. Please try again.",
     "unpublish": "The design could not be removed. Please try again.",
+    "username": "The username could not be loaded or saved. Please try again.",
     "api": {
       "design-limit": "You have reached the limit of saved designs. Delete one to save another.",
       "design-limit-anonymous": "You have reached the limit of saved designs. Sign in to save more, or delete one to save another.",
@@ -563,9 +564,12 @@
       "photo-too-large": "This photo is too large.",
       "photos-unavailable": "Drawing from a photo is not available right now.",
       "waiting-limit": "You have as many designs waiting for approval as you can. Try again once some have been looked at.",
-      "bad-author": "Say who the design is by, with a short name.",
       "invalid-preset": "This kind of tag is not available any more.",
-      "invalid-tags": "One of these styles is not available any more."
+      "invalid-tags": "One of these styles is not available any more.",
+      "bad-username": "This username is too short, or has characters it cannot have.",
+      "username-taken": "This username is not available. Try another one.",
+      "username-set": "You already have a username.",
+      "username-required": "Choose a username before you publish."
     },
     "status": {
       "401": "Please sign in to do this.",
@@ -716,6 +720,14 @@
     "deleteBody": "This permanently deletes your account, all of your saved and published designs, custom artwork, and share links. This cannot be undone.",
     "deleting": "Deleting…"
   },
+  "username": {
+    "title": "Choose a username",
+    "body": "The gallery shows it next to the designs you publish, instead of your name or email address.",
+    "label": "Username",
+    "hint": "3 to 20 letters (a–z), numbers, dots, dashes or underscores. You cannot change it later.",
+    "save": "Save username",
+    "later": "Not now"
+  },
   "designs": {
     "save": "Save design",
     "saving": "Saving…",
@@ -850,7 +862,7 @@
       "gallery": "Published designs: a copy of the design, the name you give it and the name you choose to be shown as its maker. Once we have approved it, anyone can see it and use it. The content of a QR code is not published, and you decide whether your text is. We also keep which designs you like or report, which others cannot see.",
       "ai": "Shapes created with AI: your description, the changes you ask for and the options chosen with them are passed to an AI service (Google Gemini or QuiverAI), which draws the shape. We store them and the result, and we may look at them to prevent misuse, so leave personal details out of a description. To enforce the daily limits and to count how often a design is used, we also store a one-way hash of your IP address, not the address itself.",
       "photo": "Photos: a photo you choose is made smaller in your browser and passed to Google Gemini for that one drawing. We do not store it. Do not use a photo of a person who has not agreed to it.",
-      "account": "Your account, if you sign in: your email address and, with Google sign-in, the name and profile picture Google gives us. A password is stored only in hashed form. We email you to confirm your address and, when you ask, to reset your password."
+      "account": "Your account, if you sign in: your email address and, with Google sign-in, the name and profile picture Google gives us. A password is stored only in hashed form. We email you to confirm your address and, when you ask, to reset your password. We also store the username you choose, which everyone can see on designs you publish."
     },
     "where": {
       "title": "Where it is stored",

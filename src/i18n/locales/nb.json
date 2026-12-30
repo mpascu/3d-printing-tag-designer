@@ -536,6 +536,7 @@
     "publish": "Designet kunne ikke publiseres. Prøv igjen.",
     "report": "Rapporten kunne ikke sendes. Prøv igjen.",
     "unpublish": "Designet kunne ikke fjernes. Prøv igjen.",
+    "username": "Brukernavnet kunne ikke lastes inn eller lagres. Prøv igjen.",
     "api": {
       "design-limit": "Du har nådd grensen for lagrede design. Slett ett for å lagre et nytt.",
       "design-limit-anonymous": "Du har nådd grensen for lagrede design. Logg inn for å lagre flere, eller slett ett.",
@@ -563,9 +564,12 @@
       "photo-too-large": "Bildet er for stort.",
       "photos-unavailable": "Tegning ut fra et bilde er ikke tilgjengelig akkurat nå.",
       "waiting-limit": "Du har så mange design til godkjenning som du kan ha. Prøv igjen når vi har sett på noen av dem.",
-      "bad-author": "Skriv hvem designet er laget av, med et kort navn.",
       "invalid-preset": "Denne typen skilt er ikke lenger tilgjengelig.",
-      "invalid-tags": "En av disse stilene er ikke lenger tilgjengelig."
+      "invalid-tags": "En av disse stilene er ikke lenger tilgjengelig.",
+      "bad-username": "Dette brukernavnet er for kort eller har tegn som ikke er tillatt.",
+      "username-taken": "Dette brukernavnet er ikke tilgjengelig. Prøv et annet.",
+      "username-set": "Du har allerede et brukernavn.",
+      "username-required": "Velg et brukernavn før du publiserer."
     },
     "status": {
       "401": "Logg inn for å gjøre dette.",
@@ -716,6 +720,14 @@
     "deleteBody": "Dette sletter kontoen din permanent, sammen med alle de lagrede og publiserte designene dine, din egen grafikk og delingslenkene dine. Dette kan ikke angres.",
     "deleting": "Sletter…"
   },
+  "username": {
+    "title": "Velg et brukernavn",
+    "body": "Galleriet viser det ved designene du publiserer, i stedet for navnet eller e-postadressen din.",
+    "label": "Brukernavn",
+    "hint": "3 til 20 bokstaver (a–z), tall, punktum, bindestreker eller understreker. Du kan ikke endre det senere.",
+    "save": "Lagre brukernavn",
+    "later": "Ikke nå"
+  },
   "designs": {
     "save": "Lagre design",
     "saving": "Lagrer…",
@@ -850,7 +862,7 @@
       "gallery": "Publiserte design: en kopi av designet, navnet du gir det, og navnet du velger å stå oppført med som den som har laget det. Når vi har godkjent det, kan alle se det og bruke det. Innholdet i en QR-kode publiseres ikke, og du bestemmer om teksten din skal publiseres. Vi lagrer også hvilke design du liker eller rapporterer, og det kan ikke andre se.",
       "ai": "Former laget med KI: beskrivelsen din, endringene du ber om, og valgene som er gjort sammen med dem, sendes videre til en KI-tjeneste (Google Gemini eller QuiverAI), som tegner formen. Vi lagrer dem og resultatet, og vi kan komme til å se på dem for å hindre misbruk, så ikke ta med personlige opplysninger i en beskrivelse. For å håndheve de daglige grensene og for å telle hvor ofte et design blir brukt, lagrer vi også en enveis-hash av IP-adressen din, ikke selve adressen.",
       "photo": "Bilder: et bilde du velger, gjøres mindre i nettleseren din og sendes videre til Google Gemini for den ene tegningen. Vi lagrer det ikke. Ikke bruk et bilde av en person som ikke har samtykket til det.",
-      "account": "Kontoen din, hvis du logger inn: e-postadressen din og, ved innlogging med Google, navnet og profilbildet Google gir oss. Et passord lagres bare i hashet form. Vi sender deg e-post for å bekrefte adressen din og, når du ber om det, for å tilbakestille passordet ditt."
+      "account": "Kontoen din, hvis du logger inn: e-postadressen din og, ved innlogging med Google, navnet og profilbildet Google gir oss. Et passord lagres bare i hashet form. Vi sender deg e-post for å bekrefte adressen din og, når du ber om det, for å tilbakestille passordet ditt. Vi lagrer også brukernavnet du velger, som alle kan se på designene du publiserer."
     },
     "where": {
       "title": "Hvor det lagres",

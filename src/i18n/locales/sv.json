@@ -536,6 +536,7 @@
     "publish": "Det gick inte att publicera designen. Försök igen.",
     "report": "Det gick inte att skicka anmälan. Försök igen.",
     "unpublish": "Det gick inte att ta bort designen. Försök igen.",
+    "username": "Användarnamnet kunde inte läsas in eller sparas. Försök igen.",
     "api": {
       "design-limit": "Du har nått gränsen för sparade designer. Radera en för att kunna spara en ny.",
       "design-limit-anonymous": "Du har nått gränsen för sparade designer. Logga in för att spara fler, eller radera en.",
@@ -563,9 +564,12 @@
       "photo-too-large": "Fotot är för stort.",
       "photos-unavailable": "Det går inte att rita från ett foto just nu.",
       "waiting-limit": "Du har så många designer som väntar på godkännande som du kan ha. Försök igen när vi har tittat på några av dem.",
-      "bad-author": "Ange med ett kort namn vem designen är gjord av.",
       "invalid-preset": "Den här typen av skylt finns inte längre.",
-      "invalid-tags": "En av de här stilarna finns inte längre."
+      "invalid-tags": "En av de här stilarna finns inte längre.",
+      "bad-username": "Det här användarnamnet är för kort eller har tecken som inte är tillåtna.",
+      "username-taken": "Det här användarnamnet är inte tillgängligt. Prova ett annat.",
+      "username-set": "Du har redan ett användarnamn.",
+      "username-required": "Välj ett användarnamn innan du publicerar."
     },
     "status": {
       "401": "Logga in för att göra detta.",
@@ -716,6 +720,14 @@
     "deleteBody": "Detta raderar ditt konto permanent, tillsammans med alla dina sparade och publicerade designer, din egen grafik och dina delningslänkar. Det går inte att ångra.",
     "deleting": "Raderar…"
   },
+  "username": {
+    "title": "Välj ett användarnamn",
+    "body": "Galleriet visar det vid designerna du publicerar, i stället för ditt namn eller din e-postadress.",
+    "label": "Användarnamn",
+    "hint": "3 till 20 bokstäver (a–z), siffror, punkter, bindestreck eller understreck. Du kan inte ändra det senare.",
+    "save": "Spara användarnamn",
+    "later": "Inte nu"
+  },
   "designs": {
     "save": "Spara design",
     "saving": "Sparar…",
@@ -850,7 +862,7 @@
       "gallery": "Publicerade designer: en kopia av designen, namnet du ger den och det namn du väljer att visa som dess skapare. När vi har godkänt den kan vem som helst se och använda den. Innehållet i en QR-kod publiceras inte, och du bestämmer om din text ska publiceras. Vi sparar också vilka designer du gillar eller anmäler, vilket andra inte kan se.",
       "ai": "Former skapade med AI: din beskrivning, de ändringar du ber om och de alternativ som valts till dem skickas vidare till en AI-tjänst (Google Gemini eller QuiverAI), som ritar formen. Vi lagrar dem och resultatet, och vi kan komma att titta på dem för att förhindra missbruk, så ta inte med personliga uppgifter i en beskrivning. För att upprätthålla de dagliga gränserna och för att räkna hur ofta en design används lagrar vi också en envägshash av din IP-adress, inte själva adressen.",
       "photo": "Foton: ett foto som du väljer förminskas i din webbläsare och skickas vidare till Google Gemini för just den teckningen. Vi lagrar det inte. Använd inte ett foto av en person som inte har gått med på det.",
-      "account": "Ditt konto, om du loggar in: din e-postadress och, vid inloggning med Google, det namn och den profilbild som Google ger oss. Ett lösenord lagras bara i hashad form. Vi mejlar dig för att bekräfta din adress och, när du ber om det, för att återställa ditt lösenord."
+      "account": "Ditt konto, om du loggar in: din e-postadress och, vid inloggning med Google, det namn och den profilbild som Google ger oss. Ett lösenord lagras bara i hashad form. Vi mejlar dig för att bekräfta din adress och, när du ber om det, för att återställa ditt lösenord. Vi sparar också användarnamnet du väljer, som alla kan se på designer du publicerar."
     },
     "where": {
       "title": "Var det lagras",

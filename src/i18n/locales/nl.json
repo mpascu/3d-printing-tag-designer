@@ -536,6 +536,7 @@
     "publish": "Het ontwerp kon niet worden gepubliceerd. Probeer het opnieuw.",
     "report": "De melding kon niet worden verstuurd. Probeer het opnieuw.",
     "unpublish": "Het ontwerp kon niet worden verwijderd. Probeer het opnieuw.",
+    "username": "De gebruikersnaam kon niet worden geladen of opgeslagen. Probeer het opnieuw.",
     "api": {
       "design-limit": "Je hebt het maximumaantal opgeslagen ontwerpen bereikt. Verwijder er een om een nieuw ontwerp op te slaan.",
       "design-limit-anonymous": "Je hebt het maximumaantal opgeslagen ontwerpen bereikt. Log in om er meer op te slaan, of verwijder er een.",
@@ -563,9 +564,12 @@
       "photo-too-large": "Deze foto is te groot.",
       "photos-unavailable": "Tekenen op basis van een foto is nu niet beschikbaar.",
       "waiting-limit": "Je hebt het maximumaantal ontwerpen dat op goedkeuring kan wachten bereikt. Probeer het opnieuw zodra er een paar zijn bekeken.",
-      "bad-author": "Geef met een korte naam aan van wie het ontwerp is.",
       "invalid-preset": "Dit soort label is niet meer beschikbaar.",
-      "invalid-tags": "Een van deze stijlen is niet meer beschikbaar."
+      "invalid-tags": "Een van deze stijlen is niet meer beschikbaar.",
+      "bad-username": "Deze gebruikersnaam is te kort of bevat tekens die niet zijn toegestaan.",
+      "username-taken": "Deze gebruikersnaam is niet beschikbaar. Probeer een andere.",
+      "username-set": "Je hebt al een gebruikersnaam.",
+      "username-required": "Kies een gebruikersnaam voordat je publiceert."
     },
     "status": {
       "401": "Log in om dit te doen.",
@@ -716,6 +720,14 @@
     "deleteBody": "Hiermee worden je account, al je opgeslagen en gepubliceerde ontwerpen, eigen vormen en deellinks definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
     "deleting": "Verwijderen…"
   },
+  "username": {
+    "title": "Kies een gebruikersnaam",
+    "body": "De galerij toont deze bij de ontwerpen die je publiceert, in plaats van je naam of e-mailadres.",
+    "label": "Gebruikersnaam",
+    "hint": "3 tot 20 letters (a–z), cijfers, punten, streepjes of underscores. Je kunt deze later niet wijzigen.",
+    "save": "Gebruikersnaam opslaan",
+    "later": "Niet nu"
+  },
   "designs": {
     "save": "Ontwerp opslaan",
     "saving": "Opslaan…",
@@ -850,7 +862,7 @@
       "gallery": "Gepubliceerde ontwerpen: een kopie van het ontwerp, de naam die je het geeft en de naam die je kiest om als maker te worden getoond. Zodra we het hebben goedgekeurd, kan iedereen het zien en gebruiken. De inhoud van een QR-code wordt niet gepubliceerd en je bepaalt zelf of je tekst wordt gepubliceerd. We bewaren ook welke ontwerpen je liket of meldt; anderen kunnen dat niet zien.",
       "ai": "Vormen gemaakt met AI: je beschrijving, de wijzigingen waar je om vraagt en de opties die je erbij hebt gekozen, worden doorgegeven aan een AI-dienst (Google Gemini of QuiverAI), die de vorm tekent. We slaan die gegevens en het resultaat op en kunnen ze bekijken om misbruik te voorkomen, dus zet geen persoonlijke gegevens in een beschrijving. Om de daglimieten te handhaven en om te tellen hoe vaak een ontwerp wordt gebruikt, slaan we ook een eenrichtingshash van je IP-adres op, niet het adres zelf.",
       "photo": "Foto’s: een foto die je kiest, wordt in je browser verkleind en alleen voor die ene tekening doorgegeven aan Google Gemini. We slaan de foto niet op. Gebruik geen foto van iemand die daar geen toestemming voor heeft gegeven.",
-      "account": "Je account, als je inlogt: je e-mailadres en, bij inloggen met Google, de naam en profielfoto die Google ons geeft. Een wachtwoord wordt alleen in gehashte vorm opgeslagen. We mailen je om je adres te bevestigen en, als je daarom vraagt, om je wachtwoord te herstellen."
+      "account": "Je account, als je inlogt: je e-mailadres en, bij inloggen met Google, de naam en profielfoto die Google ons geeft. Een wachtwoord wordt alleen in gehashte vorm opgeslagen. We mailen je om je adres te bevestigen en, als je daarom vraagt, om je wachtwoord te herstellen. We bewaren ook de gebruikersnaam die je kiest; die is voor iedereen zichtbaar bij ontwerpen die je publiceert."
     },
     "where": {
       "title": "Waar het wordt opgeslagen",

@@ -536,6 +536,7 @@
     "publish": "Nem sikerült közzétenni a tervet. Kérjük, próbáld újra.",
     "report": "Nem sikerült elküldeni a jelentést. Kérjük, próbáld újra.",
     "unpublish": "Nem sikerült eltávolítani a tervet a galériából. Kérjük, próbáld újra.",
+    "username": "A felhasználónevet nem sikerült betölteni vagy menteni. Próbáld újra.",
     "api": {
       "design-limit": "Elérted a mentett tervek maximális számát. Törölj egyet, hogy újat menthess.",
       "design-limit-anonymous": "Elérted a mentett tervek maximális számát. Jelentkezz be, hogy többet menthess, vagy törölj egyet.",
@@ -563,9 +564,12 @@
       "photo-too-large": "Ez a fotó túl nagy.",
       "photos-unavailable": "A fotó alapján történő rajzolás most nem érhető el.",
       "waiting-limit": "Több terved már nem várhat jóváhagyásra. Próbáld újra, ha néhányat már megnéztünk.",
-      "bad-author": "Add meg egy rövid névvel, ki készítette a tervet.",
       "invalid-preset": "Ez a címketípus már nem érhető el.",
-      "invalid-tags": "Az egyik stílus már nem érhető el."
+      "invalid-tags": "Az egyik stílus már nem érhető el.",
+      "bad-username": "Ez a felhasználónév túl rövid, vagy nem engedélyezett karaktert tartalmaz.",
+      "username-taken": "Ez a felhasználónév nem érhető el. Próbálj másikat.",
+      "username-set": "Már van felhasználóneved.",
+      "username-required": "Közzététel előtt válassz felhasználónevet."
     },
     "status": {
       "401": "Ehhez be kell jelentkezned.",
@@ -716,6 +720,14 @@
     "deleteBody": "Ezzel véglegesen törlöd a fiókodat, az összes mentett és közzétett tervedet, egyéni grafikádat és megosztási linkedet. Ez nem vonható vissza.",
     "deleting": "Törlés…"
   },
+  "username": {
+    "title": "Válassz felhasználónevet",
+    "body": "A galéria ezt mutatja a közzétett terveidnél a neved vagy az e-mail-címed helyett.",
+    "label": "Felhasználónév",
+    "hint": "3–20 betű (a–z), számjegy, pont, kötőjel vagy aláhúzásjel. Később nem módosíthatod.",
+    "save": "Felhasználónév mentése",
+    "later": "Most nem"
+  },
   "designs": {
     "save": "Terv mentése",
     "saving": "Mentés…",
@@ -850,7 +862,7 @@
       "gallery": "Közzétett tervek: a terv egy másolata, a név, amelyet adsz neki, és az a név, amelyet a készítőjeként szeretnél megjeleníteni. Miután jóváhagytuk, bárki láthatja és használhatja. A QR-kód tartalmát nem tesszük közzé, arról pedig, hogy a szöveged megjelenjen-e, te döntesz. Azt is tároljuk, hogy mely terveket adod a kedvenceidhez vagy jelented; ezt mások nem láthatják.",
       "ai": "MI-vel készített formák: a leírásodat, a kért módosításokat és a hozzájuk választott beállításokat átadjuk egy MI-szolgáltatásnak (Google Gemini vagy QuiverAI), amely megrajzolja a formát. Ezeket és az eredményt tároljuk, és a visszaélések megelőzése érdekében megnézhetjük őket, ezért a leírásba ne írj személyes adatokat. A napi korlátok betartatásához és annak számolásához, hogy egy tervet milyen gyakran használnak, az IP-címed egyirányú hashértékét is tároljuk, magát a címet nem.",
       "photo": "Fotók: a kiválasztott fotót a böngésződ lekicsinyíti, majd átadjuk a Google Gemini szolgáltatásnak, kizárólag ahhoz az egy rajzhoz. Mi nem tároljuk. Ne használj olyan emberről készült fotót, aki ehhez nem járult hozzá.",
-      "account": "A fiókod, ha bejelentkezel: az e-mail-címed, Google-bejelentkezés esetén pedig a neved és a profilképed is, amelyeket a Google ad át nekünk. A jelszót csak hashelt formában tároljuk. E-mailt küldünk, hogy megerősítsd a címedet, és – ha kéred – a jelszavad visszaállításához."
+      "account": "A fiókod, ha bejelentkezel: az e-mail-címed, Google-bejelentkezés esetén pedig a neved és a profilképed is, amelyeket a Google ad át nekünk. A jelszót csak hashelt formában tároljuk. E-mailt küldünk, hogy megerősítsd a címedet, és – ha kéred – a jelszavad visszaállításához. Tároljuk a választott felhasználónevedet is, amelyet a közzétett terveidnél bárki láthat."
     },
     "where": {
       "title": "Hol tároljuk",

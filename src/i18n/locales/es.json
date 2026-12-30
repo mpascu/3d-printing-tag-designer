@@ -543,6 +543,7 @@
     "publish": "No se pudo publicar el diseño. Inténtalo de nuevo.",
     "report": "No se pudo enviar la denuncia. Inténtalo de nuevo.",
     "unpublish": "No se pudo quitar el diseño. Inténtalo de nuevo.",
+    "username": "No se pudo cargar o guardar el nombre de usuario. Inténtalo de nuevo.",
     "api": {
       "design-limit": "Has alcanzado el límite de diseños guardados. Elimina uno para guardar otro.",
       "design-limit-anonymous": "Has alcanzado el límite de diseños guardados. Inicia sesión para guardar más o elimina uno para guardar otro.",
@@ -570,9 +571,12 @@
       "photo-too-large": "Esta foto es demasiado grande.",
       "photos-unavailable": "Dibujar a partir de una foto no está disponible en este momento.",
       "waiting-limit": "Has alcanzado el máximo de diseños pendientes de aprobación. Inténtalo de nuevo cuando hayamos revisado alguno.",
-      "bad-author": "Indica de quién es el diseño con un nombre corto.",
       "invalid-preset": "Este tipo de etiqueta ya no está disponible.",
-      "invalid-tags": "Uno de estos estilos ya no está disponible."
+      "invalid-tags": "Uno de estos estilos ya no está disponible.",
+      "bad-username": "Este nombre de usuario es demasiado corto o tiene caracteres no permitidos.",
+      "username-taken": "Este nombre de usuario no está disponible. Prueba con otro.",
+      "username-set": "Ya tienes un nombre de usuario.",
+      "username-required": "Elige un nombre de usuario antes de publicar."
     },
     "status": {
       "401": "Inicia sesión para hacer esto.",
@@ -726,6 +730,14 @@
     "deleteBody": "Esto elimina de forma permanente tu cuenta, todos tus diseños guardados y publicados, tus dibujos personalizados y tus enlaces para compartir. No se puede deshacer.",
     "deleting": "Eliminando…"
   },
+  "username": {
+    "title": "Elige un nombre de usuario",
+    "body": "La galería lo muestra junto a los diseños que publicas, en lugar de tu nombre o tu correo electrónico.",
+    "label": "Nombre de usuario",
+    "hint": "De 3 a 20 letras (a–z), números, puntos, guiones o guiones bajos. No podrás cambiarlo más adelante.",
+    "save": "Guardar nombre de usuario",
+    "later": "Ahora no"
+  },
   "designs": {
     "save": "Guardar diseño",
     "saving": "Guardando…",
@@ -862,7 +874,7 @@
       "gallery": "Diseños publicados: una copia del diseño, el nombre que le das y el nombre que eliges mostrar como autor. Una vez que lo hemos aprobado, cualquier persona puede verlo y usarlo. El contenido de un código QR no se publica, y tú decides si se publica tu texto. También guardamos qué diseños te gustan o denuncias, algo que los demás no pueden ver.",
       "ai": "Formas creadas con IA: tu descripción, los cambios que pides y las opciones elegidas con ellos se envían a un servicio de IA (Google Gemini o QuiverAI), que dibuja la forma. Los almacenamos junto con el resultado, y es posible que los revisemos para evitar usos indebidos, así que no incluyas datos personales en una descripción. Para aplicar los límites diarios y para contar cuántas veces se usa un diseño, también almacenamos un hash unidireccional de tu dirección IP, no la dirección en sí.",
       "photo": "Fotos: la foto que eliges se reduce en tu navegador y se envía a Google Gemini solo para ese dibujo. No la almacenamos. No uses una foto de una persona que no haya dado su consentimiento.",
-      "account": "Tu cuenta, si inicias sesión: tu dirección de correo electrónico y, con el inicio de sesión con Google, el nombre y la foto de perfil que nos da Google. Las contraseñas solo se almacenan en forma de hash. Te enviamos correos para confirmar tu dirección y, cuando lo pides, para restablecer tu contraseña."
+      "account": "Tu cuenta, si inicias sesión: tu dirección de correo electrónico y, con el inicio de sesión con Google, el nombre y la foto de perfil que nos da Google. Las contraseñas solo se almacenan en forma de hash. Te enviamos correos para confirmar tu dirección y, cuando lo pides, para restablecer tu contraseña. También guardamos el nombre de usuario que eliges, que cualquiera puede ver en los diseños que publicas."
     },
     "where": {
       "title": "Dónde se almacena",

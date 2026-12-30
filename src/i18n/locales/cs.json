@@ -550,6 +550,7 @@
     "publish": "Návrh se nepodařilo zveřejnit. Zkuste to prosím znovu.",
     "report": "Nahlášení se nepodařilo odeslat. Zkuste to prosím znovu.",
     "unpublish": "Návrh se nepodařilo odebrat z galerie. Zkuste to prosím znovu.",
+    "username": "Uživatelské jméno se nepodařilo načíst nebo uložit. Zkuste to znovu.",
     "api": {
       "design-limit": "Dosáhli jste limitu uložených návrhů. Chcete-li uložit další, jeden smažte.",
       "design-limit-anonymous": "Dosáhli jste limitu uložených návrhů. Přihlaste se a uložte jich více, nebo jeden smažte.",
@@ -577,9 +578,12 @@
       "photo-too-large": "Tato fotka je příliš velká.",
       "photos-unavailable": "Kreslení podle fotky teď není dostupné.",
       "waiting-limit": "Víc návrhů už na schválení čekat nemůže. Zkuste to znovu, až některé z nich posoudíme.",
-      "bad-author": "Uveďte autora návrhu krátkým jménem.",
       "invalid-preset": "Tento druh štítku už není dostupný.",
-      "invalid-tags": "Jeden z těchto stylů už není dostupný."
+      "invalid-tags": "Jeden z těchto stylů už není dostupný.",
+      "bad-username": "Toto uživatelské jméno je příliš krátké nebo obsahuje nepovolené znaky.",
+      "username-taken": "Toto uživatelské jméno není k dispozici. Zkuste jiné.",
+      "username-set": "Uživatelské jméno už máte.",
+      "username-required": "Než začnete zveřejňovat, zvolte si uživatelské jméno."
     },
     "status": {
       "401": "Pro tuto akci se prosím přihlaste.",
@@ -736,6 +740,14 @@
     "deleteBody": "Trvale se tím smaže váš účet, všechny uložené i zveřejněné návrhy, vlastní grafika a odkazy ke sdílení. Tuto akci nelze vrátit zpět.",
     "deleting": "Mazání…"
   },
+  "username": {
+    "title": "Zvolte si uživatelské jméno",
+    "body": "Galerie ho zobrazuje u návrhů, které zveřejníte, místo vašeho jména nebo e-mailové adresy.",
+    "label": "Uživatelské jméno",
+    "hint": "3 až 20 písmen (a–z), číslic, teček, pomlček nebo podtržítek. Později ho nelze změnit.",
+    "save": "Uložit jméno",
+    "later": "Teď ne"
+  },
   "designs": {
     "save": "Uložit návrh",
     "saving": "Ukládání…",
@@ -874,7 +886,7 @@
       "gallery": "Zveřejněné návrhy: kopie návrhu, název, který mu dáte, a jméno, pod kterým chcete být uvedeni jako jeho autor. Jakmile návrh schválíme, může ho kdokoli vidět a použít. Obsah QR kódu se nezveřejňuje a o tom, zda se zveřejní váš text, rozhodujete vy. Ukládáme také, které návrhy si přidáte k oblíbeným nebo nahlásíte; ostatní to nevidí.",
       "ai": "Tvary vytvořené pomocí AI: váš popis, úpravy, o které požádáte, a možnosti k nim zvolené se předávají službě AI (Google Gemini nebo QuiverAI), která tvar nakreslí. Ukládáme je i výsledek a můžeme si je prohlédnout, abychom zabránili zneužití, proto do popisu neuvádějte osobní údaje. Abychom mohli vynucovat denní limity a počítat, jak často se návrh používá, ukládáme také jednosměrný hash vaší IP adresy, nikoli adresu samotnou.",
       "photo": "Fotky: fotka, kterou vyberete, se ve vašem prohlížeči zmenší a předá službě Google Gemini pro tuto jedinou kresbu. My ji neukládáme. Nepoužívejte fotku člověka, který s tím nesouhlasil.",
-      "account": "Váš účet, pokud se přihlásíte: vaše e-mailová adresa a při přihlášení přes Google také jméno a profilový obrázek, které nám Google poskytne. Heslo se ukládá pouze v hashované podobě. E-mail vám posíláme, abyste potvrdili svou adresu, a na vaši žádost také k obnovení hesla."
+      "account": "Váš účet, pokud se přihlásíte: vaše e-mailová adresa a při přihlášení přes Google také jméno a profilový obrázek, které nám Google poskytne. Heslo se ukládá pouze v hashované podobě. E-mail vám posíláme, abyste potvrdili svou adresu, a na vaši žádost také k obnovení hesla. Ukládáme také uživatelské jméno, které si zvolíte a které všichni vidí u vámi zveřejněných návrhů."
     },
     "where": {
       "title": "Kde je to uloženo",

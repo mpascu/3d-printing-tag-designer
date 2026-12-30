@@ -536,6 +536,7 @@
     "publish": "Tasarım yayımlanamadı. Lütfen tekrar deneyin.",
     "report": "Şikâyet gönderilemedi. Lütfen tekrar deneyin.",
     "unpublish": "Tasarım kaldırılamadı. Lütfen tekrar deneyin.",
+    "username": "Kullanıcı adı yüklenemedi veya kaydedilemedi. Lütfen tekrar deneyin.",
     "api": {
       "design-limit": "Kayıtlı tasarım sınırına ulaştınız. Yenisini kaydetmek için birini silin.",
       "design-limit-anonymous": "Kayıtlı tasarım sınırına ulaştınız. Daha fazlasını kaydetmek için giriş yapın veya birini silin.",
@@ -563,9 +564,12 @@
       "photo-too-large": "Bu fotoğraf çok büyük.",
       "photos-unavailable": "Fotoğraftan çizim şu anda kullanılamıyor.",
       "waiting-limit": "Onay bekleyen tasarım sınırına ulaştınız. Bazıları incelendikten sonra tekrar deneyin.",
-      "bad-author": "Tasarımı kimin yaptığını kısa bir adla yazın.",
       "invalid-preset": "Bu etiket türü artık kullanılamıyor.",
-      "invalid-tags": "Bu stillerden biri artık kullanılamıyor."
+      "invalid-tags": "Bu stillerden biri artık kullanılamıyor.",
+      "bad-username": "Bu kullanıcı adı çok kısa veya izin verilmeyen karakterler içeriyor.",
+      "username-taken": "Bu kullanıcı adı kullanılamıyor. Başka bir ad deneyin.",
+      "username-set": "Zaten bir kullanıcı adınız var.",
+      "username-required": "Yayımlamadan önce bir kullanıcı adı seçin."
     },
     "status": {
       "401": "Bunu yapmak için lütfen giriş yapın.",
@@ -716,6 +720,14 @@
     "deleteBody": "Hesabınız, kayıtlı ve yayımlanmış tüm tasarımlarınız, özel çizimleriniz ve paylaşım bağlantılarınız kalıcı olarak silinir. Bu işlem geri alınamaz.",
     "deleting": "Siliniyor…"
   },
+  "username": {
+    "title": "Bir kullanıcı adı seçin",
+    "body": "Galeri, yayımladığınız tasarımların yanında adınız veya e-posta adresiniz yerine bunu gösterir.",
+    "label": "Kullanıcı adı",
+    "hint": "3–20 harf (a–z), rakam, nokta, kısa çizgi veya alt çizgi. Daha sonra değiştiremezsiniz.",
+    "save": "Kullanıcı adını kaydet",
+    "later": "Şimdi değil"
+  },
   "designs": {
     "save": "Tasarımı kaydet",
     "saving": "Kaydediliyor…",
@@ -850,7 +862,7 @@
       "gallery": "Yayımlanan tasarımlar: tasarımın bir kopyası, ona verdiğiniz ad ve tasarımı yapan kişi olarak görünmesini seçtiğiniz ad. Biz onayladıktan sonra herkes tasarımı görebilir ve kullanabilir. QR kodunun içeriği yayımlanmaz; metninizin yayımlanıp yayımlanmayacağına siz karar verirsiniz. Hangi tasarımları beğendiğinizi veya şikâyet ettiğinizi de saklarız; bunları başkaları göremez.",
       "ai": "AI ile oluşturulan şekiller: açıklamanız, istediğiniz değişiklikler ve bunlarla birlikte seçilen seçenekler, şekli çizen bir AI hizmetine (Google Gemini veya QuiverAI) iletilir. Bunları ve sonucu saklarız; kötüye kullanımı önlemek için bunlara bakabiliriz, bu yüzden açıklamaya kişisel bilgi yazmayın. Günlük sınırları uygulamak ve bir tasarımın ne sıklıkta kullanıldığını saymak için IP adresinizin tek yönlü özetini (hash) de saklarız; adresin kendisini saklamayız.",
       "photo": "Fotoğraflar: seçtiğiniz fotoğraf tarayıcınızda küçültülür ve yalnızca o tek çizim için Google Gemini hizmetine iletilir. Fotoğrafı saklamayız. Buna izin vermemiş bir kişinin fotoğrafını kullanmayın.",
-      "account": "Giriş yaparsanız hesabınız: e-posta adresiniz ve Google ile girişte Google'ın bize verdiği ad ve profil resmi. Şifre yalnızca özetlenmiş (hash) biçimde saklanır. Adresinizi doğrulamanız için ve istediğinizde şifrenizi sıfırlamanız için size e-posta göndeririz."
+      "account": "Giriş yaparsanız hesabınız: e-posta adresiniz ve Google ile girişte Google'ın bize verdiği ad ve profil resmi. Şifre yalnızca özetlenmiş (hash) biçimde saklanır. Adresinizi doğrulamanız için ve istediğinizde şifrenizi sıfırlamanız için size e-posta göndeririz. Seçtiğiniz kullanıcı adını da saklarız; yayımladığınız tasarımlarda bunu herkes görebilir."
     },
     "where": {
       "title": "Nerede saklanır",

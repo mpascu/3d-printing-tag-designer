@@ -6,10 +6,12 @@ import { toDocument } from '../model/document';
 import { startPublishing, useAccount } from '../state/account';
 import { useStore } from '../state/store';
 import { say } from '../state/toast';
+import { loadUsername } from '../state/username';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
 
 const PublishDialog = lazy(() => import('./PublishDialog'));
+const UsernameDialog = lazy(() => import('./UsernameDialog'));
 
 /** The shape the design had when it was opened or last saved. */
 function savedShape(): string | null {
@@ -26,6 +28,7 @@ export default function SaveControls() {
   const { t } = useTranslation();
   const { setDesignId, markSaved, setNotice } = useStore.getState();
   const publishing = useAccount((s) => s.publishing);
+  const username = useAccount((s) => s.username);
   const [saving, setSaving] = useState(false);
   /** Set while asking whether to replace the saved copy; says if the shape differs from it. */
   const [asking, setAsking] = useState<{ shapeChanged: boolean } | null>(null);
@@ -38,6 +41,15 @@ export default function SaveControls() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [asking]);
+
+  // Publishing needs to know who it is by. It usually does already; this is for when that could not be loaded.
+  useEffect(() => {
+    if (!publishing || username !== undefined) return;
+    loadUsername().catch((err: unknown) => {
+      useAccount.setState({ publishing: false });
+      setNotice(err instanceof Error && err.message ? err.message : t('errors.username'));
+    });
+  }, [publishing, username, setNotice, t]);
 
   const save = async (asNew: boolean) => {
     if (saving) return;
@@ -107,10 +119,8 @@ export default function SaveControls() {
           </div>
         </Dialog>
       )}
-      {publishing && (
-        <Suspense fallback={null}>
-          <PublishDialog />
-        </Suspense>
+      {publishing && username !== undefined && (
+        <Suspense fallback={null}>{username === null ? <UsernameDialog /> : <PublishDialog />}</Suspense>
       )}
     </>
   );

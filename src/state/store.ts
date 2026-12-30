@@ -5,7 +5,7 @@ import { FONT_IDS } from '../fonts/catalog';
 import type { ExportFormat } from '../export/download';
 import { hexColour, parseDocument, type DesignColours, type ParsedDocument } from '../model/document';
 import { sanitizeSpec, type LabelSpec } from '../model/spec';
-import { keepArtwork, touchArtwork } from '../shapes/custom';
+import { holdArtwork, keepArtwork } from '../shapes/custom';
 import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, libraryCategoryOf, registerArtwork, unregisterArtwork } from '../shapes/registry';
 import { FRESH_COLOURS, freshSpec, hasFreshColours, isFormerFreshSpec } from './fresh';
 
@@ -81,6 +81,12 @@ interface AppState {
   reset(): void;
 }
 
+/** Sees to it that a custom shape on the open tag is still there after a reload. A library shape is anyway. */
+function holdShape(id: string): void {
+  const artwork = isCustomShapeId(id) && libraryCategoryOf(id) === null ? artworkOf(id) : undefined;
+  if (artwork) for (const dropped of holdArtwork(artwork)) unregisterArtwork(customShapeId(dropped));
+}
+
 const clean = (spec: LabelSpec) => sanitizeSpec(spec, FONT_IDS);
 
 const markOf = (design: { spec: LabelSpec; colours: DesignColours }): string => JSON.stringify([design.spec, design.colours]);
@@ -122,8 +128,7 @@ export const useStore = create<AppState>()(
       setShape: (id) =>
         set((s) => {
           if (id === s.spec.shape.id) return s;
-          const artwork = artworkOf(id);
-          if (artwork) touchArtwork(artwork.id);
+          holdShape(id);
           const shapeMemory = { ...s.shapeMemory, [s.spec.shape.id]: s.spec.shape.params };
           const params = shapeMemory[id] ?? defaultParams(id);
           const anchors = getShape(id).holeAnchors;
@@ -189,6 +194,7 @@ export const useStore = create<AppState>()(
       },
       startTag: (input, options) =>
         set((s) => {
+          holdShape(input.shape.id);
           const design = { spec: clean(input), colours: options?.colours ?? { plate: null, text: null } };
           return { ...design, baseline: markOf(design), designId: null, origin: null, preset: options?.preset ?? null, holeBeforePreset: null, notice: null, batch: { ...s.batch, enabled: false } };
         }),
