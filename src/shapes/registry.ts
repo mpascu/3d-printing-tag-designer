@@ -127,12 +127,14 @@ export function registerArtwork(record: ArtworkRecord, options?: { listed?: bool
   const filed = taken ? { ...record, id: artworkId(record.svg) } : record;
   const def = customShape(filed);
   custom.set(def.id, { record: filed, def, checked: false, listed });
-  customChanged(def.id);
+  // The picker does not show an unlisted one, and pictures register theirs while the page is being drawn.
+  if (listed || taken) customChanged(def.id);
   return def.id;
 }
 
 export function unregisterArtwork(id: string): void {
-  if (custom.delete(id)) customChanged(id);
+  const listed = custom.get(id)?.listed;
+  if (custom.delete(id) && listed) customChanged(id);
 }
 
 function usableLibrary(id: string): LibraryEntry | undefined {

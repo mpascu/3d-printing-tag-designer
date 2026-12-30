@@ -56,3 +56,13 @@ export function documentProblemText(t: TFunction, parsed: Extract<ParsedDocument
   const reason = t(`document.${parsed.reason}`);
   return parsed.artworkProblem ? `${reason} ${artworkProblemText(t, parsed.artworkProblem)}` : reason;
 }
+
+type KnownPreset = keyof typeof en.presets.names;
+type KnownStyle = keyof typeof en.styles.names;
+const isKnownPreset = (slug: string): slug is KnownPreset => Object.hasOwn(en.presets.names, slug);
+const isKnownStyle = (slug: string): slug is KnownStyle => Object.hasOwn(en.styles.names, slug);
+
+/** Presets and styles are looked up by slug. One that was added later is shown with the name it was given. */
+export const presetName = (t: TFunction, preset: { slug: string; name: string }): string => (isKnownPreset(preset.slug) ? t(`presets.names.${preset.slug}.name`) : preset.name);
+export const presetHint = (t: TFunction, preset: { slug: string; hint: string | null }): string | null => (isKnownPreset(preset.slug) ? t(`presets.names.${preset.slug}.hint`) : preset.hint);
+export const styleName = (t: TFunction, style: { slug: string; name: string }): string => (isKnownStyle(style.slug) ? t(`styles.names.${style.slug}`) : style.name);

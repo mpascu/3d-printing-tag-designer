@@ -4,6 +4,200 @@
     "tagline": "Zaprojektuj plakietkę do druku, obejrzyj ją w 3D i pobierz 3MF/STL.",
     "description": "Projektuj plakietki, zawieszki i etykiety do druku 3D w przeglądarce: wybierz kształt i czcionkę, obejrzyj podgląd 3D i pobierz pliki."
   },
+  "nav": {
+    "label": "Strony",
+    "home": "Start",
+    "gallery": "Galeria",
+    "create": "Kreator AI",
+    "workshop": "Warsztat"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galeria plakietek do druku 3D",
+      "description": "Przeglądaj breloki, adresówki, znaczniki do roślin i etykiety innych osób. Wybierz wzór, dodaj własny tekst i pobierz plik na swoją drukarkę 3D."
+    },
+    "create": {
+      "title": "Plakietka do druku 3D z pomocą AI",
+      "description": "Opisz kształt albo użyj zdjęcia, proś o zmiany, aż będzie dobrze, i zamień rysunek w plakietkę do druku 3D."
+    },
+    "workshop": {
+      "title": "Warsztat plakietek do druku 3D",
+      "description": "Wybierz kształt, wpisz tekst, ustaw wymiary i obejrzyj plakietkę w 3D. Pobierz plik 3MF lub STL – za darmo, w przeglądarce."
+    }
+  },
+  "presets": {
+    "label": "Przeznaczenie",
+    "none": "Nic konkretnego",
+    "any": "Dowolne",
+    "names": {
+      "keychain": {
+        "name": "Brelok",
+        "hint": "Cienki i lekki, z uszkiem na kółko."
+      },
+      "t-shirt-stamp": {
+        "name": "Nadruk na koszulkę",
+        "hint": "Sam rysunek i tekst, bez podstawy, do naprasowania."
+      },
+      "text-label": {
+        "name": "Etykieta z tekstem",
+        "hint": "Prosta tabliczka z ramką, na szuflady i pudełka."
+      },
+      "business-card": {
+        "name": "Wizytówka",
+        "hint": "Wielkości papierowej i na tyle cienka, że zmieści się w portfelu."
+      },
+      "tag": {
+        "name": "Zawieszka",
+        "hint": "Klasyczna zawieszka na bagaż, z otworem w zwężonym końcu."
+      },
+      "pet-tag": {
+        "name": "Adresówka dla pupila",
+        "hint": "Trochę grubsza, żeby wytrzymała przy obroży."
+      },
+      "plant-marker": {
+        "name": "Znacznik do roślin",
+        "hint": "Tabliczka ze szpicem do wbicia w ziemię."
+      },
+      "ornament": {
+        "name": "Ozdoba",
+        "hint": "Do zawieszenia na choince lub w oknie."
+      }
+    }
+  },
+  "styles": {
+    "label": "Styl",
+    "upTo": "Maksymalnie {{count}}",
+    "names": {
+      "cute": "Uroczy",
+      "cartoon": "Kreskówkowy",
+      "minimalist": "Minimalistyczny",
+      "realistic": "Realistyczny",
+      "professional": "Profesjonalny",
+      "vintage": "Vintage",
+      "geometric": "Geometryczny",
+      "kawaii": "Kawaii",
+      "tattoo": "Tatuaż",
+      "nordic": "Nordycki"
+    }
+  },
+  "home": {
+    "title": "Zrób własną plakietkę do druku",
+    "textLabel": "Co ma być na niej napisane?",
+    "sample": "Twój tekst",
+    "open": "Otwórz w Warsztacie",
+    "openNamed": "Otwórz tę plakietkę w Warsztacie: {{name}}",
+    "resumeTitle": "Twoja ostatnia plakietka nadal tu jest",
+    "resumeBody": "Jest przechowywana w tej przeglądarce.",
+    "resume": "Kontynuuj",
+    "pathsLabel": "Jak możesz zacząć",
+    "paths": {
+      "gallery": {
+        "title": "Zacznij od gotowego projektu",
+        "body": "Przejrzyj galerię, wybierz plakietkę i przerób ją po swojemu."
+      },
+      "create": {
+        "title": "Narysuj nowy kształt z AI",
+        "body": "Opisz go albo użyj zdjęcia, a potem poproś o zmiany."
+      },
+      "blank": {
+        "title": "Zacznij od pustej plakietki",
+        "body": "Określ, do czego ma służyć, i ustaw wszystko w Warsztacie."
+      }
+    },
+    "quote": "kot z dużymi uszami",
+    "popular": "Popularne w galerii",
+    "seeAll": "Zobacz wszystkie projekty"
+  },
+  "gallery": {
+    "title": "Galeria",
+    "intro": "Plakietki stworzone przez innych. Wybierz jedną, zmień tekst i wydrukuj.",
+    "search": "Szukaj projektów",
+    "whose": "Czyje projekty",
+    "all": "Wszystkie",
+    "liked": "Polubione",
+    "mine": "Moje projekty",
+    "sort": "Sortuj",
+    "sorts": {
+      "popular": "Popularne",
+      "newest": "Najnowsze",
+      "likes": "Najwięcej polubień"
+    },
+    "by": "Autor: {{name}}",
+    "like": "Polub „{{name}}”",
+    "likeAdd": "Dodaj do polubionych",
+    "likeRemove": "Usuń z polubionych",
+    "loadMore": "Pokaż więcej",
+    "loadFailed": "Nie udało się wczytać galerii.",
+    "noMatch": {
+      "title": "Brak pasujących projektów",
+      "body": "Wybierz mniej stylów albo wpisz inne słowo.",
+      "clear": "Wyczyść filtry"
+    },
+    "noLikes": {
+      "title": "Nie masz jeszcze polubionych projektów",
+      "body": "Kliknij serce przy projekcie, aby później znaleźć go tutaj.",
+      "action": "Pokaż wszystkie projekty"
+    },
+    "noMine": {
+      "title": "Nie masz jeszcze projektów",
+      "body": "Tutaj pojawią się projekty, które zapiszesz lub opublikujesz w Warsztacie.",
+      "signIn": "Masz już konto? Zaloguj się, aby zobaczyć swoje projekty."
+    },
+    "nothing": {
+      "title": "Opublikuj pierwszy projekt",
+      "body": "Zrób plakietkę w Warsztacie, a potem wybierz „Opublikuj”."
+    },
+    "toWorkshop": "Przejdź do Warsztatu",
+    "status": {
+      "private": "Tylko Ty",
+      "waiting": "Czeka na akceptację",
+      "public": "Publiczny",
+      "rejected": "Odrzucony",
+      "hidden": "Wycofany"
+    },
+    "customise": "Dostosuj w Warsztacie",
+    "customiseHint": "Otrzymasz własną kopię, którą możesz zmienić i pobrać.",
+    "copyLink": "Kopiuj link",
+    "report": "Zgłoś",
+    "reported": "Dziękujemy. Przyjrzymy się temu projektowi.",
+    "remove": "Usuń z galerii",
+    "confirmRemove": "Potwierdź usunięcie",
+    "removed": "Usunięto „{{name}}” z galerii.",
+    "basedOn": "Na podstawie: <strong>{{name}}</strong> (autor: {{author}})"
+  },
+  "publish": {
+    "action": "Opublikuj",
+    "title": "Opublikuj w galerii",
+    "preview": "Jak projekt będzie wyglądał w galerii",
+    "previewHint": "To zobaczą wszyscy.",
+    "name": "Nazwa projektu",
+    "author": "Autor widoczny w galerii",
+    "hideText": "Zastąp mój tekst przykładowym",
+    "hidden": "Imiona i numery telefonu pozostaną prywatne.",
+    "shown": "Każdy będzie mógł przeczytać „{{text}}”.",
+    "qr": "Link z Twojego kodu QR nie jest publikowany.",
+    "review": "Sprawdzamy każdy projekt, zanim się pojawi. Późniejsze zmiany w Twojej kopii nie wpływają na opublikowany projekt.",
+    "send": "Wyślij do akceptacji",
+    "sending": "Wysyłanie…",
+    "sent": "„{{name}}” czeka na akceptację.",
+    "seeMine": "Zobacz moje projekty",
+    "signInTitle": "Zaloguj się, aby opublikować",
+    "signInBody": "Do publikowania potrzebne jest konto, aby można było później usunąć swój projekt."
+  },
+  "start": {
+    "action": "Nowa plakietka",
+    "title": "Zacznij nową plakietkę",
+    "intro": "Do czego ma służyć? Od tego zależą wymiary początkowe. Każdy z nich możesz zmienić.",
+    "blank": "Pusta plakietka",
+    "blankHint": "Typowe wymiary, do wszystkiego innego.",
+    "replaceTitle": "Zastąpić plakietkę w Warsztacie?",
+    "replaceBody": "Ma niezapisane zmiany. Jeśli chcesz ją zachować, najpierw ją zapisz.",
+    "replace": "Zastąp",
+    "shapeTitle": "Gdzie użyć tego kształtu?",
+    "shapeBody": "Masz otwartą plakietkę z niezapisanymi zmianami.",
+    "onNew": "Zacznij nową plakietkę",
+    "onCurrent": "Użyj na obecnej plakietce"
+  },
   "language": {
     "menuLabel": "Język"
   },
@@ -137,7 +331,13 @@
     "cancel": "Anuluj",
     "close": "Zamknij",
     "loading": "Ładowanie…",
-    "deleteNamed": "Usuń „{{name}}”"
+    "deleteNamed": "Usuń „{{name}}”",
+    "more": "Więcej ustawień",
+    "fewer": "Mniej ustawień",
+    "changed_one": "Zmieniono: {{count}}",
+    "changed_few": "Zmieniono: {{count}}",
+    "changed_many": "Zmieniono: {{count}}",
+    "changed_other": "Zmieniono: {{count}}"
   },
   "topbar": {
     "lightMode": "Tryb jasny",
@@ -184,12 +384,14 @@
       "geometric": "Figury",
       "labels": "Etykiety",
       "objects": "Obiekty",
-      "custom": "Moje kształty",
-      "ai": "Kreator AI"
+      "custom": "Moje kształty"
     },
     "deleteFromMine": "Usuń z Moich kształtów",
     "deleteFailed": "Nie udało się usunąć tego kształtu. Spróbuj ponownie.",
-    "thickness": "Grubość"
+    "thickness": "Grubość",
+    "createWithAi": "Stwórz z AI",
+    "base": "Podstawa",
+    "baseHint": "Bez niej drukowane są tylko rysunek i tekst."
   },
   "text": {
     "title": "Tekst z przodu",
@@ -238,7 +440,8 @@
     "heightLabels": {
       "raised": "Wysokość tekstu",
       "inlay": "Głębokość wtopienia",
-      "engraved": "Głębokość grawerowania"
+      "engraved": "Głębokość grawerowania",
+      "bare": "Grubość"
     },
     "align": "Wyrównanie",
     "aligns": {
@@ -261,7 +464,8 @@
     "modeHints": {
       "inlay": "Osadzony równo ze spodem jako osobna część – dla drukarek wielokolorowych.",
       "engraved": "Wygrawerowany w spodzie. Jednokolorowy kod QR może być trudny do zeskanowania."
-    }
+    },
+    "noBase": "Plakietka bez podstawy nie ma odwrotu."
   },
   "extras": {
     "title": "Dodatki",
@@ -284,7 +488,8 @@
     "borderHeight": "Wysokość ramki",
     "matchTextColour": "W kolorze tekstu",
     "mirror": "Odbicie lustrzane do pieczątek",
-    "mirrorHint": "Odwraca plakietkę w poziomie, aby zrobiona z niej pieczątka odbijała czytelny tekst."
+    "mirrorHint": "Odwraca plakietkę w poziomie, aby zrobiona z niej pieczątka odbijała czytelny tekst.",
+    "holeNoBase": "Otwór wymaga podstawy."
   },
   "export": {
     "formatLabel": "Format pliku",
@@ -293,7 +498,6 @@
       "stl": "Jedna siatka bez koloru. Działa w każdym slicerze."
     },
     "failed": "Nie udało się utworzyć pliku.",
-    "startOver": "Zacznij od nowa",
     "nothingToExport": "Dodaj co najmniej jeden tekst plakietki, aby pobrać serię.",
     "saved": "Zapisano {{filename}} ({{size}}).",
     "savedFiles_one": "Zapisano {{filename}} ({{count}} plik, {{size}}).",
@@ -341,6 +545,11 @@
     "unkeep": "Nie udało się usunąć tego kształtu AI. Spróbuj ponownie.",
     "deleteGenerated": "Nie udało się usunąć tego wygenerowanego kształtu. Spróbuj ponownie.",
     "library": "Nie udało się wczytać kształtów z biblioteki.",
+    "gallery": "Nie udało się wczytać galerii. Spróbuj ponownie.",
+    "like": "Nie udało się zapisać polubienia. Spróbuj ponownie.",
+    "publish": "Nie udało się opublikować projektu. Spróbuj ponownie.",
+    "report": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+    "unpublish": "Nie udało się usunąć projektu z galerii. Spróbuj ponownie.",
     "api": {
       "design-limit": "Osiągnięto limit zapisanych projektów. Usuń jeden, aby zapisać kolejny.",
       "design-limit-anonymous": "Osiągnięto limit zapisanych projektów. Zaloguj się, aby zapisać więcej, albo usuń jeden.",
@@ -360,7 +569,17 @@
       "timeout": "Generowanie trwało zbyt długo. Spróbuj ponownie.",
       "declined": "Tego opisu nie można użyć. Spróbuj sformułować go inaczej.",
       "unavailable": "Generator kształtów jest chwilowo niedostępny. Spróbuj ponownie za chwilę.",
-      "suspended": "Twoje konto jest zawieszone."
+      "suspended": "Twoje konto jest zawieszone.",
+      "change-limit": "Dzisiejszy limit zmian został wyczerpany. Spróbuj ponownie jutro.",
+      "change-limit-anonymous": "Dzisiejszy limit zmian został wyczerpany. Zaloguj się, aby zyskać więcej, albo spróbuj ponownie jutro.",
+      "too-detailed-to-change": "Ten rysunek jest zbyt szczegółowy, aby go zmienić. Zamiast tego opisz nowy.",
+      "bad-photo": "Nie udało się odczytać tego zdjęcia. Użyj obrazu JPEG, PNG lub WebP.",
+      "photo-too-large": "To zdjęcie jest za duże.",
+      "photos-unavailable": "Rysowanie ze zdjęcia jest chwilowo niedostępne.",
+      "waiting-limit": "Osiągnięto limit projektów czekających na akceptację. Spróbuj ponownie, gdy część z nich zostanie sprawdzona.",
+      "bad-author": "Podaj krótką nazwę autora projektu.",
+      "invalid-preset": "Ten rodzaj plakietki nie jest już dostępny.",
+      "invalid-tags": "Jeden z tych stylów nie jest już dostępny."
     },
     "status": {
       "401": "Zaloguj się, aby to zrobić.",
@@ -392,46 +611,86 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Jak zacząć",
+      "text": "Z opisu",
+      "photo": "Ze zdjęcia"
+    },
+    "promptLabel": "Opisz swój kształt",
+    "promptPlaceholder": "np. kot ze spiczastymi uszami i zakręconym ogonem",
+    "surprise": "Zaskocz mnie",
+    "photo": {
+      "label": "Twoje zdjęcie",
+      "choose": "Wybierz zdjęcie",
+      "again": "Wybierz inne",
+      "alt": "Wybrane zdjęcie",
+      "hint": "Najlepiej sprawdza się jeden obiekt na jednolitym tle. Zdjęcie służy tylko do tego rysunku i nie jest przechowywane.",
+      "failed": "Nie udało się otworzyć tego zdjęcia. Spróbuj użyć obrazu JPEG lub PNG.",
+      "into": "Co ma powstać",
+      "portrait": "Portret liniowy",
+      "portraitHint": "Obrys, twarz i cechy szczególne",
+      "silhouette": "Sylwetka",
+      "silhouetteHint": "Sam obrys, wypełniony",
+      "note": "O czym pamiętać? (opcjonalnie)",
+      "notePlaceholder": "np. tylko głowa, zachowaj białą łatę",
+      "missing": "Najpierw wybierz zdjęcie."
+    },
+    "lines": "Linie",
     "styles": {
       "bold": "Wyrazisty",
       "line": "Liniowy",
       "detailed": "Szczegółowy"
     },
+    "detailedHint": "Aby cienkie linie dobrze się wydrukowały, plakietka musi być większa.",
+    "textRoom": "Zostaw miejsce na imię",
+    "presetHint": "Ustawia wymiary plakietki. Nie zmienia rysunku.",
     "promptTooShort_one": "Opis kształtu musi mieć co najmniej {{count}} znak.",
     "promptTooShort_few": "Opis kształtu musi mieć co najmniej {{count}} znaki.",
     "promptTooShort_many": "Opis kształtu musi mieć co najmniej {{count}} znaków.",
     "promptTooShort_other": "Opis kształtu musi mieć co najmniej {{count}} znaku.",
-    "generateFailed": "Nie udało się teraz wygenerować kształtu.",
-    "removed": "Usunięto z Moich kształtów.",
-    "saved": "Zapisano w Moich kształtach.",
-    "removeFailed": "Nie udało się usunąć tego kształtu.",
-    "saveFailed": "Nie udało się zapisać tego kształtu.",
-    "deleteFailed": "Nie udało się usunąć tego wygenerowanego kształtu.",
-    "promptLabel": "Opis kształtu 2D (SVG)",
-    "promptPlaceholder": "np. minimalistyczna sylwetka kota ze spiczastymi uszami i zakręconym ogonem",
-    "style": "Styl",
-    "textRoom": "Zostaw miejsce na tekst",
-    "generating": "Generowanie…",
-    "generate": "Wygeneruj 2D SVG",
-    "slow": "Może to potrwać minutę lub dłużej.",
+    "draw": "Narysuj",
+    "drawing": "Rysowanie. Może to potrwać minutę lub dłużej.",
+    "left": "Na dziś zostało: rysunki – {{drawings}} z {{drawingLimit}}, zmiany – {{changes}} z {{changeLimit}}.",
+    "signInForMore": "Zaloguj się, aby mieć więcej",
+    "usedUp": "Dzisiejsze rysunki i zmiany zostały wykorzystane. Kolejne będą dostępne o {{time}}.",
     "unavailable": "Generowanie kształtów AI jest chwilowo niedostępne.",
-    "quotaLeft_one": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
-    "quotaLeft_few": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
-    "quotaLeft_many": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
-    "quotaLeft_other": "Dziś możesz wygenerować jeszcze {{count}} z {{limit}} kształtów.",
-    "quotaReached": "Wykorzystano dzisiejszy limit {{limit}} kształtów (odnowi się o {{time}}).",
-    "previewLabel": "Podgląd SVG",
-    "previewRegion": "Obszar podglądu SVG",
-    "previewAlt": "Podgląd wygenerowanego kształtu",
-    "previewGenerating": "Generowanie wektorowego kształtu 2D…",
-    "previewEmpty": "Tutaj pojawi się podgląd 2D SVG",
-    "removing": "Usuwanie…",
-    "saving": "Zapisywanie…",
-    "removeFromMine": "Usuń z Moich kształtów",
-    "saveShape": "Zapisz kształt SVG",
-    "history": "Wygenerowane kształty AI",
-    "savedBadge": "Zapisany",
-    "deleteFromHistory": "Usuń z wygenerowanych kształtów AI"
+    "generateFailed": "Nie udało się teraz wygenerować kształtu.",
+    "conversation": "Rozmowa",
+    "newDrawing": "Nowy rysunek",
+    "firstReply": "Oto pierwsza wersja. Co zmienić?",
+    "changedReply": "Oto wersja {{number}}.",
+    "changing": "Zmienianie wersji {{number}}",
+    "fromVersion": "Następna zmiana zacznie się od wersji {{number}}.",
+    "version": "Wersja {{number}}",
+    "versions": "Wersje",
+    "ask": "Poproś o zmianę",
+    "send": "Wyślij",
+    "suggestions": "Proponowane zmiany",
+    "suggest": {
+      "simpler": "Uprość rysunek",
+      "detail": "Dodaj szczegóły",
+      "thicker": "Pogrub linie",
+      "rounder": "Zaokrąglij kształty",
+      "room": "Zostaw miejsce na imię",
+      "noRoom": "Usuń miejsce na imię"
+    },
+    "showAs": "Widok",
+    "asDrawing": "Rysunek",
+    "onTag": "Na plakietce, w 3D",
+    "yourDrawing": "Twój rysunek",
+    "save": "Zapisz kształt",
+    "saved": "Zapisano w Moich kształtach",
+    "saveFailed": "Nie udało się zapisać tego kształtu.",
+    "ideas": "Nie wiesz, o co poprosić?",
+    "photoIdea": "Ze zdjęcia na brelok",
+    "examples": {
+      "fox": "Przyjazny pyszczek lisa ze spiczastymi uszami",
+      "mushroom": "Uśmiechnięty grzybek w kropki",
+      "rocket": "Rakieta na tornister, z miejscem na imię",
+      "bear": "Okrągły pluszowy miś"
+    },
+    "recent": "Twoje ostatnie rysunki",
+    "deleteFailed": "Nie udało się usunąć tego wygenerowanego kształtu."
   },
   "auth": {
     "titles": {
@@ -474,26 +733,19 @@
     "signOut": "Wyloguj się",
     "delete": "Usuń konto",
     "deleteTitle": "Usunąć konto?",
-    "deleteBody": "Spowoduje to trwałe usunięcie Twojego konta, wszystkich zapisanych projektów, własnych grafik i linków do udostępniania. Tej operacji nie można cofnąć.",
+    "deleteBody": "Spowoduje to trwałe usunięcie Twojego konta, wszystkich zapisanych i opublikowanych projektów, własnych grafik i linków do udostępniania. Tej operacji nie można cofnąć.",
     "deleting": "Usuwanie…"
   },
   "designs": {
     "save": "Zapisz projekt",
     "saving": "Zapisywanie…",
     "saved": "Zapisano",
-    "mine": "Moje projekty",
     "replaceTitle": "Zastąpić zapisany projekt?",
     "replaceShapeChanged": "Od ostatniego zapisania tego projektu zmienił się kształt. Zapisanie zastąpi zapisaną kopię nowym kształtem.",
     "replaceSame": "Ten projekt był już wcześniej zapisany. Zapisanie zastąpi zapisaną kopię tym, co widzisz teraz.",
     "saveAsNew": "Zapisz jako nowy projekt",
     "replace": "Zastąp zapisany projekt",
-    "retry": "Spróbuj ponownie",
-    "loading": "Wczytywanie zapisanych projektów…",
-    "empty": "Nie masz jeszcze zapisanych projektów. Kliknij „Zapisz projekt”, aby zachować bieżący projekt.",
-    "open": "Otwórz",
-    "openNamed": "Otwórz „{{name}}”",
     "nameLabel": "Nazwa projektu",
-    "saveName": "Zapisz nazwę",
     "shared": "Udostępniony",
     "rename": "Zmień nazwę",
     "download": "Pobierz",
@@ -501,18 +753,8 @@
     "confirmDeleteLabel": "Potwierdź usunięcie",
     "confirmDelete": "Trwale usunąć „{{name}}”? Tej operacji nie można cofnąć.",
     "artworkRemoved": "Kształt użyty w tym projekcie został usunięty, więc projekt jest wyświetlany z kształtem domyślnym.",
-    "examples": {
-      "title": "Przykład - {{name}}",
-      "names": {
-        "basil": "Znacznik do bazylii",
-        "site": "3dtag.app",
-        "tag": "Zawieszka",
-        "keychain": "Brelok",
-        "stake": "Tabliczka do wbicia",
-        "sweater": "Ozdoba na choinkę",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "Zapisano „{{name}}”. Tylko Ty widzisz ten projekt.",
+    "retry": "Spróbuj ponownie"
   },
   "share": {
     "share": "Udostępnij",
@@ -524,12 +766,7 @@
     "stop": "Zakończ udostępnianie",
     "create": "Utwórz link do udostępniania",
     "copyManually": "Skopiuj link z pola poniżej.",
-    "notFound": "Nie udało się znaleźć tego udostępnionego projektu.",
-    "openTitle": "Otworzyć udostępniony projekt?",
-    "openBody": "Otwarcie projektu „{{name}}” zastąpi Twój bieżący szkic.",
-    "openBodyUnnamed": "Otwarcie tego udostępnionego projektu zastąpi Twój bieżący szkic.",
-    "keepDraft": "Zachowaj mój szkic",
-    "replaceDraft": "Zastąp szkic"
+    "notFound": "Nie udało się znaleźć tego udostępnionego projektu."
   },
   "tour": {
     "replay": "Zobacz przewodnik",
@@ -554,7 +791,7 @@
     "steps": {
       "shape": {
         "title": "Wybierz kształt",
-        "body": "Wybierz kształt na kartach, a potem ustaw jego rozmiar suwakami."
+        "body": "Wybierz kształt na kartach, a potem ustaw jego rozmiar. Rzadziej używane ustawienia znajdziesz pod „{{more}}”."
       },
       "text": {
         "title": "Dodaj tekst",
@@ -573,12 +810,12 @@
         "body": "Kliknij kolor, aby zobaczyć plakietkę w kolorach Twojego filamentu. Pobierane pliki 3MF je zachowują."
       },
       "library": {
-        "title": "Zachowaj projekty",
-        "body": "„{{save}}” zachowuje tę plakietkę na później. „{{mine}}” otwiera zapisane, razem z kilkoma przykładami na początek."
+        "title": "Zachowaj i udostępniaj projekty",
+        "body": "„{{save}}” zachowuje tę plakietkę na później, a „{{publish}}” pokazuje ją wszystkim w galerii. Jedne i drugie znajdziesz tam pod „{{mine}}”."
       },
       "ai": {
         "title": "Stwórz kształt z AI",
-        "body": "Otwórz „{{tab}}” i opisz kształt. Zostanie narysowany za Ciebie, gotowy na Twój tekst."
+        "body": "„{{tab}}” prowadzi do strony, na której opisujesz kształt lub używasz zdjęcia. Wróć tu z rysunkiem, aby zrobić z niego plakietkę."
       },
       "viewer": {
         "title": "Rozejrzyj się w 3D",
@@ -611,7 +848,8 @@
         "artworks": "Ostatnio używane własne kształty, aby projekty, w których ich użyto, nadal się otwierały.",
         "library": "Kopia biblioteki kształtów, aby była dostępna, gdy nie można połączyć się z serwerem.",
         "session": "Twoja sesja, anonimowa lub zalogowana. Powstaje, gdy pierwszy raz zapisujesz projekt, tworzysz kształt z AI lub się logujesz.",
-        "ticket": "Bilet ważny przez jedną godzinę, który przenosi na Twoje konto projekty zapisane przed zalogowaniem."
+        "ticket": "Bilet ważny przez jedną godzinę, który przenosi na Twoje konto projekty zapisane przed zalogowaniem.",
+        "return": "Strona otwarta w chwili, gdy przechodzisz do logowania, aby można było na nią wrócić. Ta informacja jest usuwana zaraz po powrocie."
       },
       "clear": "Wszystko to możesz w każdej chwili usunąć, czyszcząc dane tej witryny w ustawieniach przeglądarki."
     },
@@ -633,7 +871,9 @@
       "anonymous": "Gdy pierwszy raz zapisujesz projekt lub tworzysz kształt z AI, aplikacja zakłada dla Twojej przeglądarki anonimowe konto, aby Twoją pracę można było przechowywać i zachować jako prywatną. Nie zawiera ono imienia i nazwiska ani adresu e-mail.",
       "designs": "Zapisane projekty: sam projekt (jego kształt, ustawienia, tekst, kolory i ewentualna własna grafika), jego nazwa oraz to, kiedy został zapisany i ostatnio zmieniony.",
       "share": "Linki do udostępniania: każdy, kto ma link, może zobaczyć projekt wraz z jego tekstem, ale nic o tym, kto go stworzył. Gdy zakończysz udostępnianie, link przestaje działać.",
-      "ai": "Kształty tworzone z AI: Twój opis i wybrane do niego opcje są przekazywane usłudze AI (Google Gemini lub QuiverAI), która rysuje kształt. Przechowujemy opis i wynik i możemy je przeglądać, aby zapobiegać nadużyciom, więc nie podawaj w opisie danych osobowych. Aby egzekwować dzienne limity, przechowujemy też jednokierunkowy skrót (hash) Twojego adresu IP, a nie sam adres.",
+      "gallery": "Opublikowane projekty: kopia projektu, nazwa, którą mu nadajesz, oraz wybrana przez Ciebie nazwa, która ma być pokazywana jako autor. Gdy zatwierdzimy projekt, każdy może go zobaczyć i go użyć. Zawartość kodu QR nie jest publikowana, a o tym, czy publikowany jest Twój tekst, decydujesz Ty. Przechowujemy też informacje o tym, które projekty lubisz lub zgłaszasz; inni ich nie widzą.",
+      "ai": "Kształty tworzone z AI: Twój opis, zmiany, o które prosisz, i wybrane do nich opcje są przekazywane usłudze AI (Google Gemini lub QuiverAI), która rysuje kształt. Przechowujemy je razem z wynikiem i możemy je przeglądać, aby zapobiegać nadużyciom, więc nie podawaj w opisie danych osobowych. Aby egzekwować dzienne limity i liczyć, jak często projekt jest używany, przechowujemy też jednokierunkowy skrót (hash) Twojego adresu IP, a nie sam adres.",
+      "photo": "Zdjęcia: wybrane przez Ciebie zdjęcie jest zmniejszane w Twojej przeglądarce i przekazywane usłudze Google Gemini na potrzeby tego jednego rysunku. Nie przechowujemy go. Nie używaj zdjęcia osoby, która nie wyraziła na to zgody.",
       "account": "Twoje konto, jeśli się zalogujesz: Twój adres e-mail, a przy logowaniu przez Google także imię i nazwisko oraz zdjęcie profilowe, które przekazuje nam Google. Hasło jest przechowywane wyłącznie w postaci skrótu (hash). Wysyłamy Ci e-maile, aby potwierdzić Twój adres oraz, na Twoją prośbę, aby zresetować hasło."
     },
     "where": {
@@ -644,20 +884,21 @@
       "title": "Jak długo to przechowujemy",
       "anonymous": "Anonimowe konto jest usuwane wraz ze wszystkim, co na nim zapisano, po 90 dniach nieużywania.",
       "ai": "Kształt stworzony z AI, którego nie zapisano ani nie użyto w zapisanym projekcie, jest usuwany po 30 dniach.",
+      "gallery": "Opublikowany projekt pozostaje w galerii, dopóki go nie usuniesz lub nie usuniesz swojego konta.",
       "account": "Konto, na które się logujesz, i to, co jest na nim zapisane, przechowujemy, dopóki ich nie usuniesz.",
       "stats": "Gdy coś zostanie usunięte, zachowujemy do naszych statystyk wyłącznie dane liczbowe na ten temat, na przykład to, ile trwało tworzenie kształtu, i nic z samej treści."
     },
     "why": {
       "title": "Dlaczego tego używamy",
       "intro": "Europejskie prawo o ochronie danych wymaga, aby każde użycie Twoich danych miało powód, nazywany podstawą prawną. Oto nasze.",
-      "service": "Aby zapewnić to, o co prosisz: zapisywanie i udostępnianie projektów, logowanie i tworzenie kształtów z AI. Podstawą jest to, że jest to niezbędne do świadczenia usługi, o którą prosisz.",
+      "service": "Aby zapewnić to, o co prosisz: zapisywanie, udostępnianie i publikowanie projektów, logowanie i tworzenie kształtów z AI. Podstawą jest to, że jest to niezbędne do świadczenia usługi, o którą prosisz.",
       "protect": "Aby dbać o bezpieczeństwo usługi i egzekwować jej limity. Podstawą jest nasz prawnie uzasadniony interes polegający na jej ochronie.",
       "improve": "Aby rozumieć, jak aplikacja jest używana, i naprawiać to, co nie działa. Podstawą jest nasz prawnie uzasadniony interes polegający na jej ulepszaniu."
     },
     "rights": {
       "title": "Twoje prawa",
       "body": "Możesz poprosić nas o kopię danych, które o Tobie mamy, o ich poprawienie lub usunięcie, o zaprzestanie lub ograniczenie któregoś ze sposobów ich użycia albo o przekazanie ich w formie, którą można zabrać gdzie indziej. W tym celu napisz na adres podany powyżej. Jeśli mieszkasz w Europejskim Obszarze Gospodarczym lub w Zjednoczonym Królestwie, możesz też złożyć skargę do swojego organu ochrony danych.",
-      "delete": "Możesz też samodzielnie usunąć swoje konto w menu konta. Powoduje to natychmiastowe usunięcie konta, Twoich zapisanych projektów, Twoich kształtów i Twoich linków do udostępniania."
+      "delete": "Możesz też samodzielnie usunąć swoje konto w menu konta. Powoduje to natychmiastowe usunięcie konta, Twoich zapisanych i opublikowanych projektów, Twoich kształtów, Twoich polubień i Twoich linków do udostępniania."
     },
     "changes": {
       "title": "Zmiany na tej stronie",

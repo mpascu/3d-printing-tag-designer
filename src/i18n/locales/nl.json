@@ -4,6 +4,200 @@
     "tagline": "Ontwerp een printbaar label, bekijk het in 3D en download de 3MF/STL.",
     "description": "Ontwerp 3D-printbare labels en naamplaatjes in je browser: kies een vorm en een lettertype, bekijk het resultaat in 3D en download de bestanden."
   },
+  "nav": {
+    "label": "Pagina’s",
+    "home": "Start",
+    "gallery": "Galerij",
+    "create": "AI-maker",
+    "workshop": "Werkplaats"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galerij met 3D-printbare labels",
+      "description": "Bekijk sleutelhangers, dierenpenningen, plantenstekers en labels van anderen. Kies er een, zet je eigen tekst erop en download het voor je 3D-printer."
+    },
+    "create": {
+      "title": "3D-printbaar label maken met AI",
+      "description": "Beschrijf een vorm of gebruik een foto, vraag om wijzigingen tot het klopt en maak van de tekening een label dat je kunt 3D-printen."
+    },
+    "workshop": {
+      "title": "Werkplaats voor 3D-printbare labels",
+      "description": "Kies een vorm, typ je tekst, stel de maten in en bekijk het label in 3D. Download het als 3MF of STL, gratis en in je browser."
+    }
+  },
+  "presets": {
+    "label": "Toepassing",
+    "none": "Niets speciaals",
+    "any": "Alles",
+    "names": {
+      "keychain": {
+        "name": "Sleutelhanger",
+        "hint": "Dun en licht, met een oogje voor de ring."
+      },
+      "t-shirt-stamp": {
+        "name": "T-shirtopdruk",
+        "hint": "Alleen de tekening en de tekst, zonder basis, om op te strijken."
+      },
+      "text-label": {
+        "name": "Tekstlabel",
+        "hint": "Een eenvoudig plaatje met een rand, voor lades en dozen."
+      },
+      "business-card": {
+        "name": "Visitekaartje",
+        "hint": "Zo groot als een papieren kaartje en dun genoeg voor je portemonnee."
+      },
+      "tag": {
+        "name": "Label",
+        "hint": "Het klassieke bagagelabel, met een gat aan de puntige kant."
+      },
+      "pet-tag": {
+        "name": "Dierenpenning",
+        "hint": "Iets dikker, zodat hij aan een halsband heel blijft."
+      },
+      "plant-marker": {
+        "name": "Plantensteker",
+        "hint": "Een steker met een punt voor in de aarde."
+      },
+      "ornament": {
+        "name": "Versiering",
+        "hint": "Om in de boom of voor het raam te hangen."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stijl",
+    "upTo": "Maximaal {{count}}",
+    "names": {
+      "cute": "Schattig",
+      "cartoon": "Cartoon",
+      "minimalist": "Minimalistisch",
+      "realistic": "Realistisch",
+      "professional": "Professioneel",
+      "vintage": "Vintage",
+      "geometric": "Geometrisch",
+      "kawaii": "Kawaii",
+      "tattoo": "Tattoo",
+      "nordic": "Scandinavisch"
+    }
+  },
+  "home": {
+    "title": "Maak een label dat je kunt printen",
+    "textLabel": "Wat moet erop staan?",
+    "sample": "Jouw tekst",
+    "open": "Openen in de Werkplaats",
+    "openNamed": "Dit label openen in de Werkplaats: {{name}}",
+    "resumeTitle": "Je laatste label staat er nog",
+    "resumeBody": "Het is in deze browser bewaard.",
+    "resume": "Verdergaan",
+    "pathsLabel": "Manieren om te beginnen",
+    "paths": {
+      "gallery": {
+        "title": "Begin met een ontwerp",
+        "body": "Bekijk de galerij, kies een label en maak het van jezelf."
+      },
+      "create": {
+        "title": "Teken een nieuwe vorm met AI",
+        "body": "Beschrijf de vorm of gebruik een foto en vraag daarna om wijzigingen."
+      },
+      "blank": {
+        "title": "Begin met een leeg label",
+        "body": "Geef aan waar het voor is en stel alles in de Werkplaats in."
+      }
+    },
+    "quote": "een kat met grote oren",
+    "popular": "Populair in de galerij",
+    "seeAll": "Alle ontwerpen bekijken"
+  },
+  "gallery": {
+    "title": "Galerij",
+    "intro": "Labels gemaakt door anderen. Kies er een, verander de tekst en print het.",
+    "search": "Ontwerpen zoeken",
+    "whose": "Van wie",
+    "all": "Alle",
+    "liked": "Mijn likes",
+    "mine": "Mijn ontwerpen",
+    "sort": "Sorteren op",
+    "sorts": {
+      "popular": "Populair",
+      "newest": "Nieuwste",
+      "likes": "Meeste likes"
+    },
+    "by": "Door {{name}}",
+    "like": "{{name}} liken",
+    "likeAdd": "Toevoegen aan mijn likes",
+    "likeRemove": "Verwijderen uit mijn likes",
+    "loadMore": "Meer tonen",
+    "loadFailed": "De galerij kon niet worden geladen.",
+    "noMatch": {
+      "title": "Geen ontwerpen gevonden",
+      "body": "Probeer minder stijlen of een ander woord.",
+      "clear": "Filters wissen"
+    },
+    "noLikes": {
+      "title": "Je hebt nog niets geliket",
+      "body": "Klik op het hartje bij een ontwerp om het hier terug te vinden.",
+      "action": "Alle ontwerpen tonen"
+    },
+    "noMine": {
+      "title": "Je hebt nog geen ontwerpen",
+      "body": "Ontwerpen die je in de Werkplaats opslaat of publiceert, verschijnen hier.",
+      "signIn": "Heb je al een account? Log in om je ontwerpen te zien."
+    },
+    "nothing": {
+      "title": "Publiceer als eerste een ontwerp",
+      "body": "Maak een label in de Werkplaats en kies daarna “Publiceren”."
+    },
+    "toWorkshop": "Naar de Werkplaats",
+    "status": {
+      "private": "Alleen jij",
+      "waiting": "Wacht op goedkeuring",
+      "public": "Openbaar",
+      "rejected": "Niet geaccepteerd",
+      "hidden": "Offline gehaald"
+    },
+    "customise": "Aanpassen in de Werkplaats",
+    "customiseHint": "Je krijgt een eigen kopie om te wijzigen en te downloaden.",
+    "copyLink": "Link kopiëren",
+    "report": "Melden",
+    "reported": "Bedankt. We gaan dit ontwerp bekijken.",
+    "remove": "Verwijderen uit de galerij",
+    "confirmRemove": "Verwijderen bevestigen",
+    "removed": "“{{name}}” is uit de galerij verwijderd.",
+    "basedOn": "Gebaseerd op <strong>{{name}}</strong> van {{author}}"
+  },
+  "publish": {
+    "action": "Publiceren",
+    "title": "Publiceren in de galerij",
+    "preview": "Zo komt het ontwerp eruit te zien in de galerij",
+    "previewHint": "Dit is wat iedereen te zien krijgt.",
+    "name": "Naam van het ontwerp",
+    "author": "Getoond als gemaakt door",
+    "hideText": "Mijn tekst vervangen door voorbeeldtekst",
+    "hidden": "Namen en telefoonnummers blijven privé.",
+    "shown": "Iedereen kan “{{text}}” lezen.",
+    "qr": "De link in je QR-code wordt niet gepubliceerd.",
+    "review": "We bekijken elk ontwerp voordat het verschijnt. Als je je eigen kopie later wijzigt, verandert het gepubliceerde ontwerp niet.",
+    "send": "Versturen ter goedkeuring",
+    "sending": "Versturen…",
+    "sent": "“{{name}}” wacht op goedkeuring.",
+    "seeMine": "Mijn ontwerpen bekijken",
+    "signInTitle": "Log in om te publiceren",
+    "signInBody": "Om te publiceren heb je een account nodig, zodat je je ontwerp later kunt verwijderen."
+  },
+  "start": {
+    "action": "Nieuw label",
+    "title": "Nieuw label beginnen",
+    "intro": "Waar is het voor? Hiermee krijg je maten om mee te beginnen. Je kunt ze allemaal wijzigen.",
+    "blank": "Leeg label",
+    "blankHint": "De gebruikelijke maten, voor al het andere.",
+    "replaceTitle": "Label in je Werkplaats vervangen?",
+    "replaceBody": "Het bevat wijzigingen die je niet hebt opgeslagen. Sla het eerst op als je het wilt bewaren.",
+    "replace": "Vervangen",
+    "shapeTitle": "Waar moet deze vorm naartoe?",
+    "shapeBody": "Je hebt een label open met wijzigingen die je niet hebt opgeslagen.",
+    "onNew": "Nieuw label beginnen",
+    "onCurrent": "Gebruiken voor mijn huidige label"
+  },
   "language": {
     "menuLabel": "Taal"
   },
@@ -137,7 +331,11 @@
     "cancel": "Annuleren",
     "close": "Sluiten",
     "loading": "Laden…",
-    "deleteNamed": "{{name}} verwijderen"
+    "deleteNamed": "{{name}} verwijderen",
+    "more": "Meer instellingen",
+    "fewer": "Minder instellingen",
+    "changed_one": "{{count}} gewijzigd",
+    "changed_other": "{{count}} gewijzigd"
   },
   "topbar": {
     "lightMode": "Lichte modus",
@@ -182,12 +380,14 @@
       "geometric": "Geometrisch",
       "labels": "Tekstlabels",
       "objects": "Objecten",
-      "custom": "Mijn vormen",
-      "ai": "AI-maker"
+      "custom": "Mijn vormen"
     },
     "deleteFromMine": "Verwijderen uit Mijn vormen",
     "deleteFailed": "Deze vorm kon niet worden verwijderd. Probeer het opnieuw.",
-    "thickness": "Dikte"
+    "thickness": "Dikte",
+    "createWithAi": "Maken met AI",
+    "base": "Basis",
+    "baseHint": "Zonder basis worden alleen de tekening en de tekst geprint."
   },
   "text": {
     "title": "Tekst op de voorkant",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Teksthoogte",
       "inlay": "Inlegdiepte",
-      "engraved": "Graveerdiepte"
+      "engraved": "Graveerdiepte",
+      "bare": "Dikte"
     },
     "align": "Uitlijning",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Ligt als apart onderdeel gelijk met de onderkant, voor meerkleurenprinters.",
       "engraved": "Verzonken in de onderkant. Een QR-code in één kleur kan lastig te scannen zijn."
-    }
+    },
+    "noBase": "Een label zonder basis heeft geen achterkant."
   },
   "extras": {
     "title": "Extra’s",
@@ -276,7 +478,8 @@
     "borderHeight": "Randhoogte",
     "matchTextColour": "Zelfde kleur als tekst",
     "mirror": "Spiegelen voor stempels",
-    "mirrorHint": "Spiegelt het label van links naar rechts, zodat een stempel die je ervan maakt leesbare tekst afdrukt."
+    "mirrorHint": "Spiegelt het label van links naar rechts, zodat een stempel die je ervan maakt leesbare tekst afdrukt.",
+    "holeNoBase": "Voor een gat is een basis nodig."
   },
   "export": {
     "formatLabel": "Bestandsformaat",
@@ -285,7 +488,6 @@
       "stl": "Eén mesh zonder kleur. Werkt met elke slicer."
     },
     "failed": "Het bestand kon niet worden gemaakt.",
-    "startOver": "Opnieuw beginnen",
     "nothingToExport": "Voeg minstens één labeltekst toe om een serie te downloaden.",
     "saved": "{{filename}} opgeslagen ({{size}}).",
     "savedFiles_one": "{{filename}} opgeslagen met {{count}} bestand ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Deze AI-vorm kon niet worden verwijderd. Probeer het opnieuw.",
     "deleteGenerated": "Deze gegenereerde vorm kon niet worden verwijderd. Probeer het opnieuw.",
     "library": "De vormen uit de bibliotheek konden niet worden geladen.",
+    "gallery": "De galerij kon niet worden geladen. Probeer het opnieuw.",
+    "like": "Je like kon niet worden opgeslagen. Probeer het opnieuw.",
+    "publish": "Het ontwerp kon niet worden gepubliceerd. Probeer het opnieuw.",
+    "report": "De melding kon niet worden verstuurd. Probeer het opnieuw.",
+    "unpublish": "Het ontwerp kon niet worden verwijderd. Probeer het opnieuw.",
     "api": {
       "design-limit": "Je hebt het maximumaantal opgeslagen ontwerpen bereikt. Verwijder er een om een nieuw ontwerp op te slaan.",
       "design-limit-anonymous": "Je hebt het maximumaantal opgeslagen ontwerpen bereikt. Log in om er meer op te slaan, of verwijder er een.",
@@ -348,7 +555,17 @@
       "timeout": "Het genereren duurde te lang. Probeer het opnieuw.",
       "declined": "Die beschrijving kon niet worden gebruikt. Probeer het anders te formuleren.",
       "unavailable": "De vormgenerator is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw.",
-      "suspended": "Je account is opgeschort."
+      "suspended": "Je account is opgeschort.",
+      "change-limit": "Je hebt vandaag het maximumaantal wijzigingen bereikt. Probeer het morgen opnieuw.",
+      "change-limit-anonymous": "Je hebt vandaag het maximumaantal wijzigingen bereikt. Log in voor meer, of probeer het morgen opnieuw.",
+      "too-detailed-to-change": "Deze tekening is te gedetailleerd om te wijzigen. Beschrijf in plaats daarvan een nieuwe.",
+      "bad-photo": "Deze foto kon niet worden gelezen. Gebruik een JPEG-, PNG- of WebP-afbeelding.",
+      "photo-too-large": "Deze foto is te groot.",
+      "photos-unavailable": "Tekenen op basis van een foto is nu niet beschikbaar.",
+      "waiting-limit": "Je hebt het maximumaantal ontwerpen dat op goedkeuring kan wachten bereikt. Probeer het opnieuw zodra er een paar zijn bekeken.",
+      "bad-author": "Geef met een korte naam aan van wie het ontwerp is.",
+      "invalid-preset": "Dit soort label is niet meer beschikbaar.",
+      "invalid-tags": "Een van deze stijlen is niet meer beschikbaar."
     },
     "status": {
       "401": "Log in om dit te doen.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Hoe je begint",
+      "text": "Tekst naar label",
+      "photo": "Foto naar label"
+    },
+    "promptLabel": "Beschrijf je vorm",
+    "promptPlaceholder": "bijv. Een kat met puntige oren en een krulstaart",
+    "surprise": "Verras me",
+    "photo": {
+      "label": "Je foto",
+      "choose": "Foto kiezen",
+      "again": "Andere kiezen",
+      "alt": "De foto die je hebt gekozen",
+      "hint": "Eén onderwerp op een effen achtergrond werkt het best. De foto wordt voor deze tekening gebruikt en niet bewaard.",
+      "failed": "Deze foto kon niet worden geopend. Probeer een JPEG- of PNG-afbeelding.",
+      "into": "Omzetten in",
+      "portrait": "Lijnportret",
+      "portraitHint": "Omtrek, gezicht en vlekken",
+      "silhouette": "Silhouet",
+      "silhouetteHint": "De omtrek, opgevuld",
+      "note": "Iets om rekening mee te houden? (optioneel)",
+      "notePlaceholder": "bijv. alleen de kop, houd de witte vlek",
+      "missing": "Kies eerst een foto."
+    },
+    "lines": "Lijnen",
     "styles": {
       "bold": "Stevig",
       "line": "Lijntekening",
       "detailed": "Gedetailleerd"
     },
+    "detailedHint": "Fijne lijnen hebben een groter label nodig om goed te printen.",
+    "textRoom": "Ruimte laten voor een naam",
+    "presetHint": "Bepaalt de maten van het label. De tekening verandert er niet door.",
     "promptTooShort_one": "Typ minstens {{count}} teken om je vorm te beschrijven.",
     "promptTooShort_other": "Typ minstens {{count}} tekens om je vorm te beschrijven.",
-    "generateFailed": "Er kan nu geen vorm worden gegenereerd.",
-    "removed": "Verwijderd uit Mijn vormen.",
-    "saved": "Opgeslagen in Mijn vormen.",
-    "removeFailed": "Deze vorm kon niet worden verwijderd.",
-    "saveFailed": "Deze vorm kon niet worden opgeslagen.",
-    "deleteFailed": "Deze gegenereerde vorm kon niet worden verwijderd.",
-    "promptLabel": "Beschrijving voor 2D-SVG",
-    "promptPlaceholder": "bijv. een minimalistisch kattensilhouet met puntige oren en een krulstaart",
-    "style": "Stijl",
-    "textRoom": "Ruimte laten voor tekst",
-    "generating": "Genereren…",
-    "generate": "2D-SVG genereren",
-    "slow": "Dit kan een minuut of langer duren.",
+    "draw": "Tekenen",
+    "drawing": "Bezig met tekenen. Dit kan een minuut of langer duren.",
+    "left": "Vandaag nog over: {{drawings}} van de {{drawingLimit}} tekeningen, {{changes}} van de {{changeLimit}} wijzigingen.",
+    "signInForMore": "Log in voor meer",
+    "usedUp": "Je tekeningen en wijzigingen voor vandaag zijn op. Om {{time}} krijg je nieuwe.",
     "unavailable": "Vormen genereren met AI is tijdelijk niet beschikbaar.",
-    "quotaLeft_one": "Je kunt vandaag nog {{count}} van de {{limit}} keer genereren.",
-    "quotaLeft_other": "Je kunt vandaag nog {{count}} van de {{limit}} keer genereren.",
-    "quotaReached": "De daglimiet van {{limit}} is bereikt (reset om {{time}}).",
-    "previewLabel": "SVG-voorbeeld",
-    "previewRegion": "SVG-voorbeeldweergave",
-    "previewAlt": "Voorbeeld van de gegenereerde vorm",
-    "previewGenerating": "2D-vectorvorm genereren…",
-    "previewEmpty": "Het 2D-SVG-voorbeeld verschijnt hier",
-    "removing": "Verwijderen…",
-    "saving": "Opslaan…",
-    "removeFromMine": "Verwijderen uit Mijn vormen",
-    "saveShape": "SVG-vorm opslaan",
-    "history": "Gegenereerde AI-vormen",
-    "savedBadge": "Opgeslagen",
-    "deleteFromHistory": "Verwijderen uit gegenereerde AI-vormen"
+    "generateFailed": "Er kan nu geen vorm worden gegenereerd.",
+    "conversation": "Gesprek",
+    "newDrawing": "Nieuwe tekening",
+    "firstReply": "Hier is een eerste versie. Wat moet er anders?",
+    "changedReply": "Hier is versie {{number}}.",
+    "changing": "Versie {{number}} wordt gewijzigd",
+    "fromVersion": "Je volgende wijziging gaat uit van versie {{number}}.",
+    "version": "Versie {{number}}",
+    "versions": "Versies",
+    "ask": "Vraag om een wijziging",
+    "send": "Versturen",
+    "suggestions": "Voorgestelde wijzigingen",
+    "suggest": {
+      "simpler": "Maak het eenvoudiger",
+      "detail": "Meer details",
+      "thicker": "Dikkere lijnen",
+      "rounder": "Rondere vormen",
+      "room": "Laat ruimte voor een naam",
+      "noRoom": "Haal de ruimte voor een naam weg"
+    },
+    "showAs": "Tonen als",
+    "asDrawing": "Tekening",
+    "onTag": "Label in 3D",
+    "yourDrawing": "Je tekening",
+    "save": "Vorm opslaan",
+    "saved": "Opgeslagen in Mijn vormen",
+    "saveFailed": "Deze vorm kon niet worden opgeslagen.",
+    "ideas": "Weet je niet wat je moet vragen?",
+    "photoIdea": "Van foto naar sleutelhanger",
+    "examples": {
+      "fox": "Een vriendelijke vossenkop met puntige oren",
+      "mushroom": "Een lachende paddenstoel met stippen",
+      "rocket": "Een raket voor een schooltas, met plek voor een naam",
+      "bear": "Een ronde teddybeer"
+    },
+    "recent": "Je recente tekeningen",
+    "deleteFailed": "Deze gegenereerde vorm kon niet worden verwijderd."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Uitloggen",
     "delete": "Account verwijderen",
     "deleteTitle": "Account verwijderen?",
-    "deleteBody": "Hiermee worden je account, al je opgeslagen ontwerpen, eigen vormen en deellinks definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleteBody": "Hiermee worden je account, al je opgeslagen en gepubliceerde ontwerpen, eigen vormen en deellinks definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
     "deleting": "Verwijderen…"
   },
   "designs": {
     "save": "Ontwerp opslaan",
     "saving": "Opslaan…",
     "saved": "Opgeslagen",
-    "mine": "Mijn ontwerpen",
     "replaceTitle": "Opgeslagen ontwerp vervangen?",
     "replaceShapeChanged": "De vorm is veranderd sinds dit ontwerp voor het laatst is opgeslagen. Als je opslaat, wordt de opgeslagen versie vervangen door de nieuwe vorm.",
     "replaceSame": "Dit ontwerp is al eerder opgeslagen. Als je opslaat, wordt de opgeslagen versie vervangen door wat je nu ziet.",
     "saveAsNew": "Opslaan als nieuw ontwerp",
     "replace": "Opgeslagen ontwerp vervangen",
-    "retry": "Opnieuw proberen",
-    "loading": "Opgeslagen ontwerpen laden…",
-    "empty": "Nog geen opgeslagen ontwerpen. Gebruik “Ontwerp opslaan” om je huidige ontwerp te bewaren.",
-    "open": "Openen",
-    "openNamed": "{{name}} openen",
     "nameLabel": "Naam van het ontwerp",
-    "saveName": "Naam opslaan",
     "shared": "Gedeeld",
     "rename": "Naam wijzigen",
     "download": "Downloaden",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Verwijderen bevestigen",
     "confirmDelete": "“{{name}}” definitief verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "artworkRemoved": "De vorm van dit ontwerp is verwijderd. Daarom wordt de standaardvorm getoond.",
-    "examples": {
-      "title": "Voorbeeld - {{name}}",
-      "names": {
-        "basil": "Basilicumlabel",
-        "site": "3dtag.app",
-        "tag": "Label",
-        "keychain": "Sleutelhanger",
-        "stake": "Plantensteker",
-        "sweater": "Kerstboomversiering",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "“{{name}}” opgeslagen. Alleen jij kunt het zien.",
+    "retry": "Opnieuw proberen"
   },
   "share": {
     "share": "Delen",
@@ -504,12 +746,7 @@
     "stop": "Delen stoppen",
     "create": "Deellink maken",
     "copyManually": "Kopieer de link uit het vak hieronder.",
-    "notFound": "Dit gedeelde ontwerp is niet gevonden.",
-    "openTitle": "Gedeeld ontwerp openen?",
-    "openBody": "Als je “{{name}}” opent, wordt je huidige concept vervangen.",
-    "openBodyUnnamed": "Als je dit gedeelde ontwerp opent, wordt je huidige concept vervangen.",
-    "keepDraft": "Mijn concept behouden",
-    "replaceDraft": "Concept vervangen"
+    "notFound": "Dit gedeelde ontwerp is niet gevonden."
   },
   "tour": {
     "replay": "Rondleiding volgen",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Kies een vorm",
-        "body": "Kies een vorm uit de tabbladen en stel de grootte in met de schuifregelaars."
+        "body": "Kies een vorm uit de tabbladen en stel daarna de grootte in. Minder gebruikte instellingen vind je onder “{{more}}”."
       },
       "text": {
         "title": "Voeg je tekst toe",
@@ -549,12 +786,12 @@
         "body": "Klik op een kleurvakje om het label in je filamentkleuren te zien. 3MF-downloads bewaren ze."
       },
       "library": {
-        "title": "Bewaar je ontwerpen",
-        "body": "“{{save}}” bewaart dit label voor later. “{{mine}}” opent wat je hebt opgeslagen, met een paar voorbeelden om mee te beginnen."
+        "title": "Bewaar en deel je ontwerpen",
+        "body": "“{{save}}” bewaart dit label voor later en “{{publish}}” laat het aan iedereen zien in de galerij. Daar vind je ze allebei onder “{{mine}}”."
       },
       "ai": {
         "title": "Maak een vorm met AI",
-        "body": "Open “{{tab}}” en beschrijf een vorm. Die wordt voor je getekend, klaar voor je tekst."
+        "body": "“{{tab}}” brengt je naar een pagina waar je een vorm beschrijft of een foto gebruikt. Neem de tekening mee terug hierheen om er een label van te maken."
       },
       "viewer": {
         "title": "Kijk rond in 3D",
@@ -587,7 +824,8 @@
         "artworks": "De eigen vormen die je het laatst hebt gebruikt, zodat ontwerpen die ermee zijn gemaakt nog steeds kunnen worden geopend.",
         "library": "Een kopie van de vormenbibliotheek, zodat die er is als de server niet bereikbaar is.",
         "session": "Je sessie, anoniem of ingelogd. Die wordt aangemaakt als je voor het eerst een ontwerp opslaat, een vorm maakt met AI of inlogt.",
-        "ticket": "Een ticket dat één uur geldig is en waarmee de ontwerpen die je vóór het inloggen hebt opgeslagen naar je account worden overgezet."
+        "ticket": "Een ticket dat één uur geldig is en waarmee de ontwerpen die je vóór het inloggen hebt opgeslagen naar je account worden overgezet.",
+        "return": "De pagina waar je was toen je ging inloggen, zodat je daar weer terugkomt. Die wordt verwijderd zodra je terug bent."
       },
       "clear": "Je kunt alles op elk moment verwijderen door de gegevens van deze site te wissen in de instellingen van je browser."
     },
@@ -609,7 +847,9 @@
       "anonymous": "Als je voor het eerst een ontwerp opslaat of een vorm maakt met AI, maakt de app een anoniem account aan voor je browser, zodat je werk kan worden opgeslagen en privé blijft. Het bevat geen naam en geen e-mailadres.",
       "designs": "Opgeslagen ontwerpen: het ontwerp zelf (de vorm, de instellingen, de tekst, de kleuren en een eventuele eigen tekening), de naam ervan, en wanneer het is opgeslagen en voor het laatst is gewijzigd.",
       "share": "Deellinks: iedereen met de link kan het ontwerp zien, inclusief de tekst, maar niets over wie het heeft gemaakt. Als je stopt met delen, werkt de link niet meer.",
-      "ai": "Vormen gemaakt met AI: je beschrijving en de opties die je erbij hebt gekozen, worden doorgegeven aan een AI-dienst (Google Gemini of QuiverAI), die de vorm tekent. We slaan de beschrijving en het resultaat op en kunnen ze bekijken om misbruik te voorkomen, dus zet geen persoonlijke gegevens in een beschrijving. Om de daglimieten te handhaven slaan we ook een eenrichtingshash van je IP-adres op, niet het adres zelf.",
+      "gallery": "Gepubliceerde ontwerpen: een kopie van het ontwerp, de naam die je het geeft en de naam die je kiest om als maker te worden getoond. Zodra we het hebben goedgekeurd, kan iedereen het zien en gebruiken. De inhoud van een QR-code wordt niet gepubliceerd en je bepaalt zelf of je tekst wordt gepubliceerd. We bewaren ook welke ontwerpen je liket of meldt; anderen kunnen dat niet zien.",
+      "ai": "Vormen gemaakt met AI: je beschrijving, de wijzigingen waar je om vraagt en de opties die je erbij hebt gekozen, worden doorgegeven aan een AI-dienst (Google Gemini of QuiverAI), die de vorm tekent. We slaan die gegevens en het resultaat op en kunnen ze bekijken om misbruik te voorkomen, dus zet geen persoonlijke gegevens in een beschrijving. Om de daglimieten te handhaven en om te tellen hoe vaak een ontwerp wordt gebruikt, slaan we ook een eenrichtingshash van je IP-adres op, niet het adres zelf.",
+      "photo": "Foto’s: een foto die je kiest, wordt in je browser verkleind en alleen voor die ene tekening doorgegeven aan Google Gemini. We slaan de foto niet op. Gebruik geen foto van iemand die daar geen toestemming voor heeft gegeven.",
       "account": "Je account, als je inlogt: je e-mailadres en, bij inloggen met Google, de naam en profielfoto die Google ons geeft. Een wachtwoord wordt alleen in gehashte vorm opgeslagen. We mailen je om je adres te bevestigen en, als je daarom vraagt, om je wachtwoord te herstellen."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "Hoe lang we het bewaren",
       "anonymous": "Een anoniem account wordt, met alles wat erin is opgeslagen, verwijderd na 90 dagen zonder gebruik.",
       "ai": "Een met AI gemaakte vorm die je niet hebt opgeslagen en ook niet in een opgeslagen ontwerp hebt gebruikt, wordt na 30 dagen verwijderd.",
+      "gallery": "Een gepubliceerd ontwerp blijft in de galerij staan totdat je het verwijdert of je account verwijdert.",
       "account": "Een account waarmee je inlogt en wat erin is opgeslagen, blijven bewaard totdat je ze verwijdert.",
       "stats": "Als iets is verwijderd, bewaren we daarover alleen cijfers voor onze statistieken, zoals hoe lang het maken van een vorm duurde, en niets van de inhoud."
     },
     "why": {
       "title": "Waarom we het gebruiken",
       "intro": "De Europese wetgeving voor gegevensbescherming vraagt voor elk gebruik van je gegevens om een reden, een zogeheten wettelijke grondslag. Dit zijn de onze.",
-      "service": "Om te leveren waar je om vraagt: ontwerpen opslaan en delen, inloggen en vormen maken met AI. De grondslag is dat dit nodig is om de dienst te leveren waar je om hebt gevraagd.",
+      "service": "Om te leveren waar je om vraagt: ontwerpen opslaan, delen en publiceren, inloggen en vormen maken met AI. De grondslag is dat dit nodig is om de dienst te leveren waar je om hebt gevraagd.",
       "protect": "Om de dienst veilig te houden en de limieten ervan te handhaven. De grondslag is ons gerechtvaardigd belang bij het beschermen van de dienst.",
       "improve": "Om te begrijpen hoe de app wordt gebruikt en om te herstellen wat er misgaat. De grondslag is ons gerechtvaardigd belang bij het verbeteren van de app."
     },
     "rights": {
       "title": "Je rechten",
       "body": "Je kunt ons vragen om een kopie van de gegevens die we over je hebben, om ze te corrigeren of te verwijderen, om een gebruik ervan te stoppen of te beperken, of om ze aan je te geven in een formaat dat je ergens anders mee naartoe kunt nemen. Schrijf daarvoor naar het adres hierboven. Als je in de Europese Economische Ruimte of het Verenigd Koninkrijk woont, kun je ook een klacht indienen bij je gegevensbeschermingsautoriteit.",
-      "delete": "Je kunt je account ook zelf verwijderen, via het accountmenu. Daarmee worden het account, je opgeslagen ontwerpen, je vormen en je deellinks meteen verwijderd."
+      "delete": "Je kunt je account ook zelf verwijderen, via het accountmenu. Daarmee worden het account, je opgeslagen en gepubliceerde ontwerpen, je vormen, je likes en je deellinks meteen verwijderd."
     },
     "changes": {
       "title": "Wijzigingen op deze pagina",

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
 import { analyticsEnabled, designProperties, track } from '../analytics';
@@ -10,7 +10,12 @@ import { slugify } from '../model/text';
 import type { Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { partColour } from '../viewer/palette';
+import { useOpening } from '../state/opening';
 import { DesignFile } from './DesignFile';
+import { Icon } from './Icon';
+
+/** Saving and publishing. Static builds leave them out. */
+const SaveControls = import.meta.env.VITE_API_URL ? lazy(() => import('./SaveControls')) : null;
 
 /** The formats are named by their file extension in every language. */
 const FORMATS: { value: ExportFormat; label: string }[] = [
@@ -26,7 +31,7 @@ export function ExportBar({ preview }: { preview: Preview }) {
       : t('export.sizeMb', { value: formatNumber(bytes / 1024 / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
   const { model, font, batch } = preview;
   const format = useStore((s) => s.exportFormat);
-  const { setExportFormat, reset } = useStore.getState();
+  const { setExportFormat } = useStore.getState();
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [result, setResult] = useState<ExportResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -60,6 +65,9 @@ export function ExportBar({ preview }: { preview: Preview }) {
         exported = await downloadModel(model, batch ? batch.entries[0] : spec.text.content, options);
       }
       setResult(exported);
+      const { origin } = useStore.getState();
+      // The gallery counts how often its designs are made.
+      if (import.meta.env.VITE_API_URL && origin) void import('../backend/client').then(({ countUse }) => countUse(origin.id, 'download'));
       track('design_downloaded', {
         ...design,
         format,
@@ -97,25 +105,16 @@ export function ExportBar({ preview }: { preview: Preview }) {
     <div className="export-bar">
       <div className="export-left">
         <div className="export-file-actions">
-          {/* Connected builds put Save design and My designs here (see CloudControls). */}
-          {import.meta.env.VITE_API_URL && <div id="cloud-actions-slot" className="export-cloud-actions" />}
-          <DesignFile />
-          <button
-            type="button"
-            className="ghost"
-            onClick={() => {
-              reset();
-              track('design_reset');
-            }}
-            aria-label={t('export.startOver')}
-            title={t('export.startOver')}
-          >
-            <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M2.6 8a5.4 5.4 0 1 0 1.6-3.8L2.5 5.9" />
-              <path d="M2.5 2.6v3.3h3.3" />
-            </svg>
-            <span className="ghost-label">{t('export.startOver')}</span>
+          {SaveControls && (
+            <Suspense fallback={null}>
+              <SaveControls />
+            </Suspense>
+          )}
+          <button type="button" className="ghost new-tag" onClick={() => useOpening.setState({ choosing: true })} aria-label={t('start.action')} title={t('start.action')}>
+            <Icon name="plus" />
+            <span className="ghost-label">{t('start.action')}</span>
           </button>
+          <DesignFile />
         </div>
         {(model.warnings.length > 0 || nothingToExport || error || result) && (
           <div className="export-info">

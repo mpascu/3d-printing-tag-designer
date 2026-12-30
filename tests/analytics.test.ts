@@ -25,7 +25,7 @@ beforeEach(() => {
 describe('what is sent', () => {
   it('sends nothing in a build without the PostHog settings', async () => {
     const { track, trackSetting } = await load(false);
-    track('design_reset');
+    track('user_signed_out');
     trackSetting('text', 'size');
     expect(capture).not.toHaveBeenCalled();
   });

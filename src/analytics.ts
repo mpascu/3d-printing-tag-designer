@@ -58,8 +58,11 @@ interface TourPosition {
 }
 
 interface AiRequest {
+  /** A new drawing from words or from a photo, or a change to one. */
+  kind: 'text' | 'photo' | 'change';
   style: ArtworkStyle;
   text_room: boolean;
+  tags: number;
 }
 
 interface Events {
@@ -69,8 +72,8 @@ interface Events {
   tour_completed: { steps: number; trigger: TourTrigger; seconds: number };
 
   /** A tab of the shape picker was picked. The one the app opens on is not reported: everyone sees it. */
-  shape_tab_viewed: { tab: ShapeCategory | 'ai'; previous_tab: ShapeCategory | 'ai' };
-  shape_selected: { shape_id: string; shape_category: ShapeCategory; source: 'picker' | 'ai_history' };
+  shape_tab_viewed: { tab: ShapeCategory; previous_tab: ShapeCategory };
+  shape_selected: { shape_id: string; shape_category: ShapeCategory; source: 'picker' };
   custom_shape_deleted: { generated: boolean };
 
   /** A slider, text box, choice or colour was used. Sent once per setting per visit: see `trackSetting`. */
@@ -89,7 +92,8 @@ interface Events {
   export_format_selected: { format: ExportFormat };
   design_downloaded: DesignProperties & { format: ExportFormat; is_batch: boolean; tag_count: number; file_count: number; file_size_bytes: number };
   design_download_failed: DesignProperties & { format: ExportFormat; is_batch: boolean };
-  design_reset: undefined;
+  /** A new tag was begun, blank (null) or from a preset. One that was added later is 'other'. */
+  new_tag_started: { preset: string | null };
   design_file_exported: OpenedDesign;
   design_file_imported: OpenedDesign;
   design_file_import_failed: { reason: DocumentProblem | 'too-large' };
@@ -97,15 +101,26 @@ interface Events {
   design_saved: DesignProperties & { is_new: boolean };
   design_save_failed: { reason: string };
   my_designs_opened: undefined;
-  design_opened: OpenedDesign & { is_example: boolean };
+  design_opened: OpenedDesign;
   design_renamed: undefined;
   design_deleted: undefined;
-  saved_design_downloaded: OpenedDesign & { is_example: boolean };
+  saved_design_downloaded: OpenedDesign;
   share_link_created: undefined;
   share_link_copied: undefined;
   share_link_removed: undefined;
   /** Someone arrived by a share link. Declined means they kept the design they already had. */
   share_link_visited: { result: 'opened' | 'declined' | 'failed' };
+
+  /** A tag on the first page was taken into the Workshop. `own_text` says whether the visitor had typed something. */
+  showcase_tag_opened: { tag: string; own_text: boolean };
+  gallery_filtered: { by: 'search' | 'style' | 'preset' | 'sort' };
+  gallery_design_viewed: { design_id: string };
+  gallery_design_opened: { design_id: string };
+  gallery_design_liked: { design_id: string; liked: boolean };
+  gallery_design_reported: { design_id: string };
+  design_published: { has_preset: boolean; styles: number; text_hidden: boolean };
+  design_publish_failed: { reason: string };
+  design_unpublished: undefined;
 
   ai_generation_requested: AiRequest & { prompt_length: number };
   ai_generation_succeeded: AiRequest & { artwork_id: string; seconds: number };
@@ -114,6 +129,7 @@ interface Events {
   ai_shape_kept: undefined;
   ai_shape_unkept: undefined;
   ai_shape_deleted: undefined;
+  ai_shape_opened: { has_preset: boolean };
 
   sign_in_opened: undefined;
   user_registered: { provider: string };
@@ -140,6 +156,11 @@ function reportSignupConversion(): void {
     value: 1.0,
     currency: 'EUR',
   });
+}
+
+/** Reports a move to another page of the site, which the browser does not load and PostHog would not notice. */
+export function trackPage(): void {
+  if (analyticsEnabled) posthog.capture('$pageview');
 }
 
 /** Opening the site once with `?internal` in the address keeps that browser out of the charts from then on. */

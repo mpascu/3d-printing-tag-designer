@@ -15,12 +15,14 @@ import {
 import { createClaimTicket } from '../backend/client';
 import { currentLanguage } from '../i18n';
 import { pathForLanguage } from '../i18n/languages';
+import { rememberTrip, type AuthModalMode } from '../state/account';
+import { pageAt } from '../state/route';
 import { Dialog } from './Dialog';
-
-export type AuthModalMode = 'signin' | 'signup' | 'forgot' | 'reset';
 
 interface AuthModalProps {
   mode: AuthModalMode;
+  /** What the visitor was about to do, which signing in leads back to. */
+  then: 'publish' | null;
   onModeChange(mode: AuthModalMode): void;
   onClose(): void;
   onSignedIn(user: AuthUser, provider: 'google' | 'email'): Promise<void>;
@@ -30,9 +32,9 @@ interface AuthModalProps {
 /**
  * In-page pop-up for signing in (Google or email + password), creating an
  * account, and resetting a forgotten password. Loaded only inside the lazy
- * `CloudControls` chunk, so static builds never download it.
+ * `AccountControls` chunk, so static builds never download it.
  */
-export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordUpdated }: AuthModalProps) {
+export function AuthModal({ mode, then, onModeChange, onClose, onSignedIn, onPasswordUpdated }: AuthModalProps) {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -65,6 +67,7 @@ export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordU
     setError(null);
     try {
       await prepareClaimTicket();
+      rememberTrip({ page: pageAt(window.location.pathname), then });
       await signInWithGoogle();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('errors.auth.googleStart'));
@@ -155,7 +158,9 @@ export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordU
     }
   };
 
-  const title = t(`auth.titles.${mode}`);
+  // Someone who came here on the way to publishing is told why they are asked.
+  const toPublish = then === 'publish' && (mode === 'signin' || mode === 'signup');
+  const title = toPublish && mode === 'signin' ? t('publish.signInTitle') : t(`auth.titles.${mode}`);
 
   return (
     <Dialog labelledBy="auth-modal-title" className="modal-compact auth-modal" onDismiss={busy ? undefined : onClose}>
@@ -166,6 +171,7 @@ export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordU
         </button>
       </div>
       <div className="modal-body">
+        {toPublish && !confirmationEmail && <p>{t('publish.signInBody')}</p>}
         {confirmationEmail ? (
           <div className="auth-status" role="status">
             <p>

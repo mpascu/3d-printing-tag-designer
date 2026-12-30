@@ -9,8 +9,10 @@ import { createRoot } from 'react-dom/client';
 import posthog from 'posthog-js';
 import { markInternalVisitor } from './analytics';
 import { App } from './App';
+import { settleAddress } from './state/route';
 import i18n, { currentPage, initI18n, wantedLanguage } from './i18n';
 import './styles/app.css';
+import './styles/site.css';
 
 /** The privacy page is at an address of its own, and is fetched only there. */
 const PrivacyPage = lazy(() => import('./ui/PrivacyPage'));
@@ -59,6 +61,7 @@ async function start(): Promise<void> {
     // Nothing above is worth a blank page: the app is drawn regardless, in English at worst.
     console.error(err);
   }
+  if (page !== 'privacy') settleAddress();
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       {page === 'privacy' ? (

@@ -26,8 +26,8 @@ const VIEWS: Record<TourStepId, StepView> = {
   back: { side: 'right', pad: -6, also: { part: 'viewer', pad: -6 } },
   extras: { side: 'right', pad: -6 },
   colours: { side: 'bottom', pad: 7 },
-  library: { side: 'left', pad: 0, also: { part: 'saving', pad: 7 } },
-  ai: { side: 'bottom', pad: 5 },
+  library: { side: 'top', pad: 7 },
+  ai: { side: 'right', pad: 5 },
   viewer: { side: 'left', pad: -6, live: true },
 };
 
@@ -187,13 +187,6 @@ export default function Tour() {
     return () => cancelAnimationFrame(frame);
   }, [step]);
 
-  // Saved designs open their gallery for as long as their step is shown (see `CloudControls`).
-  useEffect(() => {
-    const { setStep } = useTour.getState();
-    setStep(step);
-    return () => setStep(null);
-  }, [step]);
-
   // The back of the tag is out of sight, so its step turns the tag over, and turns it back when it is done.
   useEffect(() => {
     const { text, qr } = useStore.getState().spec.back;
@@ -312,7 +305,7 @@ export default function Tour() {
               <div className="tour-text" key={step}>
                 <h2 id="tour-title">{t(`tour.steps.${step}.title`)}</h2>
                 <p id="tour-body">
-                  {t(`tour.steps.${step}.body`, { save: t('designs.save'), mine: t('designs.mine'), tab: t('shape.categories.ai'), reset: t('viewer.reset') })}
+                  {t(`tour.steps.${step}.body`, { save: t('designs.save'), publish: t('publish.action'), mine: t('gallery.mine'), tab: t('shape.createWithAi'), more: t('common.more'), reset: t('viewer.reset') })}
                 </p>
               </div>
             ) : (

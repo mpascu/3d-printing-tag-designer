@@ -10,7 +10,7 @@ import { useStore } from '../state/store';
 import { LanguageMenu } from './LanguageMenu';
 
 /** The day the page last changed what it says. Move it on whenever its meaning changes. */
-const UPDATED = '2026-12-23';
+const UPDATED = '2026-12-30';
 /** Whether this build sends analytics: the same test as the one that starts them in `src/main.tsx`. */
 const analytics = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
 /** Whether this build loads the Google tag: the same test as the one that puts it in the page in `vite.config.ts`. */
@@ -134,7 +134,9 @@ export default function PrivacyPage() {
               <ul>
                 <li>{t('privacy.online.designs')}</li>
                 <li>{t('privacy.online.share')}</li>
+                <li>{t('privacy.online.gallery')}</li>
                 <li>{t('privacy.online.ai')}</li>
+                <li>{t('privacy.online.photo')}</li>
                 <li>{t('privacy.online.account')}</li>
               </ul>
             </Section>
@@ -147,6 +149,7 @@ export default function PrivacyPage() {
               <ul>
                 <li>{t('privacy.keep.anonymous')}</li>
                 <li>{t('privacy.keep.ai')}</li>
+                <li>{t('privacy.keep.gallery')}</li>
                 <li>{t('privacy.keep.account')}</li>
                 <li>{t('privacy.keep.stats')}</li>
               </ul>

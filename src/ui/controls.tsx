@@ -75,29 +75,35 @@ interface SegmentedProps<T extends string> {
   onChange(value: T): void;
   hint?: string;
   disabled?: boolean;
+  /** Only the choice itself, where what it is about is plain to see. */
+  bare?: boolean;
 }
 
-export function Segmented<T extends string>({ label, value, options, onChange, hint, disabled }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, value, options, onChange, hint, disabled, bare }: SegmentedProps<T>) {
+  const choice = (
+    <div className="segmented" role="radiogroup" aria-label={label}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          role="radio"
+          aria-checked={option.value === value}
+          className={option.value === value ? 'active' : ''}
+          disabled={disabled}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+  if (bare) return choice;
   return (
     <div className="field">
       <div className="field-head">
         <span className="field-label">{label}</span>
       </div>
-      <div className="segmented" role="radiogroup" aria-label={label}>
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            role="radio"
-            aria-checked={option.value === value}
-            className={option.value === value ? 'active' : ''}
-            disabled={disabled}
-            onClick={() => onChange(option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      {choice}
       {hint && <p className="hint">{hint}</p>}
     </div>
   );
@@ -120,6 +126,53 @@ export function Switch({ label, checked, onChange, hint, disabled }: SwitchProps
         <span className="track" aria-hidden="true" />
       </label>
       {hint && <p className="hint">{hint}</p>}
+    </div>
+  );
+}
+
+/** Choices shown as bubbles, any number of which can be on, up to `max`. */
+export function Bubbles<T extends string>({ label, options, picked, max, onChange, disabled }: { label: string; options: readonly { value: T; label: string }[]; picked: readonly T[]; max?: number; onChange(next: T[]): void; disabled?: boolean }) {
+  const full = max !== undefined && picked.length >= max;
+  return (
+    <div className="bubbles" role="group" aria-label={label}>
+      {options.map(({ value, label: words }) => {
+        const on = picked.includes(value);
+        return (
+          <button key={value} type="button" className={on ? 'bubble on' : 'bubble'} aria-pressed={on} disabled={disabled || (full && !on)} onClick={() => onChange(on ? picked.filter((v) => v !== value) : [...picked, value])}>
+            {words}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Whether each value differs from its usual one, counted: what `MoreSettings` says of the settings it holds. */
+export const changedCount = (...pairs: (readonly [value: unknown, usual: unknown])[]): number => pairs.filter(([value, usual]) => value !== usual).length;
+
+/**
+ * The settings of a section that most people never need. They are one click
+ * away, and while they are out of sight it says how many of them are not at
+ * their usual value, so that nothing about a tag is a surprise.
+ */
+export function MoreSettings({ changed, children }: { changed: number; children: ReactNode }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={open ? 'more open' : 'more'}>
+      <button type="button" className="more-toggle" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((was) => !was)}>
+        <svg className="icon-stroke" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+        <span>{open ? t('common.fewer') : t('common.more')}</span>
+        {changed > 0 && <span className="more-mark">{t('common.changed', { count: changed })}</span>}
+      </button>
+      {open && (
+        <div id={id} className="more-body">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

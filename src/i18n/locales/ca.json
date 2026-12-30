@@ -4,6 +4,200 @@
     "tagline": "Dissenya una etiqueta per imprimir, previsualitza-la en 3D i baixa el 3MF/STL.",
     "description": "Dissenya etiquetes i clauers per imprimir en 3D des del navegador: tria la forma i el tipus de lletra, previsualitza en 3D i baixa els fitxers."
   },
+  "nav": {
+    "label": "Pàgines",
+    "home": "Inici",
+    "gallery": "Galeria",
+    "create": "Creador IA",
+    "workshop": "Taller"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galeria d'etiquetes per imprimir en 3D",
+      "description": "Explora clauers, plaques per a mascotes, marcadors de plantes i etiquetes d'altres persones. Tria un disseny, posa-hi el teu text i baixa'l per a la impressora 3D."
+    },
+    "create": {
+      "title": "Crea amb IA una etiqueta per imprimir en 3D",
+      "description": "Descriu una forma o fes servir una foto, demana canvis fins que quedi bé i converteix el dibuix en una etiqueta per imprimir en 3D."
+    },
+    "workshop": {
+      "title": "Taller: dissenya etiquetes per imprimir en 3D",
+      "description": "Tria una forma, escriu el text, ajusta les mides i mira l'etiqueta en 3D. Baixa-la en 3MF o STL, gratis i des del navegador."
+    }
+  },
+  "presets": {
+    "label": "Ús",
+    "none": "Cap en particular",
+    "any": "Qualsevol",
+    "names": {
+      "keychain": {
+        "name": "Clauer",
+        "hint": "Prim i lleuger, amb una anella per penjar-lo."
+      },
+      "t-shirt-stamp": {
+        "name": "Estampat per a samarreta",
+        "hint": "Només el dibuix i el text, sense base, per fixar-lo amb la planxa."
+      },
+      "text-label": {
+        "name": "Etiqueta de text",
+        "hint": "Una placa senzilla amb vora, per a calaixos i capses."
+      },
+      "business-card": {
+        "name": "Targeta de visita",
+        "hint": "De la mida d'una de paper i prou prima per a la cartera."
+      },
+      "tag": {
+        "name": "Etiqueta",
+        "hint": "La clàssica etiqueta d'equipatge, amb un forat a l'extrem en punta."
+      },
+      "pet-tag": {
+        "name": "Placa per a mascota",
+        "hint": "Una mica més gruixuda, perquè aguanti al collar."
+      },
+      "plant-marker": {
+        "name": "Marcador de plantes",
+        "hint": "Una estaca amb punta per clavar a la terra."
+      },
+      "ornament": {
+        "name": "Decoració",
+        "hint": "Per penjar a l'arbre o en una finestra."
+      }
+    }
+  },
+  "styles": {
+    "label": "Estil",
+    "upTo": "Fins a {{count}}",
+    "names": {
+      "cute": "Bufó",
+      "cartoon": "Dibuix animat",
+      "minimalist": "Minimalista",
+      "realistic": "Realista",
+      "professional": "Professional",
+      "vintage": "Vintage",
+      "geometric": "Geomètric",
+      "kawaii": "Kawaii",
+      "tattoo": "Tatuatge",
+      "nordic": "Nòrdic"
+    }
+  },
+  "home": {
+    "title": "Crea una etiqueta a punt per imprimir",
+    "textLabel": "Què hi ha de dir?",
+    "sample": "El teu text",
+    "open": "Obre al Taller",
+    "openNamed": "Obre aquesta etiqueta al Taller: {{name}}",
+    "resumeTitle": "La teva última etiqueta encara és aquí",
+    "resumeBody": "Es desa en aquest navegador.",
+    "resume": "Continua",
+    "pathsLabel": "Maneres de començar",
+    "paths": {
+      "gallery": {
+        "title": "Comença amb un disseny",
+        "body": "Explora la galeria, tria una etiqueta i fes-la teva."
+      },
+      "create": {
+        "title": "Dibuixa una forma nova amb IA",
+        "body": "Descriu-la o fes servir una foto i després demana canvis."
+      },
+      "blank": {
+        "title": "Comença amb una etiqueta en blanc",
+        "body": "Digues per a què és i ajusta-ho tot al Taller."
+      }
+    },
+    "quote": "un gat amb les orelles grosses",
+    "popular": "Populars a la galeria",
+    "seeAll": "Mostra tots els dissenys"
+  },
+  "gallery": {
+    "title": "Galeria",
+    "intro": "Etiquetes fetes per altres persones. Tria'n una, canvia'n el text i imprimeix-la.",
+    "search": "Cerca dissenys",
+    "whose": "Quins dissenys vols veure",
+    "all": "Tots",
+    "liked": "M'agraden",
+    "mine": "Els meus dissenys",
+    "sort": "Ordena per",
+    "sorts": {
+      "popular": "Populars",
+      "newest": "Més recents",
+      "likes": "Amb més m'agrada"
+    },
+    "by": "Fet per {{name}}",
+    "like": "M'agrada: {{name}}",
+    "likeAdd": "Afegeix a M'agraden",
+    "likeRemove": "Treu de M'agraden",
+    "loadMore": "Mostra'n més",
+    "loadFailed": "No s'ha pogut carregar la galeria.",
+    "noMatch": {
+      "title": "No hi ha cap disseny que coincideixi",
+      "body": "Prova amb menys estils o amb una altra paraula.",
+      "clear": "Esborra els filtres"
+    },
+    "noLikes": {
+      "title": "Encara no has marcat cap m'agrada",
+      "body": "Prem el cor d'un disseny per tornar-lo a trobar aquí.",
+      "action": "Mostra tots els dissenys"
+    },
+    "noMine": {
+      "title": "Encara no tens cap disseny",
+      "body": "Els dissenys que desis o publiquis al Taller apareixeran aquí.",
+      "signIn": "Ja tens un compte? Inicia la sessió per veure els teus."
+    },
+    "nothing": {
+      "title": "Publica el primer disseny",
+      "body": "Crea una etiqueta al Taller i tria Publica."
+    },
+    "toWorkshop": "Ves al Taller",
+    "status": {
+      "private": "Només tu",
+      "waiting": "Pendent d'aprovació",
+      "public": "Públic",
+      "rejected": "No acceptat",
+      "hidden": "Retirat"
+    },
+    "customise": "Personalitza al Taller",
+    "customiseHint": "Tindràs la teva pròpia còpia per modificar-la i baixar-la.",
+    "copyLink": "Copia l'enllaç",
+    "report": "Denuncia",
+    "reported": "Gràcies. Revisarem aquest disseny.",
+    "remove": "Treu de la galeria",
+    "confirmRemove": "Confirma i treu",
+    "removed": "«{{name}}» s'ha tret de la galeria.",
+    "basedOn": "Basat en <strong>{{name}}</strong>, fet per {{author}}"
+  },
+  "publish": {
+    "action": "Publica",
+    "title": "Publica a la galeria",
+    "preview": "Com es veurà el disseny a la galeria",
+    "previewHint": "Això és el que veurà tothom.",
+    "name": "Nom del disseny",
+    "author": "Es mostrarà com a fet per",
+    "hideText": "Substitueix el meu text per un d'exemple",
+    "hidden": "Els noms i els números de telèfon continuen sent privats.",
+    "shown": "Tothom podrà llegir «{{text}}».",
+    "qr": "L'enllaç del teu codi QR no es publica.",
+    "review": "Revisem cada disseny abans que aparegui. Els canvis que facis després a la teva còpia no modifiquen el disseny publicat.",
+    "send": "Envia per aprovar",
+    "sending": "S'està enviant…",
+    "sent": "«{{name}}» està pendent d'aprovació.",
+    "seeMine": "Mostra els meus dissenys",
+    "signInTitle": "Inicia la sessió per publicar",
+    "signInBody": "Per publicar cal un compte, així podràs treure el teu disseny més endavant."
+  },
+  "start": {
+    "action": "Etiqueta nova",
+    "title": "Comença una etiqueta nova",
+    "intro": "Per a què és? Això fixa unes mides de partida, i les pots canviar totes.",
+    "blank": "Etiqueta en blanc",
+    "blankHint": "Les mides habituals, per a qualsevol altra cosa.",
+    "replaceTitle": "Vols substituir l'etiqueta del teu Taller?",
+    "replaceBody": "Té canvis sense desar. Desa-la abans si la vols conservar.",
+    "replace": "Substitueix",
+    "shapeTitle": "On vols posar aquesta forma?",
+    "shapeBody": "Tens una etiqueta oberta amb canvis sense desar.",
+    "onNew": "Comença una etiqueta nova",
+    "onCurrent": "Usa-la a l'etiqueta actual"
+  },
   "language": {
     "menuLabel": "Idioma"
   },
@@ -137,7 +331,12 @@
     "cancel": "Cancel·la",
     "close": "Tanca",
     "loading": "S'està carregant…",
-    "deleteNamed": "Suprimeix {{name}}"
+    "deleteNamed": "Suprimeix {{name}}",
+    "more": "Més opcions",
+    "fewer": "Menys opcions",
+    "changed_one": "{{count}} modificada",
+    "changed_many": "{{count}} modificades",
+    "changed_other": "{{count}} modificades"
   },
   "topbar": {
     "lightMode": "Mode clar",
@@ -183,12 +382,14 @@
       "geometric": "Geomètriques",
       "labels": "Rètols",
       "objects": "Objectes",
-      "custom": "Les meves formes",
-      "ai": "Creador IA"
+      "custom": "Les meves formes"
     },
     "deleteFromMine": "Suprimeix de Les meves formes",
     "deleteFailed": "No s'ha pogut suprimir aquesta forma. Torna-ho a provar.",
-    "thickness": "Gruix"
+    "thickness": "Gruix",
+    "createWithAi": "Crea amb IA",
+    "base": "Base",
+    "baseHint": "Sense base, només s'imprimeixen el dibuix i el text."
   },
   "text": {
     "title": "Text de l'anvers",
@@ -234,7 +435,8 @@
     "heightLabels": {
       "raised": "Alçada del text",
       "inlay": "Profunditat d'incrustació",
-      "engraved": "Profunditat de gravat"
+      "engraved": "Profunditat de gravat",
+      "bare": "Gruix"
     },
     "align": "Alineació",
     "aligns": {
@@ -257,7 +459,8 @@
     "modeHints": {
       "inlay": "Queda enrasat a la cara inferior, com una peça a part, per a impressores multicolor.",
       "engraved": "Queda enfonsat a la cara inferior. Un codi QR d'un sol color pot costar d'escanejar."
-    }
+    },
+    "noBase": "Una etiqueta sense base no té revers."
   },
   "extras": {
     "title": "Extres",
@@ -280,7 +483,8 @@
     "borderHeight": "Alçada de la vora",
     "matchTextColour": "Mateix color que el text",
     "mirror": "Mode mirall per a segells",
-    "mirrorHint": "Inverteix l'etiqueta d'esquerra a dreta perquè un segell fet amb ella estampi el text llegible."
+    "mirrorHint": "Inverteix l'etiqueta d'esquerra a dreta perquè un segell fet amb ella estampi el text llegible.",
+    "holeNoBase": "Per fer un forat cal una base."
   },
   "export": {
     "formatLabel": "Format de fitxer",
@@ -289,7 +493,6 @@
       "stl": "Una sola malla sense color. Funciona amb qualsevol laminador."
     },
     "failed": "No s'ha pogut crear el fitxer.",
-    "startOver": "Torna a començar",
     "nothingToExport": "Afegeix almenys un text d'etiqueta per baixar un lot.",
     "saved": "Fitxer desat: {{filename}} ({{size}}).",
     "savedFiles_one": "Fitxer desat: {{filename}}, amb {{count}} fitxer ({{size}}).",
@@ -335,6 +538,11 @@
     "unkeep": "No s'ha pogut treure aquesta forma d'IA. Torna-ho a provar.",
     "deleteGenerated": "No s'ha pogut suprimir aquesta forma generada. Torna-ho a provar.",
     "library": "No s'han pogut carregar les formes de la biblioteca.",
+    "gallery": "No s'ha pogut carregar la galeria. Torna-ho a provar.",
+    "like": "No s'ha pogut desar el teu m'agrada. Torna-ho a provar.",
+    "publish": "No s'ha pogut publicar el disseny. Torna-ho a provar.",
+    "report": "No s'ha pogut enviar la denúncia. Torna-ho a provar.",
+    "unpublish": "No s'ha pogut treure el disseny. Torna-ho a provar.",
     "api": {
       "design-limit": "Has arribat al límit de dissenys desats. Suprimeix-ne un per desar-ne un altre.",
       "design-limit-anonymous": "Has arribat al límit de dissenys desats. Inicia la sessió per desar-ne més o suprimeix-ne un per desar-ne un altre.",
@@ -354,7 +562,17 @@
       "timeout": "La generació ha trigat massa. Torna-ho a provar.",
       "declined": "No s'ha pogut fer servir aquesta descripció. Prova de redactar-la d'una altra manera.",
       "unavailable": "El generador de formes no està disponible temporalment. Torna-ho a provar d'aquí a una estona.",
-      "suspended": "El teu compte està suspès."
+      "suspended": "El teu compte està suspès.",
+      "change-limit": "Has arribat al límit de canvis d'avui. Torna-ho a provar demà.",
+      "change-limit-anonymous": "Has arribat al límit de canvis d'avui. Inicia la sessió per tenir-ne més o torna-ho a provar demà.",
+      "too-detailed-to-change": "Aquest dibuix té massa detall per modificar-lo. Descriu-ne un de nou.",
+      "bad-photo": "No s'ha pogut llegir aquesta foto. Fes servir una imatge JPEG, PNG o WebP.",
+      "photo-too-large": "Aquesta foto és massa gran.",
+      "photos-unavailable": "Ara mateix no es pot dibuixar a partir d'una foto.",
+      "waiting-limit": "Has arribat al màxim de dissenys pendents d'aprovació. Torna-ho a provar quan n'hàgim revisat algun.",
+      "bad-author": "Indica de qui és el disseny, amb un nom curt.",
+      "invalid-preset": "Aquest tipus d'etiqueta ja no està disponible.",
+      "invalid-tags": "Un d'aquests estils ja no està disponible."
     },
     "status": {
       "401": "Inicia la sessió per fer això.",
@@ -385,44 +603,85 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Com començar",
+      "text": "De text a etiqueta",
+      "photo": "De foto a etiqueta"
+    },
+    "promptLabel": "Descriu la teva forma",
+    "promptPlaceholder": "P. ex.: Un gat amb les orelles punxegudes i la cua cargolada",
+    "surprise": "Sorprèn-me",
+    "photo": {
+      "label": "La teva foto",
+      "choose": "Tria una foto",
+      "again": "Tria'n una altra",
+      "alt": "La foto que has triat",
+      "hint": "Funciona millor amb un sol motiu sobre un fons llis. La foto es fa servir per a aquest dibuix i no es conserva.",
+      "failed": "No s'ha pogut obrir aquesta foto. Prova amb una imatge JPEG o PNG.",
+      "into": "Converteix-la en",
+      "portrait": "Retrat de línies",
+      "portraitHint": "Contorn, cara i taques",
+      "silhouette": "Silueta",
+      "silhouetteHint": "El contorn, ple",
+      "note": "Cal tenir alguna cosa en compte? (opcional)",
+      "notePlaceholder": "P. ex.: només el cap, conserva la taca blanca",
+      "missing": "Primer tria una foto."
+    },
+    "lines": "Traç",
     "styles": {
       "bold": "Gruixut",
       "line": "Lineal",
       "detailed": "Detallat"
     },
+    "detailedHint": "Les línies fines necessiten una etiqueta més gran per imprimir-se bé.",
+    "textRoom": "Deixa espai per a un nom",
+    "presetHint": "Fixa les mides de l'etiqueta. No canvia el dibuix.",
     "promptTooShort_one": "Escriu almenys {{count}} caràcter per descriure la forma.",
     "promptTooShort_many": "Escriu almenys {{count}} caràcters per descriure la forma.",
     "promptTooShort_other": "Escriu almenys {{count}} caràcters per descriure la forma.",
-    "generateFailed": "Ara mateix no s'ha pogut generar la forma.",
-    "removed": "Treta de Les meves formes.",
-    "saved": "Desada a Les meves formes.",
-    "removeFailed": "No s'ha pogut treure aquesta forma.",
-    "saveFailed": "No s'ha pogut desar aquesta forma.",
-    "deleteFailed": "No s'ha pogut suprimir aquesta forma generada.",
-    "promptLabel": "Descripció de l'SVG 2D",
-    "promptPlaceholder": "P. ex.: Una silueta minimalista de gat amb les orelles punxegudes i la cua cargolada",
-    "style": "Estil",
-    "textRoom": "Deixa espai per al text",
-    "generating": "S'està generant…",
-    "generate": "Genera l'SVG 2D",
-    "slow": "Pot trigar un minut o més.",
+    "draw": "Dibuixa",
+    "drawing": "S'està dibuixant. Pot trigar un minut o més.",
+    "left": "Avui et queden: {{drawings}} de {{drawingLimit}} dibuixos i {{changes}} de {{changeLimit}} canvis.",
+    "signInForMore": "Inicia la sessió per tenir-ne més",
+    "usedUp": "Has fet servir els dibuixos i els canvis d'avui. En tindràs més a les {{time}}.",
     "unavailable": "La generació de formes amb IA no està disponible temporalment.",
-    "quotaLeft_one": "Avui et queda {{count}} de {{limit}} generacions.",
-    "quotaLeft_many": "Avui et queden {{count}} de {{limit}} generacions.",
-    "quotaLeft_other": "Avui et queden {{count}} de {{limit}} generacions.",
-    "quotaReached": "Has arribat al límit d'avui ({{limit}}); es restableix a les {{time}}.",
-    "previewLabel": "Previsualització de l'SVG",
-    "previewRegion": "Visor d'SVG",
-    "previewAlt": "Previsualització de la forma generada",
-    "previewGenerating": "S'està generant la forma vectorial 2D…",
-    "previewEmpty": "La previsualització de l'SVG 2D apareixerà aquí",
-    "removing": "S'està traient…",
-    "saving": "S'està desant…",
-    "removeFromMine": "Treu de Les meves formes",
-    "saveShape": "Desa el disseny SVG",
-    "history": "Formes generades amb IA",
-    "savedBadge": "Desada",
-    "deleteFromHistory": "Suprimeix de les formes generades amb IA"
+    "generateFailed": "Ara mateix no s'ha pogut generar la forma.",
+    "conversation": "Conversa",
+    "newDrawing": "Dibuix nou",
+    "firstReply": "Aquí tens una primera versió. Què hi canviem?",
+    "changedReply": "Aquí tens la versió {{number}}.",
+    "changing": "S'està modificant la versió {{number}}",
+    "fromVersion": "El pròxim canvi parteix de la versió {{number}}.",
+    "version": "Versió {{number}}",
+    "versions": "Versions",
+    "ask": "Demana un canvi",
+    "send": "Envia",
+    "suggestions": "Canvis suggerits",
+    "suggest": {
+      "simpler": "Fes-lo més senzill",
+      "detail": "Afegeix-hi més detall",
+      "thicker": "Fes les línies més gruixudes",
+      "rounder": "Arrodoneix més les formes",
+      "room": "Deixa espai per a un nom",
+      "noRoom": "Treu l'espai per al nom"
+    },
+    "showAs": "Mostra com a",
+    "asDrawing": "Dibuix",
+    "onTag": "En una etiqueta, en 3D",
+    "yourDrawing": "El teu dibuix",
+    "save": "Desa la forma",
+    "saved": "Desada a Les meves formes",
+    "saveFailed": "No s'ha pogut desar aquesta forma.",
+    "ideas": "No saps què demanar?",
+    "photoIdea": "D'una foto a un clauer",
+    "examples": {
+      "fox": "La cara d'una guineu simpàtica amb les orelles punxegudes",
+      "mushroom": "Un bolet somrient amb taques",
+      "rocket": "Un coet per a la motxilla de l'escola, amb un lloc per al nom",
+      "bear": "Un osset de peluix rodonet"
+    },
+    "recent": "Els teus dibuixos recents",
+    "deleteFailed": "No s'ha pogut suprimir aquesta forma generada."
   },
   "auth": {
     "titles": {
@@ -464,26 +723,19 @@
     "signOut": "Tanca la sessió",
     "delete": "Suprimeix el compte",
     "deleteTitle": "Vols suprimir el compte?",
-    "deleteBody": "Això suprimeix de manera permanent el teu compte, tots els teus dissenys desats, els dibuixos personalitzats i els enllaços per compartir. No es pot desfer.",
+    "deleteBody": "Això suprimeix de manera permanent el teu compte, tots els teus dissenys desats i publicats, els dibuixos personalitzats i els enllaços per compartir. No es pot desfer.",
     "deleting": "S'està suprimint…"
   },
   "designs": {
     "save": "Desa el disseny",
     "saving": "S'està desant…",
     "saved": "Desat",
-    "mine": "Els meus dissenys",
     "replaceTitle": "Vols substituir el disseny desat?",
     "replaceShapeChanged": "La forma ha canviat des de l'última vegada que es va desar aquest disseny. En desar, la còpia desada se substitueix per la forma nova.",
     "replaceSame": "Aquest disseny ja s'havia desat abans. En desar, la còpia desada se substitueix pel que veus ara.",
     "saveAsNew": "Desa com a disseny nou",
     "replace": "Substitueix el disseny desat",
-    "retry": "Reintenta",
-    "loading": "S'estan carregant els dissenys desats…",
-    "empty": "Encara no hi ha cap disseny desat. Fes servir «Desa el disseny» per conservar el disseny actual.",
-    "open": "Obre",
-    "openNamed": "Obre {{name}}",
     "nameLabel": "Nom del disseny",
-    "saveName": "Desa el nom",
     "shared": "Compartit",
     "rename": "Canvia el nom",
     "download": "Baixa",
@@ -491,18 +743,8 @@
     "confirmDeleteLabel": "Confirma la supressió",
     "confirmDelete": "Vols suprimir «{{name}}» de manera permanent? No es pot desfer.",
     "artworkRemoved": "La forma que feia servir aquest disseny s'ha suprimit, així que es mostra amb la forma predeterminada.",
-    "examples": {
-      "title": "Exemple - {{name}}",
-      "names": {
-        "basil": "Marcador d'alfàbrega",
-        "site": "3dtag.app",
-        "tag": "Etiqueta",
-        "keychain": "Clauer",
-        "stake": "Estaca",
-        "sweater": "Decoració per a l'arbre de Nadal",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "S'ha desat «{{name}}». Només el pots veure tu.",
+    "retry": "Reintenta"
   },
   "share": {
     "share": "Comparteix",
@@ -514,12 +756,7 @@
     "stop": "Deixa de compartir",
     "create": "Crea un enllaç per compartir",
     "copyManually": "Copia l'enllaç del quadre de sota.",
-    "notFound": "No s'ha trobat aquest disseny compartit.",
-    "openTitle": "Vols obrir el disseny compartit?",
-    "openBody": "En obrir «{{name}}» se substituirà el teu esborrany actual.",
-    "openBodyUnnamed": "En obrir aquest disseny compartit se substituirà el teu esborrany actual.",
-    "keepDraft": "Conserva el meu esborrany",
-    "replaceDraft": "Substitueix l'esborrany"
+    "notFound": "No s'ha trobat aquest disseny compartit."
   },
   "tour": {
     "replay": "Fes la visita guiada",
@@ -542,7 +779,7 @@
     "steps": {
       "shape": {
         "title": "Tria una forma",
-        "body": "Tria una forma a les pestanyes i ajusta'n la mida amb els controls lliscants."
+        "body": "Tria una forma a les pestanyes i ajusta'n la mida. Els ajustos menys habituals són a «{{more}}»."
       },
       "text": {
         "title": "Afegeix el text",
@@ -561,12 +798,12 @@
         "body": "Fes clic en un color per veure l'etiqueta amb els colors del teu filament. Les baixades 3MF els conserven."
       },
       "library": {
-        "title": "Conserva els dissenys",
-        "body": "«{{save}}» guarda aquesta etiqueta per a més endavant. «{{mine}}» obre les que has desat, amb uns quants exemples per començar."
+        "title": "Conserva i comparteix els dissenys",
+        "body": "«{{save}}» guarda aquesta etiqueta per a més endavant i «{{publish}}» la mostra a tothom a la galeria. Allà trobaràs tant les desades com les publicades, a «{{mine}}»."
       },
       "ai": {
         "title": "Crea una forma amb IA",
-        "body": "Obre «{{tab}}» i descriu una forma. Es dibuixa per a tu, a punt per portar el teu text."
+        "body": "«{{tab}}» et porta a una pàgina on descrius una forma o fas servir una foto. Porta el dibuix aquí per convertir-lo en una etiqueta."
       },
       "viewer": {
         "title": "Mira-la en 3D",
@@ -599,7 +836,8 @@
         "artworks": "Les formes personalitzades que has fet servir més recentment, perquè els dissenys fets amb elles es puguin continuar obrint.",
         "library": "Una còpia de la biblioteca de formes, perquè hi sigui quan no es pugui connectar amb el servidor.",
         "session": "La teva sessió, tant si és anònima com si has iniciat la sessió. Es crea la primera vegada que deses un disseny, crees una forma amb IA o inicies la sessió.",
-        "ticket": "Un tiquet, vàlid durant una hora, que porta al teu compte els dissenys que havies desat abans d'iniciar la sessió."
+        "ticket": "Un tiquet, vàlid durant una hora, que porta al teu compte els dissenys que havies desat abans d'iniciar la sessió.",
+        "return": "La pàgina on eres quan vas anar a iniciar la sessió, perquè hi tornis. Se suprimeix tan bon punt hi tornes."
       },
       "clear": "Pots suprimir-ho tot en qualsevol moment esborrant les dades d'aquest lloc a la configuració del navegador."
     },
@@ -621,7 +859,9 @@
       "anonymous": "La primera vegada que deses un disseny o crees una forma amb IA, l'aplicació crea un compte anònim per al teu navegador, perquè la teva feina es pugui emmagatzemar i mantenir privada. No conté cap nom ni cap adreça electrònica.",
       "designs": "Dissenys desats: el disseny mateix (la forma, la configuració, el text, els colors i, si n'hi ha, el dibuix personalitzat), el nom, i quan es va desar i quan es va modificar per última vegada.",
       "share": "Enllaços per compartir: qualsevol persona que tingui l'enllaç pot veure el disseny, inclòs el text, però res sobre qui l'ha fet. Quan deixes de compartir, l'enllaç deixa de funcionar.",
-      "ai": "Formes creades amb IA: la teva descripció i les opcions triades amb ella s'envien a un servei d'IA (Google Gemini o QuiverAI), que dibuixa la forma. Emmagatzemem la descripció i el resultat, i és possible que els revisem per evitar-ne un ús indegut, així que no posis dades personals a la descripció. Per aplicar els límits diaris també emmagatzemem un hash unidireccional de la teva adreça IP, no l'adreça mateixa.",
+      "gallery": "Dissenys publicats: una còpia del disseny, el nom que li dones i el nom que tries mostrar com a autor. Un cop l'hem aprovat, qualsevol persona el pot veure i fer servir. El contingut d'un codi QR no es publica, i tu decideixes si es publica el teu text. També desem quins dissenys t'agraden o denuncies, cosa que els altres no poden veure.",
+      "ai": "Formes creades amb IA: la teva descripció, els canvis que demanes i les opcions triades amb ells s'envien a un servei d'IA (Google Gemini o QuiverAI), que dibuixa la forma. Els emmagatzemem juntament amb el resultat, i és possible que els revisem per evitar-ne un ús indegut, així que no posis dades personals en una descripció. Per aplicar els límits diaris i per comptar quantes vegades es fa servir un disseny, també emmagatzemem un hash unidireccional de la teva adreça IP, no l'adreça mateixa.",
+      "photo": "Fotos: la foto que tries es redueix al teu navegador i s'envia a Google Gemini només per a aquell dibuix. No l'emmagatzemem. No facis servir una foto d'una persona que no hi hagi donat el consentiment.",
       "account": "El teu compte, si inicies la sessió: la teva adreça electrònica i, amb l'inici de sessió amb Google, el nom i la foto de perfil que ens dona Google. Les contrasenyes només s'emmagatzemen en forma de hash. T'enviem correus per confirmar la teva adreça i, quan ho demanes, per restablir la contrasenya."
     },
     "where": {
@@ -632,20 +872,21 @@
       "title": "Quant de temps ho conservem",
       "anonymous": "Un compte anònim se suprimeix, amb tot el que s'hi ha desat, després de 90 dies sense ús.",
       "ai": "Una forma creada amb IA que no has desat ni has fet servir en un disseny desat se suprimeix al cap de 30 dies.",
+      "gallery": "Un disseny publicat es queda a la galeria fins que el treus o suprimeixes el teu compte.",
       "account": "Un compte amb sessió iniciada i el que hi ha desat es conserven fins que els suprimeixes.",
       "stats": "Un cop se suprimeix alguna cosa, només en conservem xifres per a les nostres estadístiques, com ara quant s'ha trigat a crear una forma, i res del seu contingut."
     },
     "why": {
       "title": "Per què ho fem servir",
       "intro": "La normativa europea de protecció de dades demana un motiu, anomenat base jurídica, per a cada ús de les teves dades. Aquests són els nostres.",
-      "service": "Per oferir-te el que demanes: desar i compartir dissenys, iniciar la sessió i crear formes amb IA. La base és que cal per prestar el servei que has demanat.",
+      "service": "Per oferir-te el que demanes: desar, compartir i publicar dissenys, iniciar la sessió i crear formes amb IA. La base és que cal per prestar el servei que has demanat.",
       "protect": "Per mantenir el servei segur i fer complir els seus límits. La base és el nostre interès legítim a protegir-lo.",
       "improve": "Per entendre com es fa servir l'aplicació i arreglar el que falla. La base és el nostre interès legítim a millorar-la."
     },
     "rights": {
       "title": "Els teus drets",
       "body": "Ens pots demanar una còpia de les dades que tenim sobre tu, que les corregim o les suprimim, que deixem de fer-ne un ús o el limitem, o que te les donem en un format que et puguis emportar a un altre lloc. Per fer-ho, escriu a l'adreça indicada més amunt. Si vius a l'Espai Econòmic Europeu o al Regne Unit, també pots presentar una reclamació davant la teva autoritat de protecció de dades.",
-      "delete": "També pots suprimir el compte directament, des del menú del compte. Això suprimeix immediatament el compte, els teus dissenys desats, les teves formes i els teus enllaços per compartir."
+      "delete": "També pots suprimir el compte directament, des del menú del compte. Això suprimeix immediatament el compte, els teus dissenys desats i publicats, les teves formes, els teus m'agrada i els teus enllaços per compartir."
     },
     "changes": {
       "title": "Canvis en aquesta pàgina",

@@ -4,6 +4,200 @@
     "tagline": "Design et skilt, forhåndsvis det i 3D og last ned 3MF/STL.",
     "description": "Design skilt og etiketter for 3D-printing rett i nettleseren: velg form og skrifttype, forhåndsvis i 3D og last ned filene."
   },
+  "nav": {
+    "label": "Sider",
+    "home": "Hjem",
+    "gallery": "Galleri",
+    "create": "Lag med KI",
+    "workshop": "Verksted"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galleri med skilt for 3D-printing",
+      "description": "Se nøkkelringer, kjæledyrskilt, planteskilt og etiketter som andre har laget. Velg et design, sett på din egen tekst og last det ned til 3D-printeren."
+    },
+    "create": {
+      "title": "Lag skilt for 3D-printing med KI",
+      "description": "Beskriv en form eller bruk et bilde, be om endringer til den er slik du vil ha den, og gjør tegningen om til et skilt du kan 3D-printe."
+    },
+    "workshop": {
+      "title": "Verksted for 3D-printede skilt",
+      "description": "Velg en form, skriv teksten din, still inn størrelsene og se skiltet i 3D. Last det ned som 3MF eller STL, gratis og rett i nettleseren."
+    }
+  },
+  "presets": {
+    "label": "Laget for",
+    "none": "Ikke noe spesielt",
+    "any": "Alt",
+    "names": {
+      "keychain": {
+        "name": "Nøkkelring",
+        "hint": "Tynn og lett, med en løkke til ringen."
+      },
+      "t-shirt-stamp": {
+        "name": "T-skjortetrykk",
+        "hint": "Bare tegningen og teksten, uten bunnplate, til å stryke på."
+      },
+      "text-label": {
+        "name": "Tekstskilt",
+        "hint": "En enkel plate med kant, til skuffer og esker."
+      },
+      "business-card": {
+        "name": "Visittkort",
+        "hint": "Like stort som et av papir, og tynt nok til lommeboken."
+      },
+      "tag": {
+        "name": "Merkelapp",
+        "hint": "Den klassiske bagasjelappen, med hull i den spisse enden."
+      },
+      "pet-tag": {
+        "name": "Kjæledyrskilt",
+        "hint": "Litt tykkere, så det tåler å henge i et halsbånd."
+      },
+      "plant-marker": {
+        "name": "Planteskilt",
+        "hint": "En pinne med spiss til å stikke i jorden."
+      },
+      "ornament": {
+        "name": "Pynt",
+        "hint": "Til å henge på juletreet eller i vinduet."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stil",
+    "upTo": "Opptil {{count}}",
+    "names": {
+      "cute": "Søt",
+      "cartoon": "Tegneserie",
+      "minimalist": "Minimalistisk",
+      "realistic": "Realistisk",
+      "professional": "Profesjonell",
+      "vintage": "Vintage",
+      "geometric": "Geometrisk",
+      "kawaii": "Kawaii",
+      "tattoo": "Tatovering",
+      "nordic": "Nordisk"
+    }
+  },
+  "home": {
+    "title": "Lag et skilt du kan printe",
+    "textLabel": "Hva skal det stå?",
+    "sample": "Teksten din",
+    "open": "Åpne i Verksted",
+    "openNamed": "Åpne dette skiltet i Verksted: {{name}}",
+    "resumeTitle": "Det siste skiltet ditt er fortsatt her",
+    "resumeBody": "Det er lagret i denne nettleseren.",
+    "resume": "Fortsett",
+    "pathsLabel": "Måter å starte på",
+    "paths": {
+      "gallery": {
+        "title": "Start med et ferdig design",
+        "body": "Se gjennom galleriet, velg et skilt og gjør det til ditt eget."
+      },
+      "create": {
+        "title": "Tegn en ny form med KI",
+        "body": "Beskriv den eller bruk et bilde, og be om endringer etterpå."
+      },
+      "blank": {
+        "title": "Start med et tomt skilt",
+        "body": "Si hva det skal brukes til, og still inn alt i Verksted."
+      }
+    },
+    "quote": "en katt med store ører",
+    "popular": "Populært i galleriet",
+    "seeAll": "Se alle design"
+  },
+  "gallery": {
+    "title": "Galleri",
+    "intro": "Skilt som andre har laget. Velg et, endre teksten og print det.",
+    "search": "Søk i design",
+    "whose": "Hvilke design",
+    "all": "Alle",
+    "liked": "Likte design",
+    "mine": "Mine design",
+    "sort": "Sorter etter",
+    "sorts": {
+      "popular": "Populære",
+      "newest": "Nyeste",
+      "likes": "Mest likt"
+    },
+    "by": "Av {{name}}",
+    "like": "Lik {{name}}",
+    "likeAdd": "Legg til i likte design",
+    "likeRemove": "Fjern fra likte design",
+    "loadMore": "Vis flere",
+    "loadFailed": "Kunne ikke laste inn galleriet.",
+    "noMatch": {
+      "title": "Ingen design passer til søket",
+      "body": "Prøv færre stiler eller et annet ord.",
+      "clear": "Fjern filtre"
+    },
+    "noLikes": {
+      "title": "Du har ikke likt noe ennå",
+      "body": "Trykk på hjertet på et design for å finne det igjen her.",
+      "action": "Vis alle design"
+    },
+    "noMine": {
+      "title": "Du har ingen design ennå",
+      "body": "Design du lagrer eller publiserer i Verksted, vises her.",
+      "signIn": "Har du allerede en konto? Logg inn for å se dine."
+    },
+    "nothing": {
+      "title": "Bli den første som publiserer et design",
+      "body": "Lag et skilt i Verksted, og velg Publiser."
+    },
+    "toWorkshop": "Gå til Verksted",
+    "status": {
+      "private": "Bare du",
+      "waiting": "Venter på godkjenning",
+      "public": "Offentlig",
+      "rejected": "Ikke godkjent",
+      "hidden": "Tatt ned"
+    },
+    "customise": "Tilpass i Verksted",
+    "customiseHint": "Du får din egen kopi som du kan endre og laste ned.",
+    "copyLink": "Kopier lenke",
+    "report": "Rapporter",
+    "reported": "Takk. Vi skal se på dette designet.",
+    "remove": "Fjern fra galleriet",
+    "confirmRemove": "Bekreft fjerning",
+    "removed": "Fjernet «{{name}}» fra galleriet.",
+    "basedOn": "Basert på <strong>{{name}}</strong> av {{author}}"
+  },
+  "publish": {
+    "action": "Publiser",
+    "title": "Publiser i galleriet",
+    "preview": "Slik vil designet se ut i galleriet",
+    "previewHint": "Dette er det alle får se.",
+    "name": "Navn på designet",
+    "author": "Vises som laget av",
+    "hideText": "Bytt ut teksten min med eksempeltekst",
+    "hidden": "Navn og telefonnumre forblir private.",
+    "shown": "Alle vil kunne lese «{{text}}».",
+    "qr": "Lenken i QR-koden din blir ikke publisert.",
+    "review": "Vi ser på hvert design før det vises. Endringer du senere gjør i din egen kopi, endrer ikke det publiserte designet.",
+    "send": "Send til godkjenning",
+    "sending": "Sender…",
+    "sent": "«{{name}}» venter på godkjenning.",
+    "seeMine": "Se mine design",
+    "signInTitle": "Logg inn for å publisere",
+    "signInBody": "Du trenger en konto for å publisere, slik at du kan fjerne designet ditt senere."
+  },
+  "start": {
+    "action": "Nytt skilt",
+    "title": "Start på et nytt skilt",
+    "intro": "Hva skal det brukes til? Valget gir deg størrelser å starte med, og du kan endre alle sammen.",
+    "blank": "Tomt skilt",
+    "blankHint": "De vanlige størrelsene, til alt annet.",
+    "replaceTitle": "Erstatte skiltet du har i Verksted?",
+    "replaceBody": "Det har endringer du ikke har lagret. Lagre det først hvis du vil beholde det.",
+    "replace": "Erstatt",
+    "shapeTitle": "Hvor skal denne formen brukes?",
+    "shapeBody": "Du har et skilt åpent med endringer du ikke har lagret.",
+    "onNew": "Start på et nytt skilt",
+    "onCurrent": "Bruk på det gjeldende skiltet"
+  },
   "language": {
     "menuLabel": "Språk"
   },
@@ -137,7 +331,11 @@
     "cancel": "Avbryt",
     "close": "Lukk",
     "loading": "Laster inn…",
-    "deleteNamed": "Slett {{name}}"
+    "deleteNamed": "Slett {{name}}",
+    "more": "Flere innstillinger",
+    "fewer": "Færre innstillinger",
+    "changed_one": "{{count}} endret",
+    "changed_other": "{{count}} endret"
   },
   "topbar": {
     "lightMode": "Lys modus",
@@ -182,12 +380,14 @@
       "geometric": "Geometri",
       "labels": "Tekstskilt",
       "objects": "Objekter",
-      "custom": "Mine former",
-      "ai": "Lag med KI"
+      "custom": "Mine former"
     },
     "deleteFromMine": "Slett fra Mine former",
     "deleteFailed": "Det gikk ikke å slette formen. Prøv igjen.",
-    "thickness": "Tykkelse"
+    "thickness": "Tykkelse",
+    "createWithAi": "Lag med KI",
+    "base": "Bunnplate",
+    "baseHint": "Uten den printes bare tegningen og teksten."
   },
   "text": {
     "title": "Tekst på forsiden",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Teksthøyde",
       "inlay": "Innfellingsdybde",
-      "engraved": "Graveringsdybde"
+      "engraved": "Graveringsdybde",
+      "bare": "Tykkelse"
     },
     "align": "Justering",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Ligger i flukt med undersiden som en egen del, for flerfargeprintere.",
       "engraved": "Senket ned i undersiden. En ensfarget QR-kode kan være vanskelig å skanne."
-    }
+    },
+    "noBase": "Et skilt uten bunnplate har ingen bakside."
   },
   "extras": {
     "title": "Tilvalg",
@@ -276,7 +478,8 @@
     "borderHeight": "Kanthøyde",
     "matchTextColour": "Samme farge som teksten",
     "mirror": "Speilvend for stempler",
-    "mirrorHint": "Snur skiltet fra venstre mot høyre, slik at et stempel laget av det gir lesbar tekst."
+    "mirrorHint": "Snur skiltet fra venstre mot høyre, slik at et stempel laget av det gir lesbar tekst.",
+    "holeNoBase": "Et hull krever en bunnplate."
   },
   "export": {
     "formatLabel": "Filformat",
@@ -285,7 +488,6 @@
       "stl": "Ett enkelt mesh uten farge. Fungerer i alle slicere."
     },
     "failed": "Filen kunne ikke lages.",
-    "startOver": "Start på nytt",
     "nothingToExport": "Legg til minst én skilttekst for å laste ned flere skilt.",
     "saved": "Lagret {{filename}} ({{size}}).",
     "savedFiles_one": "Lagret {{filename}} med {{count}} fil ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Kunne ikke fjerne KI-formen. Prøv igjen.",
     "deleteGenerated": "Kunne ikke slette den genererte formen. Prøv igjen.",
     "library": "Kunne ikke laste inn formene i biblioteket.",
+    "gallery": "Kunne ikke laste inn galleriet. Prøv igjen.",
+    "like": "Kunne ikke lagre at du liker designet. Prøv igjen.",
+    "publish": "Designet kunne ikke publiseres. Prøv igjen.",
+    "report": "Rapporten kunne ikke sendes. Prøv igjen.",
+    "unpublish": "Designet kunne ikke fjernes. Prøv igjen.",
     "api": {
       "design-limit": "Du har nådd grensen for lagrede design. Slett ett for å lagre et nytt.",
       "design-limit-anonymous": "Du har nådd grensen for lagrede design. Logg inn for å lagre flere, eller slett ett.",
@@ -348,7 +555,17 @@
       "timeout": "Genereringen tok for lang tid. Prøv igjen.",
       "declined": "Den beskrivelsen kunne ikke brukes. Prøv å formulere den på en annen måte.",
       "unavailable": "Formgeneratoren er midlertidig utilgjengelig. Prøv igjen om litt.",
-      "suspended": "Kontoen din er sperret."
+      "suspended": "Kontoen din er sperret.",
+      "change-limit": "Du har nådd dagens grense for endringer. Prøv igjen i morgen.",
+      "change-limit-anonymous": "Du har nådd dagens grense for endringer. Logg inn for å få flere, eller prøv igjen i morgen.",
+      "too-detailed-to-change": "Denne tegningen er for detaljert til å endres. Beskriv en ny i stedet.",
+      "bad-photo": "Bildet kunne ikke leses. Bruk et JPEG-, PNG- eller WebP-bilde.",
+      "photo-too-large": "Bildet er for stort.",
+      "photos-unavailable": "Tegning ut fra et bilde er ikke tilgjengelig akkurat nå.",
+      "waiting-limit": "Du har så mange design til godkjenning som du kan ha. Prøv igjen når vi har sett på noen av dem.",
+      "bad-author": "Skriv hvem designet er laget av, med et kort navn.",
+      "invalid-preset": "Denne typen skilt er ikke lenger tilgjengelig.",
+      "invalid-tags": "En av disse stilene er ikke lenger tilgjengelig."
     },
     "status": {
       "401": "Logg inn for å gjøre dette.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Hvordan du vil starte",
+      "text": "Tekst til skilt",
+      "photo": "Bilde til skilt"
+    },
+    "promptLabel": "Beskriv formen din",
+    "promptPlaceholder": "f.eks. en katt med spisse ører og krøllet hale",
+    "surprise": "Overrask meg",
+    "photo": {
+      "label": "Bildet ditt",
+      "choose": "Velg et bilde",
+      "again": "Velg et annet",
+      "alt": "Bildet du valgte",
+      "hint": "Ett motiv på en ensfarget bakgrunn fungerer best. Bildet brukes til denne tegningen og blir ikke lagret.",
+      "failed": "Bildet kunne ikke åpnes. Prøv et JPEG- eller PNG-bilde.",
+      "into": "Gjør det om til",
+      "portrait": "Strekportrett",
+      "portraitHint": "Omriss, ansikt og kjennetegn",
+      "silhouette": "Silhuett",
+      "silhouetteHint": "Omrisset, fylt ut",
+      "note": "Noe å ta hensyn til? (valgfritt)",
+      "notePlaceholder": "f.eks. bare hodet, behold den hvite flekken",
+      "missing": "Velg et bilde først."
+    },
+    "lines": "Linjer",
     "styles": {
       "bold": "Kraftig",
       "line": "Strektegning",
       "detailed": "Detaljert"
     },
+    "detailedHint": "Tynne linjer krever et større skilt for å bli bra på print.",
+    "textRoom": "La det være plass til et navn",
+    "presetHint": "Angir størrelser for skiltet. Tegningen endres ikke.",
     "promptTooShort_one": "Skriv minst {{count}} tegn for å beskrive formen din.",
     "promptTooShort_other": "Skriv minst {{count}} tegn for å beskrive formen din.",
-    "generateFailed": "Kunne ikke generere en form akkurat nå.",
-    "removed": "Fjernet fra Mine former.",
-    "saved": "Lagret i Mine former.",
-    "removeFailed": "Kunne ikke fjerne formen.",
-    "saveFailed": "Kunne ikke lagre formen.",
-    "deleteFailed": "Kunne ikke slette den genererte formen.",
-    "promptLabel": "Beskrivelse for 2D-SVG",
-    "promptPlaceholder": "f.eks. en minimalistisk kattesilhuett med spisse ører og krøllet hale",
-    "style": "Stil",
-    "textRoom": "La det være plass til tekst",
-    "generating": "Genererer…",
-    "generate": "Generer 2D-SVG",
-    "slow": "Dette kan ta et minutt eller mer.",
+    "draw": "Tegn",
+    "drawing": "Tegner. Dette kan ta et minutt eller mer.",
+    "left": "Igjen i dag: {{drawings}} av {{drawingLimit}} tegninger, {{changes}} av {{changeLimit}} endringer.",
+    "signInForMore": "Logg inn for å få flere",
+    "usedUp": "Du har brukt opp dagens tegninger og endringer. Du får flere kl. {{time}}.",
     "unavailable": "KI-generering av former er midlertidig utilgjengelig.",
-    "quotaLeft_one": "{{count}} av {{limit}} genereringer igjen i dag.",
-    "quotaLeft_other": "{{count}} av {{limit}} genereringer igjen i dag.",
-    "quotaReached": "Dagens grense på {{limit}} er nådd (nullstilles kl. {{time}}).",
-    "previewLabel": "SVG-forhåndsvisning",
-    "previewRegion": "SVG-forhåndsviser",
-    "previewAlt": "Forhåndsvisning av den genererte formen",
-    "previewGenerating": "Genererer 2D-vektorform…",
-    "previewEmpty": "Forhåndsvisningen av 2D-SVG vises her",
-    "removing": "Fjerner…",
-    "saving": "Lagrer…",
-    "removeFromMine": "Fjern fra Mine former",
-    "saveShape": "Lagre SVG-form",
-    "history": "Genererte KI-former",
-    "savedBadge": "Lagret",
-    "deleteFromHistory": "Slett fra genererte KI-former"
+    "generateFailed": "Kunne ikke generere en form akkurat nå.",
+    "conversation": "Samtale",
+    "newDrawing": "Ny tegning",
+    "firstReply": "Her er en første versjon. Hva skal endres?",
+    "changedReply": "Her er versjon {{number}}.",
+    "changing": "Endrer versjon {{number}}",
+    "fromVersion": "Den neste endringen din tar utgangspunkt i versjon {{number}}.",
+    "version": "Versjon {{number}}",
+    "versions": "Versjoner",
+    "ask": "Be om en endring",
+    "send": "Send",
+    "suggestions": "Forslag til endringer",
+    "suggest": {
+      "simpler": "Enklere",
+      "detail": "Flere detaljer",
+      "thicker": "Tykkere linjer",
+      "rounder": "Rundere former",
+      "room": "Lag plass til et navn",
+      "noRoom": "Fjern plassen til navnet"
+    },
+    "showAs": "Vis som",
+    "asDrawing": "Tegning",
+    "onTag": "På et skilt, i 3D",
+    "yourDrawing": "Tegningen din",
+    "save": "Lagre form",
+    "saved": "Lagret i Mine former",
+    "saveFailed": "Kunne ikke lagre formen.",
+    "ideas": "Usikker på hva du skal be om?",
+    "photoIdea": "Fra bilde til nøkkelring",
+    "examples": {
+      "fox": "Et vennlig reveansikt med spisse ører",
+      "mushroom": "En smilende sopp med prikker",
+      "rocket": "En rakett til skolesekken, med plass til et navn",
+      "bear": "En rund teddybjørn"
+    },
+    "recent": "De siste tegningene dine",
+    "deleteFailed": "Kunne ikke slette den genererte formen."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Logg ut",
     "delete": "Slett konto",
     "deleteTitle": "Slette kontoen?",
-    "deleteBody": "Dette sletter kontoen din permanent, sammen med alle de lagrede designene dine, din egen grafikk og delingslenkene dine. Dette kan ikke angres.",
+    "deleteBody": "Dette sletter kontoen din permanent, sammen med alle de lagrede og publiserte designene dine, din egen grafikk og delingslenkene dine. Dette kan ikke angres.",
     "deleting": "Sletter…"
   },
   "designs": {
     "save": "Lagre design",
     "saving": "Lagrer…",
     "saved": "Lagret",
-    "mine": "Mine design",
     "replaceTitle": "Erstatte det lagrede designet?",
     "replaceShapeChanged": "Formen er endret siden designet sist ble lagret. Hvis du lagrer, erstattes den lagrede kopien med den nye formen.",
     "replaceSame": "Dette designet er lagret tidligere. Hvis du lagrer, erstattes den lagrede kopien med det du ser nå.",
     "saveAsNew": "Lagre som nytt design",
     "replace": "Erstatt lagret design",
-    "retry": "Prøv igjen",
-    "loading": "Laster inn lagrede design…",
-    "empty": "Ingen lagrede design ennå. Bruk «Lagre design» for å ta vare på det gjeldende designet ditt.",
-    "open": "Åpne",
-    "openNamed": "Åpne {{name}}",
     "nameLabel": "Navn på designet",
-    "saveName": "Lagre navn",
     "shared": "Delt",
     "rename": "Gi nytt navn",
     "download": "Last ned",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Bekreft sletting",
     "confirmDelete": "Slette «{{name}}» permanent? Dette kan ikke angres.",
     "artworkRemoved": "Formen som dette designet brukte, er fjernet, så designet vises med standardformen.",
-    "examples": {
-      "title": "Eksempel - {{name}}",
-      "names": {
-        "basil": "Basilikumskilt",
-        "site": "3dtag.app",
-        "tag": "Merkelapp",
-        "keychain": "Nøkkelring",
-        "stake": "Plantepinne",
-        "sweater": "Juletrepynt",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "Lagret «{{name}}». Bare du kan se det.",
+    "retry": "Prøv igjen"
   },
   "share": {
     "share": "Del",
@@ -504,12 +746,7 @@
     "stop": "Slutt å dele",
     "create": "Lag delingslenke",
     "copyManually": "Kopier lenken fra feltet nedenfor.",
-    "notFound": "Det delte designet ble ikke funnet.",
-    "openTitle": "Åpne delt design?",
-    "openBody": "Hvis du åpner «{{name}}», erstattes det gjeldende utkastet ditt.",
-    "openBodyUnnamed": "Hvis du åpner dette delte designet, erstattes det gjeldende utkastet ditt.",
-    "keepDraft": "Behold utkastet mitt",
-    "replaceDraft": "Erstatt utkastet"
+    "notFound": "Det delte designet ble ikke funnet."
   },
   "tour": {
     "replay": "Ta omvisningen",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Velg en form",
-        "body": "Velg en form fra fanene, og still inn størrelsen med glidebryterne."
+        "body": "Velg en form fra fanene, og still inn størrelsen. Mindre brukte innstillinger ligger under «{{more}}»."
       },
       "text": {
         "title": "Legg til teksten din",
@@ -549,12 +786,12 @@
         "body": "Klikk på en fargerute for å se skiltet i filamentfargene dine. Nedlastede 3MF-filer beholder dem."
       },
       "library": {
-        "title": "Ta vare på designene dine",
-        "body": "«{{save}}» tar vare på dette skiltet til senere. «{{mine}}» åpner dem du har lagret, sammen med noen eksempler å starte fra."
+        "title": "Ta vare på og del designene dine",
+        "body": "«{{save}}» tar vare på dette skiltet til senere, og «{{publish}}» viser det til alle i galleriet. Der finner du begge deler under «{{mine}}»."
       },
       "ai": {
         "title": "Lag en form med KI",
-        "body": "Åpne «{{tab}}» og beskriv en form. Den tegnes for deg, klar for teksten din."
+        "body": "«{{tab}}» tar deg til en side der du beskriver en form eller bruker et bilde. Ta med tegningen tilbake hit for å lage et skilt av den."
       },
       "viewer": {
         "title": "Se deg rundt i 3D",
@@ -587,7 +824,8 @@
         "artworks": "De egne formene du brukte sist, slik at design som er laget med dem, fortsatt kan åpnes.",
         "library": "En kopi av formbiblioteket, slik at det er der når serveren ikke kan nås.",
         "session": "Økten din, enten den er anonym eller innlogget. Den opprettes første gang du lagrer et design, lager en form med KI eller logger inn.",
-        "ticket": "En billett som er gyldig i én time, og som tar designene du lagret før du logget inn, med over til kontoen din."
+        "ticket": "En billett som er gyldig i én time, og som tar designene du lagret før du logget inn, med over til kontoen din.",
+        "return": "Siden du var på da du gikk for å logge inn, slik at du kommer tilbake til den. Den fjernes så snart du er tilbake."
       },
       "clear": "Du kan når som helst fjerne alt sammen ved å slette dataene for dette nettstedet i innstillingene i nettleseren."
     },
@@ -609,7 +847,9 @@
       "anonymous": "Første gang du lagrer et design eller lager en form med KI, oppretter appen en anonym konto for nettleseren din, slik at arbeidet ditt kan lagres og holdes privat. Den inneholder verken navn eller e-postadresse.",
       "designs": "Lagrede design: selve designet (form, innstillinger, tekst, farger og eventuell egen grafikk), navnet på det og når det ble lagret og sist endret.",
       "share": "Delingslenker: alle som har lenken, kan se designet, inkludert teksten, men ingenting om hvem som laget det. Når du slutter å dele, slutter lenken å virke.",
-      "ai": "Former laget med KI: beskrivelsen din og valgene som er gjort sammen med den, sendes videre til en KI-tjeneste (Google Gemini eller QuiverAI), som tegner formen. Vi lagrer beskrivelsen og resultatet, og vi kan komme til å se på dem for å hindre misbruk, så ikke ta med personlige opplysninger i en beskrivelse. For å håndheve de daglige grensene lagrer vi også en enveis-hash av IP-adressen din, ikke selve adressen.",
+      "gallery": "Publiserte design: en kopi av designet, navnet du gir det, og navnet du velger å stå oppført med som den som har laget det. Når vi har godkjent det, kan alle se det og bruke det. Innholdet i en QR-kode publiseres ikke, og du bestemmer om teksten din skal publiseres. Vi lagrer også hvilke design du liker eller rapporterer, og det kan ikke andre se.",
+      "ai": "Former laget med KI: beskrivelsen din, endringene du ber om, og valgene som er gjort sammen med dem, sendes videre til en KI-tjeneste (Google Gemini eller QuiverAI), som tegner formen. Vi lagrer dem og resultatet, og vi kan komme til å se på dem for å hindre misbruk, så ikke ta med personlige opplysninger i en beskrivelse. For å håndheve de daglige grensene og for å telle hvor ofte et design blir brukt, lagrer vi også en enveis-hash av IP-adressen din, ikke selve adressen.",
+      "photo": "Bilder: et bilde du velger, gjøres mindre i nettleseren din og sendes videre til Google Gemini for den ene tegningen. Vi lagrer det ikke. Ikke bruk et bilde av en person som ikke har samtykket til det.",
       "account": "Kontoen din, hvis du logger inn: e-postadressen din og, ved innlogging med Google, navnet og profilbildet Google gir oss. Et passord lagres bare i hashet form. Vi sender deg e-post for å bekrefte adressen din og, når du ber om det, for å tilbakestille passordet ditt."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "Hvor lenge vi beholder det",
       "anonymous": "En anonym konto slettes, sammen med alt som er lagret under den, etter 90 dager uten bruk.",
       "ai": "En form laget med KI som du verken har lagret eller brukt i et lagret design, slettes etter 30 dager.",
+      "gallery": "Et publisert design blir liggende i galleriet til du fjerner det eller sletter kontoen din.",
       "account": "En konto du logger inn på, og det som er lagret i den, beholdes til du sletter dem.",
       "stats": "Når noe er slettet, beholder vi bare tall om det til statistikken vår, for eksempel hvor lang tid det tok å lage en form, og ingenting av innholdet."
     },
     "why": {
       "title": "Hvorfor vi bruker det",
       "intro": "Europeisk personvernlovgivning krever en grunn, kalt et rettslig grunnlag, for hver bruk av dataene dine. Dette er våre.",
-      "service": "For å gi deg det du ber om: lagre og dele design, logge inn og lage former med KI. Grunnlaget er at det er nødvendig for å levere tjenesten du har bedt om.",
+      "service": "For å gi deg det du ber om: lagre, dele og publisere design, logge inn og lage former med KI. Grunnlaget er at det er nødvendig for å levere tjenesten du har bedt om.",
       "protect": "For å holde tjenesten sikker og håndheve grensene i den. Grunnlaget er vår berettigede interesse i å beskytte den.",
       "improve": "For å forstå hvordan appen brukes, og for å rette det som går galt. Grunnlaget er vår berettigede interesse i å forbedre den."
     },
     "rights": {
       "title": "Rettighetene dine",
       "body": "Du kan be oss om en kopi av dataene vi har om deg, om å rette eller slette dem, om å stanse eller begrense en bruk av dem, eller om å gi deg dem i en form du kan ta med deg et annet sted. Skriv i så fall til adressen ovenfor. Hvis du bor i Det europeiske økonomiske samarbeidsområdet eller Storbritannia, kan du også klage til datatilsynsmyndigheten der du bor.",
-      "delete": "Du kan også slette kontoen din selv, fra kontomenyen. Da fjernes kontoen, de lagrede designene dine, formene dine og delingslenkene dine med en gang."
+      "delete": "Du kan også slette kontoen din selv, fra kontomenyen. Da fjernes kontoen, de lagrede og publiserte designene dine, formene dine, det du har likt, og delingslenkene dine med en gang."
     },
     "changes": {
       "title": "Endringer på denne siden",

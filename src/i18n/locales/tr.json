@@ -4,6 +4,200 @@
     "tagline": "Basılabilir bir etiket tasarlayın, 3D olarak önizleyin, 3MF/STL dosyasını indirin.",
     "description": "3D yazıcınız için isimlik ve etiketleri tarayıcıda tasarlayın: şekil ve yazı tipi seçin, 3D olarak önizleyin, dosyaları indirin."
   },
+  "nav": {
+    "label": "Sayfalar",
+    "home": "Ana sayfa",
+    "gallery": "Galeri",
+    "create": "AI Üretici",
+    "workshop": "Atölye"
+  },
+  "pages": {
+    "gallery": {
+      "title": "3D baskı için etiket ve isimlik galerisi",
+      "description": "Başkalarının yaptığı anahtarlık, evcil hayvan künyesi, bitki etiketi ve isimliklere göz atın. Birini seçin, kendi metninizi yazın, 3D yazıcınız için indirin."
+    },
+    "create": {
+      "title": "AI ile 3D baskı etiket ve isimlik yapın",
+      "description": "Bir şekil tarif edin veya fotoğraf kullanın, istediğiniz gibi olana kadar değişiklik isteyin ve çizimi 3D yazıcıda basılabilir bir etikete dönüştürün."
+    },
+    "workshop": {
+      "title": "3D baskı etiket ve isimlik atölyesi",
+      "description": "Şekil seçin, metninizi yazın, boyutları ayarlayın ve etiketi 3D olarak görün. 3MF veya STL olarak ücretsiz, doğrudan tarayıcınızda indirin."
+    }
+  },
+  "presets": {
+    "label": "Kullanım amacı",
+    "none": "Belirtilmemiş",
+    "any": "Tümü",
+    "names": {
+      "keychain": {
+        "name": "Anahtarlık",
+        "hint": "İnce ve hafif, anahtara takmak için halkalı."
+      },
+      "t-shirt-stamp": {
+        "name": "Tişört baskısı",
+        "hint": "Taban olmadan yalnızca çizim ve metin; ütüyle yapıştırılır."
+      },
+      "text-label": {
+        "name": "Metin etiketi",
+        "hint": "Çekmece ve kutular için kenarlıklı, sade bir plaka."
+      },
+      "business-card": {
+        "name": "Kartvizit",
+        "hint": "Kâğıt kartvizit boyutunda ve cüzdana sığacak kadar ince."
+      },
+      "tag": {
+        "name": "Klasik etiket",
+        "hint": "Bildiğimiz bavul etiketi; sivri ucunda deliği var."
+      },
+      "pet-tag": {
+        "name": "Evcil hayvan künyesi",
+        "hint": "Tasmada dayanması için biraz daha kalın."
+      },
+      "plant-marker": {
+        "name": "Bitki etiketi",
+        "hint": "Toprağa saplanan sivri uçlu bir çubuk."
+      },
+      "ornament": {
+        "name": "Asma süs",
+        "hint": "Yılbaşı ağacına veya pencereye asmak için."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stil",
+    "upTo": "En fazla {{count}}",
+    "names": {
+      "cute": "Sevimli",
+      "cartoon": "Çizgi film",
+      "minimalist": "Minimal",
+      "realistic": "Gerçekçi",
+      "professional": "Profesyonel",
+      "vintage": "Nostaljik",
+      "geometric": "Geometrik",
+      "kawaii": "Kawaii",
+      "tattoo": "Dövme",
+      "nordic": "İskandinav"
+    }
+  },
+  "home": {
+    "title": "Basabileceğiniz bir etiket yapın",
+    "textLabel": "Üzerinde ne yazsın?",
+    "sample": "Metniniz",
+    "open": "Atölyede aç",
+    "openNamed": "Bu etiketi atölyede aç: {{name}}",
+    "resumeTitle": "Son etiketiniz hâlâ burada",
+    "resumeBody": "Bu tarayıcıda saklanıyor.",
+    "resume": "Devam et",
+    "pathsLabel": "Başlama yolları",
+    "paths": {
+      "gallery": {
+        "title": "Hazır bir tasarımla başlayın",
+        "body": "Galeriye göz atın, bir etiket seçin ve kendinize göre değiştirin."
+      },
+      "create": {
+        "title": "AI ile yeni bir şekil çizin",
+        "body": "Tarif edin veya fotoğraf kullanın, sonra değişiklik isteyin."
+      },
+      "blank": {
+        "title": "Boş bir etiketle başlayın",
+        "body": "Ne için olduğunu belirtin, gerisini atölyede ayarlayın."
+      }
+    },
+    "quote": "büyük kulaklı bir kedi",
+    "popular": "Galeride popüler",
+    "seeAll": "Tüm tasarımları gör"
+  },
+  "gallery": {
+    "title": "Galeri",
+    "intro": "Başkalarının yaptığı etiketler. Birini seçin, metnini değiştirin ve basın.",
+    "search": "Tasarım ara",
+    "whose": "Kimin tasarımları",
+    "all": "Tümü",
+    "liked": "Beğendiklerim",
+    "mine": "Tasarımlarım",
+    "sort": "Sıralama",
+    "sorts": {
+      "popular": "Popüler",
+      "newest": "En yeni",
+      "likes": "En çok beğenilen"
+    },
+    "by": "Tasarlayan: {{name}}",
+    "like": "Beğen: {{name}}",
+    "likeAdd": "Beğendiklerime ekle",
+    "likeRemove": "Beğendiklerimden kaldır",
+    "loadMore": "Daha fazla göster",
+    "loadFailed": "Galeri yüklenemedi.",
+    "noMatch": {
+      "title": "Eşleşen tasarım yok",
+      "body": "Daha az stil seçin veya başka bir sözcük deneyin.",
+      "clear": "Filtreleri temizle"
+    },
+    "noLikes": {
+      "title": "Henüz beğendiğiniz bir tasarım yok",
+      "body": "Bir tasarımı burada yeniden bulmak için kalbine basın.",
+      "action": "Tüm tasarımları göster"
+    },
+    "noMine": {
+      "title": "Henüz tasarımınız yok",
+      "body": "Atölyede kaydettiğiniz veya yayımladığınız tasarımlar burada görünür.",
+      "signIn": "Zaten hesabınız var mı? Tasarımlarınızı görmek için giriş yapın."
+    },
+    "nothing": {
+      "title": "İlk tasarımı siz yayımlayın",
+      "body": "Atölyede bir etiket yapın, ardından “Yayımla” düğmesine basın."
+    },
+    "toWorkshop": "Atölyeye git",
+    "status": {
+      "private": "Yalnızca siz",
+      "waiting": "Onay bekliyor",
+      "public": "Herkese açık",
+      "rejected": "Kabul edilmedi",
+      "hidden": "Yayından kaldırıldı"
+    },
+    "customise": "Atölyede özelleştir",
+    "customiseHint": "Değiştirip indirebileceğiniz kendi kopyanızı alırsınız.",
+    "copyLink": "Bağlantıyı kopyala",
+    "report": "Şikâyet et",
+    "reported": "Teşekkürler. Bu tasarımı inceleyeceğiz.",
+    "remove": "Galeriden kaldır",
+    "confirmRemove": "Kaldırmayı onayla",
+    "removed": "“{{name}}” galeriden kaldırıldı.",
+    "basedOn": "Temel alınan tasarım: <strong>{{name}}</strong> (tasarlayan: {{author}})"
+  },
+  "publish": {
+    "action": "Yayımla",
+    "title": "Galeride yayımla",
+    "preview": "Tasarımın galeride nasıl görüneceği",
+    "previewHint": "Herkes bunu görecek.",
+    "name": "Tasarım adı",
+    "author": "Galeride görünecek adınız",
+    "hideText": "Metnimin yerine örnek metin koy",
+    "hidden": "Adlar ve telefon numaraları gizli kalır.",
+    "shown": "“{{text}}” metnini herkes okuyabilecek.",
+    "qr": "QR kodunuzdaki bağlantı yayımlanmaz.",
+    "review": "Her tasarımı yayımlanmadan önce inceliyoruz. Kendi kopyanızda sonradan yaptığınız değişiklikler yayımlanan tasarımı değiştirmez.",
+    "send": "Onaya gönder",
+    "sending": "Gönderiliyor…",
+    "sent": "“{{name}}” onay bekliyor.",
+    "seeMine": "Tasarımlarımı gör",
+    "signInTitle": "Yayımlamak için giriş yapın",
+    "signInBody": "Tasarımınızı daha sonra kaldırabilmeniz için yayımlamak hesap gerektirir."
+  },
+  "start": {
+    "action": "Yeni etiket",
+    "title": "Yeni bir etikete başla",
+    "intro": "Ne için kullanılacak? Buna göre başlangıç boyutları ayarlanır; hepsini değiştirebilirsiniz.",
+    "blank": "Boş etiket",
+    "blankHint": "Diğer her şey için, alışılmış boyutlarda.",
+    "replaceTitle": "Atölyenizdeki etiketin yerine geçsin mi?",
+    "replaceBody": "Kaydetmediğiniz değişiklikler var. Etiketi saklamak istiyorsanız önce kaydedin.",
+    "replace": "Yerine geçsin",
+    "shapeTitle": "Bu şekil nerede kullanılsın?",
+    "shapeBody": "Kaydedilmemiş değişiklikler içeren açık bir etiketiniz var.",
+    "onNew": "Yeni bir etikete başla",
+    "onCurrent": "Mevcut etiketimde kullan"
+  },
   "language": {
     "menuLabel": "Dil"
   },
@@ -137,7 +331,11 @@
     "cancel": "İptal",
     "close": "Kapat",
     "loading": "Yükleniyor…",
-    "deleteNamed": "Sil: {{name}}"
+    "deleteNamed": "Sil: {{name}}",
+    "more": "Daha fazla ayar",
+    "fewer": "Daha az ayar",
+    "changed_one": "{{count}} değişti",
+    "changed_other": "{{count}} değişti"
   },
   "topbar": {
     "lightMode": "Açık mod",
@@ -182,12 +380,14 @@
       "geometric": "Geometrik",
       "labels": "Metin etiketleri",
       "objects": "Nesneler",
-      "custom": "Şekillerim",
-      "ai": "AI Üretici"
+      "custom": "Şekillerim"
     },
     "deleteFromMine": "Şekillerimden sil",
     "deleteFailed": "Bu şekil silinemedi. Lütfen tekrar deneyin.",
-    "thickness": "Kalınlık"
+    "thickness": "Kalınlık",
+    "createWithAi": "AI ile oluştur",
+    "base": "Taban",
+    "baseHint": "Taban olmadan yalnızca çizim ve metin basılır."
   },
   "text": {
     "title": "Ön yüz metni",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Metin yüksekliği",
       "inlay": "Kakma derinliği",
-      "engraved": "Kazıma derinliği"
+      "engraved": "Kazıma derinliği",
+      "bare": "Kalınlık"
     },
     "align": "Hizalama",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Alt yüzle aynı hizada ayrı bir parça olarak yer alır; çok renkli yazıcılar içindir.",
       "engraved": "Alt yüze kazınır. Tek renkli bir QR kodunu taramak zor olabilir."
-    }
+    },
+    "noBase": "Tabanı olmayan bir etiketin arka yüzü yoktur."
   },
   "extras": {
     "title": "Ekstralar",
@@ -276,7 +478,8 @@
     "borderHeight": "Kenarlık yüksekliği",
     "matchTextColour": "Metin rengini kullan",
     "mirror": "Damga için aynala",
-    "mirrorHint": "Etiketi yatay olarak çevirir; böylece ondan yapılan damga metni okunur şekilde basar."
+    "mirrorHint": "Etiketi yatay olarak çevirir; böylece ondan yapılan damga metni okunur şekilde basar.",
+    "holeNoBase": "Delik için taban gerekir."
   },
   "export": {
     "formatLabel": "Dosya biçimi",
@@ -285,7 +488,6 @@
       "stl": "Renk bilgisi olmayan tek bir mesh. Tüm dilimleyicilerle çalışır."
     },
     "failed": "Dosya oluşturulamadı.",
-    "startOver": "Baştan başla",
     "nothingToExport": "Toplu indirme için en az bir etiket metni ekleyin.",
     "saved": "{{filename}} kaydedildi ({{size}}).",
     "savedFiles_one": "{{count}} dosyalık {{filename}} kaydedildi ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Bu AI şekli kaldırılamadı. Lütfen tekrar deneyin.",
     "deleteGenerated": "Oluşturulan bu şekil silinemedi. Lütfen tekrar deneyin.",
     "library": "Kütüphane şekilleri yüklenemedi.",
+    "gallery": "Galeri yüklenemedi. Lütfen tekrar deneyin.",
+    "like": "Beğeniniz kaydedilemedi. Lütfen tekrar deneyin.",
+    "publish": "Tasarım yayımlanamadı. Lütfen tekrar deneyin.",
+    "report": "Şikâyet gönderilemedi. Lütfen tekrar deneyin.",
+    "unpublish": "Tasarım kaldırılamadı. Lütfen tekrar deneyin.",
     "api": {
       "design-limit": "Kayıtlı tasarım sınırına ulaştınız. Yenisini kaydetmek için birini silin.",
       "design-limit-anonymous": "Kayıtlı tasarım sınırına ulaştınız. Daha fazlasını kaydetmek için giriş yapın veya birini silin.",
@@ -348,7 +555,17 @@
       "timeout": "Oluşturma çok uzun sürdü. Lütfen tekrar deneyin.",
       "declined": "Bu istem kullanılamadı. Açıklamanızı farklı sözcüklerle yazmayı deneyin.",
       "unavailable": "Şekil oluşturucu geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.",
-      "suspended": "Hesabınız askıya alındı."
+      "suspended": "Hesabınız askıya alındı.",
+      "change-limit": "Bugünkü değişiklik sınırına ulaştınız. Yarın tekrar deneyin.",
+      "change-limit-anonymous": "Bugünkü değişiklik sınırına ulaştınız. Daha fazlası için giriş yapın veya yarın tekrar deneyin.",
+      "too-detailed-to-change": "Bu çizim değiştirilemeyecek kadar ayrıntılı. Bunun yerine yeni bir çizim tarif edin.",
+      "bad-photo": "Bu fotoğraf okunamadı. JPEG, PNG veya WebP biçiminde bir resim kullanın.",
+      "photo-too-large": "Bu fotoğraf çok büyük.",
+      "photos-unavailable": "Fotoğraftan çizim şu anda kullanılamıyor.",
+      "waiting-limit": "Onay bekleyen tasarım sınırına ulaştınız. Bazıları incelendikten sonra tekrar deneyin.",
+      "bad-author": "Tasarımı kimin yaptığını kısa bir adla yazın.",
+      "invalid-preset": "Bu etiket türü artık kullanılamıyor.",
+      "invalid-tags": "Bu stillerden biri artık kullanılamıyor."
     },
     "status": {
       "401": "Bunu yapmak için lütfen giriş yapın.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Nasıl başlansın",
+      "text": "Metinden etiket",
+      "photo": "Fotoğraftan etiket"
+    },
+    "promptLabel": "Şeklinizi tarif edin",
+    "promptPlaceholder": "ör. Sivri kulaklı ve kıvrık kuyruklu bir kedi",
+    "surprise": "Beni şaşırt",
+    "photo": {
+      "label": "Fotoğrafınız",
+      "choose": "Fotoğraf seç",
+      "again": "Başka bir tane seç",
+      "alt": "Seçtiğiniz fotoğraf",
+      "hint": "En iyi sonuç, düz bir arka plan önündeki tek bir konuyla alınır. Fotoğraf bu çizim için kullanılır ve saklanmaz.",
+      "failed": "Bu fotoğraf açılamadı. JPEG veya PNG biçiminde bir resim deneyin.",
+      "into": "Neye dönüşsün",
+      "portrait": "Çizgisel portre",
+      "portraitHint": "Dış hat, yüz ve belirgin desenler",
+      "silhouette": "Silüet",
+      "silhouetteHint": "İçi dolu dış hat",
+      "note": "Dikkat edilecek bir şey var mı? (isteğe bağlı)",
+      "notePlaceholder": "ör. yalnızca başı, beyaz leke kalsın",
+      "missing": "Önce bir fotoğraf seçin."
+    },
+    "lines": "Çizgiler",
     "styles": {
       "bold": "Kalın",
       "line": "Çizgisel",
       "detailed": "Ayrıntılı"
     },
+    "detailedHint": "İnce çizgilerin iyi basılması için daha büyük bir etiket gerekir.",
+    "textRoom": "İsim için yer bırak",
+    "presetHint": "Etiketin boyutlarını ayarlar. Çizimi değiştirmez.",
     "promptTooShort_one": "Şeklinizi tarif etmek için en az {{count}} karakter girin.",
     "promptTooShort_other": "Şeklinizi tarif etmek için en az {{count}} karakter girin.",
-    "generateFailed": "Şu anda şekil oluşturulamadı.",
-    "removed": "Şekillerimden kaldırıldı.",
-    "saved": "Şekillerime kaydedildi.",
-    "removeFailed": "Bu şekil kaldırılamadı.",
-    "saveFailed": "Bu şekil kaydedilemedi.",
-    "deleteFailed": "Oluşturulan bu şekil silinemedi.",
-    "promptLabel": "2D SVG istemi",
-    "promptPlaceholder": "ör. Sivri kulaklı ve kıvrık kuyruklu minimalist bir kedi silüeti",
-    "style": "Stil",
-    "textRoom": "Metne yer bırak",
-    "generating": "Oluşturuluyor…",
-    "generate": "2D SVG oluştur",
-    "slow": "Bu işlem bir dakika veya daha uzun sürebilir.",
+    "draw": "Çiz",
+    "drawing": "Çiziliyor. Bu işlem bir dakika veya daha uzun sürebilir.",
+    "left": "Bugün kalan: çizim {{drawings}}/{{drawingLimit}}, değişiklik {{changes}}/{{changeLimit}}.",
+    "signInForMore": "Daha fazlası için giriş yap",
+    "usedUp": "Bugünkü çizim ve değişiklik haklarınız bitti. Yenilenme saati: {{time}}.",
     "unavailable": "AI ile şekil oluşturma geçici olarak kullanılamıyor.",
-    "quotaLeft_one": "Bugün kalan oluşturma hakkı: {{count}}/{{limit}}.",
-    "quotaLeft_other": "Bugün kalan oluşturma hakkı: {{count}}/{{limit}}.",
-    "quotaReached": "Bugünkü {{limit}} oluşturma sınırına ulaşıldı (sıfırlanma saati: {{time}}).",
-    "previewLabel": "SVG önizlemesi",
-    "previewRegion": "SVG önizleyici",
-    "previewAlt": "Oluşturulan şeklin önizlemesi",
-    "previewGenerating": "2D vektör şekil oluşturuluyor…",
-    "previewEmpty": "2D SVG önizlemesi burada görünecek",
-    "removing": "Kaldırılıyor…",
-    "saving": "Kaydediliyor…",
-    "removeFromMine": "Şekillerimden kaldır",
-    "saveShape": "SVG tasarımını kaydet",
-    "history": "Oluşturulan AI şekilleri",
-    "savedBadge": "Kaydedildi",
-    "deleteFromHistory": "Oluşturulan AI şekillerinden sil"
+    "generateFailed": "Şu anda şekil oluşturulamadı.",
+    "conversation": "Sohbet",
+    "newDrawing": "Yeni çizim",
+    "firstReply": "İşte ilk sürüm. Ne değişsin?",
+    "changedReply": "İşte sürüm {{number}}.",
+    "changing": "Sürüm {{number}} değiştiriliyor",
+    "fromVersion": "Bir sonraki değişikliğin temeli: sürüm {{number}}.",
+    "version": "Sürüm {{number}}",
+    "versions": "Sürümler",
+    "ask": "Değişiklik isteyin",
+    "send": "Gönder",
+    "suggestions": "Önerilen değişiklikler",
+    "suggest": {
+      "simpler": "Daha sade yap",
+      "detail": "Daha ayrıntılı yap",
+      "thicker": "Çizgileri kalınlaştır",
+      "rounder": "Hatları yuvarlat",
+      "room": "İsim için yer bırak",
+      "noRoom": "İsim için ayrılan yeri kaldır"
+    },
+    "showAs": "Görünüm",
+    "asDrawing": "Çizim",
+    "onTag": "Etikette, 3D",
+    "yourDrawing": "Çiziminiz",
+    "save": "Şekli kaydet",
+    "saved": "Şekillerime kaydedildi",
+    "saveFailed": "Bu şekil kaydedilemedi.",
+    "ideas": "Ne isteyeceğinizi bilemediniz mi?",
+    "photoIdea": "Fotoğraftan anahtarlığa",
+    "examples": {
+      "fox": "Sivri kulaklı, güler yüzlü bir tilki",
+      "mushroom": "Benekli, gülümseyen bir mantar",
+      "rocket": "Okul çantası için, isim yeri olan bir roket",
+      "bear": "Yuvarlak bir oyuncak ayı"
+    },
+    "recent": "Son çizimleriniz",
+    "deleteFailed": "Oluşturulan bu şekil silinemedi."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Çıkış yap",
     "delete": "Hesabı sil",
     "deleteTitle": "Hesap silinsin mi?",
-    "deleteBody": "Hesabınız, kayıtlı tüm tasarımlarınız, özel çizimleriniz ve paylaşım bağlantılarınız kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deleteBody": "Hesabınız, kayıtlı ve yayımlanmış tüm tasarımlarınız, özel çizimleriniz ve paylaşım bağlantılarınız kalıcı olarak silinir. Bu işlem geri alınamaz.",
     "deleting": "Siliniyor…"
   },
   "designs": {
     "save": "Tasarımı kaydet",
     "saving": "Kaydediliyor…",
     "saved": "Kaydedildi",
-    "mine": "Tasarımlarım",
     "replaceTitle": "Kayıtlı tasarımın üzerine yazılsın mı?",
     "replaceShapeChanged": "Bu tasarım son kaydedildiğinden beri şekil değişti. Kaydederseniz kayıtlı kopyanın yerini yeni şekil alır.",
     "replaceSame": "Bu tasarım daha önce kaydedildi. Kaydederseniz kayıtlı kopyanın yerini şu an gördüğünüz hali alır.",
     "saveAsNew": "Yeni tasarım olarak kaydet",
     "replace": "Kayıtlının üzerine yaz",
-    "retry": "Tekrar dene",
-    "loading": "Kayıtlı tasarımlar yükleniyor…",
-    "empty": "Henüz kayıtlı tasarım yok. Mevcut tasarımınızı saklamak için “Tasarımı kaydet” düğmesini kullanın.",
-    "open": "Aç",
-    "openNamed": "Aç: {{name}}",
     "nameLabel": "Tasarım adı",
-    "saveName": "Adı kaydet",
     "shared": "Paylaşımda",
     "rename": "Yeniden adlandır",
     "download": "İndir",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Silmeyi onayla",
     "confirmDelete": "“{{name}}” kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
     "artworkRemoved": "Bu tasarımın kullandığı şekil kaldırıldığı için varsayılan şekille gösteriliyor.",
-    "examples": {
-      "title": "Örnek - {{name}}",
-      "names": {
-        "basil": "Fesleğen etiketi",
-        "site": "3dtag.app",
-        "tag": "Etiket",
-        "keychain": "Anahtarlık",
-        "stake": "Toprak çubuğu",
-        "sweater": "Yılbaşı ağacı süsü",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "“{{name}}” kaydedildi. Yalnızca siz görebilirsiniz.",
+    "retry": "Tekrar dene"
   },
   "share": {
     "share": "Paylaş",
@@ -504,12 +746,7 @@
     "stop": "Paylaşımı durdur",
     "create": "Paylaşım bağlantısı oluştur",
     "copyManually": "Bağlantıyı aşağıdaki kutudan kopyalayın.",
-    "notFound": "Bu paylaşılan tasarım bulunamadı.",
-    "openTitle": "Paylaşılan tasarım açılsın mı?",
-    "openBody": "“{{name}}” açılırsa mevcut taslağınızın yerini alır.",
-    "openBodyUnnamed": "Bu paylaşılan tasarım açılırsa mevcut taslağınızın yerini alır.",
-    "keepDraft": "Taslağımı koru",
-    "replaceDraft": "Taslağın yerine aç"
+    "notFound": "Bu paylaşılan tasarım bulunamadı."
   },
   "tour": {
     "replay": "Turu başlat",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Bir şekil seçin",
-        "body": "Sekmelerden bir şekil seçin, ardından kaydırıcılarla boyutunu ayarlayın."
+        "body": "Sekmelerden bir şekil seçin, ardından boyutunu ayarlayın. Daha seyrek kullanılan ayarlar “{{more}}” altındadır."
       },
       "text": {
         "title": "Metninizi ekleyin",
@@ -549,12 +786,12 @@
         "body": "Etiketi filament renklerinizle görmek için bir renge tıklayın. İndirilen 3MF dosyaları renkleri korur."
       },
       "library": {
-        "title": "Tasarımlarınızı saklayın",
-        "body": "“{{save}}” bu etiketi sonrası için saklar. “{{mine}}” kaydettiklerinizi ve başlangıç için birkaç örneği açar."
+        "title": "Tasarımlarınızı saklayın ve paylaşın",
+        "body": "“{{save}}” bu etiketi sonrası için saklar, “{{publish}}” ise galeride herkese gösterir. İkisini de galerideki “{{mine}}” bölümünde bulursunuz."
       },
       "ai": {
         "title": "AI ile şekil oluşturun",
-        "body": "“{{tab}}” sekmesini açın ve bir şekil tarif edin. Şekil sizin için çizilir ve metniniz için hazır olur."
+        "body": "“{{tab}}” sizi bir şekil tarif edebileceğiniz veya fotoğraf kullanabileceğiniz bir sayfaya götürür. Çizimi etikete dönüştürmek için buraya getirin."
       },
       "viewer": {
         "title": "3D olarak inceleyin",
@@ -587,7 +824,8 @@
         "artworks": "En son kullandığınız özel şekiller; böylece bunlarla yapılmış tasarımlar açılmaya devam eder.",
         "library": "Şekil kütüphanesinin bir kopyası; böylece sunucuya ulaşılamadığında da kullanılabilir.",
         "session": "Anonim veya giriş yapılmış oturumunuz. İlk kez bir tasarım kaydettiğinizde, AI ile şekil oluşturduğunuzda veya giriş yaptığınızda oluşturulur.",
-        "ticket": "Giriş yapmadan önce kaydettiğiniz tasarımları hesabınıza aktaran, bir saat geçerli bir anahtar."
+        "ticket": "Giriş yapmadan önce kaydettiğiniz tasarımları hesabınıza aktaran, bir saat geçerli bir anahtar.",
+        "return": "Giriş yapmaya gittiğinizde bulunduğunuz sayfa; böylece o sayfaya geri dönersiniz. Döndüğünüz anda silinir."
       },
       "clear": "Bunların hepsini, tarayıcınızın ayarlarından bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz."
     },
@@ -609,7 +847,9 @@
       "anonymous": "İlk kez bir tasarım kaydettiğinizde veya AI ile şekil oluşturduğunuzda uygulama, çalışmalarınızın saklanabilmesi ve gizli kalması için tarayıcınıza anonim bir hesap oluşturur. Bu hesapta ad da e-posta adresi de bulunmaz.",
       "designs": "Kayıtlı tasarımlar: tasarımın kendisi (şekli, ayarları, metni, renkleri ve varsa özel çizimi), adı, kaydedildiği ve son değiştirildiği zaman.",
       "share": "Paylaşım bağlantıları: bağlantıya sahip herkes tasarımı metniyle birlikte görebilir, ancak kimin yaptığına dair hiçbir şey göremez. Paylaşımı durdurduğunuzda bağlantı çalışmaz hale gelir.",
-      "ai": "AI ile oluşturulan şekiller: açıklamanız ve onunla birlikte seçilen seçenekler, şekli çizen bir AI hizmetine (Google Gemini veya QuiverAI) iletilir. Açıklamayı ve sonucu saklarız; kötüye kullanımı önlemek için bunlara bakabiliriz, bu yüzden açıklamaya kişisel bilgi yazmayın. Günlük sınırları uygulamak için IP adresinizin tek yönlü özetini (hash) de saklarız; adresin kendisini saklamayız.",
+      "gallery": "Yayımlanan tasarımlar: tasarımın bir kopyası, ona verdiğiniz ad ve tasarımı yapan kişi olarak görünmesini seçtiğiniz ad. Biz onayladıktan sonra herkes tasarımı görebilir ve kullanabilir. QR kodunun içeriği yayımlanmaz; metninizin yayımlanıp yayımlanmayacağına siz karar verirsiniz. Hangi tasarımları beğendiğinizi veya şikâyet ettiğinizi de saklarız; bunları başkaları göremez.",
+      "ai": "AI ile oluşturulan şekiller: açıklamanız, istediğiniz değişiklikler ve bunlarla birlikte seçilen seçenekler, şekli çizen bir AI hizmetine (Google Gemini veya QuiverAI) iletilir. Bunları ve sonucu saklarız; kötüye kullanımı önlemek için bunlara bakabiliriz, bu yüzden açıklamaya kişisel bilgi yazmayın. Günlük sınırları uygulamak ve bir tasarımın ne sıklıkta kullanıldığını saymak için IP adresinizin tek yönlü özetini (hash) de saklarız; adresin kendisini saklamayız.",
+      "photo": "Fotoğraflar: seçtiğiniz fotoğraf tarayıcınızda küçültülür ve yalnızca o tek çizim için Google Gemini hizmetine iletilir. Fotoğrafı saklamayız. Buna izin vermemiş bir kişinin fotoğrafını kullanmayın.",
       "account": "Giriş yaparsanız hesabınız: e-posta adresiniz ve Google ile girişte Google'ın bize verdiği ad ve profil resmi. Şifre yalnızca özetlenmiş (hash) biçimde saklanır. Adresinizi doğrulamanız için ve istediğinizde şifrenizi sıfırlamanız için size e-posta göndeririz."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "Ne kadar süre saklarız",
       "anonymous": "Anonim bir hesap, 90 gün kullanılmazsa içinde kayıtlı her şeyle birlikte silinir.",
       "ai": "AI ile oluşturduğunuz, ancak kaydetmediğiniz ve kayıtlı bir tasarımda kullanmadığınız bir şekil 30 gün sonra silinir.",
+      "gallery": "Yayımlanan bir tasarım, siz onu kaldırana veya hesabınızı silene kadar galeride kalır.",
       "account": "Giriş yapılan bir hesap ve içinde kayıtlı olanlar, siz silene kadar saklanır.",
       "stats": "Bir şey silindikten sonra, istatistiklerimiz için yalnızca onunla ilgili sayısal verileri (örneğin bir şeklin oluşturulmasının ne kadar sürdüğünü) saklarız; içeriğinden hiçbir şey saklamayız."
     },
     "why": {
       "title": "Neden kullanırız",
       "intro": "Avrupa veri koruma hukuku, verilerinizin her kullanımı için hukuki dayanak adı verilen bir gerekçe ister. Bizimkiler şunlardır.",
-      "service": "İstediklerinizi sunmak için: tasarımları kaydetme ve paylaşma, giriş yapma ve AI ile şekil oluşturma. Dayanak, bunun istediğiniz hizmeti sunmak için gerekli olmasıdır.",
+      "service": "İstediklerinizi sunmak için: tasarımları kaydetme, paylaşma ve yayımlama, giriş yapma ve AI ile şekil oluşturma. Dayanak, bunun istediğiniz hizmeti sunmak için gerekli olmasıdır.",
       "protect": "Hizmeti güvende tutmak ve sınırlarını uygulamak için. Dayanak, hizmeti korumaya yönelik meşru menfaatimizdir.",
       "improve": "Uygulamanın nasıl kullanıldığını anlamak ve ters gidenleri düzeltmek için. Dayanak, uygulamayı geliştirmeye yönelik meşru menfaatimizdir."
     },
     "rights": {
       "title": "Haklarınız",
       "body": "Hakkınızda tuttuğumuz verilerin bir kopyasını, bunların düzeltilmesini veya silinmesini, bir kullanımının durdurulmasını veya sınırlandırılmasını ya da verilerin başka bir yere götürebileceğiniz bir biçimde size verilmesini bizden isteyebilirsiniz. Bunun için yukarıdaki adrese yazın. Avrupa Ekonomik Alanı'nda veya Birleşik Krallık'ta yaşıyorsanız veri koruma otoritenize de şikâyette bulunabilirsiniz.",
-      "delete": "Hesabınızı hesap menüsünden kendiniz de silebilirsiniz. Bu işlem hesabı, kayıtlı tasarımlarınızı, şekillerinizi ve paylaşım bağlantılarınızı hemen kaldırır."
+      "delete": "Hesabınızı hesap menüsünden kendiniz de silebilirsiniz. Bu işlem hesabı, kayıtlı ve yayımlanmış tasarımlarınızı, şekillerinizi, beğenilerinizi ve paylaşım bağlantılarınızı hemen kaldırır."
     },
     "changes": {
       "title": "Bu sayfadaki değişiklikler",

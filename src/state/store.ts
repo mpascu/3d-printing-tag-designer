@@ -3,7 +3,7 @@ import type { Theme } from '../brand';
 import { persist } from 'zustand/middleware';
 import { FONT_IDS } from '../fonts/catalog';
 import type { ExportFormat } from '../export/download';
-import { hexColour, parseDocument, type ParsedDocument } from '../model/document';
+import { hexColour, parseDocument, type DesignColours, type ParsedDocument } from '../model/document';
 import { sanitizeSpec, type LabelSpec } from '../model/spec';
 import { keepArtwork, touchArtwork } from '../shapes/custom';
 import { artworkOf, customShapeId, defaultParams, getShape, isCustomShapeId, libraryCategoryOf, registerArtwork, unregisterArtwork } from '../shapes/registry';
@@ -17,6 +17,12 @@ export type { Theme };
  * known; a notice from anywhere else arrives already worded.
  */
 export type Notice = { text: string } | { key: 'notices.shapeMissing' };
+
+export interface DesignOrigin {
+  id: string;
+  name: string;
+  author: string;
+}
 
 interface AppState {
   spec: LabelSpec;
@@ -32,12 +38,20 @@ interface AppState {
   holeBeforePreset: Pick<LabelSpec['hole'], 'enabled' | 'style'> | null;
   /** The backend id of the currently open saved design, or null for an unsaved draft. */
   designId: string | null;
+  /** The design as it was opened, started or last saved: anything else is work that could be lost. */
+  baseline: string;
+  /** The gallery design this one started from. */
+  origin: DesignOrigin | null;
+  /** The preset this one started from. */
+  preset: string | null;
   /** Something the user should be told, such as why a file could not be opened. Not saved. */
   notice: Notice | null;
 
   setShape(id: string): void;
   setShapeParam(key: string, value: number): void;
   setThickness(value: number): void;
+  /** Whether the tag has a plate. */
+  setBase(value: boolean): void;
   setText(patch: Partial<LabelSpec['text']>): void;
   setHole(patch: Partial<LabelSpec['hole']>): void;
   setBorder(patch: Partial<LabelSpec['border']>): void;
@@ -53,8 +67,12 @@ interface AppState {
    * design file. The input is untrusted. Nothing changes when it is refused.
    * Clears `designId` unless one is given (e.g. when opening a saved design).
    */
-  loadDocument(input: unknown, options?: { designId?: string | null }): ParsedDocument;
+  loadDocument(input: unknown, options?: { designId?: string | null; origin?: DesignOrigin | null }): ParsedDocument;
+  /** Begins a new design, such as from a preset or an AI drawing. */
+  startTag(spec: LabelSpec, options?: { colours?: DesignColours; preset?: string | null }): void;
   setDesignId(id: string | null): void;
+  /** The design has just been stored somewhere it can be had back from. */
+  markSaved(): void;
   setNotice(notice: string | Notice | null): void;
   setColour(part: 'plate' | 'text', value: string): void;
   setExportFormat(format: ExportFormat): void;
@@ -65,7 +83,19 @@ interface AppState {
 
 const clean = (spec: LabelSpec) => sanitizeSpec(spec, FONT_IDS);
 
-const fresh = () => ({ spec: clean(freshSpec()), colours: FRESH_COLOURS });
+const markOf = (design: { spec: LabelSpec; colours: DesignColours }): string => JSON.stringify([design.spec, design.colours]);
+const fresh = () => {
+  const design = { spec: clean(freshSpec()), colours: FRESH_COLOURS };
+  return { ...design, baseline: markOf(design) };
+};
+
+/** Whether the design holds changes that are nowhere else: opening another one over it would lose them. */
+export const isEdited = (s: Pick<AppState, 'spec' | 'colours' | 'batch' | 'baseline'>): boolean => (s.batch.enabled && s.batch.raw.trim() !== '') || markOf(s) !== s.baseline;
+
+function originFrom(input: unknown): DesignOrigin | null {
+  const { id, name, author } = (input ?? {}) as Partial<Record<keyof DesignOrigin, unknown>>;
+  return typeof id === 'string' && typeof name === 'string' && typeof author === 'string' ? { id, name, author } : null;
+}
 
 export const SHAPE_MISSING_NOTICE: Notice = { key: 'notices.shapeMissing' };
 
@@ -82,6 +112,8 @@ export const useStore = create<AppState>()(
       shapeMemory: {},
       holeBeforePreset: null,
       designId: null,
+      origin: null,
+      preset: null,
       notice: null,
       batch: { enabled: false, raw: '' },
       theme: 'light',
@@ -117,6 +149,7 @@ export const useStore = create<AppState>()(
       setShapeParam: (key, value) =>
         set((s) => ({ spec: clean({ ...s.spec, shape: { ...s.spec.shape, params: { ...s.spec.shape.params, [key]: value } } }) })),
       setThickness: (value) => set((s) => ({ spec: clean({ ...s.spec, thickness: value }) })),
+      setBase: (value) => set((s) => ({ spec: clean({ ...s.spec, base: value }) })),
       setText: (patch) => set((s) => ({ spec: clean({ ...s.spec, text: { ...s.spec.text, ...patch } }) })),
       setHole: (patch) => set((s) => ({ spec: clean({ ...s.spec, hole: { ...s.spec.hole, ...patch } }) })),
       setBorder: (patch) => set((s) => ({ spec: clean({ ...s.spec, border: { ...s.spec.border, ...patch } }) })),
@@ -144,23 +177,44 @@ export const useStore = create<AppState>()(
         set((s) => ({
           spec,
           colours,
+          baseline: markOf({ spec, colours }),
           designId: options?.designId ?? null,
+          origin: options?.origin ?? null,
+          preset: null,
           holeBeforePreset: null,
           batch: { ...s.batch, enabled: false },
           notice: parsed.shapeMissing ? SHAPE_MISSING_NOTICE : null,
         }));
         return parsed;
       },
+      startTag: (input, options) =>
+        set((s) => {
+          const design = { spec: clean(input), colours: options?.colours ?? { plate: null, text: null } };
+          return { ...design, baseline: markOf(design), designId: null, origin: null, preset: options?.preset ?? null, holeBeforePreset: null, notice: null, batch: { ...s.batch, enabled: false } };
+        }),
       setDesignId: (designId) => set({ designId }),
+      markSaved: () => set((s) => ({ baseline: markOf(s) })),
       setNotice: (notice) => set({ notice: typeof notice === 'string' ? { text: notice } : notice }),
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, notice: null, batch: { enabled: false, raw: '' } }),
+      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, origin: null, preset: null, notice: null, batch: { enabled: false, raw: '' } }),
     }),
     {
       name: STORE_KEY,
-      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }) => ({ spec, shapeMemory, holeBeforePreset, designId, batch, theme, colours, exportFormat }),
+      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, baseline, origin, preset, batch, theme, colours, exportFormat }) => ({
+        spec,
+        shapeMemory,
+        holeBeforePreset,
+        designId,
+        baseline,
+        origin,
+        preset,
+        batch,
+        theme,
+        colours,
+        exportFormat,
+      }),
       merge: (saved, current) => {
         if (!saved) return current;
         const s = saved as Partial<AppState> & { seed?: unknown };
@@ -173,8 +227,11 @@ export const useStore = create<AppState>()(
         const untouched = !inUse && isFormerFreshSpec(spec, s.seed);
         return {
           ...current,
-          ...(untouched ? fresh() : { spec, colours }),
+          // A design from before there was a baseline counts as edited, unless it is the one everybody starts with.
+          ...(untouched ? fresh() : { spec, colours, baseline: typeof s.baseline === 'string' ? s.baseline : current.baseline }),
           designId,
+          origin: originFrom(s.origin),
+          preset: typeof s.preset === 'string' ? s.preset : null,
           notice: shapeMissing ? SHAPE_MISSING_NOTICE : null,
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},
           holeBeforePreset: s.holeBeforePreset

@@ -101,16 +101,18 @@ function languagePages(): Plugin {
   let building = false;
   let outDir = 'dist';
   let base = '/';
+  let connected = false;
   type Words = { title?: string; description?: string };
+  type Copy = { brand?: Words; privacy?: Words; pages?: Partial<Record<'gallery' | 'create' | 'workshop', Words>> };
+  const english = JSON.parse(readFileSync(resolve('src/i18n/locales/en.json'), 'utf8')) as Copy;
   /** Where each page's title and description are in a language file. */
-  const section: Record<PageId, 'brand' | 'privacy'> = { app: 'brand', privacy: 'privacy' };
-  const english = JSON.parse(readFileSync(resolve('src/i18n/locales/en.json'), 'utf8')) as Record<'brand' | 'privacy', Required<Words>>;
+  const wordsOf = (copy: Copy, page: PageId): Words | undefined => (page === 'app' ? copy.brand : page === 'privacy' ? copy.privacy : copy.pages?.[page]);
   /** A page's words in one language, falling back to English for a language that has no file yet. */
   const copyFor = (id: LanguageId, page: PageId = 'app'): PageCopy => {
     const file = resolve('src/i18n/locales', `${id}.json`);
-    const words = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Partial<Record<'brand' | 'privacy', Words>>) : {};
-    const own = words[section[page]];
-    return { id, name: brand.name, title: own?.title ?? english[section[page]].title, description: own?.description ?? english[section[page]].description };
+    const own = existsSync(file) ? wordsOf(JSON.parse(readFileSync(file, 'utf8')) as Copy, page) : undefined;
+    const fallback = wordsOf(english, page);
+    return { id, name: brand.name, title: own?.title ?? fallback?.title ?? '', description: own?.description ?? fallback?.description ?? '' };
   };
   return {
     name: 'language-pages',
@@ -118,6 +120,7 @@ function languagePages(): Plugin {
       building = config.command === 'build';
       outDir = resolve(config.root, config.build.outDir);
       base = config.base;
+      connected = Boolean(config.env.VITE_API_URL);
     },
     buildStart() {
       // The privacy page names who runs the site. A fork, or a first deployment, has to say who that is.
@@ -136,6 +139,7 @@ function languagePages(): Plugin {
       if (!building || !existsSync(root)) return;
       const html = readFileSync(root, 'utf8');
       for (const page of PAGES) {
+        if ('connected' in page && !connected) continue;
         for (const language of LANGUAGES) {
           const folder = pathForLanguage(language.id, '', page.id);
           // The app in English is the root page itself.
