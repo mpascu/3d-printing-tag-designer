@@ -19,6 +19,11 @@ import type { Side } from './viewer/Viewer';
 
 /** Whether this build sends analytics: the same test as the one that starts them in `src/main.tsx`. */
 export const analyticsEnabled = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
+/** Google Ads conversion target (`AW-.../...`) reported when a visitor creates an account, if configured. */
+const signupConversion =
+  import.meta.env.VITE_GOOGLE_TAG_ID?.trim() && import.meta.env.VITE_GOOGLE_ADS_SIGNUP_CONVERSION?.trim()
+    ? import.meta.env.VITE_GOOGLE_ADS_SIGNUP_CONVERSION.trim()
+    : null;
 
 /** Where in the app a setting is. */
 type Panel = 'shape' | 'text' | 'back' | 'extras' | 'colours';
@@ -125,6 +130,16 @@ export type PreviewAction = 'moved' | 'reset' | 'flipped';
 
 export function track<E extends keyof Events>(event: E, ...[properties]: Events[E] extends undefined ? [] : [Events[E]]): void {
   if (analyticsEnabled) posthog.capture(event, properties);
+  if (event === 'user_registered') reportSignupConversion();
+}
+
+function reportSignupConversion(): void {
+  if (!signupConversion || typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  window.gtag('event', 'conversion', {
+    send_to: signupConversion,
+    value: 1.0,
+    currency: 'EUR',
+  });
 }
 
 /** Opening the site once with `?internal` in the address keeps that browser out of the charts from then on. */

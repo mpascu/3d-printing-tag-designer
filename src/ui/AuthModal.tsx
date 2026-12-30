@@ -94,7 +94,7 @@ export function AuthModal({ mode, onModeChange, onClose, onSignedIn, onPasswordU
       await prepareClaimTicket();
       if (mode === 'signup') {
         const result = await registerWithEmail(trimmedEmail, password);
-        track('user_registered', { provider: 'email' });
+        if (!result.alreadyRegistered) track('user_registered', { provider: 'email' });
         if (result.needsConfirmation) {
           setConfirmationEmail(trimmedEmail);
         } else if (result.user) {

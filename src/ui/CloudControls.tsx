@@ -205,11 +205,16 @@ export default function CloudControls() {
       }
 
       // Check existing session; refresh once if returning from a linkIdentity OAuth callback so is_anonymous updates.
-      const hadAuthParams = /(?:code=|access_token=|type=)/.test(`${window.location.search}&${window.location.hash}`);
+      const callbackParams = `${window.location.search}&${window.location.hash}`;
+      const hadAuthParams = /(?:code=|access_token=|type=)/.test(callbackParams);
+      const isRecovery = /type=recovery/.test(callbackParams);
       let current = await getCurrentUser();
       if (hadAuthParams && current) {
         current = await refreshSession();
-        if (current && !current.anonymous) track('user_signed_in', { provider: current.provider ?? 'google' });
+        if (current && !current.anonymous) {
+          if (!isRecovery && current.isNewGoogleRegistration) track('user_registered', { provider: 'google' });
+          track('user_signed_in', { provider: current.provider ?? 'google' });
+        }
       }
       setUser(current);
       if (current && !current.anonymous) {

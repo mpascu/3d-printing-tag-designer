@@ -105,11 +105,14 @@ The page is a description of what the code does, not legal advice.
 ## Google Ads
 
 Set `VITE_GOOGLE_TAG_ID` (`AW-...`) when building, and the Google tag is put in
-the `<head>` of every page. Without it no tag is loaded. It is a build setting
-and not part of `brand.config.json` so that forks and local development do not
-report to the site's Google Ads account. The deploy workflow reads it from the
-repository variable of the same name. The code is `googleTag` in
-`vite.config.ts`.
+the `<head>` of every page. Without it no tag is loaded. Set
+`VITE_GOOGLE_ADS_SIGNUP_CONVERSION` (`AW-.../...`) as well to report new
+registrations (email or Google) as a Google Ads conversion. Both are build
+settings and not part of `brand.config.json` so that forks and local
+development do not report to the site's Google Ads account. The deploy workflow
+reads them from repository variables of the same names. The tag code is
+`googleTag` in `vite.config.ts`, and conversion reporting is in
+`src/analytics.ts`.
 
 ## Renaming the product
 

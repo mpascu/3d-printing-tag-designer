@@ -36,14 +36,14 @@ function googleTag(): Plugin {
   return {
     name: 'google-tag',
     configResolved(config) {
-      id = config.env.VITE_GOOGLE_TAG_ID;
+      id = config.env.VITE_GOOGLE_TAG_ID?.trim();
     },
     transformIndexHtml() {
       if (!id) return;
       return [
         {
           tag: 'script',
-          attrs: { async: true, src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}` },
+          attrs: { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}` },
           injectTo: 'head',
         },
         {
@@ -52,6 +52,7 @@ function googleTag(): Plugin {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', ${JSON.stringify(id)});
     `,
           injectTo: 'head',
         },
