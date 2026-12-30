@@ -17,6 +17,8 @@ export interface AuthUser {
   /** Profile picture from the sign-in provider (Google supplies one), if any. */
   avatarUrl: string | null;
   provider: 'google' | 'email' | null;
+  /** True when the Google identity on this user was created on the current sign-in. */
+  isNewGoogleRegistration: boolean;
 }
 
 export type AuthCallbackOutcome =
@@ -54,6 +56,31 @@ function redirectUrl(): string {
   return new URL(import.meta.env.BASE_URL, window.location.origin).toString();
 }
 
+/** How close together a Google identity's creation and latest sign-in can be for a brand-new registration. */
+const NEW_IDENTITY_WINDOW_MS = 15_000;
+/** Fallback window against the browser clock if Supabase omits `last_sign_in_at` on the identity. */
+const NEW_IDENTITY_CLOCK_WINDOW_MS = 2 * 60 * 1000;
+
+/**
+ * True when a Supabase user's Google identity was just created on this sign-in
+ * (either a fresh Google sign-up or an anonymous session linked to a new Google
+ * account). Uses Supabase's own timestamps when both are present so client
+ * clock skew cannot hide or invent a registration.
+ */
+export function isNewGoogleRegistration(
+  user: Pick<User, 'is_anonymous' | 'identities'> | null | undefined,
+  now = Date.now(),
+): boolean {
+  if (!user || user.is_anonymous === true) return false;
+  const google = user.identities?.find((identity) => identity.provider === 'google');
+  if (!google?.created_at) return false;
+  const created = Date.parse(google.created_at);
+  if (Number.isNaN(created)) return false;
+  const lastSignIn = google.last_sign_in_at ? Date.parse(google.last_sign_in_at) : Number.NaN;
+  if (!Number.isNaN(lastSignIn)) return Math.abs(lastSignIn - created) < NEW_IDENTITY_WINDOW_MS;
+  return Math.abs(now - created) < NEW_IDENTITY_CLOCK_WINDOW_MS;
+}
+
 function toAuthUser(user: User | null | undefined): AuthUser | null {
   if (!user) return null;
   const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
@@ -73,6 +100,7 @@ function toAuthUser(user: User | null | undefined): AuthUser | null {
     name,
     avatarUrl,
     provider,
+    isNewGoogleRegistration: isNewGoogleRegistration(user),
   };
 }
 
@@ -248,7 +276,10 @@ export async function signInWithGoogle(options: { forceSignIn?: boolean } = {}):
 }
 
 /** Registers a new email + password account. Returns whether email confirmation is required before signing in. */
-export async function registerWithEmail(email: string, password: string): Promise<{ needsConfirmation: boolean; user: AuthUser | null }> {
+export async function registerWithEmail(
+  email: string,
+  password: string,
+): Promise<{ needsConfirmation: boolean; user: AuthUser | null; alreadyRegistered: boolean }> {
   rememberLanguage();
   const { data, error } = await supabase().auth.signUp({
     email: email.trim(),
@@ -259,7 +290,9 @@ export async function registerWithEmail(email: string, password: string): Promis
     throw new Error(friendlyAuthError(error.message, i18n.t('errors.auth.register')));
   }
   const user = toAuthUser(data.user);
-  return { needsConfirmation: !data.session, user };
+  // With email confirmation on, Supabase hides existing accounts by returning a user with no identities.
+  const alreadyRegistered = Array.isArray(data.user?.identities) && data.user.identities.length === 0;
+  return { needsConfirmation: !data.session, user, alreadyRegistered };
 }
 
 /** Signs in with an existing verified email + password account. */

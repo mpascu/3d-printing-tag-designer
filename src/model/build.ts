@@ -461,14 +461,30 @@ function placeBack(spec: LabelSpec, frame: Frame, font: Typeface | null): Placed
 }
 
 /**
+ * What is left of a design that has no plate: there is nothing for a hole to go
+ * through, for text to be cut into or for the back to be on. The settings stay
+ * in the design and come back with the plate.
+ */
+export function withoutBase(spec: LabelSpec): LabelSpec {
+  return {
+    ...spec,
+    text: { ...spec.text, mode: 'raised' },
+    hole: { ...spec.hole, enabled: false },
+    back: { ...spec.back, text: { ...spec.back.text, enabled: false }, qr: { ...spec.back.qr, enabled: false } },
+  };
+}
+
+/**
  * Builds the printable model for a label. Without a font (still loading) or
  * without text, the result is just the plate.
  */
-export function buildLabel(spec: LabelSpec, font: Typeface | null, options: BuildOptions = {}): LabelModel {
+export function buildLabel(design: LabelSpec, font: Typeface | null, options: BuildOptions = {}): LabelModel {
+  const spec = design.base ? design : withoutBase(design);
   const text = options.text ?? spec.text.content;
   const frame = frameOf(spec, font, text);
   const noted = issueList(frame.issues);
-  const t = spec.thickness;
+  // Without a plate everything stands on the bed itself.
+  const t = spec.base ? spec.thickness : 0;
 
   let placed: PlacedText | null = null;
   if (font && text.trim()) {
@@ -515,8 +531,12 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
           else floors.cap(letter, backDepth - 0.02, false);
         }
       }
-    } else {
+    } else if (spec.base) {
       plate.prism(frame.face, 0, t);
+    } else if (letters.length === 0 && !frame.hasBorder) {
+      // A plain shape with nothing on it is all there is to make.
+      textMesh.prism(frame.face, 0, spec.text.height);
+      top = spec.text.height;
     }
 
     // Raised parts stand exactly on the plate's top face. They must not reach
@@ -568,13 +588,14 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
   else back?.issues.forEach(noted.add);
 
   const flip = (tris: Float32Array) => (spec.mirror ? mirrorX(tris) : tris);
-  const bodies: Body[] = [{ name: 'plate', triangles: flip(result.plate.toArray()) }];
+  const bodies: Body[] = [];
+  if (result.plate.triangleCount > 0) bodies.push({ name: 'plate', triangles: flip(result.plate.toArray()) });
   if (result.textMesh.triangleCount > 0) bodies.push({ name: 'text', triangles: flip(result.textMesh.toArray()) });
 
   // The separators between lines are not drawn, so they are not looked for.
   const missing = (face: Typeface | null, words: string) => (face ? missingGlyphs(face, parseLines(words).map((line) => line.text).join('')) : []);
 
-  const b = bounds(frame.outline);
+  const b = bounds(spec.base || frame.hasBorder || raised.length === 0 ? frame.outline : raised.flatMap((region) => region.outer));
   return {
     bodies,
     separateText: (spec.text.mode === 'inlay' || (result.hasBack && spec.back.mode === 'inlay')) && bodies.length > 1,
@@ -598,7 +619,8 @@ export function buildLabel(spec: LabelSpec, font: Typeface | null, options: Buil
  * For a batch: the scale at which every entry fits, and the entry that needs
  * it. Exporting all entries at this scale gives a set with matching text size.
  */
-export function batchScale(spec: LabelSpec, font: Typeface, entries: string[]): { scale: number; tightest: string | null } {
+export function batchScale(design: LabelSpec, font: Typeface, entries: string[]): { scale: number; tightest: string | null } {
+  const spec = design.base ? design : withoutBase(design);
   // Shapes drawn around the text never shrink it: each entry gets its own outline.
   if (getShape(spec.shape.id).wrap) return { scale: 1, tightest: entries[0] ?? null };
   const frame = frameOf(spec);

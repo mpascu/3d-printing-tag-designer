@@ -4,6 +4,200 @@
     "tagline": "Crea una targhetta da stampare, guardala in anteprima 3D e scarica il 3MF/STL.",
     "description": "Crea targhette ed etichette da stampare in 3D direttamente nel browser: scegli forma e font, guarda l'anteprima 3D e scarica i file."
   },
+  "nav": {
+    "label": "Pagine",
+    "home": "Home",
+    "gallery": "Galleria",
+    "create": "Creatore IA",
+    "workshop": "Laboratorio"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galleria di targhette da stampare in 3D",
+      "description": "Sfoglia portachiavi, medagliette per animali, segnapiante ed etichette creati da altri. Scegline uno, metti il tuo testo e scaricalo per la tua stampante 3D."
+    },
+    "create": {
+      "title": "Crea con l'IA una targhetta da stampare in 3D",
+      "description": "Descrivi una forma o usa una foto, chiedi modifiche finché non va bene e trasforma il disegno in una targhetta da stampare in 3D."
+    },
+    "workshop": {
+      "title": "Laboratorio: crea targhette da stampare in 3D",
+      "description": "Scegli una forma, scrivi il testo, imposta le misure e guarda la targhetta in 3D. Scaricala in 3MF o STL, gratis e direttamente nel browser."
+    }
+  },
+  "presets": {
+    "label": "Uso",
+    "none": "Nessuno in particolare",
+    "any": "Qualsiasi",
+    "names": {
+      "keychain": {
+        "name": "Portachiavi",
+        "hint": "Sottile e leggero, con un occhiello per l'anello."
+      },
+      "t-shirt-stamp": {
+        "name": "Stampa per maglietta",
+        "hint": "Solo il disegno e il testo, senza base, da applicare con il ferro da stiro."
+      },
+      "text-label": {
+        "name": "Etichetta di testo",
+        "hint": "Una targa semplice con un bordo, per cassetti e scatole."
+      },
+      "business-card": {
+        "name": "Biglietto da visita",
+        "hint": "Grande come uno di carta e abbastanza sottile per il portafoglio."
+      },
+      "tag": {
+        "name": "Etichetta",
+        "hint": "La classica etichetta per bagagli, con un foro sul lato a punta."
+      },
+      "pet-tag": {
+        "name": "Medaglietta per animali",
+        "hint": "Un po' più spessa, per resistere sul collare."
+      },
+      "plant-marker": {
+        "name": "Segnapianta",
+        "hint": "Un picchetto con la punta da piantare nel terreno."
+      },
+      "ornament": {
+        "name": "Decorazione",
+        "hint": "Da appendere all'albero o alla finestra."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stile",
+    "upTo": "Fino a {{count}}",
+    "names": {
+      "cute": "Tenero",
+      "cartoon": "Cartoon",
+      "minimalist": "Minimalista",
+      "realistic": "Realistico",
+      "professional": "Professionale",
+      "vintage": "Vintage",
+      "geometric": "Geometrico",
+      "kawaii": "Kawaii",
+      "tattoo": "Tatuaggio",
+      "nordic": "Nordico"
+    }
+  },
+  "home": {
+    "title": "Crea una targhetta pronta da stampare",
+    "textLabel": "Cosa deve dire?",
+    "sample": "Il tuo testo",
+    "open": "Apri nel Laboratorio",
+    "openNamed": "Apri questa targhetta nel Laboratorio: {{name}}",
+    "resumeTitle": "La tua ultima targhetta è ancora qui",
+    "resumeBody": "È conservata in questo browser.",
+    "resume": "Continua",
+    "pathsLabel": "Modi per iniziare",
+    "paths": {
+      "gallery": {
+        "title": "Parti da un progetto",
+        "body": "Sfoglia la galleria, scegli una targhetta e falla tua."
+      },
+      "create": {
+        "title": "Disegna una nuova forma con l'IA",
+        "body": "Descrivila o usa una foto, poi chiedi modifiche."
+      },
+      "blank": {
+        "title": "Parti da una targhetta vuota",
+        "body": "Indica a cosa serve e imposta tutto nel Laboratorio."
+      }
+    },
+    "quote": "un gatto con le orecchie grandi",
+    "popular": "Popolari nella galleria",
+    "seeAll": "Vedi tutti i progetti"
+  },
+  "gallery": {
+    "title": "Galleria",
+    "intro": "Targhette create da altre persone. Scegline una, cambia il testo e stampala.",
+    "search": "Cerca progetti",
+    "whose": "Progetti da mostrare",
+    "all": "Tutti",
+    "liked": "I miei Mi piace",
+    "mine": "I miei progetti",
+    "sort": "Ordina per",
+    "sorts": {
+      "popular": "Popolari",
+      "newest": "Più recenti",
+      "likes": "Con più Mi piace"
+    },
+    "by": "Di {{name}}",
+    "like": "Mi piace: {{name}}",
+    "likeAdd": "Aggiungi ai miei Mi piace",
+    "likeRemove": "Rimuovi dai miei Mi piace",
+    "loadMore": "Mostra altri",
+    "loadFailed": "Impossibile caricare la galleria.",
+    "noMatch": {
+      "title": "Nessun progetto corrisponde",
+      "body": "Prova con meno stili o con un'altra parola.",
+      "clear": "Cancella filtri"
+    },
+    "noLikes": {
+      "title": "Non hai ancora messo nessun Mi piace",
+      "body": "Premi il cuore su un progetto per ritrovarlo qui.",
+      "action": "Mostra tutti i progetti"
+    },
+    "noMine": {
+      "title": "Non hai ancora nessun progetto",
+      "body": "I progetti che salvi o pubblichi nel Laboratorio appaiono qui.",
+      "signIn": "Hai già un account? Accedi per vedere i tuoi."
+    },
+    "nothing": {
+      "title": "Pubblica il primo progetto",
+      "body": "Crea una targhetta nel Laboratorio, poi scegli Pubblica."
+    },
+    "toWorkshop": "Vai al Laboratorio",
+    "status": {
+      "private": "Solo tu",
+      "waiting": "In attesa di approvazione",
+      "public": "Pubblico",
+      "rejected": "Non accettato",
+      "hidden": "Rimosso"
+    },
+    "customise": "Personalizza nel Laboratorio",
+    "customiseHint": "Avrai una copia tutta tua da modificare e scaricare.",
+    "copyLink": "Copia link",
+    "report": "Segnala",
+    "reported": "Grazie. Esamineremo questo progetto.",
+    "remove": "Rimuovi dalla galleria",
+    "confirmRemove": "Conferma rimozione",
+    "removed": "«{{name}}» è stato rimosso dalla galleria.",
+    "basedOn": "Basato su <strong>{{name}}</strong> di {{author}}"
+  },
+  "publish": {
+    "action": "Pubblica",
+    "title": "Pubblica nella galleria",
+    "preview": "Come apparirà il progetto nella galleria",
+    "previewHint": "Questo è ciò che vedranno tutti.",
+    "name": "Nome del progetto",
+    "author": "Verrà mostrato come creato da",
+    "hideText": "Sostituisci il mio testo con uno di esempio",
+    "hidden": "Nomi e numeri di telefono restano privati.",
+    "shown": "Tutti potranno leggere «{{text}}».",
+    "qr": "Il link nel tuo codice QR non viene pubblicato.",
+    "review": "Esaminiamo ogni progetto prima che appaia. Le modifiche che fai in seguito alla tua copia non cambiano quello pubblicato.",
+    "send": "Invia per l'approvazione",
+    "sending": "Invio…",
+    "sent": "«{{name}}» è in attesa di approvazione.",
+    "seeMine": "Vedi i miei progetti",
+    "signInTitle": "Accedi per pubblicare",
+    "signInBody": "Per pubblicare serve un account, così potrai rimuovere il tuo progetto in seguito."
+  },
+  "start": {
+    "action": "Nuova targhetta",
+    "title": "Inizia una nuova targhetta",
+    "intro": "A cosa serve? In base a questo vengono impostate le misure di partenza, che puoi cambiare tutte.",
+    "blank": "Targhetta vuota",
+    "blankHint": "Le misure abituali, per qualsiasi altra cosa.",
+    "replaceTitle": "Sostituire la targhetta nel tuo Laboratorio?",
+    "replaceBody": "Contiene modifiche non salvate. Se vuoi conservarla, prima salvala.",
+    "replace": "Sostituisci",
+    "shapeTitle": "Dove vuoi mettere questa forma?",
+    "shapeBody": "Hai una targhetta aperta con modifiche non salvate.",
+    "onNew": "Inizia una nuova targhetta",
+    "onCurrent": "Usa sulla targhetta attuale"
+  },
   "language": {
     "menuLabel": "Lingua"
   },
@@ -137,7 +331,12 @@
     "cancel": "Annulla",
     "close": "Chiudi",
     "loading": "Caricamento…",
-    "deleteNamed": "Elimina {{name}}"
+    "deleteNamed": "Elimina {{name}}",
+    "more": "Altre impostazioni",
+    "fewer": "Meno impostazioni",
+    "changed_one": "{{count}} modificata",
+    "changed_many": "{{count}} modificate",
+    "changed_other": "{{count}} modificate"
   },
   "topbar": {
     "lightMode": "Modalità chiara",
@@ -183,12 +382,14 @@
       "geometric": "Geometriche",
       "labels": "Scritte",
       "objects": "Oggetti",
-      "custom": "Le mie forme",
-      "ai": "Creatore IA"
+      "custom": "Le mie forme"
     },
     "deleteFromMine": "Elimina dalle mie forme",
     "deleteFailed": "Impossibile eliminare questa forma. Riprova.",
-    "thickness": "Spessore"
+    "thickness": "Spessore",
+    "createWithAi": "Crea con l'IA",
+    "base": "Base",
+    "baseHint": "Senza base vengono stampati solo il disegno e il testo."
   },
   "text": {
     "title": "Testo sul fronte",
@@ -234,7 +435,8 @@
     "heightLabels": {
       "raised": "Altezza del testo",
       "inlay": "Profondità dell'intarsio",
-      "engraved": "Profondità dell'incisione"
+      "engraved": "Profondità dell'incisione",
+      "bare": "Spessore"
     },
     "align": "Allineamento",
     "aligns": {
@@ -257,7 +459,8 @@
     "modeHints": {
       "inlay": "A filo con il lato inferiore, come parte separata, per stampanti multicolore.",
       "engraved": "Scavato nel lato inferiore. Un codice QR di un solo colore può essere difficile da scansionare."
-    }
+    },
+    "noBase": "Una targhetta senza base non ha un retro."
   },
   "extras": {
     "title": "Extra",
@@ -280,7 +483,8 @@
     "borderHeight": "Altezza del bordo",
     "matchTextColour": "Stesso colore del testo",
     "mirror": "Specchia per timbri",
-    "mirrorHint": "Ribalta la targhetta da sinistra a destra, così il timbro che ne ricavi stampa un testo leggibile."
+    "mirrorHint": "Ribalta la targhetta da sinistra a destra, così il timbro che ne ricavi stampa un testo leggibile.",
+    "holeNoBase": "Per un foro serve una base."
   },
   "export": {
     "formatLabel": "Formato del file",
@@ -289,7 +493,6 @@
       "stl": "Un'unica mesh senza colore. Funziona con tutti gli slicer."
     },
     "failed": "Impossibile creare il file.",
-    "startOver": "Ricomincia",
     "nothingToExport": "Aggiungi almeno un testo per scaricare una serie di targhette.",
     "saved": "Salvato {{filename}} ({{size}}).",
     "savedFiles_one": "Salvato {{filename}} con {{count}} file ({{size}}).",
@@ -335,6 +538,11 @@
     "unkeep": "Impossibile rimuovere questa forma IA. Riprova.",
     "deleteGenerated": "Impossibile eliminare questa forma generata. Riprova.",
     "library": "Impossibile caricare le forme della libreria.",
+    "gallery": "Impossibile caricare la galleria. Riprova.",
+    "like": "Impossibile salvare il tuo Mi piace. Riprova.",
+    "publish": "Impossibile pubblicare il progetto. Riprova.",
+    "report": "Impossibile inviare la segnalazione. Riprova.",
+    "unpublish": "Impossibile rimuovere il progetto. Riprova.",
     "api": {
       "design-limit": "Hai raggiunto il limite di progetti salvati. Eliminane uno per salvarne un altro.",
       "design-limit-anonymous": "Hai raggiunto il limite di progetti salvati. Accedi per salvarne di più, oppure eliminane uno.",
@@ -354,7 +562,17 @@
       "timeout": "La generazione ha richiesto troppo tempo. Riprova.",
       "declined": "Impossibile usare questo prompt. Prova a riformulare la descrizione.",
       "unavailable": "Il generatore di forme è temporaneamente non disponibile. Riprova tra poco.",
-      "suspended": "Il tuo account è sospeso."
+      "suspended": "Il tuo account è sospeso.",
+      "change-limit": "Hai raggiunto il limite di modifiche di oggi. Riprova domani.",
+      "change-limit-anonymous": "Hai raggiunto il limite di modifiche di oggi. Accedi per averne di più, oppure riprova domani.",
+      "too-detailed-to-change": "Questo disegno è troppo dettagliato per essere modificato. Descrivine uno nuovo.",
+      "bad-photo": "Impossibile leggere questa foto. Usa un'immagine JPEG, PNG o WebP.",
+      "photo-too-large": "Questa foto è troppo grande.",
+      "photos-unavailable": "Al momento non è possibile disegnare a partire da una foto.",
+      "waiting-limit": "Hai raggiunto il numero massimo di progetti in attesa di approvazione. Riprova quando ne avremo esaminato qualcuno.",
+      "bad-author": "Indica di chi è il progetto, con un nome breve.",
+      "invalid-preset": "Questo tipo di targhetta non è più disponibile.",
+      "invalid-tags": "Uno di questi stili non è più disponibile."
     },
     "status": {
       "401": "Accedi per continuare.",
@@ -385,44 +603,85 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Come iniziare",
+      "text": "Da testo a targhetta",
+      "photo": "Da foto a targhetta"
+    },
+    "promptLabel": "Descrivi la tua forma",
+    "promptPlaceholder": "es. Un gatto con orecchie a punta e coda arricciata",
+    "surprise": "Sorprendimi",
+    "photo": {
+      "label": "La tua foto",
+      "choose": "Scegli una foto",
+      "again": "Scegline un'altra",
+      "alt": "La foto che hai scelto",
+      "hint": "Funziona meglio con un solo soggetto su uno sfondo uniforme. La foto viene usata per questo disegno e non viene conservata.",
+      "failed": "Impossibile aprire questa foto. Prova con un'immagine JPEG o PNG.",
+      "into": "Trasformala in",
+      "portrait": "Ritratto al tratto",
+      "portraitHint": "Contorno, viso e macchie",
+      "silhouette": "Sagoma",
+      "silhouetteHint": "Il contorno, riempito",
+      "note": "Qualcosa da tenere presente? (facoltativo)",
+      "notePlaceholder": "es. solo la testa, mantieni la macchia bianca",
+      "missing": "Prima scegli una foto."
+    },
+    "lines": "Tipo di linee",
     "styles": {
       "bold": "Marcato",
       "line": "Al tratto",
       "detailed": "Dettagliato"
     },
+    "detailedHint": "Le linee sottili richiedono una targhetta più grande per essere stampate bene.",
+    "textRoom": "Lascia spazio per un nome",
+    "presetHint": "Imposta le misure della targhetta. Non cambia il disegno.",
     "promptTooShort_one": "Scrivi almeno {{count}} carattere per descrivere la forma.",
     "promptTooShort_many": "Scrivi almeno {{count}} caratteri per descrivere la forma.",
     "promptTooShort_other": "Scrivi almeno {{count}} caratteri per descrivere la forma.",
-    "generateFailed": "Al momento non è possibile generare una forma.",
-    "removed": "Rimossa dalle mie forme.",
-    "saved": "Salvata nelle mie forme.",
-    "removeFailed": "Impossibile rimuovere questa forma.",
-    "saveFailed": "Impossibile salvare questa forma.",
-    "deleteFailed": "Impossibile eliminare questa forma generata.",
-    "promptLabel": "Prompt per l'SVG 2D",
-    "promptPlaceholder": "es. Sagoma minimalista di un gatto con orecchie a punta e coda arricciata",
-    "style": "Stile",
-    "textRoom": "Lascia spazio per il testo",
-    "generating": "Generazione…",
-    "generate": "Genera SVG 2D",
-    "slow": "Può volerci un minuto o più.",
+    "draw": "Disegna",
+    "drawing": "Disegno in corso. Può volerci un minuto o più.",
+    "left": "Oggi ti restano: {{drawings}} disegni su {{drawingLimit}} e {{changes}} modifiche su {{changeLimit}}.",
+    "signInForMore": "Accedi per averne di più",
+    "usedUp": "Hai usato i disegni e le modifiche di oggi. Ne avrai altri alle {{time}}.",
     "unavailable": "La generazione di forme con l'IA è temporaneamente non disponibile.",
-    "quotaLeft_one": "Oggi ti resta {{count}} generazione su {{limit}}.",
-    "quotaLeft_many": "Oggi ti restano {{count}} generazioni su {{limit}}.",
-    "quotaLeft_other": "Oggi ti restano {{count}} generazioni su {{limit}}.",
-    "quotaReached": "Limite di oggi ({{limit}}) raggiunto: si azzera alle {{time}}.",
-    "previewLabel": "Anteprima SVG",
-    "previewRegion": "Visualizzatore SVG",
-    "previewAlt": "Anteprima della forma generata",
-    "previewGenerating": "Generazione della forma vettoriale 2D…",
-    "previewEmpty": "L'anteprima dell'SVG 2D apparirà qui",
-    "removing": "Rimozione…",
-    "saving": "Salvataggio…",
-    "removeFromMine": "Rimuovi dalle mie forme",
-    "saveShape": "Salva disegno SVG",
-    "history": "Forme IA generate",
-    "savedBadge": "Salvata",
-    "deleteFromHistory": "Elimina dalle forme IA generate"
+    "generateFailed": "Al momento non è possibile generare una forma.",
+    "conversation": "Conversazione",
+    "newDrawing": "Nuovo disegno",
+    "firstReply": "Ecco una prima versione. Cosa cambiamo?",
+    "changedReply": "Ecco la versione {{number}}.",
+    "changing": "Modifica della versione {{number}}",
+    "fromVersion": "La prossima modifica parte dalla versione {{number}}.",
+    "version": "Versione {{number}}",
+    "versions": "Versioni",
+    "ask": "Chiedi una modifica",
+    "send": "Invia",
+    "suggestions": "Modifiche suggerite",
+    "suggest": {
+      "simpler": "Rendilo più semplice",
+      "detail": "Aggiungi più dettagli",
+      "thicker": "Fai le linee più spesse",
+      "rounder": "Arrotonda di più le forme",
+      "room": "Lascia spazio per un nome",
+      "noRoom": "Togli lo spazio per il nome"
+    },
+    "showAs": "Mostra come",
+    "asDrawing": "Disegno",
+    "onTag": "Su una targhetta, in 3D",
+    "yourDrawing": "Il tuo disegno",
+    "save": "Salva forma",
+    "saved": "Salvata nelle mie forme",
+    "saveFailed": "Impossibile salvare questa forma.",
+    "ideas": "Non sai cosa chiedere?",
+    "photoIdea": "Da una foto a un portachiavi",
+    "examples": {
+      "fox": "Il muso di una volpe simpatica con le orecchie a punta",
+      "mushroom": "Un fungo sorridente a pois",
+      "rocket": "Un razzo per lo zaino di scuola, con uno spazio per il nome",
+      "bear": "Un orsacchiotto rotondo"
+    },
+    "recent": "I tuoi disegni recenti",
+    "deleteFailed": "Impossibile eliminare questa forma generata."
   },
   "auth": {
     "titles": {
@@ -464,26 +723,19 @@
     "signOut": "Esci",
     "delete": "Elimina account",
     "deleteTitle": "Eliminare l'account?",
-    "deleteBody": "Verranno eliminati definitivamente l'account, tutti i progetti salvati, la grafica personalizzata e i link di condivisione. L'operazione non può essere annullata.",
+    "deleteBody": "Verranno eliminati definitivamente l'account, tutti i progetti salvati e pubblicati, la grafica personalizzata e i link di condivisione. L'operazione non può essere annullata.",
     "deleting": "Eliminazione…"
   },
   "designs": {
     "save": "Salva progetto",
     "saving": "Salvataggio…",
     "saved": "Salvato",
-    "mine": "I miei progetti",
     "replaceTitle": "Sostituire il progetto salvato?",
     "replaceShapeChanged": "La forma è cambiata dall'ultimo salvataggio di questo progetto. Salvando, la copia salvata viene sostituita con la nuova forma.",
     "replaceSame": "Questo progetto è già stato salvato. Salvando, la copia salvata viene sostituita con quello che vedi ora.",
     "saveAsNew": "Salva come nuovo progetto",
     "replace": "Sostituisci progetto salvato",
-    "retry": "Riprova",
-    "loading": "Caricamento dei progetti salvati…",
-    "empty": "Ancora nessun progetto salvato. Usa Salva progetto per conservare il progetto attuale.",
-    "open": "Apri",
-    "openNamed": "Apri {{name}}",
     "nameLabel": "Nome del progetto",
-    "saveName": "Salva nome",
     "shared": "Condiviso",
     "rename": "Rinomina",
     "download": "Scarica",
@@ -491,18 +743,8 @@
     "confirmDeleteLabel": "Conferma eliminazione",
     "confirmDelete": "Eliminare definitivamente «{{name}}»? L'operazione non può essere annullata.",
     "artworkRemoved": "La forma usata da questo progetto è stata rimossa, quindi il progetto viene mostrato con la forma predefinita.",
-    "examples": {
-      "title": "Esempio - {{name}}",
-      "names": {
-        "basil": "Segnapianta per basilico",
-        "site": "3dtag.app",
-        "tag": "Etichetta",
-        "keychain": "Portachiavi",
-        "stake": "Picchetto",
-        "sweater": "Decorazione per l'albero di Natale",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "«{{name}}» è stato salvato. Solo tu puoi vederlo.",
+    "retry": "Riprova"
   },
   "share": {
     "share": "Condividi",
@@ -514,12 +756,7 @@
     "stop": "Interrompi condivisione",
     "create": "Crea link di condivisione",
     "copyManually": "Copia il link dalla casella qui sotto.",
-    "notFound": "Impossibile trovare questo progetto condiviso.",
-    "openTitle": "Aprire il progetto condiviso?",
-    "openBody": "Aprendo «{{name}}» sostituirai la bozza attuale.",
-    "openBodyUnnamed": "Aprendo questo progetto condiviso sostituirai la bozza attuale.",
-    "keepDraft": "Tieni la mia bozza",
-    "replaceDraft": "Sostituisci bozza"
+    "notFound": "Impossibile trovare questo progetto condiviso."
   },
   "tour": {
     "replay": "Fai il tour",
@@ -542,7 +779,7 @@
     "steps": {
       "shape": {
         "title": "Scegli una forma",
-        "body": "Scegli una forma dalle schede, poi regolane le dimensioni con i cursori."
+        "body": "Scegli una forma dalle schede, poi impostane le dimensioni. Le impostazioni meno comuni si trovano in «{{more}}»."
       },
       "text": {
         "title": "Aggiungi il testo",
@@ -561,12 +798,12 @@
         "body": "Fai clic su un colore per vedere la targhetta nei colori del tuo filamento. I file 3MF scaricati li conservano."
       },
       "library": {
-        "title": "Conserva i tuoi progetti",
-        "body": "“{{save}}” conserva questa targhetta per dopo. “{{mine}}” apre quelle che hai salvato, con alcuni esempi da cui partire."
+        "title": "Conserva e condividi i tuoi progetti",
+        "body": "«{{save}}» conserva questa targhetta per dopo e «{{publish}}» la mostra a tutti nella galleria. Lì trovi sia quelle salvate sia quelle pubblicate, in «{{mine}}»."
       },
       "ai": {
         "title": "Crea una forma con l'IA",
-        "body": "Apri «{{tab}}» e descrivi una forma. Viene disegnata per te, pronta per il tuo testo."
+        "body": "«{{tab}}» ti porta a una pagina in cui descrivi una forma o usi una foto. Riporta qui il disegno per farne una targhetta."
       },
       "viewer": {
         "title": "Guardala in 3D",
@@ -599,7 +836,8 @@
         "artworks": "Le forme personalizzate che hai usato più di recente, così i progetti creati con quelle forme si aprono ancora.",
         "library": "Una copia della libreria di forme, così è disponibile quando il server non è raggiungibile.",
         "session": "La tua sessione, anonima o con accesso. Viene creata la prima volta che salvi un progetto, crei una forma con l'IA o accedi.",
-        "ticket": "Un ticket, valido per un'ora, che porta nel tuo account i progetti salvati prima di accedere."
+        "ticket": "Un ticket, valido per un'ora, che porta nel tuo account i progetti salvati prima di accedere.",
+        "return": "La pagina in cui ti trovavi quando hai iniziato l'accesso, così puoi tornarci. Viene rimossa non appena ci torni."
       },
       "clear": "Puoi rimuovere tutto in qualsiasi momento cancellando i dati di questo sito nelle impostazioni del browser."
     },
@@ -621,7 +859,9 @@
       "anonymous": "La prima volta che salvi un progetto o crei una forma con l'IA, l'app crea un account anonimo per il tuo browser, così il tuo lavoro può essere memorizzato e restare privato. L'account non contiene né nome né indirizzo email.",
       "designs": "Progetti salvati: il progetto stesso (forma, impostazioni, testo, colori ed eventuale grafica personalizzata), il suo nome e quando è stato salvato e modificato l'ultima volta.",
       "share": "Link di condivisione: chiunque abbia il link può vedere il progetto, testo compreso, ma niente su chi l'ha creato. Quando interrompi la condivisione, il link smette di funzionare.",
-      "ai": "Forme create con l'IA: la tua descrizione e le opzioni scelte insieme a essa vengono passate a un servizio di IA (Google Gemini o QuiverAI), che disegna la forma. Memorizziamo la descrizione e il risultato e possiamo esaminarli per prevenire gli abusi, quindi non inserire dati personali nella descrizione. Per far rispettare i limiti giornalieri memorizziamo anche un hash unidirezionale del tuo indirizzo IP, non l'indirizzo stesso.",
+      "gallery": "Progetti pubblicati: una copia del progetto, il nome che gli dai e il nome che scegli di mostrare come autore. Una volta che lo abbiamo approvato, chiunque può vederlo e usarlo. Il contenuto di un codice QR non viene pubblicato e sei tu a decidere se pubblicare il tuo testo. Conserviamo anche quali progetti ti piacciono o segnali, informazioni che gli altri non possono vedere.",
+      "ai": "Forme create con l'IA: la tua descrizione, le modifiche che chiedi e le opzioni scelte insieme a esse vengono passate a un servizio di IA (Google Gemini o QuiverAI), che disegna la forma. Le memorizziamo insieme al risultato e possiamo esaminarle per prevenire gli abusi, quindi non inserire dati personali in una descrizione. Per far rispettare i limiti giornalieri e per contare quante volte viene usato un progetto, memorizziamo anche un hash unidirezionale del tuo indirizzo IP, non l'indirizzo stesso.",
+      "photo": "Foto: la foto che scegli viene rimpicciolita nel tuo browser e passata a Google Gemini solo per quel disegno. Non la memorizziamo. Non usare la foto di una persona che non ha dato il proprio consenso.",
       "account": "Il tuo account, se accedi: il tuo indirizzo email e, con l'accesso tramite Google, il nome e l'immagine del profilo che Google ci fornisce. La password viene memorizzata solo in forma di hash. Ti inviamo email per confermare il tuo indirizzo e, quando lo chiedi, per reimpostare la password."
     },
     "where": {
@@ -632,20 +872,21 @@
       "title": "Per quanto tempo li conserviamo",
       "anonymous": "Un account anonimo viene eliminato, con tutto ciò che vi è salvato, dopo 90 giorni di inutilizzo.",
       "ai": "Una forma creata con l'IA che non hai salvato né usato in un progetto salvato viene eliminata dopo 30 giorni.",
+      "gallery": "Un progetto pubblicato resta nella galleria finché non lo rimuovi o non elimini il tuo account.",
       "account": "Un account con accesso e ciò che vi è salvato vengono conservati finché non li elimini.",
       "stats": "Quando qualcosa viene eliminato, ne conserviamo solo alcuni numeri per le nostre statistiche, ad esempio quanto tempo è servito per creare una forma, e niente del suo contenuto."
     },
     "why": {
       "title": "Perché li usiamo",
       "intro": "La normativa europea sulla protezione dei dati richiede un motivo, chiamato base giuridica, per ogni uso dei tuoi dati. Ecco le nostre.",
-      "service": "Per fornirti ciò che chiedi: salvare e condividere progetti, accedere e creare forme con l'IA. La base è che è necessario per fornire il servizio che hai richiesto.",
+      "service": "Per fornirti ciò che chiedi: salvare, condividere e pubblicare progetti, accedere e creare forme con l'IA. La base è che è necessario per fornire il servizio che hai richiesto.",
       "protect": "Per mantenere sicuro il servizio e farne rispettare i limiti. La base è il nostro legittimo interesse a proteggerlo.",
       "improve": "Per capire come viene usata l'app e correggere ciò che non funziona. La base è il nostro legittimo interesse a migliorarla."
     },
     "rights": {
       "title": "I tuoi diritti",
       "body": "Puoi chiederci una copia dei dati che abbiamo su di te, di correggerli o eliminarli, di interromperne o limitarne un uso, oppure di consegnarteli in un formato che puoi portare altrove. Per farlo, scrivi all'indirizzo indicato sopra. Se vivi nello Spazio economico europeo o nel Regno Unito, puoi anche presentare un reclamo alla tua autorità per la protezione dei dati.",
-      "delete": "Puoi anche eliminare il tuo account in autonomia, dal menu dell'account. In questo modo vengono rimossi subito l'account, i progetti salvati, le tue forme e i link di condivisione."
+      "delete": "Puoi anche eliminare il tuo account in autonomia, dal menu dell'account. In questo modo vengono rimossi subito l'account, i progetti salvati e pubblicati, le tue forme, i tuoi Mi piace e i link di condivisione."
     },
     "changes": {
       "title": "Modifiche a questa pagina",

@@ -16,11 +16,12 @@ export function ColourPickers({ showText }: { showText: boolean }) {
   usePalette((s) => s.palette);
   const colours = useStore((s) => s.colours);
   const shapeId = useStore((s) => s.spec.shape.id);
+  const base = useStore((s) => s.spec.base);
   const { setColour } = useStore.getState();
 
   return (
     <div className="viewer-colours" data-tour="colours" role="group" aria-label={t('colours.label')} title={t('colours.hint')}>
-      {PARTS.filter((part) => part === 'plate' || showText).map((part) => (
+      {PARTS.filter((part) => part === 'plate' ? base : showText || !base).map((part) => (
         <label key={part}>
           <input
             type="color"

@@ -4,6 +4,200 @@
     "tagline": "Tervezz nyomtatható címkét, nézd meg 3D-ben, és töltsd le a 3MF/STL-fájlt.",
     "description": "Tervezz 3D nyomtatható névtáblákat és címkéket a böngésződben: válassz formát és betűtípust, nézd meg 3D-ben, majd töltsd le a fájlokat."
   },
+  "nav": {
+    "label": "Oldalak",
+    "home": "Kezdőlap",
+    "gallery": "Galéria",
+    "create": "MI-alkotó",
+    "workshop": "Műhely"
+  },
+  "pages": {
+    "gallery": {
+      "title": "3D nyomtatható címkék galériája",
+      "description": "Böngéssz mások kulcstartói, bilétái, növényjelölői és címkéi között. Válassz egyet, írd rá a saját szöveged, és töltsd le a 3D nyomtatódhoz."
+    },
+    "create": {
+      "title": "3D nyomtatható címke készítése MI-vel",
+      "description": "Írj le egy formát vagy használj fotót, kérj módosításokat, amíg jó nem lesz, és készíts a rajzból 3D nyomtatható címkét."
+    },
+    "workshop": {
+      "title": "3D nyomtatható címkék műhelye",
+      "description": "Válassz formát, írd be a szöveget, állítsd be a méreteket, és nézd meg a címkét 3D-ben. Töltsd le 3MF- vagy STL-fájlként, ingyen, a böngésződben."
+    }
+  },
+  "presets": {
+    "label": "Mire való",
+    "none": "Nincs megadva",
+    "any": "Bármi",
+    "names": {
+      "keychain": {
+        "name": "Kulcstartó",
+        "hint": "Vékony és könnyű, füllel a karikának."
+      },
+      "t-shirt-stamp": {
+        "name": "Vasalható pólóminta",
+        "hint": "Csak a rajz és a szöveg, alap nélkül, felvasaláshoz."
+      },
+      "text-label": {
+        "name": "Szöveges címke",
+        "hint": "Egyszerű, keretes lap fiókokra és dobozokra."
+      },
+      "business-card": {
+        "name": "Névjegykártya",
+        "hint": "Akkora, mint a papírból készült, és elég vékony a tárcába."
+      },
+      "tag": {
+        "name": "Függőcímke",
+        "hint": "A klasszikus poggyászcímke, furattal a keskenyedő végén."
+      },
+      "pet-tag": {
+        "name": "Kisállatbiléta",
+        "hint": "Kicsit vastagabb, hogy bírja a nyakörvön."
+      },
+      "plant-marker": {
+        "name": "Növényjelölő",
+        "hint": "Leszúrható karó, heggyel a földbe."
+      },
+      "ornament": {
+        "name": "Függődísz",
+        "hint": "Karácsonyfára vagy ablakba akasztható."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stílus",
+    "upTo": "Legfeljebb {{count}}",
+    "names": {
+      "cute": "Cuki",
+      "cartoon": "Rajzfilmes",
+      "minimalist": "Minimalista",
+      "realistic": "Valósághű",
+      "professional": "Professzionális",
+      "vintage": "Vintage",
+      "geometric": "Geometrikus",
+      "kawaii": "Kawaii",
+      "tattoo": "Tetoválás",
+      "nordic": "Skandináv"
+    }
+  },
+  "home": {
+    "title": "Készíts nyomtatható címkét",
+    "textLabel": "Mi álljon rajta?",
+    "sample": "A szöveged",
+    "open": "Megnyitás a Műhelyben",
+    "openNamed": "Címke megnyitása a Műhelyben: {{name}}",
+    "resumeTitle": "A legutóbbi címkéd még itt van",
+    "resumeBody": "Ez a böngésző őrzi.",
+    "resume": "Folytatás",
+    "pathsLabel": "Így kezdheted",
+    "paths": {
+      "gallery": {
+        "title": "Indulj ki egy kész tervből",
+        "body": "Nézz körül a galériában, válassz egy címkét, és alakítsd a magadévá."
+      },
+      "create": {
+        "title": "Rajzoltass új formát MI-vel",
+        "body": "Írd le vagy használj fotót, aztán kérj módosításokat."
+      },
+      "blank": {
+        "title": "Kezdd üres címkével",
+        "body": "Mondd meg, mire kell, és állíts be mindent a Műhelyben."
+      }
+    },
+    "quote": "egy nagy fülű macska",
+    "popular": "Népszerű a galériában",
+    "seeAll": "Összes terv"
+  },
+  "gallery": {
+    "title": "Galéria",
+    "intro": "Mások által készített címkék. Válassz egyet, írd át a szövegét, és nyomtasd ki.",
+    "search": "Tervek keresése",
+    "whose": "Kinek a tervei",
+    "all": "Összes",
+    "liked": "Kedvenceim",
+    "mine": "Terveim",
+    "sort": "Rendezés",
+    "sorts": {
+      "popular": "Népszerű",
+      "newest": "Legújabb",
+      "likes": "Legkedveltebb"
+    },
+    "by": "Készítette: {{name}}",
+    "like": "Hozzáadás a kedvencekhez: {{name}}",
+    "likeAdd": "Hozzáadás a kedvencekhez",
+    "likeRemove": "Eltávolítás a kedvencek közül",
+    "loadMore": "Továbbiak",
+    "loadFailed": "Nem sikerült betölteni a galériát.",
+    "noMatch": {
+      "title": "Nincs találat",
+      "body": "Próbáld kevesebb stílussal vagy másik szóval.",
+      "clear": "Szűrők törlése"
+    },
+    "noLikes": {
+      "title": "Még nincsenek kedvenceid",
+      "body": "Kattints egy terven a szívre, hogy később itt megtaláld.",
+      "action": "Összes terv mutatása"
+    },
+    "noMine": {
+      "title": "Még nincsenek terveid",
+      "body": "Itt jelennek meg a Műhelyben mentett vagy közzétett terveid.",
+      "signIn": "Már van fiókod? Jelentkezz be, hogy lásd a terveidet."
+    },
+    "nothing": {
+      "title": "Tedd közzé te az első tervet",
+      "body": "Készíts egy címkét a Műhelyben, majd válaszd a „Közzététel” gombot."
+    },
+    "toWorkshop": "Ugrás a Műhelybe",
+    "status": {
+      "private": "Csak te",
+      "waiting": "Jóváhagyásra vár",
+      "public": "Nyilvános",
+      "rejected": "Elutasítva",
+      "hidden": "Levéve"
+    },
+    "customise": "Testreszabás a Műhelyben",
+    "customiseHint": "Saját példányt kapsz, amelyet módosíthatsz és letölthetsz.",
+    "copyLink": "Link másolása",
+    "report": "Jelentés",
+    "reported": "Köszönjük. Megnézzük ezt a tervet.",
+    "remove": "Eltávolítás a galériából",
+    "confirmRemove": "Eltávolítás megerősítése",
+    "removed": "Eltávolítva a galériából: „{{name}}”.",
+    "basedOn": "Az alapja: <strong>{{name}}</strong> (készítette: {{author}})"
+  },
+  "publish": {
+    "action": "Közzététel",
+    "title": "Közzététel a galériában",
+    "preview": "Így fog kinézni a terv a galériában",
+    "previewHint": "Ezt látja majd mindenki.",
+    "name": "Terv neve",
+    "author": "Készítőként megjelenő név",
+    "hideText": "Mintaszöveg a saját szövegem helyett",
+    "hidden": "A nevek és telefonszámok nem lesznek nyilvánosak.",
+    "shown": "Bárki elolvashatja majd ezt: „{{text}}”.",
+    "qr": "A QR-kódodban lévő linket nem tesszük közzé.",
+    "review": "Minden tervet megnézünk, mielőtt megjelenik. Ha később módosítod a saját példányodat, a közzétett terv nem változik.",
+    "send": "Küldés jóváhagyásra",
+    "sending": "Küldés…",
+    "sent": "Jóváhagyásra vár: „{{name}}”.",
+    "seeMine": "Terveim megtekintése",
+    "signInTitle": "A közzétételhez jelentkezz be",
+    "signInBody": "A közzétételhez fiók kell, hogy később eltávolíthasd a tervedet."
+  },
+  "start": {
+    "action": "Új címke",
+    "title": "Új címke kezdése",
+    "intro": "Mire kell? Ez adja a kiinduló méreteket, amelyeket mind módosíthatsz.",
+    "blank": "Üres címke",
+    "blankHint": "A szokásos méretek, minden máshoz.",
+    "replaceTitle": "Lecseréled a Műhelyben lévő címkét?",
+    "replaceBody": "Nem mentett módosítások vannak rajta. Ha meg szeretnéd tartani, előbb mentsd el.",
+    "replace": "Lecserélés",
+    "shapeTitle": "Hová kerüljön ez a forma?",
+    "shapeBody": "Van egy megnyitott címkéd nem mentett módosításokkal.",
+    "onNew": "Új címke kezdése",
+    "onCurrent": "A mostani címkémre"
+  },
   "language": {
     "menuLabel": "Nyelv"
   },
@@ -137,7 +331,11 @@
     "cancel": "Mégse",
     "close": "Bezárás",
     "loading": "Betöltés…",
-    "deleteNamed": "{{name}} törlése"
+    "deleteNamed": "{{name}} törlése",
+    "more": "További beállítások",
+    "fewer": "Kevesebb beállítás",
+    "changed_one": "{{count}} módosítva",
+    "changed_other": "{{count}} módosítva"
   },
   "topbar": {
     "lightMode": "Világos mód",
@@ -182,12 +380,14 @@
       "geometric": "Mértani",
       "labels": "Szöveges címkék",
       "objects": "Tárgyak",
-      "custom": "Saját formák",
-      "ai": "MI-alkotó"
+      "custom": "Saját formák"
     },
     "deleteFromMine": "Törlés a Saját formák közül",
     "deleteFailed": "Nem sikerült törölni ezt a formát. Kérjük, próbáld újra.",
-    "thickness": "Vastagság"
+    "thickness": "Vastagság",
+    "createWithAi": "Készítés MI-vel",
+    "base": "Alap",
+    "baseHint": "Nélküle csak a rajz és a szöveg készül el."
   },
   "text": {
     "title": "Elülső szöveg",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Szövegmagasság",
       "inlay": "Berakás mélysége",
-      "engraved": "Vésés mélysége"
+      "engraved": "Vésés mélysége",
+      "bare": "Vastagság"
     },
     "align": "Igazítás",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Külön alkatrészként, az aljával egy síkban ül – többszínű nyomtatókhoz.",
       "engraved": "Az aljába van vésve. Az egyszínű QR-kódot nehéz lehet beolvasni."
-    }
+    },
+    "noBase": "Az alap nélküli címkének nincs hátoldala."
   },
   "extras": {
     "title": "Extrák",
@@ -276,7 +478,8 @@
     "borderHeight": "Keret magassága",
     "matchTextColour": "A szöveg színében",
     "mirror": "Tükrözés bélyegzőhöz",
-    "mirrorHint": "Vízszintesen tükrözi a címkét, így a belőle készült bélyegző olvasható szöveget nyom."
+    "mirrorHint": "Vízszintesen tükrözi a címkét, így a belőle készült bélyegző olvasható szöveget nyom.",
+    "holeNoBase": "A furathoz alap kell."
   },
   "export": {
     "formatLabel": "Fájlformátum",
@@ -285,7 +488,6 @@
       "stl": "Egyetlen háló, színek nélkül. Minden szeletelővel működik."
     },
     "failed": "Nem sikerült létrehozni a fájlt.",
-    "startOver": "Újrakezdés",
     "nothingToExport": "Sorozat letöltéséhez adj meg legalább egy címkeszöveget.",
     "saved": "Mentve: {{filename}} ({{size}}).",
     "savedFiles_one": "Mentve: {{filename}}, {{count}} fájllal ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Nem sikerült eltávolítani ezt az MI-formát. Kérjük, próbáld újra.",
     "deleteGenerated": "Nem sikerült törölni ezt a generált formát. Kérjük, próbáld újra.",
     "library": "Nem sikerült betölteni a könyvtár formáit.",
+    "gallery": "Nem sikerült betölteni a galériát. Kérjük, próbáld újra.",
+    "like": "Nem sikerült menteni a kedvenceidet. Kérjük, próbáld újra.",
+    "publish": "Nem sikerült közzétenni a tervet. Kérjük, próbáld újra.",
+    "report": "Nem sikerült elküldeni a jelentést. Kérjük, próbáld újra.",
+    "unpublish": "Nem sikerült eltávolítani a tervet a galériából. Kérjük, próbáld újra.",
     "api": {
       "design-limit": "Elérted a mentett tervek maximális számát. Törölj egyet, hogy újat menthess.",
       "design-limit-anonymous": "Elérted a mentett tervek maximális számát. Jelentkezz be, hogy többet menthess, vagy törölj egyet.",
@@ -348,7 +555,17 @@
       "timeout": "A generálás túl sokáig tartott. Kérjük, próbáld újra.",
       "declined": "Ezt a promptot nem lehetett felhasználni. Próbáld meg átfogalmazni a leírást.",
       "unavailable": "A formagenerátor átmenetileg nem érhető el. Kérjük, próbáld újra kicsit később.",
-      "suspended": "A fiókodat felfüggesztettük."
+      "suspended": "A fiókodat felfüggesztettük.",
+      "change-limit": "Elérted a mai módosítási korlátot. Próbáld újra holnap.",
+      "change-limit-anonymous": "Elérted a mai módosítási korlátot. Jelentkezz be, hogy többet kapj, vagy próbáld újra holnap.",
+      "too-detailed-to-change": "Ez a rajz túl részletes a módosításhoz. Írj le inkább egy újat.",
+      "bad-photo": "Ezt a fotót nem sikerült beolvasni. Használj JPEG-, PNG- vagy WebP-képet.",
+      "photo-too-large": "Ez a fotó túl nagy.",
+      "photos-unavailable": "A fotó alapján történő rajzolás most nem érhető el.",
+      "waiting-limit": "Több terved már nem várhat jóváhagyásra. Próbáld újra, ha néhányat már megnéztünk.",
+      "bad-author": "Add meg egy rövid névvel, ki készítette a tervet.",
+      "invalid-preset": "Ez a címketípus már nem érhető el.",
+      "invalid-tags": "Az egyik stílus már nem érhető el."
     },
     "status": {
       "401": "Ehhez be kell jelentkezned.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Hogyan kezded",
+      "text": "Leírásból",
+      "photo": "Fotóból"
+    },
+    "promptLabel": "Írd le a formát",
+    "promptPlaceholder": "pl. Macska hegyes fülekkel és kunkori farokkal",
+    "surprise": "Lepj meg",
+    "photo": {
+      "label": "A fotód",
+      "choose": "Fotó kiválasztása",
+      "again": "Másik választása",
+      "alt": "A kiválasztott fotó",
+      "hint": "Egyetlen téma egyszínű háttér előtt működik a legjobban. A fotót ehhez a rajzhoz használjuk, és nem őrizzük meg.",
+      "failed": "Ezt a fotót nem sikerült megnyitni. Próbálj JPEG- vagy PNG-képet.",
+      "into": "Mi legyen belőle",
+      "portrait": "Vonalas portré",
+      "portraitHint": "Körvonal, arc és ismertetőjegyek",
+      "silhouette": "Sziluett",
+      "silhouetteHint": "A körvonal, kitöltve",
+      "note": "Mire figyeljünk? (nem kötelező)",
+      "notePlaceholder": "pl. csak a feje, a fehér folt maradjon meg",
+      "missing": "Előbb válassz egy fotót."
+    },
+    "lines": "Vonalak",
     "styles": {
       "bold": "Markáns",
       "line": "Vonalrajz",
       "detailed": "Részletes"
     },
+    "detailedHint": "A finom vonalak csak nagyobb címkén nyomtathatók szépen.",
+    "textRoom": "Maradjon hely egy névnek",
+    "presetHint": "A címke méreteit állítja be. A rajzot nem módosítja.",
     "promptTooShort_one": "Legalább {{count}} karakterrel írd le a formát.",
     "promptTooShort_other": "Legalább {{count}} karakterrel írd le a formát.",
-    "generateFailed": "Most nem sikerült formát generálni.",
-    "removed": "Eltávolítva a Saját formák közül.",
-    "saved": "Mentve a Saját formák közé.",
-    "removeFailed": "Nem sikerült eltávolítani ezt a formát.",
-    "saveFailed": "Nem sikerült menteni ezt a formát.",
-    "deleteFailed": "Nem sikerült törölni ezt a generált formát.",
-    "promptLabel": "2D SVG-prompt",
-    "promptPlaceholder": "pl. Minimalista macskasziluett hegyes fülekkel és kunkori farokkal",
-    "style": "Stílus",
-    "textRoom": "Hely a szövegnek",
-    "generating": "Generálás…",
-    "generate": "2D SVG generálása",
-    "slow": "Ez egy percig vagy tovább is eltarthat.",
+    "draw": "Megrajzolás",
+    "drawing": "Rajzolás. Ez egy percig vagy tovább is eltarthat.",
+    "left": "Mára maradt: {{drawings}}/{{drawingLimit}} rajz, {{changes}}/{{changeLimit}} módosítás.",
+    "signInForMore": "Többért jelentkezz be",
+    "usedUp": "Elhasználtad a mai rajzokat és módosításokat. A keret megújul: {{time}}.",
     "unavailable": "Az MI-alapú formagenerálás átmenetileg nem érhető el.",
-    "quotaLeft_one": "Ma még {{count}} generálásod van hátra (napi keret: {{limit}}).",
-    "quotaLeft_other": "Ma még {{count}} generálásod van hátra (napi keret: {{limit}}).",
-    "quotaReached": "Elérted a mai {{limit}} generálásos korlátot (megújul: {{time}}).",
-    "previewLabel": "SVG-előnézet",
-    "previewRegion": "SVG-előnézeti terület",
-    "previewAlt": "A generált forma előnézete",
-    "previewGenerating": "2D vektoros forma generálása…",
-    "previewEmpty": "Itt jelenik meg a 2D SVG előnézete",
-    "removing": "Eltávolítás…",
-    "saving": "Mentés…",
-    "removeFromMine": "Eltávolítás a Saját formák közül",
-    "saveShape": "SVG-terv mentése",
-    "history": "Generált MI-formák",
-    "savedBadge": "Mentve",
-    "deleteFromHistory": "Törlés a generált MI-formák közül"
+    "generateFailed": "Most nem sikerült formát generálni.",
+    "conversation": "Beszélgetés",
+    "newDrawing": "Új rajz",
+    "firstReply": "Íme az első változat. Mi változzon rajta?",
+    "changedReply": "Elkészült: {{number}}. változat.",
+    "changing": "{{number}}. változat módosítása",
+    "fromVersion": "A következő módosítás alapja: {{number}}. változat.",
+    "version": "{{number}}. változat",
+    "versions": "Változatok",
+    "ask": "Kérj módosítást",
+    "send": "Küldés",
+    "suggestions": "Javasolt módosítások",
+    "suggest": {
+      "simpler": "Legyen egyszerűbb",
+      "detail": "Legyen részletesebb",
+      "thicker": "Vastagabb vonalakat",
+      "rounder": "Kerekebb formákat",
+      "room": "Hagyj helyet egy névnek",
+      "noRoom": "Ne legyen hely a névnek"
+    },
+    "showAs": "Nézet",
+    "asDrawing": "Rajz",
+    "onTag": "Címkén, 3D-ben",
+    "yourDrawing": "A rajzod",
+    "save": "Forma mentése",
+    "saved": "Mentve a Saját formák közé",
+    "saveFailed": "Nem sikerült menteni ezt a formát.",
+    "ideas": "Nem tudod, mit kérj?",
+    "photoIdea": "Fotóból kulcstartó",
+    "examples": {
+      "fox": "Barátságos rókafej hegyes fülekkel",
+      "mushroom": "Mosolygós, pöttyös gomba",
+      "rocket": "Rakéta iskolatáskára, hellyel egy névnek",
+      "bear": "Kerek plüssmaci"
+    },
+    "recent": "Legutóbbi rajzaid",
+    "deleteFailed": "Nem sikerült törölni ezt a generált formát."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Kijelentkezés",
     "delete": "Fiók törlése",
     "deleteTitle": "Törlöd a fiókodat?",
-    "deleteBody": "Ezzel véglegesen törlöd a fiókodat, az összes mentett tervedet, egyéni grafikádat és megosztási linkedet. Ez nem vonható vissza.",
+    "deleteBody": "Ezzel véglegesen törlöd a fiókodat, az összes mentett és közzétett tervedet, egyéni grafikádat és megosztási linkedet. Ez nem vonható vissza.",
     "deleting": "Törlés…"
   },
   "designs": {
     "save": "Terv mentése",
     "saving": "Mentés…",
     "saved": "Mentve",
-    "mine": "Terveim",
     "replaceTitle": "Lecseréled a mentett tervet?",
     "replaceShapeChanged": "A forma megváltozott a terv legutóbbi mentése óta. A mentés az új formával cseréli le a mentett példányt.",
     "replaceSame": "Ezt a tervet már mentetted korábban. A mentés azzal cseréli le a mentett példányt, amit most látsz.",
     "saveAsNew": "Mentés új tervként",
     "replace": "Mentett terv lecserélése",
-    "retry": "Újra",
-    "loading": "Mentett tervek betöltése…",
-    "empty": "Még nincs mentett terved. A „Terv mentése” gombbal megőrizheted a mostani tervedet.",
-    "open": "Megnyitás",
-    "openNamed": "{{name}} megnyitása",
     "nameLabel": "Terv neve",
-    "saveName": "Név mentése",
     "shared": "Megosztva",
     "rename": "Átnevezés",
     "download": "Letöltés",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Törlés megerősítése",
     "confirmDelete": "Véglegesen törlöd ezt: „{{name}}”? Ez nem vonható vissza.",
     "artworkRemoved": "A tervben használt formát eltávolították, ezért az alapértelmezett formával jelenik meg.",
-    "examples": {
-      "title": "Példa - {{name}}",
-      "names": {
-        "basil": "Bazsalikomjelölő",
-        "site": "3dtag.app",
-        "tag": "Címke",
-        "keychain": "Kulcstartó",
-        "stake": "Leszúrható tábla",
-        "sweater": "Karácsonyfadísz",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "Mentve: „{{name}}”. Csak te láthatod.",
+    "retry": "Újra"
   },
   "share": {
     "share": "Megosztás",
@@ -504,12 +746,7 @@
     "stop": "Megosztás leállítása",
     "create": "Megosztási link létrehozása",
     "copyManually": "Másold ki a linket az alábbi mezőből.",
-    "notFound": "Ez a megosztott terv nem található.",
-    "openTitle": "Megnyitod a megosztott tervet?",
-    "openBody": "„{{name}}” megnyitása lecseréli a jelenlegi piszkozatodat.",
-    "openBodyUnnamed": "A megosztott terv megnyitása lecseréli a jelenlegi piszkozatodat.",
-    "keepDraft": "Piszkozat megtartása",
-    "replaceDraft": "Piszkozat lecserélése"
+    "notFound": "Ez a megosztott terv nem található."
   },
   "tour": {
     "replay": "Bemutató indítása",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Válassz formát",
-        "body": "Válassz formát a lapokon, majd a csúszkákkal állítsd be a méretét."
+        "body": "Válassz formát a lapokon, majd állítsd be a méretét. A ritkábban használt beállításokat itt találod: „{{more}}”."
       },
       "text": {
         "title": "Add meg a szöveget",
@@ -549,12 +786,12 @@
         "body": "Kattints egy színre, és nézd meg a címkét a filamented színeiben. A letöltött 3MF-fájlok megőrzik őket."
       },
       "library": {
-        "title": "Őrizd meg a terveidet",
-        "body": "A „{{save}}” eltárolja ezt a címkét későbbre. A „{{mine}}” megnyitja a mentetteket, néhány kiinduló példával együtt."
+        "title": "Őrizd meg és oszd meg a terveidet",
+        "body": "A „{{save}}” eltárolja ezt a címkét későbbre, a „{{publish}}” pedig mindenkinek megmutatja a galériában. Ott mindkettőt itt találod: „{{mine}}”."
       },
       "ai": {
         "title": "Készíts formát MI-vel",
-        "body": "Nyisd meg az „{{tab}}” lapot, és írj le egy formát. A program megrajzolja, és már mehet is rá a szöveged."
+        "body": "A „{{tab}}” gomb egy olyan oldalra visz, ahol leírhatsz egy formát vagy fotót használhatsz. A rajzot hozd vissza ide, és készíts belőle címkét."
       },
       "viewer": {
         "title": "Nézz körül 3D-ben",
@@ -587,7 +824,8 @@
         "artworks": "A legutóbb használt egyéni formáid, hogy a velük készült tervek továbbra is megnyíljanak.",
         "library": "A formakönyvtár egy másolata, hogy akkor is meglegyen, amikor a szerver nem érhető el.",
         "session": "A munkameneted, akár névtelen, akár bejelentkezett. Akkor jön létre, amikor először mentesz tervet, készítesz formát MI-vel vagy bejelentkezel.",
-        "ticket": "Egy óráig érvényes jegy, amely a bejelentkezés előtt mentett terveidet átviszi a fiókodba."
+        "ticket": "Egy óráig érvényes jegy, amely a bejelentkezés előtt mentett terveidet átviszi a fiókodba.",
+        "return": "Az az oldal, ahonnan bejelentkezni mentél, hogy oda térhess vissza. Amint visszatértél, töröljük."
       },
       "clear": "Mindezt bármikor eltávolíthatod, ha a böngésződ beállításaiban törlöd ennek a weboldalnak az adatait."
     },
@@ -609,7 +847,9 @@
       "anonymous": "Amikor először mentesz tervet vagy készítesz formát MI-vel, az alkalmazás névtelen fiókot hoz létre a böngésződnek, hogy a munkádat tárolni lehessen, és az privát maradjon. Ebben nincs se név, se e-mail-cím.",
       "designs": "Mentett tervek: maga a terv (a formája, beállításai, szövege, színei és az esetleges egyéni grafika), a neve, valamint a mentés és az utolsó módosítás időpontja.",
       "share": "Megosztási linkek: a link birtokában bárki láthatja a tervet, a szövegével együtt, de arról semmit, hogy ki készítette. Ha leállítod a megosztást, a link nem működik tovább.",
-      "ai": "MI-vel készített formák: a leírásodat és a hozzá választott beállításokat átadjuk egy MI-szolgáltatásnak (Google Gemini vagy QuiverAI), amely megrajzolja a formát. A leírást és az eredményt tároljuk, és a visszaélések megelőzése érdekében megnézhetjük őket, ezért a leírásba ne írj személyes adatokat. A napi korlátok betartatásához az IP-címed egyirányú hashértékét is tároljuk, magát a címet nem.",
+      "gallery": "Közzétett tervek: a terv egy másolata, a név, amelyet adsz neki, és az a név, amelyet a készítőjeként szeretnél megjeleníteni. Miután jóváhagytuk, bárki láthatja és használhatja. A QR-kód tartalmát nem tesszük közzé, arról pedig, hogy a szöveged megjelenjen-e, te döntesz. Azt is tároljuk, hogy mely terveket adod a kedvenceidhez vagy jelented; ezt mások nem láthatják.",
+      "ai": "MI-vel készített formák: a leírásodat, a kért módosításokat és a hozzájuk választott beállításokat átadjuk egy MI-szolgáltatásnak (Google Gemini vagy QuiverAI), amely megrajzolja a formát. Ezeket és az eredményt tároljuk, és a visszaélések megelőzése érdekében megnézhetjük őket, ezért a leírásba ne írj személyes adatokat. A napi korlátok betartatásához és annak számolásához, hogy egy tervet milyen gyakran használnak, az IP-címed egyirányú hashértékét is tároljuk, magát a címet nem.",
+      "photo": "Fotók: a kiválasztott fotót a böngésződ lekicsinyíti, majd átadjuk a Google Gemini szolgáltatásnak, kizárólag ahhoz az egy rajzhoz. Mi nem tároljuk. Ne használj olyan emberről készült fotót, aki ehhez nem járult hozzá.",
       "account": "A fiókod, ha bejelentkezel: az e-mail-címed, Google-bejelentkezés esetén pedig a neved és a profilképed is, amelyeket a Google ad át nekünk. A jelszót csak hashelt formában tároljuk. E-mailt küldünk, hogy megerősítsd a címedet, és – ha kéred – a jelszavad visszaállításához."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "Meddig őrizzük meg",
       "anonymous": "A névtelen fiókot 90 nap használat nélkül töröljük, mindennel együtt, ami benne van mentve.",
       "ai": "Azt az MI-vel készített formát, amelyet nem mentettél el, és mentett tervben sem használtál, 30 nap után töröljük.",
+      "gallery": "A közzétett terv addig marad a galériában, amíg el nem távolítod, vagy nem törlöd a fiókodat.",
       "account": "A bejelentkezéssel használt fiókot és azt, ami benne van mentve, addig őrizzük meg, amíg nem törlöd őket.",
       "stats": "Ha valami törlődik, csak számadatokat tartunk meg róla a statisztikáinkhoz, például azt, hogy mennyi ideig tartott egy forma elkészítése; a tartalmából semmit."
     },
     "why": {
       "title": "Miért használjuk",
       "intro": "Az európai adatvédelmi jog az adataid minden felhasználásához megkövetel egy okot, amelyet jogalapnak neveznek. A mieink ezek.",
-      "service": "Hogy megadjuk, amit kérsz: a tervek mentését és megosztását, a bejelentkezést és a formák készítését MI-vel. A jogalap az, hogy erre szükség van az általad kért szolgáltatás nyújtásához.",
+      "service": "Hogy megadjuk, amit kérsz: a tervek mentését, megosztását és közzétételét, a bejelentkezést és a formák készítését MI-vel. A jogalap az, hogy erre szükség van az általad kért szolgáltatás nyújtásához.",
       "protect": "Hogy a szolgáltatást biztonságban tartsuk, és betartassuk a korlátait. A jogalap a védelméhez fűződő jogos érdekünk.",
       "improve": "Hogy megértsük, hogyan használják az alkalmazást, és kijavítsuk, ami elromlik. A jogalap a fejlesztéséhez fűződő jogos érdekünk."
     },
     "rights": {
       "title": "A jogaid",
       "body": "Kérheted tőlünk a rólad tárolt adatok másolatát, a helyesbítésüket vagy törlésüket, valamelyik felhasználásuk leállítását vagy korlátozását, illetve azt, hogy olyan formában adjuk át őket, amelyet máshová is magaddal vihetsz. Ehhez írj a fenti címre. Ha az Európai Gazdasági Térségben vagy az Egyesült Királyságban élsz, panaszt is tehetsz az adatvédelmi hatóságodnál.",
-      "delete": "A fiókodat magad is törölheted a fiókmenüből. Ez azonnal eltávolítja a fiókot, a mentett terveidet, a formáidat és a megosztási linkjeidet."
+      "delete": "A fiókodat magad is törölheted a fiókmenüből. Ez azonnal eltávolítja a fiókot, a mentett és közzétett terveidet, a formáidat, a kedvenceidet és a megosztási linkjeidet."
     },
     "changes": {
       "title": "Az oldal változásai",

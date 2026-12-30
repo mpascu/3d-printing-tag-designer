@@ -4,6 +4,200 @@
     "tagline": "Design a printable tag, preview it in 3D, download the 3MF/STL.",
     "description": "Design 3D printable tags and labels in your browser: pick a shape and font, preview in 3D, and download the files."
   },
+  "nav": {
+    "label": "Pages",
+    "home": "Home",
+    "gallery": "Gallery",
+    "create": "AI Creator",
+    "workshop": "Workshop"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Gallery of 3D printable tags",
+      "description": "Browse keychains, pet tags, plant markers and labels made by others. Pick one, put your own text on it and download it for your 3D printer."
+    },
+    "create": {
+      "title": "Make a 3D printable tag with AI",
+      "description": "Describe a shape or use a photo, ask for changes until it is right, and turn the drawing into a tag you can 3D print."
+    },
+    "workshop": {
+      "title": "3D printable tag workshop",
+      "description": "Choose a shape, type your text, set the sizes and see the tag in 3D. Download it as 3MF or STL, free and in your browser."
+    }
+  },
+  "presets": {
+    "label": "Made for",
+    "none": "Nothing in particular",
+    "any": "Anything",
+    "names": {
+      "keychain": {
+        "name": "Keychain",
+        "hint": "Thin and light, with a loop for the ring."
+      },
+      "t-shirt-stamp": {
+        "name": "T-shirt stamp",
+        "hint": "Only the drawing and the text, with no base, to iron on."
+      },
+      "text-label": {
+        "name": "Text label",
+        "hint": "A plain plate with a border, for drawers and boxes."
+      },
+      "business-card": {
+        "name": "Business card",
+        "hint": "The size of a paper one, and thin enough for a wallet."
+      },
+      "tag": {
+        "name": "Tag",
+        "hint": "The classic luggage tag, with a hole at the pointed end."
+      },
+      "pet-tag": {
+        "name": "Pet tag",
+        "hint": "A little thicker, to stand up to a collar."
+      },
+      "plant-marker": {
+        "name": "Plant marker",
+        "hint": "A stake with a point for the soil."
+      },
+      "ornament": {
+        "name": "Ornament",
+        "hint": "To hang on a tree or in a window."
+      }
+    }
+  },
+  "styles": {
+    "label": "Style",
+    "upTo": "Up to {{count}}",
+    "names": {
+      "cute": "Cute",
+      "cartoon": "Cartoon",
+      "minimalist": "Minimalist",
+      "realistic": "Realistic",
+      "professional": "Professional",
+      "vintage": "Vintage",
+      "geometric": "Geometric",
+      "kawaii": "Kawaii",
+      "tattoo": "Tattoo",
+      "nordic": "Nordic"
+    }
+  },
+  "home": {
+    "title": "Make a tag you can print",
+    "textLabel": "What should it say?",
+    "sample": "Your text",
+    "open": "Open in Workshop",
+    "openNamed": "Open this tag in the Workshop: {{name}}",
+    "resumeTitle": "Your last tag is still here",
+    "resumeBody": "It is kept in this browser.",
+    "resume": "Continue",
+    "pathsLabel": "Ways to start",
+    "paths": {
+      "gallery": {
+        "title": "Start from a design",
+        "body": "Browse the gallery, pick a tag and make it yours."
+      },
+      "create": {
+        "title": "Draw a new shape with AI",
+        "body": "Describe it or use a photo, then ask for changes."
+      },
+      "blank": {
+        "title": "Start from a blank tag",
+        "body": "Say what it is for and set everything in the Workshop."
+      }
+    },
+    "quote": "a cat with big ears",
+    "popular": "Popular in the gallery",
+    "seeAll": "See all designs"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "intro": "Tags made by other people. Pick one, change the text and print it.",
+    "search": "Search designs",
+    "whose": "Whose designs",
+    "all": "All",
+    "liked": "My likes",
+    "mine": "My designs",
+    "sort": "Sort by",
+    "sorts": {
+      "popular": "Popular",
+      "newest": "Newest",
+      "likes": "Most liked"
+    },
+    "by": "By {{name}}",
+    "like": "Like {{name}}",
+    "likeAdd": "Add to my likes",
+    "likeRemove": "Remove from my likes",
+    "loadMore": "Show more",
+    "loadFailed": "The gallery could not be loaded.",
+    "noMatch": {
+      "title": "No designs match",
+      "body": "Try fewer styles or another word.",
+      "clear": "Clear filters"
+    },
+    "noLikes": {
+      "title": "You have not liked anything yet",
+      "body": "Press the heart on a design to find it here again.",
+      "action": "Show all designs"
+    },
+    "noMine": {
+      "title": "You have no designs yet",
+      "body": "Designs you save or publish in the Workshop appear here.",
+      "signIn": "Already have an account? Sign in to see yours."
+    },
+    "nothing": {
+      "title": "Be the first to publish a design",
+      "body": "Make a tag in the Workshop, then choose Publish."
+    },
+    "toWorkshop": "Go to the Workshop",
+    "status": {
+      "private": "Only you",
+      "waiting": "Waiting for approval",
+      "public": "Public",
+      "rejected": "Not accepted",
+      "hidden": "Taken down"
+    },
+    "customise": "Customise in Workshop",
+    "customiseHint": "You get your own copy to change and download.",
+    "copyLink": "Copy link",
+    "report": "Report",
+    "reported": "Thank you. We will look at this design.",
+    "remove": "Remove from the gallery",
+    "confirmRemove": "Confirm removal",
+    "removed": "Removed “{{name}}” from the gallery.",
+    "basedOn": "Based on <strong>{{name}}</strong> by {{author}}"
+  },
+  "publish": {
+    "action": "Publish",
+    "title": "Publish to the gallery",
+    "preview": "How the design will look in the gallery",
+    "previewHint": "This is what everyone will see.",
+    "name": "Design name",
+    "author": "Shown as made by",
+    "hideText": "Replace my text with sample text",
+    "hidden": "Names and phone numbers stay private.",
+    "shown": "Everyone will be able to read “{{text}}”.",
+    "qr": "The link in your QR code is not published.",
+    "review": "We look at each design before it appears. Later changes to your own copy do not change the published one.",
+    "send": "Send for approval",
+    "sending": "Sending…",
+    "sent": "“{{name}}” is waiting for approval.",
+    "seeMine": "See my designs",
+    "signInTitle": "Sign in to publish",
+    "signInBody": "Publishing needs an account, so that you can remove your design later."
+  },
+  "start": {
+    "action": "New tag",
+    "title": "Start a new tag",
+    "intro": "What is it for? This sets sizes to start from, and you can change all of them.",
+    "blank": "Blank tag",
+    "blankHint": "The usual sizes, for anything else.",
+    "replaceTitle": "Replace the tag in your Workshop?",
+    "replaceBody": "It has changes you have not saved. Save it first if you want to keep it.",
+    "replace": "Replace it",
+    "shapeTitle": "Where should this shape go?",
+    "shapeBody": "You have a tag open with changes you have not saved.",
+    "onNew": "Start a new tag",
+    "onCurrent": "Use on my current tag"
+  },
   "language": {
     "menuLabel": "Language"
   },
@@ -137,7 +331,11 @@
     "cancel": "Cancel",
     "close": "Close",
     "loading": "Loading…",
-    "deleteNamed": "Delete {{name}}"
+    "deleteNamed": "Delete {{name}}",
+    "more": "More settings",
+    "fewer": "Fewer settings",
+    "changed_one": "{{count}} changed",
+    "changed_other": "{{count}} changed"
   },
   "topbar": {
     "lightMode": "Light mode",
@@ -182,12 +380,14 @@
       "geometric": "Geometric",
       "labels": "Text Labels",
       "objects": "Objects",
-      "custom": "My shapes",
-      "ai": "AI Creator"
+      "custom": "My shapes"
     },
     "deleteFromMine": "Delete from My shapes",
     "deleteFailed": "Could not delete this shape. Please try again.",
-    "thickness": "Thickness"
+    "thickness": "Thickness",
+    "createWithAi": "Create with AI",
+    "base": "Base plate",
+    "baseHint": "Without it, only the drawing and the text are printed."
   },
   "text": {
     "title": "Front text",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Text height",
       "inlay": "Inlay depth",
-      "engraved": "Engraving depth"
+      "engraved": "Engraving depth",
+      "bare": "Thickness"
     },
     "align": "Align",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Sits flush in the underside as a separate part, for multi-colour printers.",
       "engraved": "Cut into the underside. A QR code in a single colour can be hard to scan."
-    }
+    },
+    "noBase": "A tag without a base plate has no back."
   },
   "extras": {
     "title": "Extras",
@@ -276,7 +478,8 @@
     "borderHeight": "Border height",
     "matchTextColour": "Match text colour",
     "mirror": "Mirror for stamps",
-    "mirrorHint": "Flips the tag left to right, so a stamp made from it prints readable text."
+    "mirrorHint": "Flips the tag left to right, so a stamp made from it prints readable text.",
+    "holeNoBase": "A hole needs a base plate."
   },
   "export": {
     "formatLabel": "File format",
@@ -285,7 +488,6 @@
       "stl": "A single mesh with no colour. Works with every slicer."
     },
     "failed": "The file could not be created.",
-    "startOver": "Start over",
     "nothingToExport": "Add at least one tag text to download a batch.",
     "saved": "Saved {{filename}} ({{size}}).",
     "savedFiles_one": "Saved {{filename}} with {{count}} file ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Could not remove this AI shape. Please try again.",
     "deleteGenerated": "Could not delete this generated shape. Please try again.",
     "library": "Could not load library shapes.",
+    "gallery": "The gallery could not be loaded. Please try again.",
+    "like": "Your like could not be saved. Please try again.",
+    "publish": "The design could not be published. Please try again.",
+    "report": "The report could not be sent. Please try again.",
+    "unpublish": "The design could not be removed. Please try again.",
     "api": {
       "design-limit": "You have reached the limit of saved designs. Delete one to save another.",
       "design-limit-anonymous": "You have reached the limit of saved designs. Sign in to save more, or delete one to save another.",
@@ -348,7 +555,17 @@
       "timeout": "Generation took too long. Please try again.",
       "declined": "That prompt could not be used. Try rewording your description.",
       "unavailable": "The shape generator is temporarily unavailable. Please try again shortly.",
-      "suspended": "Your account is suspended."
+      "suspended": "Your account is suspended.",
+      "change-limit": "You have reached today's limit of changes. Try again tomorrow.",
+      "change-limit-anonymous": "You have reached today's limit of changes. Sign in to get more, or try again tomorrow.",
+      "too-detailed-to-change": "This drawing is too detailed to change. Describe a new one instead.",
+      "bad-photo": "This photo could not be read. Use a JPEG, PNG or WebP picture.",
+      "photo-too-large": "This photo is too large.",
+      "photos-unavailable": "Drawing from a photo is not available right now.",
+      "waiting-limit": "You have as many designs waiting for approval as you can. Try again once some have been looked at.",
+      "bad-author": "Say who the design is by, with a short name.",
+      "invalid-preset": "This kind of tag is not available any more.",
+      "invalid-tags": "One of these styles is not available any more."
     },
     "status": {
       "401": "Please sign in to do this.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "How to start",
+      "text": "Text to tag",
+      "photo": "Photo to tag"
+    },
+    "promptLabel": "Describe your shape",
+    "promptPlaceholder": "e.g. A cat with pointed ears and a curled tail",
+    "surprise": "Surprise me",
+    "photo": {
+      "label": "Your photo",
+      "choose": "Choose a photo",
+      "again": "Choose another",
+      "alt": "The photo you chose",
+      "hint": "One subject on a plain background works best. The photo is used for this drawing and is not kept.",
+      "failed": "This photo could not be opened. Try a JPEG or PNG picture.",
+      "into": "Turn it into",
+      "portrait": "Line portrait",
+      "portraitHint": "Outline, face and markings",
+      "silhouette": "Silhouette",
+      "silhouetteHint": "The outline, filled in",
+      "note": "Anything to keep in mind? (optional)",
+      "notePlaceholder": "e.g. only the head, keep the white patch",
+      "missing": "Choose a photo first."
+    },
+    "lines": "Lines",
     "styles": {
       "bold": "Bold",
       "line": "Line art",
       "detailed": "Detailed"
     },
+    "detailedHint": "Fine lines need a larger tag to print well.",
+    "textRoom": "Leave room for a name",
+    "presetHint": "Sets sizes for the tag. It does not change the drawing.",
     "promptTooShort_one": "Enter at least {{count}} character to describe your shape.",
     "promptTooShort_other": "Enter at least {{count}} characters to describe your shape.",
-    "generateFailed": "Could not generate a shape right now.",
-    "removed": "Removed from My shapes.",
-    "saved": "Saved to My shapes.",
-    "removeFailed": "Could not remove this shape.",
-    "saveFailed": "Could not save this shape.",
-    "deleteFailed": "Could not delete this generated shape.",
-    "promptLabel": "2D SVG prompt",
-    "promptPlaceholder": "e.g. A minimalist cat silhouette with pointed ears and a curled tail",
-    "style": "Style",
-    "textRoom": "Leave room for text",
-    "generating": "Generating…",
-    "generate": "Generate 2D SVG",
-    "slow": "This can take a minute or more.",
+    "draw": "Draw it",
+    "drawing": "Drawing. This can take a minute or more.",
+    "left": "Left today: {{drawings}} of {{drawingLimit}} drawings, {{changes}} of {{changeLimit}} changes.",
+    "signInForMore": "Sign in for more",
+    "usedUp": "You have used today’s drawings and changes. There are more at {{time}}.",
     "unavailable": "AI shape generation is temporarily unavailable.",
-    "quotaLeft_one": "{{count}} of {{limit}} generations left today.",
-    "quotaLeft_other": "{{count}} of {{limit}} generations left today.",
-    "quotaReached": "Today's limit of {{limit}} is reached (resets at {{time}}).",
-    "previewLabel": "SVG preview",
-    "previewRegion": "SVG previewer",
-    "previewAlt": "Generated shape preview",
-    "previewGenerating": "Generating 2D vector shape…",
-    "previewEmpty": "2D SVG preview will appear here",
-    "removing": "Removing…",
-    "saving": "Saving…",
-    "removeFromMine": "Remove from My shapes",
-    "saveShape": "Save SVG design",
-    "history": "Generated AI shapes",
-    "savedBadge": "Saved",
-    "deleteFromHistory": "Delete from generated AI shapes"
+    "generateFailed": "Could not generate a shape right now.",
+    "conversation": "Conversation",
+    "newDrawing": "New drawing",
+    "firstReply": "Here is a first version. What should change?",
+    "changedReply": "Here is version {{number}}.",
+    "changing": "Changing version {{number}}",
+    "fromVersion": "Your next change starts from version {{number}}.",
+    "version": "Version {{number}}",
+    "versions": "Versions",
+    "ask": "Ask for a change",
+    "send": "Send",
+    "suggestions": "Suggested changes",
+    "suggest": {
+      "simpler": "Simpler",
+      "detail": "More detail",
+      "thicker": "Thicker lines",
+      "rounder": "Rounder shapes",
+      "room": "Leave room for a name",
+      "noRoom": "Remove the room for a name"
+    },
+    "showAs": "Show as",
+    "asDrawing": "Drawing",
+    "onTag": "On a tag, in 3D",
+    "yourDrawing": "Your drawing",
+    "save": "Save shape",
+    "saved": "Saved to My shapes",
+    "saveFailed": "Could not save this shape.",
+    "ideas": "Not sure what to ask for?",
+    "photoIdea": "From a photo to a keychain",
+    "examples": {
+      "fox": "A friendly fox face with pointed ears",
+      "mushroom": "A smiling mushroom with spots",
+      "rocket": "A rocket for a school bag, with a place for a name",
+      "bear": "A round teddy bear"
+    },
+    "recent": "Your recent drawings",
+    "deleteFailed": "Could not delete this generated shape."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Sign out",
     "delete": "Delete account",
     "deleteTitle": "Delete account?",
-    "deleteBody": "This permanently deletes your account, all of your saved designs, custom artwork, and share links. This cannot be undone.",
+    "deleteBody": "This permanently deletes your account, all of your saved and published designs, custom artwork, and share links. This cannot be undone.",
     "deleting": "Deleting…"
   },
   "designs": {
     "save": "Save design",
     "saving": "Saving…",
     "saved": "Saved",
-    "mine": "My designs",
     "replaceTitle": "Replace the saved design?",
     "replaceShapeChanged": "The shape has changed since this design was last saved. Saving replaces the saved copy with the new shape.",
     "replaceSame": "This design has been saved before. Saving replaces the saved copy with what you see now.",
     "saveAsNew": "Save as new design",
     "replace": "Replace saved design",
-    "retry": "Retry",
-    "loading": "Loading saved designs…",
-    "empty": "No saved designs yet. Use Save design to keep your current design.",
-    "open": "Open",
-    "openNamed": "Open {{name}}",
     "nameLabel": "Design name",
-    "saveName": "Save name",
     "shared": "Shared",
     "rename": "Rename",
     "download": "Download",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Confirm delete",
     "confirmDelete": "Delete “{{name}}” permanently? This cannot be undone.",
     "artworkRemoved": "The shape this design used was removed, so it is shown with the default shape.",
-    "examples": {
-      "title": "Example - {{name}}",
-      "names": {
-        "basil": "Basil marker",
-        "site": "3dtag.app",
-        "tag": "Tag",
-        "keychain": "Keychain",
-        "stake": "Stake",
-        "sweater": "Christmas tree decor",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "Saved “{{name}}”. Only you can see it.",
+    "retry": "Retry"
   },
   "share": {
     "share": "Share",
@@ -504,12 +746,7 @@
     "stop": "Stop sharing",
     "create": "Create share link",
     "copyManually": "Copy the link from the box below.",
-    "notFound": "This shared design could not be found.",
-    "openTitle": "Open shared design?",
-    "openBody": "Opening “{{name}}” will replace your current draft.",
-    "openBodyUnnamed": "Opening this shared design will replace your current draft.",
-    "keepDraft": "Keep my draft",
-    "replaceDraft": "Replace draft"
+    "notFound": "This shared design could not be found."
   },
   "tour": {
     "replay": "Take the tour",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Pick a shape",
-        "body": "Choose a shape from the tabs, then set its size with the sliders."
+        "body": "Choose a shape from the tabs, then set its size. Less common settings are under “{{more}}”."
       },
       "text": {
         "title": "Add your text",
@@ -549,12 +786,12 @@
         "body": "Click a swatch to see the tag in your filament colours. 3MF downloads keep them."
       },
       "library": {
-        "title": "Keep your designs",
-        "body": "“{{save}}” stores this tag for later. “{{mine}}” opens the ones you have saved, with a few examples to start from."
+        "title": "Keep and share your designs",
+        "body": "“{{save}}” stores this tag for later, and “{{publish}}” shows it to everyone in the gallery. You find both under “{{mine}}” there."
       },
       "ai": {
         "title": "Create a shape with AI",
-        "body": "Open “{{tab}}” and describe a shape. It is drawn for you, ready to carry your text."
+        "body": "“{{tab}}” takes you to a page where you describe a shape or use a photo. Bring the drawing back here to make a tag of it."
       },
       "viewer": {
         "title": "Look around in 3D",
@@ -587,7 +824,8 @@
         "artworks": "The custom shapes you used most recently, so that designs made with them still open.",
         "library": "A copy of the shape library, so that it is there when the server cannot be reached.",
         "session": "Your session, whether anonymous or signed in. It is created the first time you save a design, create a shape with AI or sign in.",
-        "ticket": "A ticket, valid for one hour, that brings the designs you saved before signing in into your account."
+        "ticket": "A ticket, valid for one hour, that brings the designs you saved before signing in into your account.",
+        "return": "The page you were on when you went to sign in, so that you come back to it. It is removed as soon as you do."
       },
       "clear": "You can remove all of it at any time by clearing this site's data in your browser's settings."
     },
@@ -609,7 +847,9 @@
       "anonymous": "The first time you save a design or create a shape with AI, the app makes an anonymous account for your browser, so that your work can be stored and kept private. It holds no name and no email address.",
       "designs": "Saved designs: the design itself (its shape, settings, text, colours and any custom artwork), its name, and when it was saved and last changed.",
       "share": "Share links: anyone who has the link can see the design, including its text, but nothing about who made it. When you stop sharing, the link stops working.",
-      "ai": "Shapes created with AI: your description and the options chosen with it are passed to an AI service (Google Gemini or QuiverAI), which draws the shape. We store the description and the result, and we may look at them to prevent misuse, so leave personal details out of a description. To enforce the daily limits we also store a one-way hash of your IP address, not the address itself.",
+      "gallery": "Published designs: a copy of the design, the name you give it and the name you choose to be shown as its maker. Once we have approved it, anyone can see it and use it. The content of a QR code is not published, and you decide whether your text is. We also keep which designs you like or report, which others cannot see.",
+      "ai": "Shapes created with AI: your description, the changes you ask for and the options chosen with them are passed to an AI service (Google Gemini or QuiverAI), which draws the shape. We store them and the result, and we may look at them to prevent misuse, so leave personal details out of a description. To enforce the daily limits and to count how often a design is used, we also store a one-way hash of your IP address, not the address itself.",
+      "photo": "Photos: a photo you choose is made smaller in your browser and passed to Google Gemini for that one drawing. We do not store it. Do not use a photo of a person who has not agreed to it.",
       "account": "Your account, if you sign in: your email address and, with Google sign-in, the name and profile picture Google gives us. A password is stored only in hashed form. We email you to confirm your address and, when you ask, to reset your password."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "How long we keep it",
       "anonymous": "An anonymous account is deleted, with everything saved under it, after 90 days without use.",
       "ai": "A shape created with AI that you neither saved nor used in a saved design is deleted after 30 days.",
+      "gallery": "A published design stays in the gallery until you remove it or delete your account.",
       "account": "A signed-in account and what is saved in it are kept until you delete them.",
       "stats": "Once something is deleted, we keep only figures about it for our statistics, such as how long a shape took to create, and none of its content."
     },
     "why": {
       "title": "Why we use it",
       "intro": "European data protection law asks for a reason, called a legal basis, for each use of your data. These are ours.",
-      "service": "To provide what you ask for: saving and sharing designs, signing in and creating shapes with AI. The basis is that it is needed to provide the service you asked for.",
+      "service": "To provide what you ask for: saving, sharing and publishing designs, signing in and creating shapes with AI. The basis is that it is needed to provide the service you asked for.",
       "protect": "To keep the service secure and to enforce its limits. The basis is our legitimate interest in protecting it.",
       "improve": "To understand how the app is used and to fix what goes wrong. The basis is our legitimate interest in improving it."
     },
     "rights": {
       "title": "Your rights",
       "body": "You can ask us for a copy of the data we hold about you, to correct or delete it, to stop or limit a use of it, or to give it to you in a form you can take elsewhere. To do so, write to the address above. If you live in the European Economic Area or the United Kingdom, you can also complain to your data protection authority.",
-      "delete": "You can also delete your account yourself, from the account menu. This removes the account, your saved designs, your shapes and your share links straight away."
+      "delete": "You can also delete your account yourself, from the account menu. This removes the account, your saved and published designs, your shapes, your likes and your share links straight away."
     },
     "changes": {
       "title": "Changes to this page",

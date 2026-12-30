@@ -4,6 +4,200 @@
     "tagline": "Schild gestalten, in 3D ansehen, als 3MF/STL herunterladen.",
     "description": "Schilder, Namensschilder und Etiketten für den 3D-Druck im Browser gestalten: Form und Schrift wählen, in 3D ansehen und die Dateien herunterladen."
   },
+  "nav": {
+    "label": "Seiten",
+    "home": "Start",
+    "gallery": "Galerie",
+    "create": "KI-Studio",
+    "workshop": "Werkstatt"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galerie mit Schildern für den 3D-Druck",
+      "description": "Schlüsselanhänger, Tiermarken, Pflanzenstecker und Schilder von anderen entdecken. Such dir eins aus, setz deinen Text darauf und lade es für deinen 3D-Drucker herunter."
+    },
+    "create": {
+      "title": "Schild für den 3D-Druck mit KI erstellen",
+      "description": "Beschreib eine Form oder nimm ein Foto, lass sie ändern, bis alles passt, und mach aus der Zeichnung ein Schild für den 3D-Druck."
+    },
+    "workshop": {
+      "title": "Werkstatt für 3D-gedruckte Schilder",
+      "description": "Form wählen, Text eingeben, Maße einstellen und das Schild in 3D ansehen. Als 3MF oder STL herunterladen, kostenlos und direkt im Browser."
+    }
+  },
+  "presets": {
+    "label": "Verwendung",
+    "none": "Nichts Bestimmtes",
+    "any": "Alles",
+    "names": {
+      "keychain": {
+        "name": "Schlüsselanhänger",
+        "hint": "Dünn und leicht, mit einer Öse für den Ring."
+      },
+      "t-shirt-stamp": {
+        "name": "T-Shirt-Motiv",
+        "hint": "Nur Zeichnung und Text, ohne Grundplatte, zum Aufbügeln."
+      },
+      "text-label": {
+        "name": "Textschild",
+        "hint": "Eine schlichte Platte mit Rand, für Schubladen und Kisten."
+      },
+      "business-card": {
+        "name": "Visitenkarte",
+        "hint": "So groß wie eine aus Papier und dünn genug fürs Portemonnaie."
+      },
+      "tag": {
+        "name": "Anhänger",
+        "hint": "Der klassische Kofferanhänger, mit einem Loch am spitzen Ende."
+      },
+      "pet-tag": {
+        "name": "Tiermarke",
+        "hint": "Etwas dicker, damit sie am Halsband einiges aushält."
+      },
+      "plant-marker": {
+        "name": "Pflanzenstecker",
+        "hint": "Ein Stab mit einer Spitze für die Erde."
+      },
+      "ornament": {
+        "name": "Dekoanhänger",
+        "hint": "Zum Aufhängen am Baum oder im Fenster."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stil",
+    "upTo": "Bis zu {{count}}",
+    "names": {
+      "cute": "Niedlich",
+      "cartoon": "Comic",
+      "minimalist": "Minimalistisch",
+      "realistic": "Realistisch",
+      "professional": "Professionell",
+      "vintage": "Vintage",
+      "geometric": "Geometrisch",
+      "kawaii": "Kawaii",
+      "tattoo": "Tattoo",
+      "nordic": "Nordisch"
+    }
+  },
+  "home": {
+    "title": "Gestalte ein Schild zum Drucken",
+    "textLabel": "Was soll darauf stehen?",
+    "sample": "Dein Text",
+    "open": "In der Werkstatt öffnen",
+    "openNamed": "Dieses Schild in der Werkstatt öffnen: {{name}}",
+    "resumeTitle": "Dein letztes Schild ist noch da",
+    "resumeBody": "Es ist in diesem Browser gespeichert.",
+    "resume": "Weitermachen",
+    "pathsLabel": "Möglichkeiten für den Einstieg",
+    "paths": {
+      "gallery": {
+        "title": "Mit einem Design beginnen",
+        "body": "Stöbere in der Galerie, such dir ein Schild aus und mach es zu deinem."
+      },
+      "create": {
+        "title": "Neue Form mit KI zeichnen",
+        "body": "Beschreib sie oder nimm ein Foto und lass sie dann ändern."
+      },
+      "blank": {
+        "title": "Mit einem leeren Schild beginnen",
+        "body": "Sag, wofür es ist, und stell alles in der Werkstatt ein."
+      }
+    },
+    "quote": "eine Katze mit großen Ohren",
+    "popular": "Beliebt in der Galerie",
+    "seeAll": "Alle Designs ansehen"
+  },
+  "gallery": {
+    "title": "Galerie",
+    "intro": "Schilder von anderen. Such dir eins aus, ändere den Text und druck es.",
+    "search": "Designs suchen",
+    "whose": "Wessen Designs",
+    "all": "Alle",
+    "liked": "Meine Likes",
+    "mine": "Meine Designs",
+    "sort": "Sortieren nach",
+    "sorts": {
+      "popular": "Beliebt",
+      "newest": "Neueste",
+      "likes": "Meiste Likes"
+    },
+    "by": "Von {{name}}",
+    "like": "{{name}} liken",
+    "likeAdd": "Zu meinen Likes hinzufügen",
+    "likeRemove": "Aus meinen Likes entfernen",
+    "loadMore": "Mehr anzeigen",
+    "loadFailed": "Die Galerie konnte nicht geladen werden.",
+    "noMatch": {
+      "title": "Keine passenden Designs",
+      "body": "Versuch es mit weniger Stilen oder einem anderen Wort.",
+      "clear": "Filter löschen"
+    },
+    "noLikes": {
+      "title": "Du hast noch nichts gelikt",
+      "body": "Klick bei einem Design auf das Herz, um es hier wiederzufinden.",
+      "action": "Alle Designs anzeigen"
+    },
+    "noMine": {
+      "title": "Du hast noch keine Designs",
+      "body": "Designs, die du in der Werkstatt speicherst oder veröffentlichst, erscheinen hier.",
+      "signIn": "Du hast schon ein Konto? Melde dich an, um deine zu sehen."
+    },
+    "nothing": {
+      "title": "Veröffentliche das erste Design",
+      "body": "Gestalte ein Schild in der Werkstatt und wähle dann „Veröffentlichen“."
+    },
+    "toWorkshop": "Zur Werkstatt",
+    "status": {
+      "private": "Nur für dich",
+      "waiting": "Wartet auf Freigabe",
+      "public": "Öffentlich",
+      "rejected": "Nicht angenommen",
+      "hidden": "Entfernt"
+    },
+    "customise": "In der Werkstatt anpassen",
+    "customiseHint": "Du bekommst eine eigene Kopie zum Ändern und Herunterladen.",
+    "copyLink": "Link kopieren",
+    "report": "Melden",
+    "reported": "Danke. Wir sehen uns dieses Design an.",
+    "remove": "Aus der Galerie entfernen",
+    "confirmRemove": "Entfernen bestätigen",
+    "removed": "„{{name}}“ wurde aus der Galerie entfernt.",
+    "basedOn": "Basiert auf <strong>{{name}}</strong> von {{author}}"
+  },
+  "publish": {
+    "action": "Veröffentlichen",
+    "title": "In der Galerie veröffentlichen",
+    "preview": "So wird das Design in der Galerie aussehen",
+    "previewHint": "Das werden alle sehen.",
+    "name": "Name des Designs",
+    "author": "Dein angezeigter Name",
+    "hideText": "Meinen Text durch Beispieltext ersetzen",
+    "hidden": "Namen und Telefonnummern bleiben privat.",
+    "shown": "Alle werden „{{text}}“ lesen können.",
+    "qr": "Der Link in deinem QR-Code wird nicht veröffentlicht.",
+    "review": "Wir sehen uns jedes Design an, bevor es erscheint. Spätere Änderungen an deiner eigenen Kopie ändern das veröffentlichte Design nicht.",
+    "send": "Zur Freigabe senden",
+    "sending": "Wird gesendet…",
+    "sent": "„{{name}}“ wartet auf Freigabe.",
+    "seeMine": "Meine Designs ansehen",
+    "signInTitle": "Zum Veröffentlichen anmelden",
+    "signInBody": "Zum Veröffentlichen brauchst du ein Konto, damit du dein Design später wieder entfernen kannst."
+  },
+  "start": {
+    "action": "Neues Schild",
+    "title": "Neues Schild beginnen",
+    "intro": "Wofür ist es? Damit werden passende Maße voreingestellt, die du alle ändern kannst.",
+    "blank": "Leeres Schild",
+    "blankHint": "Die üblichen Maße, für alles andere.",
+    "replaceTitle": "Schild in deiner Werkstatt ersetzen?",
+    "replaceBody": "Es enthält Änderungen, die du nicht gespeichert hast. Speichere es zuerst, wenn du es behalten möchtest.",
+    "replace": "Ersetzen",
+    "shapeTitle": "Wohin soll diese Form?",
+    "shapeBody": "Du hast ein Schild mit Änderungen offen, die du nicht gespeichert hast.",
+    "onNew": "Neues Schild beginnen",
+    "onCurrent": "Für mein aktuelles Schild verwenden"
+  },
   "language": {
     "menuLabel": "Sprache"
   },
@@ -137,7 +331,11 @@
     "cancel": "Abbrechen",
     "close": "Schließen",
     "loading": "Wird geladen…",
-    "deleteNamed": "{{name}} löschen"
+    "deleteNamed": "{{name}} löschen",
+    "more": "Mehr Einstellungen",
+    "fewer": "Weniger Einstellungen",
+    "changed_one": "{{count}} geändert",
+    "changed_other": "{{count}} geändert"
   },
   "topbar": {
     "lightMode": "Heller Modus",
@@ -182,12 +380,14 @@
       "geometric": "Geometrie",
       "labels": "Textschild",
       "objects": "Objekte",
-      "custom": "Meine Formen",
-      "ai": "KI-Studio"
+      "custom": "Meine Formen"
     },
     "deleteFromMine": "Aus „Meine Formen“ löschen",
     "deleteFailed": "Diese Form konnte nicht gelöscht werden. Bitte versuche es erneut.",
-    "thickness": "Dicke"
+    "thickness": "Dicke",
+    "createWithAi": "Mit KI erstellen",
+    "base": "Grundplatte",
+    "baseHint": "Ohne sie werden nur die Zeichnung und der Text gedruckt."
   },
   "text": {
     "title": "Text vorne",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Texthöhe",
       "inlay": "Einlegetiefe",
-      "engraved": "Gravurtiefe"
+      "engraved": "Gravurtiefe",
+      "bare": "Dicke"
     },
     "align": "Ausrichtung",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Sitzt als eigenes Teil bündig in der Unterseite – für Mehrfarbdrucker.",
       "engraved": "In die Unterseite eingraviert. Ein einfarbiger QR-Code kann schwer zu scannen sein."
-    }
+    },
+    "noBase": "Ein Schild ohne Grundplatte hat keine Rückseite."
   },
   "extras": {
     "title": "Extras",
@@ -276,7 +478,8 @@
     "borderHeight": "Randhöhe",
     "matchTextColour": "Textfarbe übernehmen",
     "mirror": "Für Stempel spiegeln",
-    "mirrorHint": "Spiegelt das Schild horizontal, sodass ein daraus gefertigter Stempel lesbaren Text druckt."
+    "mirrorHint": "Spiegelt das Schild horizontal, sodass ein daraus gefertigter Stempel lesbaren Text druckt.",
+    "holeNoBase": "Für ein Loch ist eine Grundplatte nötig."
   },
   "export": {
     "formatLabel": "Dateiformat",
@@ -285,7 +488,6 @@
       "stl": "Ein einzelnes Netz ohne Farbe. Funktioniert mit jedem Slicer."
     },
     "failed": "Die Datei konnte nicht erstellt werden.",
-    "startOver": "Neu beginnen",
     "nothingToExport": "Gib mindestens einen Schildtext ein, um mehrere Schilder herunterzuladen.",
     "saved": "{{filename}} gespeichert ({{size}}).",
     "savedFiles_one": "{{filename}} mit {{count}} Datei gespeichert ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Diese KI-Form konnte nicht entfernt werden. Bitte versuche es erneut.",
     "deleteGenerated": "Diese generierte Form konnte nicht gelöscht werden. Bitte versuche es erneut.",
     "library": "Die Formen der Bibliothek konnten nicht geladen werden.",
+    "gallery": "Die Galerie konnte nicht geladen werden. Bitte versuche es erneut.",
+    "like": "Dein Like konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "publish": "Das Design konnte nicht veröffentlicht werden. Bitte versuche es erneut.",
+    "report": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "unpublish": "Das Design konnte nicht entfernt werden. Bitte versuche es erneut.",
     "api": {
       "design-limit": "Du hast die Höchstzahl gespeicherter Designs erreicht. Lösche eines, um ein weiteres zu speichern.",
       "design-limit-anonymous": "Du hast die Höchstzahl gespeicherter Designs erreicht. Melde dich an, um mehr zu speichern, oder lösche eines.",
@@ -348,7 +555,17 @@
       "timeout": "Die Generierung hat zu lange gedauert. Bitte versuche es erneut.",
       "declined": "Dieser Prompt konnte nicht verwendet werden. Formuliere deine Beschreibung um.",
       "unavailable": "Der Formgenerator ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal.",
-      "suspended": "Dein Konto ist gesperrt."
+      "suspended": "Dein Konto ist gesperrt.",
+      "change-limit": "Du hast das heutige Limit an Änderungen erreicht. Versuche es morgen wieder.",
+      "change-limit-anonymous": "Du hast das heutige Limit an Änderungen erreicht. Melde dich an, um mehr zu erhalten, oder versuche es morgen wieder.",
+      "too-detailed-to-change": "Diese Zeichnung ist zu detailliert, um sie zu ändern. Beschreib stattdessen eine neue.",
+      "bad-photo": "Dieses Foto konnte nicht gelesen werden. Verwende ein Bild im Format JPEG, PNG oder WebP.",
+      "photo-too-large": "Dieses Foto ist zu groß.",
+      "photos-unavailable": "Zeichnen nach einem Foto ist gerade nicht verfügbar.",
+      "waiting-limit": "Mehr Designs können bei dir nicht gleichzeitig auf Freigabe warten. Versuche es wieder, sobald wir uns einige angesehen haben.",
+      "bad-author": "Gib mit einem kurzen Namen an, von wem das Design ist.",
+      "invalid-preset": "Diese Art von Schild gibt es nicht mehr.",
+      "invalid-tags": "Einen dieser Stile gibt es nicht mehr."
     },
     "status": {
       "401": "Bitte melde dich dafür an.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Womit du beginnst",
+      "text": "Text zu Schild",
+      "photo": "Foto zu Schild"
+    },
+    "promptLabel": "Beschreib deine Form",
+    "promptPlaceholder": "z. B. Eine Katze mit spitzen Ohren und eingerolltem Schwanz",
+    "surprise": "Überrasch mich",
+    "photo": {
+      "label": "Dein Foto",
+      "choose": "Foto auswählen",
+      "again": "Anderes auswählen",
+      "alt": "Das Foto, das du ausgewählt hast",
+      "hint": "Am besten klappt es mit einem einzelnen Motiv vor ruhigem Hintergrund. Das Foto wird nur für diese Zeichnung verwendet und nicht aufbewahrt.",
+      "failed": "Dieses Foto konnte nicht geöffnet werden. Versuch es mit einem JPEG- oder PNG-Bild.",
+      "into": "Umwandeln in",
+      "portrait": "Linienporträt",
+      "portraitHint": "Umriss, Gesicht und Fellzeichnung",
+      "silhouette": "Silhouette",
+      "silhouetteHint": "Der Umriss, ausgefüllt",
+      "note": "Gibt es etwas zu beachten? (optional)",
+      "notePlaceholder": "z. B. nur der Kopf, den weißen Fleck behalten",
+      "missing": "Wähle zuerst ein Foto aus."
+    },
+    "lines": "Linienart",
     "styles": {
       "bold": "Kräftig",
       "line": "Linien",
       "detailed": "Detailliert"
     },
+    "detailedHint": "Feine Linien brauchen ein größeres Schild, um sauber gedruckt zu werden.",
+    "textRoom": "Platz für einen Namen lassen",
+    "presetHint": "Legt Maße für das Schild fest. Die Zeichnung ändert sich dadurch nicht.",
     "promptTooShort_one": "Gib mindestens {{count}} Zeichen ein, um deine Form zu beschreiben.",
     "promptTooShort_other": "Gib mindestens {{count}} Zeichen ein, um deine Form zu beschreiben.",
-    "generateFailed": "Gerade konnte keine Form generiert werden.",
-    "removed": "Aus „Meine Formen“ entfernt.",
-    "saved": "In „Meine Formen“ gespeichert.",
-    "removeFailed": "Diese Form konnte nicht entfernt werden.",
-    "saveFailed": "Diese Form konnte nicht gespeichert werden.",
-    "deleteFailed": "Diese generierte Form konnte nicht gelöscht werden.",
-    "promptLabel": "Prompt für 2D-SVG",
-    "promptPlaceholder": "z. B. minimalistische Katzensilhouette mit spitzen Ohren und eingerolltem Schwanz",
-    "style": "Stil",
-    "textRoom": "Platz für Text lassen",
-    "generating": "Wird generiert…",
-    "generate": "2D-SVG generieren",
-    "slow": "Das kann eine Minute oder länger dauern.",
+    "draw": "Zeichnen",
+    "drawing": "Wird gezeichnet. Das kann eine Minute oder länger dauern.",
+    "left": "Heute noch übrig: {{drawings}} von {{drawingLimit}} Zeichnungen, {{changes}} von {{changeLimit}} Änderungen.",
+    "signInForMore": "Für mehr anmelden",
+    "usedUp": "Du hast die Zeichnungen und Änderungen für heute aufgebraucht. Um {{time}} gibt es neue.",
     "unavailable": "Die KI-Formgenerierung ist vorübergehend nicht verfügbar.",
-    "quotaLeft_one": "Heute noch {{count}} von {{limit}} Generierungen übrig.",
-    "quotaLeft_other": "Heute noch {{count}} von {{limit}} Generierungen übrig.",
-    "quotaReached": "Das heutige Limit von {{limit}} ist erreicht (wird um {{time}} zurückgesetzt).",
-    "previewLabel": "SVG-Vorschau",
-    "previewRegion": "SVG-Vorschaubereich",
-    "previewAlt": "Vorschau der generierten Form",
-    "previewGenerating": "2D-Vektorform wird generiert…",
-    "previewEmpty": "Hier erscheint die 2D-SVG-Vorschau",
-    "removing": "Wird entfernt…",
-    "saving": "Wird gespeichert…",
-    "removeFromMine": "Aus „Meine Formen“ entfernen",
-    "saveShape": "SVG-Form speichern",
-    "history": "Generierte KI-Formen",
-    "savedBadge": "Gespeichert",
-    "deleteFromHistory": "Aus den generierten KI-Formen löschen"
+    "generateFailed": "Gerade konnte keine Form generiert werden.",
+    "conversation": "Unterhaltung",
+    "newDrawing": "Neue Zeichnung",
+    "firstReply": "Hier ist eine erste Version. Was soll sich ändern?",
+    "changedReply": "Hier ist Version {{number}}.",
+    "changing": "Version {{number}} wird geändert",
+    "fromVersion": "Deine nächste Änderung geht von Version {{number}} aus.",
+    "version": "Version {{number}}",
+    "versions": "Versionen",
+    "ask": "Änderung wünschen",
+    "send": "Senden",
+    "suggestions": "Vorgeschlagene Änderungen",
+    "suggest": {
+      "simpler": "Mach es einfacher",
+      "detail": "Mehr Details",
+      "thicker": "Dickere Linien",
+      "rounder": "Rundere Formen",
+      "room": "Lass Platz für einen Namen",
+      "noRoom": "Entferne den Platz für den Namen"
+    },
+    "showAs": "Anzeigen als",
+    "asDrawing": "Zeichnung",
+    "onTag": "Schild in 3D",
+    "yourDrawing": "Deine Zeichnung",
+    "save": "Form speichern",
+    "saved": "In „Meine Formen“ gespeichert",
+    "saveFailed": "Diese Form konnte nicht gespeichert werden.",
+    "ideas": "Noch keine Idee?",
+    "photoIdea": "Vom Foto zum Schlüsselanhänger",
+    "examples": {
+      "fox": "Ein freundliches Fuchsgesicht mit spitzen Ohren",
+      "mushroom": "Ein lächelnder Pilz mit Punkten",
+      "rocket": "Eine Rakete für den Schulranzen, mit Platz für einen Namen",
+      "bear": "Ein runder Teddybär"
+    },
+    "recent": "Deine letzten Zeichnungen",
+    "deleteFailed": "Diese generierte Form konnte nicht gelöscht werden."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Abmelden",
     "delete": "Konto löschen",
     "deleteTitle": "Konto löschen?",
-    "deleteBody": "Dein Konto, alle gespeicherten Designs, eigene Grafiken und Links zum Teilen werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteBody": "Dein Konto, alle gespeicherten und veröffentlichten Designs, eigene Grafiken und Links zum Teilen werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
     "deleting": "Wird gelöscht…"
   },
   "designs": {
     "save": "Design speichern",
     "saving": "Wird gespeichert…",
     "saved": "Gespeichert",
-    "mine": "Meine Designs",
     "replaceTitle": "Gespeichertes Design ersetzen?",
     "replaceShapeChanged": "Die Form wurde geändert, seit dieses Design zuletzt gespeichert wurde. Beim Speichern wird die gespeicherte Kopie durch die neue Form ersetzt.",
     "replaceSame": "Dieses Design wurde schon einmal gespeichert. Beim Speichern wird die gespeicherte Kopie durch den aktuellen Stand ersetzt.",
     "saveAsNew": "Als neues Design speichern",
     "replace": "Gespeichertes Design ersetzen",
-    "retry": "Erneut versuchen",
-    "loading": "Gespeicherte Designs werden geladen…",
-    "empty": "Noch keine gespeicherten Designs. Mit „Design speichern“ behältst du dein aktuelles Design.",
-    "open": "Öffnen",
-    "openNamed": "{{name}} öffnen",
     "nameLabel": "Name des Designs",
-    "saveName": "Namen speichern",
     "shared": "Geteilt",
     "rename": "Umbenennen",
     "download": "Herunterladen",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Löschen bestätigen",
     "confirmDelete": "„{{name}}“ endgültig löschen? Das lässt sich nicht rückgängig machen.",
     "artworkRemoved": "Die Form dieses Designs wurde entfernt, daher wird es mit der Standardform angezeigt.",
-    "examples": {
-      "title": "Beispiel - {{name}}",
-      "names": {
-        "basil": "Basilikum-Schild",
-        "site": "3dtag.app",
-        "tag": "Anhänger",
-        "keychain": "Schlüsselanhänger",
-        "stake": "Pflanzenstecker",
-        "sweater": "Christbaumschmuck",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "„{{name}}“ gespeichert. Nur du kannst es sehen.",
+    "retry": "Erneut versuchen"
   },
   "share": {
     "share": "Teilen",
@@ -504,12 +746,7 @@
     "stop": "Nicht mehr teilen",
     "create": "Link zum Teilen erstellen",
     "copyManually": "Kopiere den Link aus dem Feld unten.",
-    "notFound": "Dieses geteilte Design wurde nicht gefunden.",
-    "openTitle": "Geteiltes Design öffnen?",
-    "openBody": "Wenn du „{{name}}“ öffnest, wird dein aktueller Entwurf ersetzt.",
-    "openBodyUnnamed": "Wenn du dieses geteilte Design öffnest, wird dein aktueller Entwurf ersetzt.",
-    "keepDraft": "Entwurf behalten",
-    "replaceDraft": "Entwurf ersetzen"
+    "notFound": "Dieses geteilte Design wurde nicht gefunden."
   },
   "tour": {
     "replay": "Tour starten",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Form wählen",
-        "body": "Wähle eine Form aus den Tabs und stelle ihre Größe mit den Schiebereglern ein."
+        "body": "Wähle eine Form aus den Tabs und stelle dann ihre Größe ein. Seltener gebrauchte Einstellungen findest du unter „{{more}}“."
       },
       "text": {
         "title": "Text eingeben",
@@ -549,12 +786,12 @@
         "body": "Klick auf ein Farbfeld, um das Schild in deinen Filamentfarben zu sehen. 3MF-Downloads behalten sie bei."
       },
       "library": {
-        "title": "Designs aufbewahren",
-        "body": "„{{save}}“ hebt dieses Schild für später auf. „{{mine}}“ öffnet deine gespeicherten, dazu ein paar Beispiele für den Anfang."
+        "title": "Designs aufbewahren und teilen",
+        "body": "„{{save}}“ hebt dieses Schild für später auf, und „{{publish}}“ zeigt es allen in der Galerie. Beides findest du dort unter „{{mine}}“."
       },
       "ai": {
         "title": "Form mit KI erstellen",
-        "body": "Öffne „{{tab}}“ und beschreibe eine Form. Sie wird für dich gezeichnet und ist bereit für deinen Text."
+        "body": "„{{tab}}“ bringt dich zu einer Seite, auf der du eine Form beschreibst oder ein Foto verwendest. Hol die Zeichnung dann hierher zurück, um ein Schild daraus zu machen."
       },
       "viewer": {
         "title": "In 3D umsehen",
@@ -587,7 +824,8 @@
         "artworks": "Die eigenen Formen, die du zuletzt verwendet hast, damit sich Designs mit diesen Formen weiterhin öffnen lassen.",
         "library": "Eine Kopie der Formenbibliothek, damit sie auch dann da ist, wenn der Server nicht erreichbar ist.",
         "session": "Deine Sitzung, ob anonym oder angemeldet. Sie wird angelegt, wenn du zum ersten Mal ein Design speicherst, eine Form mit KI erstellst oder dich anmeldest.",
-        "ticket": "Ein Ticket, das eine Stunde lang gültig ist und die Designs, die du vor der Anmeldung gespeichert hast, in dein Konto übernimmt."
+        "ticket": "Ein Ticket, das eine Stunde lang gültig ist und die Designs, die du vor der Anmeldung gespeichert hast, in dein Konto übernimmt.",
+        "return": "Die Seite, auf der du warst, als du zur Anmeldung gegangen bist, damit du dorthin zurückkommst. Sie wird entfernt, sobald du zurück bist."
       },
       "clear": "Du kannst das alles jederzeit entfernen, indem du in den Einstellungen deines Browsers die Daten dieser Website löschst."
     },
@@ -609,7 +847,9 @@
       "anonymous": "Wenn du zum ersten Mal ein Design speicherst oder eine Form mit KI erstellst, legt die App ein anonymes Konto für deinen Browser an, damit deine Arbeit gespeichert werden kann und privat bleibt. Es enthält weder einen Namen noch eine E-Mail-Adresse.",
       "designs": "Gespeicherte Designs: das Design selbst (Form, Einstellungen, Text, Farben und gegebenenfalls eigene Grafiken), sein Name und wann es gespeichert und zuletzt geändert wurde.",
       "share": "Links zum Teilen: Jeder, der den Link hat, kann das Design sehen, auch den Text darauf, aber nichts darüber, wer es erstellt hat. Wenn du das Teilen beendest, funktioniert der Link nicht mehr.",
-      "ai": "Mit KI erstellte Formen: Deine Beschreibung und die dazu gewählten Optionen werden an einen KI-Dienst (Google Gemini oder QuiverAI) weitergegeben, der die Form zeichnet. Wir speichern die Beschreibung und das Ergebnis und sehen sie uns möglicherweise an, um Missbrauch zu verhindern. Schreib deshalb keine persönlichen Angaben in eine Beschreibung. Um die Tageslimits durchzusetzen, speichern wir außerdem einen Einweg-Hash deiner IP-Adresse, nicht die Adresse selbst.",
+      "gallery": "Veröffentlichte Designs: eine Kopie des Designs, der Name, den du ihm gibst, und der Name, der auf deinen Wunsch als Urheber angezeigt wird. Sobald wir es freigegeben haben, kann jeder es sehen und verwenden. Der Inhalt eines QR-Codes wird nicht veröffentlicht, und du entscheidest, ob dein Text veröffentlicht wird. Außerdem speichern wir, welche Designs du likst oder meldest; andere können das nicht sehen.",
+      "ai": "Mit KI erstellte Formen: Deine Beschreibung, die Änderungen, die du dir wünschst, und die dazu gewählten Optionen werden an einen KI-Dienst (Google Gemini oder QuiverAI) weitergegeben, der die Form zeichnet. Wir speichern sie und das Ergebnis und sehen sie uns möglicherweise an, um Missbrauch zu verhindern. Schreib deshalb keine persönlichen Angaben in eine Beschreibung. Um die Tageslimits durchzusetzen und um zu zählen, wie oft ein Design verwendet wird, speichern wir außerdem einen Einweg-Hash deiner IP-Adresse, nicht die Adresse selbst.",
+      "photo": "Fotos: Ein Foto, das du auswählst, wird in deinem Browser verkleinert und nur für diese eine Zeichnung an Google Gemini weitergegeben. Wir speichern es nicht. Verwende kein Foto von einer Person, die dem nicht zugestimmt hat.",
       "account": "Dein Konto, falls du dich anmeldest: deine E-Mail-Adresse und, bei der Anmeldung mit Google, der Name und das Profilbild, die Google uns gibt. Ein Passwort wird nur in gehashter Form gespeichert. Wir schicken dir E-Mails, um deine Adresse zu bestätigen und, wenn du es anforderst, um dein Passwort zurückzusetzen."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "Wie lange wir es aufbewahren",
       "anonymous": "Ein anonymes Konto wird mit allem, was darunter gespeichert ist, gelöscht, wenn es 90 Tage lang nicht genutzt wurde.",
       "ai": "Eine mit KI erstellte Form, die du weder gespeichert noch in einem gespeicherten Design verwendet hast, wird nach 30 Tagen gelöscht.",
+      "gallery": "Ein veröffentlichtes Design bleibt in der Galerie, bis du es entfernst oder dein Konto löschst.",
       "account": "Ein Konto, bei dem du dich anmeldest, und alles, was darin gespeichert ist, bleiben erhalten, bis du sie löschst.",
       "stats": "Sobald etwas gelöscht ist, behalten wir für unsere Statistik nur Zahlen dazu, etwa wie lange das Erstellen einer Form gedauert hat, und nichts von seinem Inhalt."
     },
     "why": {
       "title": "Warum wir es verwenden",
       "intro": "Das europäische Datenschutzrecht verlangt für jede Verwendung deiner Daten einen Grund, die sogenannte Rechtsgrundlage. Das sind unsere.",
-      "service": "Um bereitzustellen, was du anforderst: Designs speichern und teilen, anmelden und Formen mit KI erstellen. Die Grundlage ist, dass dies nötig ist, um den Dienst zu erbringen, den du angefordert hast.",
+      "service": "Um bereitzustellen, was du anforderst: Designs speichern, teilen und veröffentlichen, anmelden und Formen mit KI erstellen. Die Grundlage ist, dass dies nötig ist, um den Dienst zu erbringen, den du angefordert hast.",
       "protect": "Um den Dienst sicher zu halten und seine Limits durchzusetzen. Die Grundlage ist unser berechtigtes Interesse, ihn zu schützen.",
       "improve": "Um zu verstehen, wie die App genutzt wird, und um zu beheben, was schiefgeht. Die Grundlage ist unser berechtigtes Interesse, sie zu verbessern."
     },
     "rights": {
       "title": "Deine Rechte",
       "body": "Du kannst von uns eine Kopie der Daten verlangen, die wir über dich gespeichert haben, sie berichtigen oder löschen lassen, eine Verwendung stoppen oder einschränken lassen oder die Daten in einer Form erhalten, die du woandershin mitnehmen kannst. Schreib dazu an die oben genannte Adresse. Wenn du im Europäischen Wirtschaftsraum oder im Vereinigten Königreich lebst, kannst du dich außerdem bei deiner Datenschutzaufsichtsbehörde beschweren.",
-      "delete": "Du kannst dein Konto auch selbst löschen, im Kontomenü. Damit werden das Konto, deine gespeicherten Designs, deine Formen und deine Links zum Teilen sofort entfernt."
+      "delete": "Du kannst dein Konto auch selbst löschen, im Kontomenü. Damit werden das Konto, deine gespeicherten und veröffentlichten Designs, deine Formen, deine Likes und deine Links zum Teilen sofort entfernt."
     },
     "changes": {
       "title": "Änderungen an dieser Seite",

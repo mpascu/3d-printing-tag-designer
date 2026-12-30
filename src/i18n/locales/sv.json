@@ -4,6 +4,200 @@
     "tagline": "Designa en skylt, förhandsgranska i 3D och ladda ner 3MF/STL.",
     "description": "Designa skyltar och etiketter för 3D-utskrift direkt i webbläsaren: välj form och typsnitt, förhandsgranska i 3D och ladda ner filerna."
   },
+  "nav": {
+    "label": "Sidor",
+    "home": "Hem",
+    "gallery": "Galleri",
+    "create": "Skapa med AI",
+    "workshop": "Verkstad"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galleri med skyltar för 3D-utskrift",
+      "description": "Bläddra bland nyckelringar, husdjursbrickor, växtpinnar och etiketter som andra har gjort. Välj en, sätt dit din egen text och ladda ner den till din 3D-skrivare."
+    },
+    "create": {
+      "title": "Skapa en skylt för 3D-utskrift med AI",
+      "description": "Beskriv en form eller använd ett foto, be om ändringar tills den blir rätt och gör teckningen till en skylt som du kan 3D-printa."
+    },
+    "workshop": {
+      "title": "Verkstad för 3D-utskrivna skyltar",
+      "description": "Välj form, skriv din text, ställ in måtten och se skylten i 3D. Ladda ner den som 3MF eller STL, gratis och direkt i webbläsaren."
+    }
+  },
+  "presets": {
+    "label": "Användning",
+    "none": "Inget särskilt",
+    "any": "Allt",
+    "names": {
+      "keychain": {
+        "name": "Nyckelring",
+        "hint": "Tunn och lätt, med en ögla för ringen."
+      },
+      "t-shirt-stamp": {
+        "name": "T-shirttryck",
+        "hint": "Bara teckningen och texten, utan bottenplatta, att stryka på."
+      },
+      "text-label": {
+        "name": "Textskylt",
+        "hint": "En enkel platta med kant, för lådor och askar."
+      },
+      "business-card": {
+        "name": "Visitkort",
+        "hint": "Lika stort som ett av papper, och tunt nog för plånboken."
+      },
+      "tag": {
+        "name": "Etikett",
+        "hint": "Den klassiska bagageetiketten, med ett hål i den spetsiga änden."
+      },
+      "pet-tag": {
+        "name": "Husdjursbricka",
+        "hint": "Lite tjockare, för att hålla på ett halsband."
+      },
+      "plant-marker": {
+        "name": "Växtpinne",
+        "hint": "En pinne med en spets för jorden."
+      },
+      "ornament": {
+        "name": "Prydnad",
+        "hint": "Att hänga i granen eller i ett fönster."
+      }
+    }
+  },
+  "styles": {
+    "label": "Stil",
+    "upTo": "Högst {{count}}",
+    "names": {
+      "cute": "Gullig",
+      "cartoon": "Tecknad",
+      "minimalist": "Minimalistisk",
+      "realistic": "Realistisk",
+      "professional": "Professionell",
+      "vintage": "Vintage",
+      "geometric": "Geometrisk",
+      "kawaii": "Kawaii",
+      "tattoo": "Tatuering",
+      "nordic": "Nordisk"
+    }
+  },
+  "home": {
+    "title": "Gör en skylt du kan skriva ut",
+    "textLabel": "Vad ska det stå?",
+    "sample": "Din text",
+    "open": "Öppna i Verkstaden",
+    "openNamed": "Öppna den här skylten i Verkstaden: {{name}}",
+    "resumeTitle": "Din senaste skylt finns kvar",
+    "resumeBody": "Den är sparad i den här webbläsaren.",
+    "resume": "Fortsätt",
+    "pathsLabel": "Sätt att börja",
+    "paths": {
+      "gallery": {
+        "title": "Utgå från en design",
+        "body": "Bläddra i galleriet, välj en skylt och gör den till din."
+      },
+      "create": {
+        "title": "Rita en ny form med AI",
+        "body": "Beskriv den eller använd ett foto, och be sedan om ändringar."
+      },
+      "blank": {
+        "title": "Börja med en tom skylt",
+        "body": "Ange vad den ska användas till och ställ in allt i Verkstaden."
+      }
+    },
+    "quote": "en katt med stora öron",
+    "popular": "Populärt i galleriet",
+    "seeAll": "Se alla designer"
+  },
+  "gallery": {
+    "title": "Galleri",
+    "intro": "Skyltar som andra har gjort. Välj en, ändra texten och skriv ut den.",
+    "search": "Sök designer",
+    "whose": "Vems designer",
+    "all": "Alla",
+    "liked": "Mina gillade",
+    "mine": "Mina designer",
+    "sort": "Sortera efter",
+    "sorts": {
+      "popular": "Populära",
+      "newest": "Nyaste",
+      "likes": "Mest gillade"
+    },
+    "by": "Av {{name}}",
+    "like": "Gilla {{name}}",
+    "likeAdd": "Lägg till i mina gillade",
+    "likeRemove": "Ta bort från mina gillade",
+    "loadMore": "Visa fler",
+    "loadFailed": "Det gick inte att läsa in galleriet.",
+    "noMatch": {
+      "title": "Inga designer matchar",
+      "body": "Prova färre stilar eller ett annat ord.",
+      "clear": "Rensa filter"
+    },
+    "noLikes": {
+      "title": "Du har inte gillat något än",
+      "body": "Tryck på hjärtat på en design för att hitta den här igen.",
+      "action": "Visa alla designer"
+    },
+    "noMine": {
+      "title": "Du har inga designer än",
+      "body": "Designer som du sparar eller publicerar i Verkstaden visas här.",
+      "signIn": "Har du redan ett konto? Logga in för att se dina."
+    },
+    "nothing": {
+      "title": "Bli först med att publicera en design",
+      "body": "Gör en skylt i Verkstaden och välj sedan ”Publicera”."
+    },
+    "toWorkshop": "Till Verkstaden",
+    "status": {
+      "private": "Bara du",
+      "waiting": "Väntar på godkännande",
+      "public": "Offentlig",
+      "rejected": "Inte godkänd",
+      "hidden": "Nedtagen"
+    },
+    "customise": "Anpassa i Verkstaden",
+    "customiseHint": "Du får en egen kopia att ändra och ladda ner.",
+    "copyLink": "Kopiera länk",
+    "report": "Anmäl",
+    "reported": "Tack. Vi ska titta på den här designen.",
+    "remove": "Ta bort från galleriet",
+    "confirmRemove": "Bekräfta borttagning",
+    "removed": "”{{name}}” har tagits bort från galleriet.",
+    "basedOn": "Baserad på <strong>{{name}}</strong> av {{author}}"
+  },
+  "publish": {
+    "action": "Publicera",
+    "title": "Publicera i galleriet",
+    "preview": "Så kommer designen att se ut i galleriet",
+    "previewHint": "Det här är vad alla kommer att se.",
+    "name": "Designens namn",
+    "author": "Visas som skapad av",
+    "hideText": "Ersätt min text med exempeltext",
+    "hidden": "Namn och telefonnummer förblir privata.",
+    "shown": "Alla kommer att kunna läsa ”{{text}}”.",
+    "qr": "Länken i din QR-kod publiceras inte.",
+    "review": "Vi tittar på varje design innan den visas. Om du senare ändrar din egen kopia ändras inte den publicerade.",
+    "send": "Skicka för godkännande",
+    "sending": "Skickar…",
+    "sent": "”{{name}}” väntar på godkännande.",
+    "seeMine": "Se mina designer",
+    "signInTitle": "Logga in för att publicera",
+    "signInBody": "Du behöver ett konto för att publicera, så att du kan ta bort din design senare."
+  },
+  "start": {
+    "action": "Ny skylt",
+    "title": "Börja på en ny skylt",
+    "intro": "Vad ska den användas till? Då får du mått att utgå från, och du kan ändra alla.",
+    "blank": "Tom skylt",
+    "blankHint": "De vanliga måtten, för allt annat.",
+    "replaceTitle": "Ersätta skylten i din Verkstad?",
+    "replaceBody": "Den har ändringar som du inte har sparat. Spara den först om du vill behålla den.",
+    "replace": "Ersätt",
+    "shapeTitle": "Var ska den här formen användas?",
+    "shapeBody": "Du har en skylt öppen med ändringar som du inte har sparat.",
+    "onNew": "Börja på en ny skylt",
+    "onCurrent": "Använd på min nuvarande skylt"
+  },
   "language": {
     "menuLabel": "Språk"
   },
@@ -137,7 +331,11 @@
     "cancel": "Avbryt",
     "close": "Stäng",
     "loading": "Läser in…",
-    "deleteNamed": "Radera {{name}}"
+    "deleteNamed": "Radera {{name}}",
+    "more": "Fler inställningar",
+    "fewer": "Färre inställningar",
+    "changed_one": "{{count}} ändrad",
+    "changed_other": "{{count}} ändrade"
   },
   "topbar": {
     "lightMode": "Ljust läge",
@@ -182,12 +380,14 @@
       "geometric": "Geometri",
       "labels": "Textskyltar",
       "objects": "Objekt",
-      "custom": "Mina former",
-      "ai": "Skapa med AI"
+      "custom": "Mina former"
     },
     "deleteFromMine": "Radera från Mina former",
     "deleteFailed": "Det gick inte att radera formen. Försök igen.",
-    "thickness": "Tjocklek"
+    "thickness": "Tjocklek",
+    "createWithAi": "Skapa med AI",
+    "base": "Bottenplatta",
+    "baseHint": "Utan den skrivs bara teckningen och texten ut."
   },
   "text": {
     "title": "Text på framsidan",
@@ -230,7 +430,8 @@
     "heightLabels": {
       "raised": "Texthöjd",
       "inlay": "Infällningsdjup",
-      "engraved": "Graveringsdjup"
+      "engraved": "Graveringsdjup",
+      "bare": "Tjocklek"
     },
     "align": "Justering",
     "aligns": {
@@ -253,7 +454,8 @@
     "modeHints": {
       "inlay": "Ligger i nivå med undersidan som en separat del, för flerfärgsskrivare.",
       "engraved": "Nedsänkt i undersidan. En enfärgad QR-kod kan vara svår att skanna."
-    }
+    },
+    "noBase": "En skylt utan bottenplatta har ingen baksida."
   },
   "extras": {
     "title": "Tillval",
@@ -276,7 +478,8 @@
     "borderHeight": "Kanthöjd",
     "matchTextColour": "Samma färg som texten",
     "mirror": "Spegelvänd för stämplar",
-    "mirrorHint": "Vänder skylten vänster–höger, så att en stämpel gjord av den ger läsbar text."
+    "mirrorHint": "Vänder skylten vänster–höger, så att en stämpel gjord av den ger läsbar text.",
+    "holeNoBase": "Ett hål kräver en bottenplatta."
   },
   "export": {
     "formatLabel": "Filformat",
@@ -285,7 +488,6 @@
       "stl": "En enda mesh utan färg. Fungerar i alla slicerprogram."
     },
     "failed": "Filen kunde inte skapas.",
-    "startOver": "Börja om",
     "nothingToExport": "Lägg till minst en skylttext för att ladda ner flera skyltar.",
     "saved": "Sparade {{filename}} ({{size}}).",
     "savedFiles_one": "Sparade {{filename}} med {{count}} fil ({{size}}).",
@@ -329,6 +531,11 @@
     "unkeep": "Det gick inte att ta bort AI-formen. Försök igen.",
     "deleteGenerated": "Det gick inte att radera den genererade formen. Försök igen.",
     "library": "Det gick inte att läsa in bibliotekets former.",
+    "gallery": "Det gick inte att läsa in galleriet. Försök igen.",
+    "like": "Det gick inte att spara din gillning. Försök igen.",
+    "publish": "Det gick inte att publicera designen. Försök igen.",
+    "report": "Det gick inte att skicka anmälan. Försök igen.",
+    "unpublish": "Det gick inte att ta bort designen. Försök igen.",
     "api": {
       "design-limit": "Du har nått gränsen för sparade designer. Radera en för att kunna spara en ny.",
       "design-limit-anonymous": "Du har nått gränsen för sparade designer. Logga in för att spara fler, eller radera en.",
@@ -348,7 +555,17 @@
       "timeout": "Genereringen tog för lång tid. Försök igen.",
       "declined": "Den prompten kunde inte användas. Prova att formulera om beskrivningen.",
       "unavailable": "Formgeneratorn är tillfälligt otillgänglig. Försök igen om en stund.",
-      "suspended": "Ditt konto är avstängt."
+      "suspended": "Ditt konto är avstängt.",
+      "change-limit": "Du har nått dagens gräns för ändringar. Försök igen i morgon.",
+      "change-limit-anonymous": "Du har nått dagens gräns för ändringar. Logga in för att få fler, eller försök igen i morgon.",
+      "too-detailed-to-change": "Teckningen är för detaljerad för att ändras. Beskriv en ny i stället.",
+      "bad-photo": "Fotot kunde inte läsas. Använd en bild i formatet JPEG, PNG eller WebP.",
+      "photo-too-large": "Fotot är för stort.",
+      "photos-unavailable": "Det går inte att rita från ett foto just nu.",
+      "waiting-limit": "Du har så många designer som väntar på godkännande som du kan ha. Försök igen när vi har tittat på några av dem.",
+      "bad-author": "Ange med ett kort namn vem designen är gjord av.",
+      "invalid-preset": "Den här typen av skylt finns inte längre.",
+      "invalid-tags": "En av de här stilarna finns inte längre."
     },
     "status": {
       "401": "Logga in för att göra detta.",
@@ -378,42 +595,84 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Hur du börjar",
+      "text": "Text till skylt",
+      "photo": "Foto till skylt"
+    },
+    "promptLabel": "Beskriv din form",
+    "promptPlaceholder": "t.ex. En katt med spetsiga öron och ringlad svans",
+    "surprise": "Överraska mig",
+    "photo": {
+      "label": "Ditt foto",
+      "choose": "Välj ett foto",
+      "again": "Välj ett annat",
+      "alt": "Fotot du valde",
+      "hint": "Ett enda motiv mot en enkel bakgrund fungerar bäst. Fotot används för den här teckningen och sparas inte.",
+      "failed": "Det gick inte att öppna fotot. Prova en JPEG- eller PNG-bild.",
+      "into": "Gör om till",
+      "portrait": "Linjeporträtt",
+      "portraitHint": "Kontur, ansikte och teckning i pälsen",
+      "silhouette": "Siluett",
+      "silhouetteHint": "Konturen, ifylld",
+      "note": "Något att tänka på? (valfritt)",
+      "notePlaceholder": "t.ex. bara huvudet, behåll den vita fläcken",
+      "missing": "Välj ett foto först."
+    },
+    "lines": "Linjestil",
     "styles": {
       "bold": "Kraftig",
       "line": "Linjer",
       "detailed": "Detaljerad"
     },
+    "detailedHint": "Fina linjer kräver en större skylt för att bli bra i utskrift.",
+    "textRoom": "Lämna plats för ett namn",
+    "presetHint": "Ställer in skyltens mått. Teckningen ändras inte.",
     "promptTooShort_one": "Ange minst {{count}} tecken för att beskriva din form.",
     "promptTooShort_other": "Ange minst {{count}} tecken för att beskriva din form.",
-    "generateFailed": "Det gick inte att generera en form just nu.",
-    "removed": "Borttagen från Mina former.",
-    "saved": "Sparad i Mina former.",
-    "removeFailed": "Det gick inte att ta bort formen.",
-    "saveFailed": "Det gick inte att spara formen.",
-    "deleteFailed": "Det gick inte att radera den genererade formen.",
-    "promptLabel": "Prompt för 2D-SVG",
-    "promptPlaceholder": "t.ex. en minimalistisk kattsiluett med spetsiga öron och ringlad svans",
-    "style": "Stil",
-    "textRoom": "Lämna plats för text",
-    "generating": "Genererar…",
-    "generate": "Generera 2D-SVG",
-    "slow": "Det kan ta en minut eller mer.",
+    "draw": "Rita",
+    "drawing": "Ritar. Det kan ta en minut eller mer.",
+    "left": "Kvar i dag: {{drawings}} av {{drawingLimit}} teckningar, {{changes}} av {{changeLimit}} ändringar.",
+    "signInForMore": "Logga in för fler",
+    "usedUp": "Du har använt dagens teckningar och ändringar. Du får nya kl. {{time}}.",
     "unavailable": "AI-generering av former är tillfälligt otillgänglig.",
-    "quotaLeft_one": "{{count}} av {{limit}} genereringar kvar i dag.",
-    "quotaLeft_other": "{{count}} av {{limit}} genereringar kvar i dag.",
-    "quotaReached": "Dagens gräns på {{limit}} är nådd (återställs kl. {{time}}).",
-    "previewLabel": "SVG-förhandsgranskning",
-    "previewRegion": "SVG-förhandsgranskare",
-    "previewAlt": "Förhandsgranskning av den genererade formen",
-    "previewGenerating": "Genererar 2D-vektorform…",
-    "previewEmpty": "Förhandsgranskningen av 2D-SVG visas här",
-    "removing": "Tar bort…",
-    "saving": "Sparar…",
-    "removeFromMine": "Ta bort från Mina former",
-    "saveShape": "Spara SVG-form",
-    "history": "Genererade AI-former",
-    "savedBadge": "Sparad",
-    "deleteFromHistory": "Radera från genererade AI-former"
+    "generateFailed": "Det gick inte att generera en form just nu.",
+    "conversation": "Konversation",
+    "newDrawing": "Ny teckning",
+    "firstReply": "Här är en första version. Vad ska ändras?",
+    "changedReply": "Här är version {{number}}.",
+    "changing": "Ändrar version {{number}}",
+    "fromVersion": "Din nästa ändring utgår från version {{number}}.",
+    "version": "Version {{number}}",
+    "versions": "Versioner",
+    "ask": "Be om en ändring",
+    "send": "Skicka",
+    "suggestions": "Föreslagna ändringar",
+    "suggest": {
+      "simpler": "Gör den enklare",
+      "detail": "Fler detaljer",
+      "thicker": "Tjockare linjer",
+      "rounder": "Rundare former",
+      "room": "Lämna plats för ett namn",
+      "noRoom": "Ta bort platsen för ett namn"
+    },
+    "showAs": "Visa som",
+    "asDrawing": "Teckning",
+    "onTag": "Skylt i 3D",
+    "yourDrawing": "Din teckning",
+    "save": "Spara form",
+    "saved": "Sparad i Mina former",
+    "saveFailed": "Det gick inte att spara formen.",
+    "ideas": "Osäker på vad du ska be om?",
+    "photoIdea": "Från foto till nyckelring",
+    "examples": {
+      "fox": "Ett vänligt rävansikte med spetsiga öron",
+      "mushroom": "En leende svamp med prickar",
+      "rocket": "En raket till skolväskan, med plats för ett namn",
+      "bear": "En rund nallebjörn"
+    },
+    "recent": "Dina senaste teckningar",
+    "deleteFailed": "Det gick inte att radera den genererade formen."
   },
   "auth": {
     "titles": {
@@ -454,26 +713,19 @@
     "signOut": "Logga ut",
     "delete": "Radera konto",
     "deleteTitle": "Radera kontot?",
-    "deleteBody": "Detta raderar ditt konto permanent, tillsammans med alla dina sparade designer, din egen grafik och dina delningslänkar. Det går inte att ångra.",
+    "deleteBody": "Detta raderar ditt konto permanent, tillsammans med alla dina sparade och publicerade designer, din egen grafik och dina delningslänkar. Det går inte att ångra.",
     "deleting": "Raderar…"
   },
   "designs": {
     "save": "Spara design",
     "saving": "Sparar…",
     "saved": "Sparad",
-    "mine": "Mina designer",
     "replaceTitle": "Ersätt den sparade designen?",
     "replaceShapeChanged": "Formen har ändrats sedan designen senast sparades. Om du sparar ersätts den sparade kopian med den nya formen.",
     "replaceSame": "Den här designen har sparats tidigare. Om du sparar ersätts den sparade kopian med det du ser nu.",
     "saveAsNew": "Spara som ny design",
     "replace": "Ersätt sparad design",
-    "retry": "Försök igen",
-    "loading": "Läser in sparade designer…",
-    "empty": "Inga sparade designer än. Använd ”Spara design” för att behålla din nuvarande design.",
-    "open": "Öppna",
-    "openNamed": "Öppna {{name}}",
     "nameLabel": "Designens namn",
-    "saveName": "Spara namn",
     "shared": "Delad",
     "rename": "Byt namn",
     "download": "Ladda ner",
@@ -481,18 +733,8 @@
     "confirmDeleteLabel": "Bekräfta radering",
     "confirmDelete": "Radera ”{{name}}” permanent? Det går inte att ångra.",
     "artworkRemoved": "Formen som designen använde har tagits bort, så designen visas med standardformen.",
-    "examples": {
-      "title": "Exempel - {{name}}",
-      "names": {
-        "basil": "Basilikaskylt",
-        "site": "3dtag.app",
-        "tag": "Etikett",
-        "keychain": "Nyckelring",
-        "stake": "Växtpinne",
-        "sweater": "Julgranspynt",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "Sparade ”{{name}}”. Bara du kan se den.",
+    "retry": "Försök igen"
   },
   "share": {
     "share": "Dela",
@@ -504,12 +746,7 @@
     "stop": "Sluta dela",
     "create": "Skapa delningslänk",
     "copyManually": "Kopiera länken från rutan nedan.",
-    "notFound": "Den delade designen kunde inte hittas.",
-    "openTitle": "Öppna delad design?",
-    "openBody": "Om du öppnar ”{{name}}” ersätts ditt nuvarande utkast.",
-    "openBodyUnnamed": "Om du öppnar den här delade designen ersätts ditt nuvarande utkast.",
-    "keepDraft": "Behåll mitt utkast",
-    "replaceDraft": "Ersätt utkastet"
+    "notFound": "Den delade designen kunde inte hittas."
   },
   "tour": {
     "replay": "Ta rundturen",
@@ -530,7 +767,7 @@
     "steps": {
       "shape": {
         "title": "Välj en form",
-        "body": "Välj en form bland flikarna och ställ in storleken med reglagen."
+        "body": "Välj en form bland flikarna och ställ sedan in storleken. Mindre vanliga inställningar finns under ”{{more}}”."
       },
       "text": {
         "title": "Lägg till din text",
@@ -549,12 +786,12 @@
         "body": "Klicka på en färgruta för att se skylten i dina filamentfärger. Nedladdade 3MF-filer behåller dem."
       },
       "library": {
-        "title": "Spara dina designer",
-        "body": "”{{save}}” sparar skylten till senare. ”{{mine}}” öppnar dem du har sparat, tillsammans med några exempel att börja från."
+        "title": "Spara och dela dina designer",
+        "body": "”{{save}}” sparar skylten till senare, och ”{{publish}}” visar den för alla i galleriet. Där hittar du båda under ”{{mine}}”."
       },
       "ai": {
         "title": "Skapa en form med AI",
-        "body": "Öppna ”{{tab}}” och beskriv en form. Den ritas åt dig, redo för din text."
+        "body": "”{{tab}}” tar dig till en sida där du beskriver en form eller använder ett foto. Ta med teckningen tillbaka hit för att göra en skylt av den."
       },
       "viewer": {
         "title": "Se dig omkring i 3D",
@@ -587,7 +824,8 @@
         "artworks": "De egna former du använde senast, så att designer som gjorts med dem fortfarande går att öppna.",
         "library": "En kopia av formbiblioteket, så att det finns där när servern inte går att nå.",
         "session": "Din session, oavsett om den är anonym eller inloggad. Den skapas första gången du sparar en design, skapar en form med AI eller loggar in.",
-        "ticket": "En biljett som gäller i en timme och som för över de designer du sparade innan du loggade in till ditt konto."
+        "ticket": "En biljett som gäller i en timme och som för över de designer du sparade innan du loggade in till ditt konto.",
+        "return": "Sidan du var på när du gick för att logga in, så att du kommer tillbaka till den. Den tas bort så snart du är tillbaka."
       },
       "clear": "Du kan när som helst ta bort alltihop genom att rensa webbplatsens data i webbläsarens inställningar."
     },
@@ -609,7 +847,9 @@
       "anonymous": "Första gången du sparar en design eller skapar en form med AI skapar appen ett anonymt konto för din webbläsare, så att ditt arbete kan lagras och hållas privat. Det innehåller varken namn eller e-postadress.",
       "designs": "Sparade designer: själva designen (form, inställningar, text, färger och eventuell egen grafik), dess namn och när den sparades och senast ändrades.",
       "share": "Delningslänkar: alla som har länken kan se designen, inklusive texten, men ingenting om vem som gjorde den. När du slutar dela slutar länken att fungera.",
-      "ai": "Former skapade med AI: din beskrivning och de alternativ som valts till den skickas vidare till en AI-tjänst (Google Gemini eller QuiverAI), som ritar formen. Vi lagrar beskrivningen och resultatet, och vi kan komma att titta på dem för att förhindra missbruk, så ta inte med personliga uppgifter i en beskrivning. För att upprätthålla de dagliga gränserna lagrar vi också en envägshash av din IP-adress, inte själva adressen.",
+      "gallery": "Publicerade designer: en kopia av designen, namnet du ger den och det namn du väljer att visa som dess skapare. När vi har godkänt den kan vem som helst se och använda den. Innehållet i en QR-kod publiceras inte, och du bestämmer om din text ska publiceras. Vi sparar också vilka designer du gillar eller anmäler, vilket andra inte kan se.",
+      "ai": "Former skapade med AI: din beskrivning, de ändringar du ber om och de alternativ som valts till dem skickas vidare till en AI-tjänst (Google Gemini eller QuiverAI), som ritar formen. Vi lagrar dem och resultatet, och vi kan komma att titta på dem för att förhindra missbruk, så ta inte med personliga uppgifter i en beskrivning. För att upprätthålla de dagliga gränserna och för att räkna hur ofta en design används lagrar vi också en envägshash av din IP-adress, inte själva adressen.",
+      "photo": "Foton: ett foto som du väljer förminskas i din webbläsare och skickas vidare till Google Gemini för just den teckningen. Vi lagrar det inte. Använd inte ett foto av en person som inte har gått med på det.",
       "account": "Ditt konto, om du loggar in: din e-postadress och, vid inloggning med Google, det namn och den profilbild som Google ger oss. Ett lösenord lagras bara i hashad form. Vi mejlar dig för att bekräfta din adress och, när du ber om det, för att återställa ditt lösenord."
     },
     "where": {
@@ -620,20 +860,21 @@
       "title": "Hur länge vi sparar det",
       "anonymous": "Ett anonymt konto raderas, tillsammans med allt som sparats under det, efter 90 dagar utan användning.",
       "ai": "En form skapad med AI som du varken har sparat eller använt i en sparad design raderas efter 30 dagar.",
+      "gallery": "En publicerad design finns kvar i galleriet tills du tar bort den eller raderar ditt konto.",
       "account": "Ett konto som du loggar in på, och det som sparats i det, finns kvar tills du raderar dem.",
       "stats": "När något har raderats behåller vi bara siffror om det för vår statistik, till exempel hur lång tid det tog att skapa en form, och inget av innehållet."
     },
     "why": {
       "title": "Varför vi använder det",
       "intro": "Europeisk dataskyddslagstiftning kräver ett skäl, en så kallad rättslig grund, för varje användning av dina uppgifter. Det här är våra.",
-      "service": "För att ge dig det du ber om: spara och dela designer, logga in och skapa former med AI. Grunden är att det behövs för att tillhandahålla den tjänst du har bett om.",
+      "service": "För att ge dig det du ber om: spara, dela och publicera designer, logga in och skapa former med AI. Grunden är att det behövs för att tillhandahålla den tjänst du har bett om.",
       "protect": "För att hålla tjänsten säker och upprätthålla dess gränser. Grunden är vårt berättigade intresse av att skydda den.",
       "improve": "För att förstå hur appen används och rätta till det som går fel. Grunden är vårt berättigade intresse av att förbättra den."
     },
     "rights": {
       "title": "Dina rättigheter",
       "body": "Du kan be oss om en kopia av de uppgifter vi har om dig, be oss rätta eller radera dem, stoppa eller begränsa en användning av dem, eller ge dig dem i en form som du kan ta med dig någon annanstans. Skriv i så fall till adressen ovan. Om du bor i Europeiska ekonomiska samarbetsområdet eller Storbritannien kan du också klaga hos din dataskyddsmyndighet.",
-      "delete": "Du kan också radera ditt konto själv, från kontomenyn. Då tas kontot, dina sparade designer, dina former och dina delningslänkar bort direkt."
+      "delete": "Du kan också radera ditt konto själv, från kontomenyn. Då tas kontot, dina sparade och publicerade designer, dina former, dina gillningar och dina delningslänkar bort direkt."
     },
     "changes": {
       "title": "Ändringar på den här sidan",

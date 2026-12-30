@@ -128,15 +128,19 @@ export function currentPage(): PageId {
 /** Keeps the page itself in step with the language: its `lang`, its tab title, its description and, when asked, its address. */
 function applyPage(id: LanguageId, moveAddress: boolean): void {
   if (typeof document === 'undefined') return;
-  const privacy = currentPage() === 'privacy';
+  const page = currentPage();
+  const words = page === 'app' ? 'brand' : page === 'privacy' ? 'privacy' : (`pages.${page}` as const);
   document.documentElement.lang = id;
-  document.title = pageTitle({ name: brand.name, title: i18n.t(privacy ? 'privacy.title' : 'brand.title') });
-  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t(privacy ? 'privacy.description' : 'brand.description'));
+  document.title = pageTitle({ name: brand.name, title: i18n.t(`${words}.title`) });
+  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t(`${words}.description`));
   if (!moveAddress) return;
   const next = addressFor(id, window.location, import.meta.env.BASE_URL);
   // Replaced, not pushed: a change of language is not a step to go back through.
   if (next !== null) window.history.replaceState(window.history.state, '', next);
 }
+
+/** For a move to another page without a reload: gives the tab the new page's title. */
+export const pageChanged = (): void => applyPage(currentLanguage(), false);
 
 /**
  * Works out the visitor's language when the app starts and makes it active

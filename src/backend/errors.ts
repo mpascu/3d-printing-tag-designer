@@ -8,7 +8,7 @@ type KnownCode = keyof typeof en.errors.api;
 const isKnownCode = (code: string): code is KnownCode => Object.hasOwn(en.errors.api, code);
 
 /** Limits that signing in raises. Someone who has not signed in is told so, instead of only being told to make room. */
-const WHEN_ANONYMOUS = { 'design-limit': 'design-limit-anonymous', 'user-limit': 'user-limit-anonymous' } as const;
+const WHEN_ANONYMOUS = { 'design-limit': 'design-limit-anonymous', 'user-limit': 'user-limit-anonymous', 'change-limit': 'change-limit-anonymous' } as const;
 const hasAnonymousWording = (code: string): code is keyof typeof WHEN_ANONYMOUS => Object.hasOwn(WHEN_ANONYMOUS, code);
 
 /**

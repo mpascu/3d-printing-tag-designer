@@ -4,6 +4,200 @@
     "tagline": "Navrhněte štítek k tisku, prohlédněte si ho ve 3D a stáhněte 3MF/STL.",
     "description": "Navrhujte štítky a jmenovky pro 3D tisk přímo v prohlížeči: vyberte tvar a písmo, prohlédněte si 3D náhled a stáhněte soubory."
   },
+  "nav": {
+    "label": "Stránky",
+    "home": "Domů",
+    "gallery": "Galerie",
+    "create": "AI tvůrce",
+    "workshop": "Dílna"
+  },
+  "pages": {
+    "gallery": {
+      "title": "Galerie štítků pro 3D tisk",
+      "description": "Prohlédněte si klíčenky, známky pro mazlíčky, zápichy k rostlinám a štítky od ostatních. Vyberte si, doplňte vlastní text a stáhněte pro svou 3D tiskárnu."
+    },
+    "create": {
+      "title": "Vytvořte štítek pro 3D tisk pomocí AI",
+      "description": "Popište tvar nebo použijte fotku, nechte si ho upravit, až bude sedět, a proměňte kresbu ve štítek pro 3D tisk."
+    },
+    "workshop": {
+      "title": "Dílna na štítky pro 3D tisk",
+      "description": "Vyberte tvar, napište text, nastavte rozměry a prohlédněte si štítek ve 3D. Stáhněte ho jako 3MF nebo STL, zdarma a přímo v prohlížeči."
+    }
+  },
+  "presets": {
+    "label": "Použití",
+    "none": "Nic konkrétního",
+    "any": "Cokoli",
+    "names": {
+      "keychain": {
+        "name": "Klíčenka",
+        "hint": "Tenká a lehká, s očkem na kroužek."
+      },
+      "t-shirt-stamp": {
+        "name": "Nažehlovačka na tričko",
+        "hint": "Jen kresba a text bez základny, k nažehlení."
+      },
+      "text-label": {
+        "name": "Textový štítek",
+        "hint": "Jednoduchá destička s rámečkem na šuplíky a krabice."
+      },
+      "business-card": {
+        "name": "Vizitka",
+        "hint": "Velká jako papírová a dost tenká do peněženky."
+      },
+      "tag": {
+        "name": "Visačka",
+        "hint": "Klasická visačka na zavazadlo s otvorem ve zúženém konci."
+      },
+      "pet-tag": {
+        "name": "Známka pro mazlíčka",
+        "hint": "O něco silnější, aby na obojku vydržela."
+      },
+      "plant-marker": {
+        "name": "Zápich k rostlinám",
+        "hint": "Štítek s hrotem do hlíny."
+      },
+      "ornament": {
+        "name": "Ozdoba",
+        "hint": "K zavěšení na stromek nebo do okna."
+      }
+    }
+  },
+  "styles": {
+    "label": "Styl",
+    "upTo": "Nejvýše {{count}}",
+    "names": {
+      "cute": "Roztomilý",
+      "cartoon": "Kreslený",
+      "minimalist": "Minimalistický",
+      "realistic": "Realistický",
+      "professional": "Profesionální",
+      "vintage": "Retro",
+      "geometric": "Geometrický",
+      "kawaii": "Kawaii",
+      "tattoo": "Tetování",
+      "nordic": "Severský"
+    }
+  },
+  "home": {
+    "title": "Vytvořte si štítek k tisku",
+    "textLabel": "Co na něm má být napsáno?",
+    "sample": "Váš text",
+    "open": "Otevřít v Dílně",
+    "openNamed": "Otevřít tento štítek v Dílně: {{name}}",
+    "resumeTitle": "Váš poslední štítek tu pořád je",
+    "resumeBody": "Je uložený v tomto prohlížeči.",
+    "resume": "Pokračovat",
+    "pathsLabel": "Jak můžete začít",
+    "paths": {
+      "gallery": {
+        "title": "Začít od hotového návrhu",
+        "body": "Projděte galerii, vyberte štítek a upravte si ho po svém."
+      },
+      "create": {
+        "title": "Nakreslit nový tvar pomocí AI",
+        "body": "Popište ho nebo použijte fotku a pak si řekněte o úpravy."
+      },
+      "blank": {
+        "title": "Začít od prázdného štítku",
+        "body": "Řekněte, k čemu bude, a všechno nastavte v Dílně."
+      }
+    },
+    "quote": "kočka s velkýma ušima",
+    "popular": "Populární v galerii",
+    "seeAll": "Zobrazit všechny návrhy"
+  },
+  "gallery": {
+    "title": "Galerie",
+    "intro": "Štítky, které vytvořili ostatní. Vyberte si, změňte text a vytiskněte.",
+    "search": "Hledat návrhy",
+    "whose": "Čí návrhy",
+    "all": "Všechny",
+    "liked": "Moje oblíbené",
+    "mine": "Moje návrhy",
+    "sort": "Řadit podle",
+    "sorts": {
+      "popular": "Populární",
+      "newest": "Nejnovější",
+      "likes": "Nejoblíbenější"
+    },
+    "by": "Autor: {{name}}",
+    "like": "Přidat „{{name}}“ k oblíbeným",
+    "likeAdd": "Přidat k oblíbeným",
+    "likeRemove": "Odebrat z oblíbených",
+    "loadMore": "Zobrazit další",
+    "loadFailed": "Galerii se nepodařilo načíst.",
+    "noMatch": {
+      "title": "Žádný návrh neodpovídá",
+      "body": "Zkuste méně stylů nebo jiné slovo.",
+      "clear": "Zrušit filtry"
+    },
+    "noLikes": {
+      "title": "Zatím nemáte nic v oblíbených",
+      "body": "Klikněte u návrhu na srdíčko a příště ho najdete tady.",
+      "action": "Zobrazit všechny návrhy"
+    },
+    "noMine": {
+      "title": "Zatím nemáte žádné návrhy",
+      "body": "Tady se objeví návrhy, které v Dílně uložíte nebo zveřejníte.",
+      "signIn": "Už máte účet? Přihlaste se a uvidíte své návrhy."
+    },
+    "nothing": {
+      "title": "Zveřejněte návrh jako první",
+      "body": "Vytvořte v Dílně štítek a pak zvolte „Zveřejnit“."
+    },
+    "toWorkshop": "Přejít do Dílny",
+    "status": {
+      "private": "Jen vy",
+      "waiting": "Čeká na schválení",
+      "public": "Veřejný",
+      "rejected": "Nepřijatý",
+      "hidden": "Stažený z galerie"
+    },
+    "customise": "Upravit v Dílně",
+    "customiseHint": "Získáte vlastní kopii, kterou můžete změnit a stáhnout.",
+    "copyLink": "Kopírovat odkaz",
+    "report": "Nahlásit",
+    "reported": "Děkujeme. Na tento návrh se podíváme.",
+    "remove": "Odebrat z galerie",
+    "confirmRemove": "Potvrdit odebrání",
+    "removed": "Návrh „{{name}}“ byl odebrán z galerie.",
+    "basedOn": "Podle návrhu <strong>{{name}}</strong> (autor: {{author}})"
+  },
+  "publish": {
+    "action": "Zveřejnit",
+    "title": "Zveřejnit v galerii",
+    "preview": "Jak bude návrh v galerii vypadat",
+    "previewHint": "Tohle uvidí všichni.",
+    "name": "Název návrhu",
+    "author": "Autor uvedený v galerii",
+    "hideText": "Nahradit můj text ukázkovým",
+    "hidden": "Jména a telefonní čísla zůstanou soukromá.",
+    "shown": "Text „{{text}}“ si bude moct přečíst kdokoli.",
+    "qr": "Odkaz ve vašem QR kódu se nezveřejní.",
+    "review": "Každý návrh si před zveřejněním prohlédneme. Pozdější změny vaší vlastní kopie se do zveřejněného návrhu nepromítnou.",
+    "send": "Odeslat ke schválení",
+    "sending": "Odesílání…",
+    "sent": "Návrh „{{name}}“ čeká na schválení.",
+    "seeMine": "Zobrazit moje návrhy",
+    "signInTitle": "Pro zveřejnění se přihlaste",
+    "signInBody": "Ke zveřejnění je potřeba účet, abyste mohli svůj návrh později odebrat."
+  },
+  "start": {
+    "action": "Nový štítek",
+    "title": "Začít nový štítek",
+    "intro": "K čemu bude? Podle toho se nastaví výchozí rozměry a všechny můžete změnit.",
+    "blank": "Prázdný štítek",
+    "blankHint": "Obvyklé rozměry, pro cokoli jiného.",
+    "replaceTitle": "Nahradit štítek v Dílně?",
+    "replaceBody": "Obsahuje neuložené změny. Pokud si ho chcete nechat, nejprve ho uložte.",
+    "replace": "Nahradit",
+    "shapeTitle": "Kam tento tvar použít?",
+    "shapeBody": "Máte otevřený štítek s neuloženými změnami.",
+    "onNew": "Začít nový štítek",
+    "onCurrent": "Použít na aktuální štítek"
+  },
   "language": {
     "menuLabel": "Jazyk"
   },
@@ -137,7 +331,13 @@
     "cancel": "Zrušit",
     "close": "Zavřít",
     "loading": "Načítání…",
-    "deleteNamed": "Smazat „{{name}}“"
+    "deleteNamed": "Smazat „{{name}}“",
+    "more": "Další nastavení",
+    "fewer": "Méně nastavení",
+    "changed_one": "Změněno: {{count}}",
+    "changed_few": "Změněno: {{count}}",
+    "changed_many": "Změněno: {{count}}",
+    "changed_other": "Změněno: {{count}}"
   },
   "topbar": {
     "lightMode": "Světlý režim",
@@ -184,12 +384,14 @@
       "geometric": "Obrazce",
       "labels": "Popisky",
       "objects": "Objekty",
-      "custom": "Moje tvary",
-      "ai": "AI tvůrce"
+      "custom": "Moje tvary"
     },
     "deleteFromMine": "Smazat z Mých tvarů",
     "deleteFailed": "Tento tvar se nepodařilo smazat. Zkuste to prosím znovu.",
-    "thickness": "Tloušťka"
+    "thickness": "Tloušťka",
+    "createWithAi": "Vytvořit pomocí AI",
+    "base": "Základna",
+    "baseHint": "Bez ní se vytiskne jen kresba a text."
   },
   "text": {
     "title": "Text vpředu",
@@ -238,7 +440,8 @@
     "heightLabels": {
       "raised": "Výška textu",
       "inlay": "Hloubka vsazení",
-      "engraved": "Hloubka gravírování"
+      "engraved": "Hloubka gravírování",
+      "bare": "Tloušťka"
     },
     "align": "Zarovnání",
     "aligns": {
@@ -261,7 +464,8 @@
     "modeHints": {
       "inlay": "Je vsazený v rovině se spodní stranou jako samostatný díl, pro vícebarevné tiskárny.",
       "engraved": "Je vyrytý do spodní strany. Jednobarevný QR kód se může špatně skenovat."
-    }
+    },
+    "noBase": "Štítek bez základny nemá zadní stranu."
   },
   "extras": {
     "title": "Doplňky",
@@ -284,7 +488,8 @@
     "borderHeight": "Výška rámečku",
     "matchTextColour": "V barvě textu",
     "mirror": "Zrcadlit pro razítka",
-    "mirrorHint": "Převrátí štítek zleva doprava, takže razítko z něj vyrobené otiskne čitelný text."
+    "mirrorHint": "Převrátí štítek zleva doprava, takže razítko z něj vyrobené otiskne čitelný text.",
+    "holeNoBase": "Otvor potřebuje základnu."
   },
   "export": {
     "formatLabel": "Formát souboru",
@@ -293,7 +498,6 @@
       "stl": "Jedna síť bez barev. Funguje v každém sliceru."
     },
     "failed": "Soubor se nepodařilo vytvořit.",
-    "startOver": "Začít znovu",
     "nothingToExport": "Chcete-li stáhnout sérii, přidejte alespoň jeden text štítku.",
     "saved": "Uloženo: {{filename}} ({{size}}).",
     "savedFiles_one": "Uloženo: {{filename}} ({{count}} soubor, {{size}}).",
@@ -341,6 +545,11 @@
     "unkeep": "Tento AI tvar se nepodařilo odebrat. Zkuste to prosím znovu.",
     "deleteGenerated": "Tento vygenerovaný tvar se nepodařilo smazat. Zkuste to prosím znovu.",
     "library": "Tvary z knihovny se nepodařilo načíst.",
+    "gallery": "Galerii se nepodařilo načíst. Zkuste to prosím znovu.",
+    "like": "Změnu oblíbených se nepodařilo uložit. Zkuste to prosím znovu.",
+    "publish": "Návrh se nepodařilo zveřejnit. Zkuste to prosím znovu.",
+    "report": "Nahlášení se nepodařilo odeslat. Zkuste to prosím znovu.",
+    "unpublish": "Návrh se nepodařilo odebrat z galerie. Zkuste to prosím znovu.",
     "api": {
       "design-limit": "Dosáhli jste limitu uložených návrhů. Chcete-li uložit další, jeden smažte.",
       "design-limit-anonymous": "Dosáhli jste limitu uložených návrhů. Přihlaste se a uložte jich více, nebo jeden smažte.",
@@ -360,7 +569,17 @@
       "timeout": "Generování trvalo příliš dlouho. Zkuste to prosím znovu.",
       "declined": "Tento popis nelze použít. Zkuste ho přeformulovat.",
       "unavailable": "Generátor tvarů je dočasně nedostupný. Zkuste to prosím za chvíli znovu.",
-      "suspended": "Váš účet je pozastaven."
+      "suspended": "Váš účet je pozastaven.",
+      "change-limit": "Dosáhli jste dnešního limitu úprav. Zkuste to znovu zítra.",
+      "change-limit-anonymous": "Dosáhli jste dnešního limitu úprav. Přihlaste se a získejte další, nebo to zkuste znovu zítra.",
+      "too-detailed-to-change": "Tato kresba je příliš detailní a nelze ji upravit. Popište místo ní novou.",
+      "bad-photo": "Tuto fotku se nepodařilo přečíst. Použijte obrázek JPEG, PNG nebo WebP.",
+      "photo-too-large": "Tato fotka je příliš velká.",
+      "photos-unavailable": "Kreslení podle fotky teď není dostupné.",
+      "waiting-limit": "Víc návrhů už na schválení čekat nemůže. Zkuste to znovu, až některé z nich posoudíme.",
+      "bad-author": "Uveďte autora návrhu krátkým jménem.",
+      "invalid-preset": "Tento druh štítku už není dostupný.",
+      "invalid-tags": "Jeden z těchto stylů už není dostupný."
     },
     "status": {
       "401": "Pro tuto akci se prosím přihlaste.",
@@ -392,46 +611,86 @@
     }
   },
   "ai": {
+    "modes": {
+      "label": "Jak začít",
+      "text": "Z popisu",
+      "photo": "Z fotky"
+    },
+    "promptLabel": "Popište svůj tvar",
+    "promptPlaceholder": "např. kočka se špičatýma ušima a stočeným ocasem",
+    "surprise": "Překvapte mě",
+    "photo": {
+      "label": "Vaše fotka",
+      "choose": "Vybrat fotku",
+      "again": "Vybrat jinou",
+      "alt": "Fotka, kterou jste vybrali",
+      "hint": "Nejlépe funguje jeden motiv na jednobarevném pozadí. Fotka se použije pro tuto kresbu a neukládá se.",
+      "failed": "Tuto fotku se nepodařilo otevřít. Zkuste obrázek JPEG nebo PNG.",
+      "into": "Co má vzniknout",
+      "portrait": "Linkový portrét",
+      "portraitHint": "Obrys, obličej a výrazné znaky",
+      "silhouette": "Silueta",
+      "silhouetteHint": "Vyplněný obrys",
+      "note": "Na co myslet? (nepovinné)",
+      "notePlaceholder": "např. jen hlava, zachovat bílou skvrnu",
+      "missing": "Nejprve vyberte fotku."
+    },
+    "lines": "Čáry",
     "styles": {
       "bold": "Výrazný",
       "line": "Linkový",
       "detailed": "Detailní"
     },
+    "detailedHint": "Aby se jemné čáry dobře vytiskly, musí být štítek větší.",
+    "textRoom": "Nechat místo na jméno",
+    "presetHint": "Nastaví rozměry štítku. Kresbu nemění.",
     "promptTooShort_one": "Popis tvaru musí mít alespoň {{count}} znak.",
     "promptTooShort_few": "Popis tvaru musí mít alespoň {{count}} znaky.",
     "promptTooShort_many": "Popis tvaru musí mít alespoň {{count}} znaku.",
     "promptTooShort_other": "Popis tvaru musí mít alespoň {{count}} znaků.",
-    "generateFailed": "Tvar se teď nepodařilo vygenerovat.",
-    "removed": "Odebráno z Mých tvarů.",
-    "saved": "Uloženo do Mých tvarů.",
-    "removeFailed": "Tento tvar se nepodařilo odebrat.",
-    "saveFailed": "Tento tvar se nepodařilo uložit.",
-    "deleteFailed": "Tento vygenerovaný tvar se nepodařilo smazat.",
-    "promptLabel": "Popis 2D tvaru (SVG)",
-    "promptPlaceholder": "např. minimalistická silueta kočky se špičatýma ušima a stočeným ocasem",
-    "style": "Styl",
-    "textRoom": "Nechat místo na text",
-    "generating": "Generování…",
-    "generate": "Vygenerovat 2D SVG",
-    "slow": "Může to trvat minutu i déle.",
+    "draw": "Nakreslit",
+    "drawing": "Kreslí se. Může to trvat minutu i déle.",
+    "left": "Dnes zbývá: kresby {{drawings}} z {{drawingLimit}}, úpravy {{changes}} z {{changeLimit}}.",
+    "signInForMore": "Přihlaste se a získejte víc",
+    "usedUp": "Dnešní kresby a úpravy jste vyčerpali. Další budou k dispozici od {{time}}.",
     "unavailable": "Generování tvarů pomocí AI je dočasně nedostupné.",
-    "quotaLeft_one": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
-    "quotaLeft_few": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
-    "quotaLeft_many": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
-    "quotaLeft_other": "Dnes můžete vygenerovat ještě {{count}} z {{limit}} tvarů.",
-    "quotaReached": "Dnešní limit {{limit}} tvarů je vyčerpán (další generování od {{time}}).",
-    "previewLabel": "Náhled SVG",
-    "previewRegion": "Oblast náhledu SVG",
-    "previewAlt": "Náhled vygenerovaného tvaru",
-    "previewGenerating": "Generuje se 2D vektorový tvar…",
-    "previewEmpty": "Zde se zobrazí náhled 2D SVG",
-    "removing": "Odebírání…",
-    "saving": "Ukládání…",
-    "removeFromMine": "Odebrat z Mých tvarů",
-    "saveShape": "Uložit tvar SVG",
-    "history": "Vygenerované AI tvary",
-    "savedBadge": "Uloženo",
-    "deleteFromHistory": "Smazat z vygenerovaných AI tvarů"
+    "generateFailed": "Tvar se teď nepodařilo vygenerovat.",
+    "conversation": "Konverzace",
+    "newDrawing": "Nová kresba",
+    "firstReply": "Tady je první verze. Co změnit?",
+    "changedReply": "Tady je verze {{number}}.",
+    "changing": "Úprava verze {{number}}",
+    "fromVersion": "Další úprava bude vycházet z verze {{number}}.",
+    "version": "Verze {{number}}",
+    "versions": "Verze",
+    "ask": "Požádat o úpravu",
+    "send": "Odeslat",
+    "suggestions": "Navrhované úpravy",
+    "suggest": {
+      "simpler": "Zjednodušit",
+      "detail": "Přidat detaily",
+      "thicker": "Zesílit čáry",
+      "rounder": "Zaoblit tvary",
+      "room": "Nechat místo na jméno",
+      "noRoom": "Odebrat místo na jméno"
+    },
+    "showAs": "Zobrazení",
+    "asDrawing": "Kresba",
+    "onTag": "Na štítku, ve 3D",
+    "yourDrawing": "Vaše kresba",
+    "save": "Uložit tvar",
+    "saved": "Uloženo do Mých tvarů",
+    "saveFailed": "Tento tvar se nepodařilo uložit.",
+    "ideas": "Nevíte, o co si říct?",
+    "photoIdea": "Z fotky klíčenka",
+    "examples": {
+      "fox": "Přátelská liščí hlava se špičatýma ušima",
+      "mushroom": "Usměvavá puntíkatá houba",
+      "rocket": "Raketa na školní tašku s místem na jméno",
+      "bear": "Kulatý plyšový medvídek"
+    },
+    "recent": "Vaše poslední kresby",
+    "deleteFailed": "Tento vygenerovaný tvar se nepodařilo smazat."
   },
   "auth": {
     "titles": {
@@ -474,26 +733,19 @@
     "signOut": "Odhlásit se",
     "delete": "Smazat účet",
     "deleteTitle": "Smazat účet?",
-    "deleteBody": "Trvale se tím smaže váš účet, všechny uložené návrhy, vlastní grafika a odkazy ke sdílení. Tuto akci nelze vrátit zpět.",
+    "deleteBody": "Trvale se tím smaže váš účet, všechny uložené i zveřejněné návrhy, vlastní grafika a odkazy ke sdílení. Tuto akci nelze vrátit zpět.",
     "deleting": "Mazání…"
   },
   "designs": {
     "save": "Uložit návrh",
     "saving": "Ukládání…",
     "saved": "Uloženo",
-    "mine": "Moje návrhy",
     "replaceTitle": "Nahradit uložený návrh?",
     "replaceShapeChanged": "Od posledního uložení tohoto návrhu se změnil tvar. Uložením nahradíte uloženou kopii novým tvarem.",
     "replaceSame": "Tento návrh už byl dříve uložen. Uložením nahradíte uloženou kopii tím, co vidíte teď.",
     "saveAsNew": "Uložit jako nový návrh",
     "replace": "Nahradit uložený návrh",
-    "retry": "Zkusit znovu",
-    "loading": "Načítání uložených návrhů…",
-    "empty": "Zatím nemáte žádné uložené návrhy. Aktuální návrh uložíte tlačítkem „Uložit návrh“.",
-    "open": "Otevřít",
-    "openNamed": "Otevřít „{{name}}“",
     "nameLabel": "Název návrhu",
-    "saveName": "Uložit název",
     "shared": "Sdíleno",
     "rename": "Přejmenovat",
     "download": "Stáhnout",
@@ -501,18 +753,8 @@
     "confirmDeleteLabel": "Potvrdit smazání",
     "confirmDelete": "Trvale smazat „{{name}}“? Tuto akci nelze vrátit zpět.",
     "artworkRemoved": "Tvar použitý v tomto návrhu byl odstraněn, proto se návrh zobrazuje s výchozím tvarem.",
-    "examples": {
-      "title": "Příklad - {{name}}",
-      "names": {
-        "basil": "Označení bazalky",
-        "site": "3dtag.app",
-        "tag": "Štítek",
-        "keychain": "Klíčenka",
-        "stake": "Zapichovací štítek",
-        "sweater": "Ozdoba na vánoční stromek",
-        "bone": "TOBY"
-      }
-    }
+    "savedPrivately": "Návrh „{{name}}“ je uložen. Vidíte ho jen vy.",
+    "retry": "Zkusit znovu"
   },
   "share": {
     "share": "Sdílet",
@@ -524,12 +766,7 @@
     "stop": "Ukončit sdílení",
     "create": "Vytvořit odkaz ke sdílení",
     "copyManually": "Zkopírujte odkaz z pole níže.",
-    "notFound": "Tento sdílený návrh se nepodařilo najít.",
-    "openTitle": "Otevřít sdílený návrh?",
-    "openBody": "Otevřením návrhu „{{name}}“ nahradíte svůj aktuální koncept.",
-    "openBodyUnnamed": "Otevřením tohoto sdíleného návrhu nahradíte svůj aktuální koncept.",
-    "keepDraft": "Ponechat můj koncept",
-    "replaceDraft": "Nahradit koncept"
+    "notFound": "Tento sdílený návrh se nepodařilo najít."
   },
   "tour": {
     "replay": "Spustit prohlídku",
@@ -554,7 +791,7 @@
     "steps": {
       "shape": {
         "title": "Vyberte tvar",
-        "body": "Vyberte tvar na kartách a posuvníky nastavte jeho velikost."
+        "body": "Vyberte tvar na kartách a nastavte jeho velikost. Méně běžné volby najdete pod „{{more}}“."
       },
       "text": {
         "title": "Přidejte text",
@@ -573,12 +810,12 @@
         "body": "Kliknutím na barvu si štítek prohlédnete v barvách svého filamentu. Stažené soubory 3MF si je zachovají."
       },
       "library": {
-        "title": "Uschovejte si návrhy",
-        "body": "„{{save}}“ uchová tento štítek na později. „{{mine}}“ otevře ty uložené a pár příkladů, od kterých můžete začít."
+        "title": "Uchovejte a sdílejte své návrhy",
+        "body": "„{{save}}“ uchová tento štítek na později a „{{publish}}“ ho ukáže všem v galerii. Obojí tam najdete pod „{{mine}}“."
       },
       "ai": {
         "title": "Vytvořte tvar pomocí AI",
-        "body": "Otevřete „{{tab}}“ a popište tvar. Nakreslí se za vás a je připravený na váš text."
+        "body": "„{{tab}}“ vás zavede na stránku, kde popíšete tvar nebo použijete fotku. Kresbu pak přeneste sem a udělejte z ní štítek."
       },
       "viewer": {
         "title": "Rozhlédněte se ve 3D",
@@ -611,7 +848,8 @@
         "artworks": "Naposledy použité vlastní tvary, aby se návrhy, které je používají, daly i nadále otevřít.",
         "library": "Kopie knihovny tvarů, aby byla k dispozici, i když se nepodaří spojit se serverem.",
         "session": "Vaše relace, ať už anonymní, nebo přihlášená. Vytvoří se, když poprvé uložíte návrh, vytvoříte tvar pomocí AI nebo se přihlásíte.",
-        "ticket": "Lístek platný jednu hodinu, který přenese návrhy uložené před přihlášením do vašeho účtu."
+        "ticket": "Lístek platný jednu hodinu, který přenese návrhy uložené před přihlášením do vašeho účtu.",
+        "return": "Stránka, na které jste byli, když jste se šli přihlásit, abyste se na ni mohli vrátit. Odstraní se, jakmile se vrátíte."
       },
       "clear": "Všechno to můžete kdykoli odstranit vymazáním dat tohoto webu v nastavení prohlížeče."
     },
@@ -633,7 +871,9 @@
       "anonymous": "Když poprvé uložíte návrh nebo vytvoříte tvar pomocí AI, aplikace vytvoří pro váš prohlížeč anonymní účet, aby bylo možné vaši práci uložit a uchovat v soukromí. Neobsahuje jméno ani e-mailovou adresu.",
       "designs": "Uložené návrhy: samotný návrh (jeho tvar, nastavení, text, barvy a případná vlastní grafika), jeho název a to, kdy byl uložen a naposledy změněn.",
       "share": "Odkazy ke sdílení: kdokoli, kdo má odkaz, uvidí návrh včetně jeho textu, ale nic o tom, kdo ho vytvořil. Když sdílení ukončíte, odkaz přestane fungovat.",
-      "ai": "Tvary vytvořené pomocí AI: váš popis a možnosti k němu zvolené se předávají službě AI (Google Gemini nebo QuiverAI), která tvar nakreslí. Popis a výsledek ukládáme a můžeme si je prohlédnout, abychom zabránili zneužití, proto do popisu neuvádějte osobní údaje. Abychom mohli vynucovat denní limity, ukládáme také jednosměrný hash vaší IP adresy, nikoli adresu samotnou.",
+      "gallery": "Zveřejněné návrhy: kopie návrhu, název, který mu dáte, a jméno, pod kterým chcete být uvedeni jako jeho autor. Jakmile návrh schválíme, může ho kdokoli vidět a použít. Obsah QR kódu se nezveřejňuje a o tom, zda se zveřejní váš text, rozhodujete vy. Ukládáme také, které návrhy si přidáte k oblíbeným nebo nahlásíte; ostatní to nevidí.",
+      "ai": "Tvary vytvořené pomocí AI: váš popis, úpravy, o které požádáte, a možnosti k nim zvolené se předávají službě AI (Google Gemini nebo QuiverAI), která tvar nakreslí. Ukládáme je i výsledek a můžeme si je prohlédnout, abychom zabránili zneužití, proto do popisu neuvádějte osobní údaje. Abychom mohli vynucovat denní limity a počítat, jak často se návrh používá, ukládáme také jednosměrný hash vaší IP adresy, nikoli adresu samotnou.",
+      "photo": "Fotky: fotka, kterou vyberete, se ve vašem prohlížeči zmenší a předá službě Google Gemini pro tuto jedinou kresbu. My ji neukládáme. Nepoužívejte fotku člověka, který s tím nesouhlasil.",
       "account": "Váš účet, pokud se přihlásíte: vaše e-mailová adresa a při přihlášení přes Google také jméno a profilový obrázek, které nám Google poskytne. Heslo se ukládá pouze v hashované podobě. E-mail vám posíláme, abyste potvrdili svou adresu, a na vaši žádost také k obnovení hesla."
     },
     "where": {
@@ -644,20 +884,21 @@
       "title": "Jak dlouho to uchováváme",
       "anonymous": "Anonymní účet se po 90 dnech bez použití smaže se vším, co je pod ním uloženo.",
       "ai": "Tvar vytvořený pomocí AI, který jste neuložili ani nepoužili v uloženém návrhu, se smaže po 30 dnech.",
+      "gallery": "Zveřejněný návrh zůstává v galerii, dokud ho neodeberete nebo nesmažete svůj účet.",
       "account": "Účet, ke kterému se přihlašujete, a to, co je v něm uloženo, uchováváme, dokud je nesmažete.",
       "stats": "Jakmile se něco smaže, ponecháme si o tom pro naše statistiky jen číselné údaje, například jak dlouho trvalo vytvoření tvaru, a nic z obsahu."
     },
     "why": {
       "title": "Proč to používáme",
       "intro": "Evropské předpisy o ochraně osobních údajů vyžadují pro každé použití vašich dat důvod, kterému se říká právní základ. Naše jsou tyto.",
-      "service": "Abychom vám poskytli to, o co žádáte: ukládání a sdílení návrhů, přihlášení a vytváření tvarů pomocí AI. Základem je, že je to nezbytné k poskytnutí služby, o kterou jste požádali.",
+      "service": "Abychom vám poskytli to, o co žádáte: ukládání, sdílení a zveřejňování návrhů, přihlášení a vytváření tvarů pomocí AI. Základem je, že je to nezbytné k poskytnutí služby, o kterou jste požádali.",
       "protect": "Abychom službu udrželi v bezpečí a vynucovali její limity. Základem je náš oprávněný zájem na její ochraně.",
       "improve": "Abychom porozuměli tomu, jak se aplikace používá, a opravili, co se pokazí. Základem je náš oprávněný zájem na jejím zlepšování."
     },
     "rights": {
       "title": "Vaše práva",
       "body": "Můžete nás požádat o kopii dat, která o vás máme, o jejich opravu nebo smazání, o ukončení nebo omezení některého jejich použití nebo o jejich předání v podobě, kterou si můžete vzít jinam. V takovém případě napište na adresu uvedenou výše. Pokud žijete v Evropském hospodářském prostoru nebo ve Spojeném království, můžete také podat stížnost u svého úřadu pro ochranu osobních údajů.",
-      "delete": "Účet si také můžete smazat sami, v nabídce účtu. Tím se okamžitě odstraní účet, vaše uložené návrhy, vaše tvary a vaše odkazy ke sdílení."
+      "delete": "Účet si také můžete smazat sami, v nabídce účtu. Tím se okamžitě odstraní účet, vaše uložené i zveřejněné návrhy, vaše tvary, vaše oblíbené a vaše odkazy ke sdílení."
     },
     "changes": {
       "title": "Změny této stránky",

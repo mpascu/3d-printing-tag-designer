@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { track, trackSetting } from '../analytics';
 import { connected } from '../backend/mode';
@@ -28,44 +28,40 @@ import type { ShapeDefinition } from '../shapes/types';
 import type { FontState, Preview } from '../state/hooks';
 import { useStore } from '../state/store';
 import { useView } from '../state/view';
-import { collapseSections, NumberField, Section, Segmented, Switch } from './controls';
+import { changedCount, MoreSettings, NumberField, Section, Segmented, Switch } from './controls';
 import { FontPicker } from './FontPicker';
+import { onLink } from '../state/route';
 
 const ICON = 32;
-/** Connected-mode AI shape generator panel. Static builds leave it out. */
-const AiShapePanel = import.meta.env.VITE_API_URL ? lazy(() => import('./AiShapePanel')) : null;
 
-type ShapeTab = ShapeCategory | 'ai';
-
-const SHAPE_TABS: ShapeTab[] = ['geometric', 'labels', 'objects', 'custom', 'ai'];
+const SHAPE_TABS: ShapeCategory[] = ['geometric', 'labels', 'objects', 'custom'];
+/** The dimensions that say how large a tag is. Any other of a shape's settings is under "More settings". */
+const MAIN_PARAMS = new Set(['width', 'height', 'size', 'length', 'diameter']);
 
 export function ShapePanel() {
   const { t } = useTranslation();
   const shape = useStore((s) => s.spec.shape);
   const thickness = useStore((s) => s.spec.thickness);
-  const { setShape, setShapeParam, setThickness } = useStore.getState();
+  const base = useStore((s) => s.spec.base);
+  const { setShape, setShapeParam, setThickness, setBase } = useStore.getState();
   const def = getShape(shape.id);
-  const [category, setCategory] = useState<ShapeTab>(() => categoryOfShape(shape.id));
+  const [category, setCategory] = useState<ShapeCategory>(() => categoryOfShape(shape.id));
 
-  useEffect(() => {
-    const next = categoryOfShape(shape.id);
-    // Keep the user on the AI tab right after generating or picking a saved AI shape.
-    setCategory((cur) => (cur === 'ai' && next === 'custom' ? 'ai' : next));
-  }, [shape.id]);
+  useEffect(() => setCategory(categoryOfShape(shape.id)), [shape.id]);
 
   // Redrawn when a custom shape is added or removed, which the design itself does not show.
   useSyncExternalStore(subscribeCustomShapes, customShapesVersion);
   const customShapes = listCustomShapes();
-  // The AI tab needs a backend, and the custom tab something to show.
-  const categories = SHAPE_TABS.filter((cat) => (cat !== 'ai' || connected) && (cat !== 'custom' || customShapes.length > 0));
-  const activeCategory: ShapeTab = category === 'custom' && customShapes.length === 0 ? 'geometric' : category;
+  // Without a backend there is nothing to show under "My shapes" until a file brings one.
+  const categories = SHAPE_TABS.filter((cat) => cat !== 'custom' || connected || customShapes.length > 0);
+  const activeCategory: ShapeCategory = categories.includes(category) ? category : 'geometric';
 
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
   /**
    * Takes a shape out of "My shapes". A saved AI shape is un-saved on the
-   * backend, or the next sync would list it again; it stays under "AI Creator".
+   * backend, or the next sync would list it again; it stays in the AI Creator.
    * The design on screen keeps a shape it is using until another one is picked.
    */
   const onDeleteCustom = async (s: ShapeDefinition) => {
@@ -75,7 +71,8 @@ export function ShapePanel() {
     setDeleteError(null);
     try {
       let generated = false;
-      if (connected) {
+      // Written out here, so that a build without a backend leaves this out.
+      if (import.meta.env.VITE_API_URL) {
         const { listKeptArtworks, unkeepGeneratedArtwork } = await import('../backend/client');
         generated = (await listKeptArtworks()).some((item) => item.id === record.id);
         if (generated) await unkeepGeneratedArtwork(record.id);
@@ -92,11 +89,25 @@ export function ShapePanel() {
   };
 
   const shapesInCategory =
-    activeCategory === 'ai'
-      ? []
-      : activeCategory === 'custom'
-        ? customShapes
-        : [...listShapes().filter((s) => categoryOfShape(s.id) === activeCategory), ...listLibraryShapes(activeCategory)];
+    activeCategory === 'custom' ? customShapes : [...listShapes().filter((s) => categoryOfShape(s.id) === activeCategory), ...listLibraryShapes(activeCategory)];
+
+  const slider = (p: ShapeDefinition['params'][number]) => (
+    <NumberField
+      key={`${shape.id}:${p.key}`}
+      label={paramLabel(t, p.label)}
+      value={shape.params[p.key]}
+      min={p.min}
+      max={p.max}
+      step={p.step}
+      unit={p.unit ?? 'mm'}
+      onChange={(v) => {
+        setShapeParam(p.key, v);
+        trackSetting('shape', p.key);
+      }}
+    />
+  );
+  const main = def.params.filter((p) => MAIN_PARAMS.has(p.key));
+  const rest = def.params.filter((p) => !MAIN_PARAMS.has(p.key));
 
   return (
     <Section title={t('shape.title')} step={1} tour="shape">
@@ -107,92 +118,84 @@ export function ShapePanel() {
             type="button"
             role="tab"
             aria-selected={activeCategory === cat}
-            className={[cat === 'ai' ? 'tab-ai' : '', activeCategory === cat ? 'active' : ''].filter(Boolean).join(' ')}
-            data-tour={cat === 'ai' ? 'ai' : undefined}
+            className={activeCategory === cat ? 'active' : ''}
             onClick={() => {
               if (cat !== activeCategory) track('shape_tab_viewed', { tab: cat, previous_tab: activeCategory });
               setCategory(cat);
-              // The AI creator needs the room: the panels below it step aside.
-              if (cat === 'ai') collapseSections('details');
             }}
           >
-            {cat === 'ai' && (
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M6.5 1.5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7L1.5 6.5l3.7-1.3ZM12.5 9l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z" />
-              </svg>
-            )}
             <span>{t(`shape.categories.${cat}`)}</span>
           </button>
         ))}
       </div>
 
-      {activeCategory === 'ai' && AiShapePanel ? (
-        <Suspense fallback={<p className="hint">{t('common.loading')}</p>}>
-          <AiShapePanel />
-        </Suspense>
-      ) : (
-        <>
-          <div className="shape-grid" role="radiogroup" aria-label={t('shape.title')}>
-            {shapesInCategory.map((s) => {
-              const tile = (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={s.id === shape.id}
-                  className={s.id === shape.id ? 'active' : ''}
-                  onClick={() => {
-                    setShape(s.id);
-                    track('shape_selected', { shape_id: s.id, shape_category: categoryOfShape(s.id), source: 'picker' });
-                  }}
-                >
-                  <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
-                    <path d={shapeIcon(s.id, ICON)} />
-                  </svg>
-                  <span>{shapeName(t, s)}</span>
-                </button>
-              );
-              if (activeCategory !== 'custom') return tile;
-              return (
-                <div key={s.id} className="shape-tile">
-                  {tile}
-                  <button
-                    type="button"
-                    className="shape-delete"
-                    disabled={deletingId !== null}
-                    aria-label={t('common.deleteNamed', { name: shapeName(t, s) })}
-                    title={t('shape.deleteFromMine')}
-                    onClick={() => void onDeleteCustom(s)}
-                  >
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M4 4l8 8M12 4l-8 8" />
-                    </svg>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          {activeCategory === 'custom' && deleteError && (
-            <p className="hint warning" role="alert">
-              {deleteError}
-            </p>
-          )}
-          {shapeHint(t, def) && <p className="hint">{shapeHint(t, def)}</p>}
-          {def.params.map((p) => (
-            <NumberField
-              key={`${shape.id}:${p.key}`}
-              label={paramLabel(t, p.label)}
-              value={shape.params[p.key]}
-              min={p.min}
-              max={p.max}
-              step={p.step}
-              unit={p.unit ?? 'mm'}
-              onChange={(v) => {
-                setShapeParam(p.key, v);
-                trackSetting('shape', p.key);
+      <div className="shape-grid" role="radiogroup" aria-label={t('shape.title')}>
+        {shapesInCategory.map((s) => {
+          const tile = (
+            <button
+              key={s.id}
+              type="button"
+              role="radio"
+              aria-checked={s.id === shape.id}
+              className={s.id === shape.id ? 'active' : ''}
+              onClick={() => {
+                setShape(s.id);
+                track('shape_selected', { shape_id: s.id, shape_category: categoryOfShape(s.id), source: 'picker' });
               }}
-            />
-          ))}
+            >
+              <svg viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">
+                <path d={shapeIcon(s.id, ICON)} />
+              </svg>
+              <span>{shapeName(t, s)}</span>
+            </button>
+          );
+          if (activeCategory !== 'custom') return tile;
+          return (
+            <div key={s.id} className="shape-tile">
+              {tile}
+              <button
+                type="button"
+                className="shape-delete"
+                disabled={deletingId !== null}
+                aria-label={t('common.deleteNamed', { name: shapeName(t, s) })}
+                title={t('shape.deleteFromMine')}
+                onClick={() => void onDeleteCustom(s)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                </svg>
+              </button>
+            </div>
+          );
+        })}
+        {connected && (
+          <a className="ai-tile" data-tour="ai" {...onLink('create')}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.5 1.5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7L1.5 6.5l3.7-1.3ZM12.5 9l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z" />
+            </svg>
+            <span>{t('shape.createWithAi')}</span>
+          </a>
+        )}
+      </div>
+      {activeCategory === 'custom' && deleteError && (
+        <p className="hint warning" role="alert">
+          {deleteError}
+        </p>
+      )}
+      {shapeHint(t, def) && <p className="hint">{shapeHint(t, def)}</p>}
+      {main.map(slider)}
+      <MoreSettings changed={changedCount([base, true], ...(base ? [[thickness, LIMITS.thickness.default] as const] : []), ...rest.map((p) => [shape.params[p.key], p.default] as const))}>
+        {rest.map(slider)}
+        <Switch
+          label={t('shape.base')}
+          checked={base}
+          onChange={(v) => {
+            setBase(v);
+            trackSetting('shape', 'base');
+          }}
+          hint={base ? undefined : t('shape.baseHint')}
+        />
+        {base && (
           <NumberField
             label={t('shape.thickness')}
             value={thickness}
@@ -202,8 +205,8 @@ export function ShapePanel() {
               trackSetting('shape', 'thickness');
             }}
           />
-        </>
-      )}
+        )}
+      </MoreSettings>
     </Section>
   );
 }
@@ -282,6 +285,7 @@ export function TextPanel({ preview }: { preview: Preview }) {
   const alignable = useStore((s) => getShape(s.spec.shape.id).wrap !== undefined || frameOf(s.spec).area?.round !== true);
   // A tag cut around its text has no spare room to pad or shift the text in.
   const wraps = useStore((s) => getShape(s.spec.shape.id).wrap !== undefined);
+  const base = useStore((s) => s.spec.base);
   const { setText, setBatch } = useStore.getState();
   const info = preview.batch;
 
@@ -374,58 +378,69 @@ export function TextPanel({ preview }: { preview: Preview }) {
             : undefined
         }
       />
-      <Segmented
-        label={t('text.style')}
-        value={text.mode}
-        options={MODES.map((mode) => ({ value: mode, label: t(`text.modes.${mode}`) }))}
-        onChange={(v) => {
-          setText({ mode: v });
-          track('text_style_selected', { text_style: v });
-        }}
-        hint={t(`text.modeHints.${text.mode}`)}
-      />
-      <NumberField
-        label={t(`text.heightLabels.${text.mode}`)}
-        value={text.height}
-        {...LIMITS.textHeight}
-        onChange={(v) => {
-          setText({ height: v });
-          trackSetting('text', 'height');
-        }}
-      />
-      {alignable && (
+      {/* Without a plate there is nothing to cut the text into: it is what stands on the bed. */}
+      {base && (
         <Segmented
-          label={t('text.align')}
-          value={text.align}
-          options={ALIGNS.map((align) => ({ value: align, label: t(`text.aligns.${align}`) }))}
+          label={t('text.style')}
+          value={text.mode}
+          options={MODES.map((mode) => ({ value: mode, label: t(`text.modes.${mode}`) }))}
           onChange={(v) => {
-            setText({ align: v });
-            trackSetting('text', 'align');
+            setText({ mode: v });
+            track('text_style_selected', { text_style: v });
           }}
+          hint={t(`text.modeHints.${text.mode}`)}
         />
       )}
-      {!wraps && (
-        <>
-          <NumberField
-            label={t('text.padding')}
-            value={text.padding}
-            {...LIMITS.padding}
+      <MoreSettings
+        changed={changedCount(
+          [text.height, LIMITS.textHeight.default],
+          ...(alignable ? [[text.align, 'center'] as const] : []),
+          ...(wraps ? [] : [[text.padding, LIMITS.padding.default] as const, [text.offsetY, LIMITS.offsetY.default] as const]),
+        )}
+      >
+        <NumberField
+          label={t(`text.heightLabels.${base ? text.mode : 'bare'}`)}
+          value={text.height}
+          {...LIMITS.textHeight}
+          onChange={(v) => {
+            setText({ height: v });
+            trackSetting('text', 'height');
+          }}
+        />
+        {alignable && (
+          <Segmented
+            label={t('text.align')}
+            value={text.align}
+            options={ALIGNS.map((align) => ({ value: align, label: t(`text.aligns.${align}`) }))}
             onChange={(v) => {
-              setText({ padding: v });
-              trackSetting('text', 'padding');
+              setText({ align: v });
+              trackSetting('text', 'align');
             }}
           />
-          <NumberField
-            label={t('text.offset')}
-            value={text.offsetY}
-            {...LIMITS.offsetY}
-            onChange={(v) => {
-              setText({ offsetY: v });
-              trackSetting('text', 'offset');
-            }}
-          />
-        </>
-      )}
+        )}
+        {!wraps && (
+          <>
+            <NumberField
+              label={t('text.padding')}
+              value={text.padding}
+              {...LIMITS.padding}
+              onChange={(v) => {
+                setText({ padding: v });
+                trackSetting('text', 'padding');
+              }}
+            />
+            <NumberField
+              label={t('text.offset')}
+              value={text.offsetY}
+              {...LIMITS.offsetY}
+              onChange={(v) => {
+                setText({ offsetY: v });
+                trackSetting('text', 'offset');
+              }}
+            />
+          </>
+        )}
+      </MoreSettings>
     </Section>
   );
 }
@@ -434,9 +449,17 @@ export function TextPanel({ preview }: { preview: Preview }) {
 export function BackPanel({ preview }: { preview: Preview }) {
   const { t } = useTranslation();
   const { text, qr, mode, depth, offsetY } = useStore((s) => s.spec.back);
+  const base = useStore((s) => s.spec.base);
   const { setBack, setBackText, setBackQr } = useStore.getState();
   const made = preview.model.back;
 
+  if (!base) {
+    return (
+      <Section title={t('back.title')} step={3} collapseGroup="details" tour="back">
+        <p className="hint">{t('back.noBase')}</p>
+      </Section>
+    );
+  }
   return (
     <Section title={t('back.title')} step={3} collapseGroup="details" tour="back" onUse={() => useView.getState().show('back')}>
       <Switch
@@ -467,16 +490,8 @@ export function BackPanel({ preview }: { preview: Preview }) {
             />
             <p className="hint">{t('back.qrHint')}</p>
           </div>
-          <NumberField
-            label={t('back.qrSize')}
-            value={qr.size}
-            {...LIMITS.qrSize}
-            onChange={(v) => {
-              setBackQr({ size: v });
-              trackSetting('back', 'qr_size');
-            }}
-            hint={made.qrSize !== null && Math.abs(made.qrSize - qr.size) >= 0.05 ? t('back.qrResized', { size: mm(made.qrSize) }) : undefined}
-          />
+          {/* What became of the size asked for is said whether or not the size is in sight. */}
+          {made.qrSize !== null && Math.abs(made.qrSize - qr.size) >= 0.05 && <p className="hint">{t('back.qrResized', { size: mm(made.qrSize) })}</p>}
         </div>
       )}
 
@@ -516,39 +531,62 @@ export function BackPanel({ preview }: { preview: Preview }) {
               track('font_selected', { font_id: fontId, side: 'back', reason });
             }}
           />
-          <NumberField
-            label={t('text.size')}
-            value={text.size}
-            {...LIMITS.backTextSize}
-            onChange={(v) => {
-              setBackText({ size: v });
-              trackSetting('back', 'size');
-            }}
-            hint={made.textShrunk && made.textSize ? t('text.shrunk', { size: mm(made.textSize) }) : undefined}
-          />
-          <Segmented
-            label={t('text.align')}
-            value={text.align}
-            options={ALIGNS.map((align) => ({ value: align, label: t(`text.aligns.${align}`) }))}
-            onChange={(v) => {
-              setBackText({ align: v });
-              trackSetting('back', 'align');
-            }}
-          />
-          <NumberField
-            label={t('text.padding')}
-            value={text.padding}
-            {...LIMITS.backPadding}
-            onChange={(v) => {
-              setBackText({ padding: v });
-              trackSetting('back', 'padding');
-            }}
-          />
+          {made.textShrunk && made.textSize && <p className="hint">{t('text.shrunk', { size: mm(made.textSize) })}</p>}
         </div>
       )}
 
       {(qr.enabled || text.enabled) && (
-        <>
+        <MoreSettings
+          changed={changedCount(
+            ...(qr.enabled ? [[qr.size, LIMITS.qrSize.default] as const] : []),
+            ...(text.enabled ? [[text.size, LIMITS.backTextSize.default] as const, [text.align, 'center'] as const, [text.padding, LIMITS.backPadding.default] as const] : []),
+            [mode, 'inlay'],
+            [depth, LIMITS.backDepth.default],
+            [offsetY, LIMITS.offsetY.default],
+          )}
+        >
+          {qr.enabled && (
+            <NumberField
+              label={t('back.qrSize')}
+              value={qr.size}
+              {...LIMITS.qrSize}
+              onChange={(v) => {
+                setBackQr({ size: v });
+                trackSetting('back', 'qr_size');
+              }}
+            />
+          )}
+          {text.enabled && (
+            <>
+              <NumberField
+                label={t('text.size')}
+                value={text.size}
+                {...LIMITS.backTextSize}
+                onChange={(v) => {
+                  setBackText({ size: v });
+                  trackSetting('back', 'size');
+                }}
+              />
+              <Segmented
+                label={t('text.align')}
+                value={text.align}
+                options={ALIGNS.map((align) => ({ value: align, label: t(`text.aligns.${align}`) }))}
+                onChange={(v) => {
+                  setBackText({ align: v });
+                  trackSetting('back', 'align');
+                }}
+              />
+              <NumberField
+                label={t('text.padding')}
+                value={text.padding}
+                {...LIMITS.backPadding}
+                onChange={(v) => {
+                  setBackText({ padding: v });
+                  trackSetting('back', 'padding');
+                }}
+              />
+            </>
+          )}
           <Segmented
             label={t('text.style')}
             value={mode}
@@ -577,7 +615,7 @@ export function BackPanel({ preview }: { preview: Preview }) {
               trackSetting('back', 'offset');
             }}
           />
-        </>
+        </MoreSettings>
       )}
     </Section>
   );
@@ -591,9 +629,10 @@ export function ExtrasPanel() {
   const hole = useStore((s) => s.spec.hole);
   const border = useStore((s) => s.spec.border);
   const mirror = useStore((s) => s.spec.mirror);
+  const base = useStore((s) => s.spec.base);
   const { setHole, setBorder, setMirror } = useStore.getState();
   const def = getShape(shapeId);
-  const canHole = def.holeAnchors.length > 0;
+  const canHole = base && def.holeAnchors.length > 0;
   const canBorder = def.border !== false;
   const holeOptions = ANCHOR_ORDER.filter((a) => def.holeAnchors.includes(a)).map((a) => ({ value: a, label: t(`extras.anchors.${a}`) }));
 
@@ -607,47 +646,8 @@ export function ExtrasPanel() {
           setHole({ enabled: v });
           track('mounting_hole_toggled', { enabled: v });
         }}
-        hint={canHole ? undefined : t('extras.noHoleRoom')}
+        hint={canHole ? undefined : t(base ? 'extras.noHoleRoom' : 'extras.holeNoBase')}
       />
-      {hole.enabled && canHole && (
-        <div className="sub-controls">
-          {!def.wrap && (
-            <Segmented
-              label={t('extras.holeStyle')}
-              value={hole.style}
-              options={[
-                { value: 'inside', label: t('extras.holeInside') },
-                { value: 'loop', label: t('extras.holeLoop') },
-              ]}
-              onChange={(v) => {
-                setHole({ style: v });
-                trackSetting('extras', 'hole_style');
-              }}
-            />
-          )}
-          <NumberField
-            label={t('extras.holeDiameter')}
-            value={hole.diameter}
-            {...LIMITS.holeDiameter}
-            onChange={(v) => {
-              setHole({ diameter: v });
-              trackSetting('extras', 'hole_diameter');
-            }}
-          />
-          {holeOptions.length > 1 && (
-            <Segmented
-              label={t('extras.holePosition')}
-              value={hole.anchor}
-              options={holeOptions}
-              onChange={(v) => {
-                setHole({ anchor: v });
-                trackSetting('extras', 'hole_position');
-              }}
-            />
-          )}
-        </div>
-      )}
-
       <Switch
         label={t('extras.border')}
         checked={border.enabled && canBorder}
@@ -658,46 +658,95 @@ export function ExtrasPanel() {
         }}
         hint={canBorder ? undefined : t('extras.noBorderRoom')}
       />
-      {border.enabled && canBorder && (
-        <div className="sub-controls">
-          <NumberField
-            label={t('extras.borderWidth')}
-            value={border.width}
-            {...LIMITS.borderWidth}
-            onChange={(v) => {
-              setBorder({ width: v });
-              trackSetting('extras', 'border_width');
-            }}
-          />
-          <NumberField
-            label={t('extras.borderHeight')}
-            value={border.height}
-            {...LIMITS.borderHeight}
-            onChange={(v) => {
-              setBorder({ height: v });
-              trackSetting('extras', 'border_height');
-            }}
-          />
-          <Switch
-            label={t('extras.matchTextColour')}
-            checked={border.matchTextColour}
-            onChange={(v) => {
-              setBorder({ matchTextColour: v });
-              trackSetting('extras', 'border_colour');
-            }}
-          />
-        </div>
-      )}
-
-      <Switch
-        label={t('extras.mirror')}
-        checked={mirror}
-        onChange={(v) => {
-          setMirror(v);
-          track('stamp_mirror_toggled', { enabled: v });
-        }}
-        hint={t('extras.mirrorHint')}
-      />
+      <MoreSettings
+        changed={changedCount(
+          ...(hole.enabled && canHole
+            ? [[hole.diameter, LIMITS.holeDiameter.default] as const, [hole.style, def.defaultHole?.style ?? 'inside'] as const, [hole.anchor, def.holeAnchors[0]] as const]
+            : []),
+          ...(border.enabled && canBorder
+            ? [[border.width, LIMITS.borderWidth.default] as const, [border.height, LIMITS.borderHeight.default] as const, [border.matchTextColour, false] as const]
+            : []),
+          [mirror, false],
+        )}
+      >
+        {hole.enabled && canHole && (
+          <>
+            {!def.wrap && (
+              <Segmented
+                label={t('extras.holeStyle')}
+                value={hole.style}
+                options={[
+                  { value: 'inside', label: t('extras.holeInside') },
+                  { value: 'loop', label: t('extras.holeLoop') },
+                ]}
+                onChange={(v) => {
+                  setHole({ style: v });
+                  trackSetting('extras', 'hole_style');
+                }}
+              />
+            )}
+            <NumberField
+              label={t('extras.holeDiameter')}
+              value={hole.diameter}
+              {...LIMITS.holeDiameter}
+              onChange={(v) => {
+                setHole({ diameter: v });
+                trackSetting('extras', 'hole_diameter');
+              }}
+            />
+            {holeOptions.length > 1 && (
+              <Segmented
+                label={t('extras.holePosition')}
+                value={hole.anchor}
+                options={holeOptions}
+                onChange={(v) => {
+                  setHole({ anchor: v });
+                  trackSetting('extras', 'hole_position');
+                }}
+              />
+            )}
+          </>
+        )}
+        {border.enabled && canBorder && (
+          <>
+            <NumberField
+              label={t('extras.borderWidth')}
+              value={border.width}
+              {...LIMITS.borderWidth}
+              onChange={(v) => {
+                setBorder({ width: v });
+                trackSetting('extras', 'border_width');
+              }}
+            />
+            <NumberField
+              label={t('extras.borderHeight')}
+              value={border.height}
+              {...LIMITS.borderHeight}
+              onChange={(v) => {
+                setBorder({ height: v });
+                trackSetting('extras', 'border_height');
+              }}
+            />
+            <Switch
+              label={t('extras.matchTextColour')}
+              checked={border.matchTextColour}
+              onChange={(v) => {
+                setBorder({ matchTextColour: v });
+                trackSetting('extras', 'border_colour');
+              }}
+            />
+          </>
+        )}
+        <Switch
+          label={t('extras.mirror')}
+          checked={mirror}
+          onChange={(v) => {
+            setMirror(v);
+            track('stamp_mirror_toggled', { enabled: v });
+          }}
+          hint={t('extras.mirrorHint')}
+        />
+      </MoreSettings>
     </Section>
   );
 }

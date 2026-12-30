@@ -8,7 +8,7 @@ export interface StoredItem {
   /** The name it is stored under. */
   key: string;
   /** Which sentence of the privacy page says what it is. */
-  what: 'design' | 'language' | 'tour' | 'artworks' | 'library' | 'session' | 'ticket';
+  what: 'design' | 'language' | 'tour' | 'artworks' | 'library' | 'session' | 'ticket' | 'return';
   /** Only kept by a build with a backend. */
   connected?: true;
 }
@@ -22,4 +22,6 @@ export const STORED: StoredItem[] = [
   // The sign-in service names it after the project it belongs to.
   { key: 'sb-…-auth-token', what: 'session', connected: true },
   { key: 'tag-generator:claim-ticket:v1', what: 'ticket', connected: true },
+  // Kept for the length of a trip to the sign-in service and back.
+  { key: 'tag-generator:return:v1', what: 'return', connected: true },
 ];

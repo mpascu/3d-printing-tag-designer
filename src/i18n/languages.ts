@@ -64,13 +64,18 @@ export function matchLanguage(tags: readonly string[]): LanguageId | null {
 }
 
 /**
- * The pages of the site. The app is the site itself; any other page is a
- * folder inside each language's own: `/privacy/`, `/de/privacy/`.
+ * The pages of the site. The first is the site's own address; any other is a
+ * folder inside each language's own: `/gallery/`, `/de/gallery/`. A build with
+ * no backend has only the first, which is then the Workshop, and the privacy
+ * page: the ones marked `connected` are not made.
  */
 export const PAGES = [
   { id: 'app', slug: '' },
+  { id: 'gallery', slug: 'gallery', connected: true },
+  { id: 'create', slug: 'ai-creator', connected: true },
+  { id: 'workshop', slug: 'workshop', connected: true },
   { id: 'privacy', slug: 'privacy' },
-] as const;
+] as const satisfies readonly { id: string; slug: string; connected?: true }[];
 
 export type PageId = (typeof PAGES)[number]['id'];
 

@@ -12,6 +12,7 @@
             "size": 90
           }
         },
+        "base": true,
         "thickness": 3,
         "text": {
           "content": "Basil",
@@ -85,6 +86,7 @@
             "size": 90
           }
         },
+        "base": true,
         "thickness": 3,
         "text": {
           "content": "3dtag.app",
@@ -147,6 +149,7 @@
             "size": 60
           }
         },
+        "base": true,
         "thickness": 1.8,
         "text": {
           "content": "MARCEL",
@@ -210,6 +213,7 @@
             "smoothing": 2
           }
         },
+        "base": true,
         "thickness": 1.8,
         "text": {
           "content": "John Doe",
@@ -273,6 +277,7 @@
             "width": 16
           }
         },
+        "base": true,
         "thickness": 1.8,
         "text": {
           "content": "Parry Hotter",
@@ -335,6 +340,7 @@
             "size": 100
           }
         },
+        "base": true,
         "thickness": 3,
         "text": {
           "content": "MARC",
@@ -397,6 +403,7 @@
             "size": 70
           }
         },
+        "base": true,
         "thickness": 3,
         "text": {
           "content": "TOBY",

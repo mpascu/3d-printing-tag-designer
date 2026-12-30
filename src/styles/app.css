@@ -349,23 +349,6 @@ textarea {
   animation: backdrop-in 0.2s ease-out;
 }
 
-/*
- * Opened by the tour, to be looked at beside its card. The tour brings its own
- * shadow, and the footer stays clear because its buttons are part of the step.
- */
-.modal-backdrop.guided {
-  background: transparent;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 92px 24px 0;
-}
-
-.modal-backdrop.guided .modal {
-  /* Leaves the card its own width and the gaps around it. */
-  width: min(680px, calc(100vw - 402px));
-  max-height: calc(100vh - 242px);
-}
-
 /* The page behind an open dialog stays where it is. */
 html:has(.modal-backdrop) body {
   overflow: hidden;
@@ -456,155 +439,6 @@ html:has(.modal-backdrop) body {
   color: var(--warning);
   font-size: 14px;
   font-weight: 500;
-}
-
-.design-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.design-item {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--chip);
-}
-
-.design-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.design-thumb-btn {
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--stage);
-  cursor: pointer;
-  flex-shrink: 0;
-  overflow: hidden;
-  transition: border-color 0.15s, transform 0.15s;
-}
-
-.design-thumb-btn:hover:not(:disabled) {
-  border-color: var(--accent-strong);
-  transform: translateY(-1px);
-}
-
-.design-thumb {
-  width: 96px;
-  height: 62px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 320px;
-}
-
-/* Tilted back and turned a little to the side, like the opening view of the 3D viewer. */
-.design-thumb svg {
-  transform: scale(0.92) rotateX(30deg) rotateZ(12deg);
-  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
-}
-
-.design-thumb-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.design-thumb-plate {
-  stroke: rgba(0, 0, 0, 0.18);
-  stroke-width: 0.8;
-}
-
-.design-thumb-text {
-  font-family: var(--font-tight);
-}
-
-.design-thumb-fallback {
-  width: 42px;
-  height: 42px;
-  fill: var(--icon);
-}
-
-.design-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1 1 180px;
-}
-
-.design-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.design-name {
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.design-badge {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  flex-shrink: 0;
-}
-
-.design-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.design-rename-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  width: 100%;
-}
-
-.design-rename-form input {
-  flex: 1 1 180px;
-}
-
-.design-subpanel {
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.design-share-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-}
-
-.design-share-row input {
-  flex: 1 1 220px;
-  font-size: 13px;
 }
 
 /* ── Characters the font cannot draw ── */
@@ -1483,224 +1317,11 @@ input[type='range']::-moz-range-thumb {
   outline-offset: -2px;
 }
 
-/* The AI tab keeps the plain tab look, with a sparkle icon and the download button's reflex in the primary colour. */
-.shape-tabs button.tab-ai {
-  position: relative;
-  overflow: hidden;
-  gap: 5px;
-}
-
-.shape-tabs button.tab-ai > * {
-  position: relative;
-  z-index: 1;
-}
-
-.shape-tabs button.tab-ai svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  fill: currentColor;
-}
-
-.shape-tabs button.tab-ai::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 40%;
-  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--brand-primary) 55%, transparent) 50%, transparent);
-  transform: translateX(-140%) skewX(-18deg);
-  animation: reflex 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.shape-tabs button.tab-ai:hover::after {
-  animation: reflex-once 0.7s ease-out;
-}
-
-/* ── AI Generated shape design ── */
-.ai-shape-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Both are ordinary buttons (primary and ghost) stretched across the panel. */
-.ai-generate-btn,
-.ai-save-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.ai-svg-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 136px;
-  padding: 16px;
-  border: 1px dashed var(--field-line);
-  border-radius: var(--radius);
-  background: var(--stage);
-  color: var(--on-stage);
-  font-size: 13px;
-  text-align: center;
-}
-
-.ai-svg-preview svg {
-  width: 40px;
-  height: 40px;
-  fill: none;
-  stroke: var(--on-stage);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The generate button is a download-style primary button (see button.primary). Its sparkle is filled, not stroked. */
-.primary-label svg.ai-generate-icon {
-  fill: currentColor;
-  stroke: none;
-}
-
-/* Waiting for the AI: a spinner in place of the sparkle, and the reflex passing through without pause. */
-button.primary.ai-generate-btn.is-loading {
-  cursor: progress;
-  opacity: 0.9;
-}
-
-button.primary.ai-generate-btn.is-loading::after {
-  display: block;
-  animation: reflex-once 1.4s ease-in-out infinite;
-}
-
-.ai-spinner {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: ai-spin 0.8s linear infinite;
-}
-
 @keyframes ai-spin {
   to {
     transform: rotate(360deg);
   }
-}
-
-.ai-svg-preview img.ai-preview-drawn {
-  width: 100%;
-  height: 124px;
-  object-fit: contain;
-  display: block;
-}
-
-.ai-kept-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.ai-kept-item {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  overflow: hidden;
-}
-
-.ai-kept-item.active {
-  border-color: var(--accent-strong);
-  background: var(--accent-soft);
-}
-
-.ai-kept-select {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
-
-.ai-kept-select svg {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  fill: var(--icon);
-}
-
-.ai-kept-item.active .ai-kept-select svg {
-  fill: var(--accent-ink);
-}
-
-.ai-kept-select span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ai-saved-badge {
-  flex-shrink: 0;
-  margin-right: 6px;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.ai-kept-remove {
-  border: 0;
-  border-left: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  align-self: stretch;
-  padding: 6px 10px;
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
-}
-
-.ai-kept-remove svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.ai-kept-remove:hover:not(:disabled) {
-  color: var(--warning);
-  background: color-mix(in srgb, var(--warning) 9%, var(--paper));
-}
-
-.ai-kept-remove:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-/* ── Shape picker: crisp square buttons with icon and name ── */
+}/* ── Shape picker: crisp square buttons with icon and name ── */
 .shape-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2014,25 +1635,20 @@ button.primary.ai-generate-btn.is-loading::after {
   min-width: 0;
 }
 
-/* Holds Save design and My designs in connected builds; its buttons sit in the same row. */
-.export-cloud-actions {
-  display: contents;
-}
-
 .export-file-actions .ghost {
   min-width: 34px;
   justify-content: center;
 }
 
-/* As the footer narrows, the file buttons drop to icons first, then the saving ones. */
+/* As the footer narrows, the file buttons drop to icons. Saving and publishing keep their words. */
 @container (max-width: 1060px) {
-  .export-file-actions > .ghost .ghost-label {
+  .export-file-actions .ghost:not(.worded, .new-tag) .ghost-label {
     display: none;
   }
 }
 
-@container (max-width: 760px) {
-  .export-file-actions .ghost-label {
+@container (max-width: 860px) {
+  .export-file-actions .new-tag .ghost-label {
     display: none;
   }
 }
@@ -2652,7 +2268,7 @@ a.brandmark {
   }
 
   /* The file buttons keep their icons; there is no room for the words. */
-  .ghost-label {
+  .ghost:not(.worded) .ghost-label {
     display: none;
   }
 
@@ -2789,8 +2405,4 @@ a.brandmark {
     animation: none !important;
   }
 
-  /* The spinner alone says the button is working. */
-  button.primary.ai-generate-btn.is-loading::after {
-    display: none;
   }
-}

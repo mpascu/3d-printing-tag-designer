@@ -27,19 +27,59 @@ The mode is decided when the app is built.
   shown or downloaded. Every editing, preview, design file and export feature
   works.
 - **Connected** is a build with `VITE_API_URL`, `VITE_SUPABASE_URL` and
-  `VITE_SUPABASE_PUBLISHABLE_KEY` set. It enables saving designs, sharing them
-  by link (`?d=<id>`), signing in with Google or email and password, and the
-  "AI Creator" tab. Everything that works in static mode keeps working if the
-  backend cannot be reached.
+  `VITE_SUPABASE_PUBLISHABLE_KEY` set. It adds the pages around the Workshop
+  (Home, the gallery and the AI Creator), saving designs, sharing them by link
+  (`?d=<id>`), publishing them, and signing in with Google or email and
+  password. Everything that works in static mode keeps working if the backend
+  cannot be reached.
 
-  For signed-in users, your email address (and Google display name, if used)
-  and your saved designs are stored in the US. You can delete your account and
-  everything in it at any time from the account menu.
+  For signed-in users, your email address (and Google display name, if used),
+  your saved designs and the ones you publish are stored in the US. You can
+  delete your account and everything in it at any time from the account menu.
 
 `src/backend/mode.ts` is the one place that says which mode a build is in.
 Code that talks to the backend or Supabase is loaded on demand only in
 connected builds, so static builds do not include it. See
 [`.env.example`](.env.example) for the settings.
+
+## The pages
+
+| Address | Page | What it is for |
+|---|---|---|
+| `/` | Home | Type a name, see it on tags, and pick where to start |
+| `/gallery/` | Gallery | Published designs, the ones you like, and "My designs" |
+| `/ai-creator/` | AI Creator | Draw a shape from words or a photo, then ask for changes |
+| `/workshop/` | Workshop | The editor, with every setting |
+
+Each is also under every language, such as `/de/gallery/`, and the build writes
+an `index.html` with its own title and description for all of them. A static
+build has one page, the Workshop, at `/`. `src/state/route.ts` says which
+address is which page; `src/App.tsx` loads a page's code when it is first
+opened. The state is kept while moving between pages, so nothing is lost.
+
+What is common to these pages is in `src/styles/site.css`; the Workshop and the
+shared controls are in `src/styles/app.css`.
+
+### Starting a tag
+
+Everything that opens in the Workshop goes through `src/state/opening.ts`: a
+new tag, a design from the gallery, a saved one, a drawing. If the tag that is
+open has changes that are nowhere else, it asks first.
+
+A **preset** says what a tag is made for (a keychain, a business card, a print
+to iron on a T-shirt) and is a set of starting values: thickness, text height,
+shape, hole and so on. It changes nothing afterwards, and a drawing made with
+AI does not depend on it. `src/model/presets.ts` has the ones that come with
+the app and `sanitizePreset`, which every preset from a backend goes through.
+In a connected build the backend's list is used, and the built-in one when it
+cannot be reached.
+
+### The gallery
+
+Published designs are copies: changing or deleting your own does not change
+them. Your text can be replaced with sample text before publishing, and what a
+QR code holds is always left out. The pictures are drawn from outlines
+(`src/model/flat.ts`), never from artwork as it arrived.
 
 ## Design files
 
@@ -70,9 +110,7 @@ a touch screen gets neither the tour nor the button.
 - **What a step points at.** Whatever carries `data-tour="<step>"` on the page.
   How the light and the card are set for each step is in `src/ui/Tour.tsx`.
 - **Things it opens.** The step about the back turns the tag over, and the one
-  about saved designs opens "My designs", where everyone finds a few examples.
-  Those come with the app (`src/state/examples.json`) and are not saved in
-  anyone's account; opening one starts a new design.
+  about saved designs points at the buttons to save and publish.
 - **Once only.** Showing the tour is remembered under `tag-generator:tour:v1`.
   A browser that already holds a design from before the tour existed is not
   shown it either.
@@ -85,8 +123,8 @@ build writes an `index.html` for each, as it does for the languages. The page
 is `src/ui/PrivacyPage.tsx`, and its words are under `privacy` in the language
 files.
 
-- **It follows the build.** A static build has no section about accounts and
-  saved designs, and a build without the PostHog settings says it uses no
+- **It follows the build.** A static build has no section about accounts,
+  saved designs and the gallery, and a build without the PostHog settings says it uses no
   analytics. The section about advertising is there only when
   `VITE_GOOGLE_TAG_ID` is set.
 - **Who runs the site.** `operator` and `contactEmail` in
@@ -105,11 +143,14 @@ The page is a description of what the code does, not legal advice.
 ## Google Ads
 
 Set `VITE_GOOGLE_TAG_ID` (`AW-...`) when building, and the Google tag is put in
-the `<head>` of every page. Without it no tag is loaded. It is a build setting
-and not part of `brand.config.json` so that forks and local development do not
-report to the site's Google Ads account. The deploy workflow reads it from the
-repository variable of the same name. The code is `googleTag` in
-`vite.config.ts`.
+the `<head>` of every page. Without it no tag is loaded. Set
+`VITE_GOOGLE_ADS_SIGNUP_CONVERSION` (`AW-.../...`) as well to report new
+registrations (email or Google) as a Google Ads conversion. Both are build
+settings and not part of `brand.config.json` so that forks and local
+development do not report to the site's Google Ads account. The deploy workflow
+reads them from repository variables of the same names. The tag code is
+`googleTag` in `vite.config.ts`, and conversion reporting is in
+`src/analytics.ts`.
 
 ## Renaming the product
 
@@ -183,6 +224,8 @@ public/fonts/         typeface files (see the README there)
 src/
   i18n/               the interface's languages: the list, the files of words, and how one is chosen
   model/spec.ts       LabelSpec: the JSON description of one tag, its limits, and sanitizeSpec
+  model/presets.ts    presets: what a tag is made for, and the values to start from
+  model/flat.ts       a design seen from above, as outlines for small pictures
   model/document.ts   design documents: a tag, its colours and any custom artwork, as one JSON file
   model/text.ts       text syntax ("|", "//"), batch lists, file names
   model/build.ts      LabelSpec + font -> printable solids
@@ -190,10 +233,10 @@ src/
   geometry/           2D polygon tools, layout, boolean operations, solid building
   fonts/              font catalogue, loader, glyph outline parser
   export/             3MF and STL writers, downloads
-  state/              app state (zustand) and the preview hook
+  state/              app state (zustand), which page is shown, and the preview hook
   backend/            which mode the build is in; code that talks to a backend belongs here
   viewer/             three.js preview
-  ui/                 panels and controls
+  ui/                 pages, panels and controls
 tests/                vitest suites
 ```
 
@@ -214,6 +257,13 @@ make that work:
   many fonts draw letters from overlapping strokes.
 - Engraved and inlaid plates are built as one mesh with pockets, not as
   stacked slabs.
+
+### Tags without a base
+
+`spec.base: false` leaves the plate out, so only the text, the border and the
+drawing are printed, standing on the bed: a print to iron on fabric, for
+example. A plain shape with nothing on it is printed solid instead.
+It is a switch in the shape's "More settings".
 
 ### Export formats
 
@@ -297,16 +347,27 @@ otherwise behaves like the artwork shapes above. `registerArtwork` in
 
 ## AI shape generation
 
-In connected builds (`VITE_API_URL` configured), the **AI Creator** tab turns
-a short description (3 to 300 characters) into a custom artwork shape via the
-backend. A style (Bold, Line art or Detailed) and a "Leave room for text"
-switch are sent with the description. Generated shapes are validated on both client and server, previewed
-purely from computed outlines (raw SVG markup is never inserted into the page),
-and can be kept across sessions or exported in a design file.
+In connected builds the **AI Creator** turns a short description (3 to 300
+characters) or a photo into a custom artwork shape via the backend, and then
+changes it on request.
+
+- **Text to tag.** Up to three style tags, how heavy the lines are, and whether
+  to leave room for a name are sent with the description.
+- **Photo to tag.** The photo is made smaller in the browser, which also leaves
+  behind what a camera writes into its files, and is used for that one drawing.
+  The page offers this only when the backend says it can do it.
+- **Changes.** A conversation is a list of versions, each a drawing of its own.
+  A change starts from the version being looked at, not always the last one.
+
+Its state is in `src/state/creator.ts`. Shapes are validated on both client and
+server, previewed purely from computed outlines (raw SVG markup is never
+inserted into the page), and can be kept across sessions or exported in a
+design file. A drawing changes the open tag only when it is opened in the
+Workshop.
 
 A tag's full settings remain a plain JSON `LabelSpec` (`src/model/spec.ts`)
 passed through `sanitizeSpec`, so static builds continue to work entirely in
-the browser with no AI tab and no backend code downloaded.
+the browser with no backend code downloaded.
 
 ## Adding a font
 

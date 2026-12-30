@@ -1,5 +1,7 @@
 import type { DesignColours, DesignDocument } from '../model/document';
 import type { LabelSpec } from '../model/spec';
+import type { FlatDesign } from '../model/flat';
+import type { Preset } from '../model/presets';
 import type { ArtworkRecord } from '../shapes/artwork';
 import type { LibraryShapeRecord } from '../shapes/libraryCache';
 import i18n from '../i18n';
@@ -47,6 +49,10 @@ export interface QuotaStatus {
   limit: number;
   used: number;
   remaining: number;
+  /** Changes to drawings are counted apart from new ones. */
+  changes: { limit: number; used: number; remaining: number };
+  /** Whether a drawing can be made from a photo right now. */
+  photos: boolean;
   resetAt: string;
 }
 
@@ -59,6 +65,14 @@ export interface GeneratedArtwork {
   holeAnchors: ('top' | 'bottom' | 'left' | 'right')[];
   kept: boolean;
   createdAt: string;
+  /** A drawing and the changes made to it share one. */
+  threadId: string;
+  /** The version this one was made from. */
+  parentId: string | null;
+  style: ArtworkStyle | null;
+  textRoom: boolean | null;
+  tags: string[];
+  fromPhoto: boolean;
 }
 
 const baseUrl = () => (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
@@ -270,16 +284,35 @@ export interface GenerateChoices {
   style: ArtworkStyle;
   /** Whether the shape should leave a clear area for the tag's text. */
   textRoom: boolean;
+  /** Style tags, by slug. */
+  tags?: string[];
+}
+
+export interface Drawn {
+  artwork: GeneratedArtwork;
+  quota: QuotaStatus;
 }
 
 /** Generates a 2D SVG shape from a short prompt via the backend. */
-export function generateArtwork(prompt: string, choices: GenerateChoices): Promise<{ artwork: GeneratedArtwork; quota: QuotaStatus }> {
-  return request<{ artwork: GeneratedArtwork; quota: QuotaStatus }>('/api/artworks/generate', {
+export function generateArtwork(prompt: string, choices: GenerateChoices): Promise<Drawn> {
+  return request<Drawn>('/api/artworks/generate', {
     method: 'POST',
-    body: { prompt, style: choices.style, textRoom: choices.textRoom },
+    body: { prompt, style: choices.style, textRoom: choices.textRoom, ...(choices.tags?.length ? { tags: choices.tags } : {}) },
     auth: true,
     fallback: 'errors.generate',
   });
+}
+
+/** Makes a new version of one of the user's drawings. The version it starts from stays. */
+export function changeArtwork(id: string, change: { request: string; textRoom?: boolean }): Promise<Drawn> {
+  return request<Drawn>(`/api/artworks/${encodeURIComponent(id)}/change`, { method: 'POST', body: change, auth: true, fallback: 'errors.generate' });
+}
+
+export type PhotoResult = 'portrait' | 'silhouette';
+
+/** Draws what is in a photo, given as a `data:` URL. */
+export function drawPhoto(input: { image: string; result: PhotoResult; note: string; style: ArtworkStyle; textRoom: boolean }): Promise<Drawn> {
+  return request<Drawn>('/api/artworks/from-photo', { method: 'POST', body: input, auth: true, fallback: 'errors.generate' });
 }
 
 /** Lists the user's kept AI shapes if this browser already has an identity; returns empty without creating one. */
@@ -337,6 +370,89 @@ export async function getPublicLibrary(): Promise<LibraryShapeRecord[]> {
     fallback: 'errors.library',
   });
   return data.shapes;
+}
+
+// ── Gallery ──
+
+export interface Catalogue {
+  presets: Preset[];
+  styles: { slug: string; name: string }[];
+  /** Whether designs say how many people like them. */
+  showLikes: boolean;
+}
+
+export const getCatalogue = (): Promise<Catalogue> => request<Catalogue>('/api/catalogue', { fallback: 'errors.gallery' });
+
+export interface GalleryItem {
+  id: string;
+  name: string;
+  author: string;
+  preset: string | null;
+  styles: string[];
+  shapeId: string;
+  colours: DesignColours;
+  preview: FlatDesign | null;
+  publishedAt: string | null;
+  /** Left out unless like counts are shown. */
+  likes?: number;
+}
+
+export type GalleryStatus = 'waiting' | 'public' | 'rejected' | 'hidden';
+/** One the user sent themselves. */
+export interface OwnGalleryItem extends GalleryItem {
+  status: GalleryStatus;
+  createdAt: string;
+}
+
+export type GallerySort = 'popular' | 'newest' | 'likes';
+export interface GalleryQuery {
+  q?: string;
+  preset?: string;
+  styles?: string[];
+  sort?: GallerySort;
+  offset?: number;
+}
+
+const queryOf = ({ q, preset, styles, sort, offset }: GalleryQuery): string => {
+  const params = new URLSearchParams();
+  if (q?.trim()) params.set('q', q.trim());
+  if (preset) params.set('preset', preset);
+  if (styles?.length) params.set('styles', styles.join(','));
+  if (sort) params.set('sort', sort);
+  if (offset) params.set('offset', String(offset));
+  const query = params.toString();
+  return query ? `?${query}` : '';
+};
+
+export const listGallery = (query: GalleryQuery = {}): Promise<{ designs: GalleryItem[]; more: boolean }> => request(`/api/gallery${queryOf(query)}`, { fallback: 'errors.gallery' });
+
+/** What the user likes. Empty, without creating an identity, for someone who has none yet. */
+export async function listLiked(query: GalleryQuery = {}): Promise<{ ids: string[]; designs: GalleryItem[]; more: boolean }> {
+  if (!(await getAccessToken())) return { ids: [], designs: [], more: false };
+  return request(`/api/gallery/liked${queryOf(query)}`, { auth: true, fallback: 'errors.gallery' });
+}
+
+export async function listPublished(): Promise<OwnGalleryItem[]> {
+  if (!(await getAccessToken())) return [];
+  return (await request<{ designs: OwnGalleryItem[] }>('/api/gallery/mine', { auth: true, fallback: 'errors.gallery' })).designs;
+}
+
+/** One design with everything needed to open it. The user's own can be read before it is public. */
+export async function getGalleryDesign(id: string): Promise<{ design: GalleryItem & { status?: GalleryStatus }; document: DesignDocument }> {
+  return request(`/api/gallery/${encodeURIComponent(id)}`, { auth: (await getAccessToken()) !== null, fallback: 'errors.openDesign' });
+}
+
+export async function publishDesign(input: { document: DesignDocument; name: string; author: string; preset: string | null; styles: string[] }): Promise<OwnGalleryItem> {
+  return (await request<{ design: OwnGalleryItem }>('/api/gallery', { method: 'POST', body: input, auth: true, fallback: 'errors.publish' })).design;
+}
+
+export const unpublishDesign = (id: string): Promise<void> => request(`/api/gallery/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true, fallback: 'errors.unpublish' });
+export const setLiked = (id: string, liked: boolean): Promise<void> => request(`/api/gallery/${encodeURIComponent(id)}/like`, { method: liked ? 'PUT' : 'DELETE', auth: true, fallback: 'errors.like' });
+export const reportDesign = (id: string): Promise<void> => request(`/api/gallery/${encodeURIComponent(id)}/report`, { method: 'POST', auth: true, fallback: 'errors.report' });
+
+/** Tells the gallery that a design was opened in the Workshop or downloaded. Nobody waits for it, and it may fail. */
+export function countUse(id: string, kind: 'open' | 'download'): void {
+  void request(`/api/gallery/${encodeURIComponent(id)}/used`, { method: 'POST', body: { kind } }).catch(() => {});
 }
 
 /**

@@ -18,6 +18,11 @@ export type HoleStyle = 'inside' | 'loop';
 export interface LabelSpec {
   version: 1;
   shape: { id: string; params: Record<string, number> };
+  /**
+   * Whether there is a plate at all. Without one only what stands on it is
+   * made, from the print bed up: see `withoutBase` in build.ts.
+   */
+  base: boolean;
   /** Plate thickness in mm. */
   thickness: number;
   text: {
@@ -84,6 +89,7 @@ export function defaultSpec(): LabelSpec {
   return {
     version: 1,
     shape: { id: DEFAULT_SHAPE, params: defaultParams(DEFAULT_SHAPE) },
+    base: true,
     thickness: LIMITS.thickness.default,
     text: {
       content: 'Title | Subtitle',
@@ -187,6 +193,7 @@ export function sanitizeSpec(input: unknown, knownFonts?: readonly string[], ext
   return {
     version: 1,
     shape: { id: shapeId, params },
+    base: input.base !== false,
     thickness: clampTo(input.thickness, LIMITS.thickness),
     text: {
       content: typeof textIn.content === 'string' ? textIn.content.slice(0, MAX_TEXT_LENGTH) : base.text.content,
