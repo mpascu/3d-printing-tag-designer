@@ -536,6 +536,7 @@
     "publish": "Das Design konnte nicht veröffentlicht werden. Bitte versuche es erneut.",
     "report": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut.",
     "unpublish": "Das Design konnte nicht entfernt werden. Bitte versuche es erneut.",
+    "username": "Der Benutzername konnte nicht geladen oder gespeichert werden. Bitte versuche es erneut.",
     "api": {
       "design-limit": "Du hast die Höchstzahl gespeicherter Designs erreicht. Lösche eines, um ein weiteres zu speichern.",
       "design-limit-anonymous": "Du hast die Höchstzahl gespeicherter Designs erreicht. Melde dich an, um mehr zu speichern, oder lösche eines.",
@@ -563,9 +564,12 @@
       "photo-too-large": "Dieses Foto ist zu groß.",
       "photos-unavailable": "Zeichnen nach einem Foto ist gerade nicht verfügbar.",
       "waiting-limit": "Mehr Designs können bei dir nicht gleichzeitig auf Freigabe warten. Versuche es wieder, sobald wir uns einige angesehen haben.",
-      "bad-author": "Gib mit einem kurzen Namen an, von wem das Design ist.",
       "invalid-preset": "Diese Art von Schild gibt es nicht mehr.",
-      "invalid-tags": "Einen dieser Stile gibt es nicht mehr."
+      "invalid-tags": "Einen dieser Stile gibt es nicht mehr.",
+      "bad-username": "Dieser Benutzername ist zu kurz oder enthält unzulässige Zeichen.",
+      "username-taken": "Dieser Benutzername ist nicht verfügbar. Versuche einen anderen.",
+      "username-set": "Du hast bereits einen Benutzernamen.",
+      "username-required": "Wähle einen Benutzernamen, bevor du veröffentlichst."
     },
     "status": {
       "401": "Bitte melde dich dafür an.",
@@ -716,6 +720,14 @@
     "deleteBody": "Dein Konto, alle gespeicherten und veröffentlichten Designs, eigene Grafiken und Links zum Teilen werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
     "deleting": "Wird gelöscht…"
   },
+  "username": {
+    "title": "Wähle einen Benutzernamen",
+    "body": "Die Galerie zeigt ihn bei den Designs, die du veröffentlichst, statt deines Namens oder deiner E-Mail-Adresse.",
+    "label": "Benutzername",
+    "hint": "3 bis 20 Buchstaben (a–z), Ziffern, Punkte, Binde- oder Unterstriche. Du kannst ihn später nicht ändern.",
+    "save": "Benutzernamen speichern",
+    "later": "Nicht jetzt"
+  },
   "designs": {
     "save": "Design speichern",
     "saving": "Wird gespeichert…",
@@ -850,7 +862,7 @@
       "gallery": "Veröffentlichte Designs: eine Kopie des Designs, der Name, den du ihm gibst, und der Name, der auf deinen Wunsch als Urheber angezeigt wird. Sobald wir es freigegeben haben, kann jeder es sehen und verwenden. Der Inhalt eines QR-Codes wird nicht veröffentlicht, und du entscheidest, ob dein Text veröffentlicht wird. Außerdem speichern wir, welche Designs du likst oder meldest; andere können das nicht sehen.",
       "ai": "Mit KI erstellte Formen: Deine Beschreibung, die Änderungen, die du dir wünschst, und die dazu gewählten Optionen werden an einen KI-Dienst (Google Gemini oder QuiverAI) weitergegeben, der die Form zeichnet. Wir speichern sie und das Ergebnis und sehen sie uns möglicherweise an, um Missbrauch zu verhindern. Schreib deshalb keine persönlichen Angaben in eine Beschreibung. Um die Tageslimits durchzusetzen und um zu zählen, wie oft ein Design verwendet wird, speichern wir außerdem einen Einweg-Hash deiner IP-Adresse, nicht die Adresse selbst.",
       "photo": "Fotos: Ein Foto, das du auswählst, wird in deinem Browser verkleinert und nur für diese eine Zeichnung an Google Gemini weitergegeben. Wir speichern es nicht. Verwende kein Foto von einer Person, die dem nicht zugestimmt hat.",
-      "account": "Dein Konto, falls du dich anmeldest: deine E-Mail-Adresse und, bei der Anmeldung mit Google, der Name und das Profilbild, die Google uns gibt. Ein Passwort wird nur in gehashter Form gespeichert. Wir schicken dir E-Mails, um deine Adresse zu bestätigen und, wenn du es anforderst, um dein Passwort zurückzusetzen."
+      "account": "Dein Konto, falls du dich anmeldest: deine E-Mail-Adresse und, bei der Anmeldung mit Google, der Name und das Profilbild, die Google uns gibt. Ein Passwort wird nur in gehashter Form gespeichert. Wir schicken dir E-Mails, um deine Adresse zu bestätigen und, wenn du es anforderst, um dein Passwort zurückzusetzen. Wir speichern außerdem den Benutzernamen, den du wählst; bei veröffentlichten Designs kann ihn jeder sehen."
     },
     "where": {
       "title": "Wo es gespeichert wird",

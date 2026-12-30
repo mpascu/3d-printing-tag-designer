@@ -15,6 +15,8 @@ export const MAX_STORED_BYTES = 2_000_000;
 interface Entry {
   record: ArtworkRecord;
   usedAt: number;
+  /** Held only because the open design uses it: it is not one of "My shapes". There is one of these at most. */
+  unlisted?: true;
 }
 
 function storage(): Storage | null {
@@ -29,9 +31,9 @@ function read(): Entry[] {
   try {
     const saved: unknown = JSON.parse(storage()?.getItem(KEY) ?? '[]');
     if (!Array.isArray(saved)) return [];
-    return saved.flatMap((item: { record?: unknown; usedAt?: unknown } | null) => {
+    return saved.flatMap((item: { record?: unknown; usedAt?: unknown; unlisted?: unknown } | null) => {
       const record = cleanArtworkRecord(item?.record);
-      return record ? [{ record, usedAt: typeof item?.usedAt === 'number' ? item.usedAt : 0 }] : [];
+      return record ? [{ record, usedAt: typeof item?.usedAt === 'number' ? item.usedAt : 0, ...(item?.unlisted === true ? { unlisted: true as const } : {}) }] : [];
     });
   } catch {
     return [];
@@ -52,6 +54,7 @@ function write(): 'ok' | 'full' | 'failed' {
 }
 
 export const storedArtworks = (): ArtworkRecord[] => entries.map((entry) => entry.record);
+export const isStoredUnlisted = (id: string): boolean => entries.some((entry) => entry.record.id === id && entry.unlisted === true);
 
 /**
  * Stores an artwork as the most recently used. Older artwork is dropped to
@@ -60,7 +63,26 @@ export const storedArtworks = (): ArtworkRecord[] => entries.map((entry) => entr
  * what was dropped.
  */
 export function keepArtwork(record: ArtworkRecord, pinned: string | null = null, now = Date.now()): string[] {
-  entries = [...entries.filter((entry) => entry.record.id !== record.id), { record, usedAt: now }];
+  return store({ record, usedAt: now }, pinned);
+}
+
+/**
+ * Stores the artwork of the open design, which would otherwise be gone after
+ * a reload, in place of the last one held that way. Artwork that is stored
+ * already stays as it is. Returns the ids of what was dropped to make room.
+ */
+export function holdArtwork(record: ArtworkRecord, now = Date.now()): string[] {
+  if (entries.some((entry) => entry.record.id === record.id)) {
+    touchArtwork(record.id, now);
+    return [];
+  }
+  entries = entries.filter((entry) => !entry.unlisted);
+  return store({ record, usedAt: now, unlisted: true }, record.id);
+}
+
+function store(added: Entry, pinned: string | null): string[] {
+  const { record } = added;
+  entries = [...entries.filter((entry) => entry.record.id !== record.id), added];
   const dropped: string[] = [];
   const dropOldest = (): boolean => {
     const oldest = entries

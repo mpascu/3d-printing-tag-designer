@@ -543,6 +543,7 @@
     "publish": "Não foi possível publicar o projeto. Tente novamente.",
     "report": "Não foi possível enviar a denúncia. Tente novamente.",
     "unpublish": "Não foi possível remover o projeto. Tente novamente.",
+    "username": "Não foi possível carregar ou salvar o nome de usuário. Tente novamente.",
     "api": {
       "design-limit": "Você atingiu o limite de projetos salvos. Exclua um para salvar outro.",
       "design-limit-anonymous": "Você atingiu o limite de projetos salvos. Entre na sua conta para salvar mais ou exclua um para salvar outro.",
@@ -570,9 +571,12 @@
       "photo-too-large": "Esta foto é grande demais.",
       "photos-unavailable": "Desenhar a partir de uma foto não está disponível no momento.",
       "waiting-limit": "Você atingiu o limite de projetos aguardando aprovação. Tente novamente quando alguns tiverem sido analisados.",
-      "bad-author": "Diga de quem é o projeto, com um nome curto.",
       "invalid-preset": "Este tipo de etiqueta não está mais disponível.",
-      "invalid-tags": "Um destes estilos não está mais disponível."
+      "invalid-tags": "Um destes estilos não está mais disponível.",
+      "bad-username": "Este nome de usuário é curto demais ou tem caracteres não permitidos.",
+      "username-taken": "Este nome de usuário não está disponível. Tente outro.",
+      "username-set": "Você já tem um nome de usuário.",
+      "username-required": "Escolha um nome de usuário antes de publicar."
     },
     "status": {
       "401": "Entre na sua conta para fazer isso.",
@@ -726,6 +730,14 @@
     "deleteBody": "Isso exclui permanentemente sua conta, todos os seus projetos salvos e publicados, artes personalizadas e links de compartilhamento. Não é possível desfazer.",
     "deleting": "Excluindo…"
   },
+  "username": {
+    "title": "Escolha um nome de usuário",
+    "body": "A galeria o mostra ao lado dos projetos que você publica, no lugar do seu nome ou e-mail.",
+    "label": "Nome de usuário",
+    "hint": "De 3 a 20 letras (a–z), números, pontos, hifens ou sublinhados. Não é possível mudá-lo depois.",
+    "save": "Salvar nome de usuário",
+    "later": "Agora não"
+  },
   "designs": {
     "save": "Salvar projeto",
     "saving": "Salvando…",
@@ -862,7 +874,7 @@
       "gallery": "Projetos publicados: uma cópia do projeto, o nome que você dá a ele e o nome que você escolhe exibir como autor. Depois que aprovamos o projeto, qualquer pessoa pode vê-lo e usá-lo. O conteúdo de um QR code não é publicado, e você decide se o seu texto é. Também guardamos quais projetos você curte ou denuncia, o que as outras pessoas não podem ver.",
       "ai": "Formas criadas com IA: sua descrição, as alterações que você pede e as opções escolhidas com elas são enviadas a um serviço de IA (Google Gemini ou QuiverAI), que desenha a forma. Armazenamos tudo isso e o resultado, e podemos consultá-los para evitar uso indevido; por isso, não coloque dados pessoais na descrição. Para aplicar os limites diários e contar quantas vezes um projeto é usado, também armazenamos um hash unidirecional do seu endereço IP, e não o endereço em si.",
       "photo": "Fotos: a foto que você escolhe é reduzida no seu navegador e enviada ao Google Gemini somente para aquele desenho. Nós não a armazenamos. Não use a foto de uma pessoa que não tenha concordado com isso.",
-      "account": "Sua conta, se você entrar: seu endereço de e-mail e, no login com o Google, o nome e a foto de perfil que o Google nos fornece. Senhas são armazenadas somente em forma de hash. Enviamos e-mails para confirmar seu endereço e, quando você pede, para redefinir sua senha."
+      "account": "Sua conta, se você entrar: seu endereço de e-mail e, no login com o Google, o nome e a foto de perfil que o Google nos fornece. Senhas são armazenadas somente em forma de hash. Enviamos e-mails para confirmar seu endereço e, quando você pede, para redefinir sua senha. Também guardamos o nome de usuário que você escolhe, que todos podem ver nos projetos que você publica."
     },
     "where": {
       "title": "Onde fica armazenado",

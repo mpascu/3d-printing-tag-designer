@@ -543,6 +543,7 @@
     "publish": "Impossibile pubblicare il progetto. Riprova.",
     "report": "Impossibile inviare la segnalazione. Riprova.",
     "unpublish": "Impossibile rimuovere il progetto. Riprova.",
+    "username": "Non è stato possibile caricare o salvare il nome utente. Riprova.",
     "api": {
       "design-limit": "Hai raggiunto il limite di progetti salvati. Eliminane uno per salvarne un altro.",
       "design-limit-anonymous": "Hai raggiunto il limite di progetti salvati. Accedi per salvarne di più, oppure eliminane uno.",
@@ -570,9 +571,12 @@
       "photo-too-large": "Questa foto è troppo grande.",
       "photos-unavailable": "Al momento non è possibile disegnare a partire da una foto.",
       "waiting-limit": "Hai raggiunto il numero massimo di progetti in attesa di approvazione. Riprova quando ne avremo esaminato qualcuno.",
-      "bad-author": "Indica di chi è il progetto, con un nome breve.",
       "invalid-preset": "Questo tipo di targhetta non è più disponibile.",
-      "invalid-tags": "Uno di questi stili non è più disponibile."
+      "invalid-tags": "Uno di questi stili non è più disponibile.",
+      "bad-username": "Questo nome utente è troppo corto o contiene caratteri non ammessi.",
+      "username-taken": "Questo nome utente non è disponibile. Provane un altro.",
+      "username-set": "Hai già un nome utente.",
+      "username-required": "Scegli un nome utente prima di pubblicare."
     },
     "status": {
       "401": "Accedi per continuare.",
@@ -726,6 +730,14 @@
     "deleteBody": "Verranno eliminati definitivamente l'account, tutti i progetti salvati e pubblicati, la grafica personalizzata e i link di condivisione. L'operazione non può essere annullata.",
     "deleting": "Eliminazione…"
   },
+  "username": {
+    "title": "Scegli un nome utente",
+    "body": "La galleria lo mostra accanto ai progetti che pubblichi, al posto del tuo nome o del tuo indirizzo email.",
+    "label": "Nome utente",
+    "hint": "Da 3 a 20 lettere (a–z), numeri, punti, trattini o trattini bassi. Non potrai cambiarlo in seguito.",
+    "save": "Salva nome utente",
+    "later": "Non ora"
+  },
   "designs": {
     "save": "Salva progetto",
     "saving": "Salvataggio…",
@@ -862,7 +874,7 @@
       "gallery": "Progetti pubblicati: una copia del progetto, il nome che gli dai e il nome che scegli di mostrare come autore. Una volta che lo abbiamo approvato, chiunque può vederlo e usarlo. Il contenuto di un codice QR non viene pubblicato e sei tu a decidere se pubblicare il tuo testo. Conserviamo anche quali progetti ti piacciono o segnali, informazioni che gli altri non possono vedere.",
       "ai": "Forme create con l'IA: la tua descrizione, le modifiche che chiedi e le opzioni scelte insieme a esse vengono passate a un servizio di IA (Google Gemini o QuiverAI), che disegna la forma. Le memorizziamo insieme al risultato e possiamo esaminarle per prevenire gli abusi, quindi non inserire dati personali in una descrizione. Per far rispettare i limiti giornalieri e per contare quante volte viene usato un progetto, memorizziamo anche un hash unidirezionale del tuo indirizzo IP, non l'indirizzo stesso.",
       "photo": "Foto: la foto che scegli viene rimpicciolita nel tuo browser e passata a Google Gemini solo per quel disegno. Non la memorizziamo. Non usare la foto di una persona che non ha dato il proprio consenso.",
-      "account": "Il tuo account, se accedi: il tuo indirizzo email e, con l'accesso tramite Google, il nome e l'immagine del profilo che Google ci fornisce. La password viene memorizzata solo in forma di hash. Ti inviamo email per confermare il tuo indirizzo e, quando lo chiedi, per reimpostare la password."
+      "account": "Il tuo account, se accedi: il tuo indirizzo email e, con l'accesso tramite Google, il nome e l'immagine del profilo che Google ci fornisce. La password viene memorizzata solo in forma di hash. Ti inviamo email per confermare il tuo indirizzo e, quando lo chiedi, per reimpostare la password. Conserviamo anche il nome utente che scegli, che chiunque può vedere sui progetti che pubblichi."
     },
     "where": {
       "title": "Dove sono memorizzati i dati",

@@ -10,6 +10,10 @@ export type AuthModalMode = 'signin' | 'signup' | 'forgot' | 'reset';
 
 interface AccountState {
   user: AuthUser | null;
+  /** The name they publish under: null while they have none, undefined while it is not known. */
+  username: string | null | undefined;
+  /** Whoever has just signed in is asked for a username, if they have none. */
+  naming: boolean;
   /** The sign-in pop-up. */
   modal: AuthModalMode | null;
   /** What the visitor was about to do when they were asked to sign in. */
@@ -20,7 +24,7 @@ interface AccountState {
   revision: number;
 }
 
-export const useAccount = create<AccountState>()(() => ({ user: null, modal: null, then: null, publishing: false, revision: 0 }));
+export const useAccount = create<AccountState>()(() => ({ user: null, username: undefined, naming: false, modal: null, then: null, publishing: false, revision: 0 }));
 
 export const isSignedIn = (s: AccountState): boolean => s.user !== null && !s.user.anonymous;
 export const askToSignIn = (then: AccountState['then'] = null): void => useAccount.setState({ modal: 'signin', then });

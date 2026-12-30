@@ -252,6 +252,16 @@ export function claimAccount(ticket: string): Promise<{ claimedDesigns: number }
   });
 }
 
+/** The name the signed-in user publishes under, or null while they have not chosen one. */
+export async function getUsername(): Promise<string | null> {
+  return (await request<{ username: string | null }>('/api/me', { auth: true, fallback: 'errors.username' })).username;
+}
+
+/** Chooses it. This can be done once. */
+export async function chooseUsername(username: string): Promise<string> {
+  return (await request<{ username: string }>('/api/account/username', { method: 'PUT', body: { username }, auth: true, fallback: 'errors.username' })).username;
+}
+
 /** Permanently deletes the signed-in user's account and all of their saved designs, artwork and share links. */
 export function deleteAccount(): Promise<void> {
   return request<void>('/api/account', {
@@ -442,7 +452,7 @@ export async function getGalleryDesign(id: string): Promise<{ design: GalleryIte
   return request(`/api/gallery/${encodeURIComponent(id)}`, { auth: (await getAccessToken()) !== null, fallback: 'errors.openDesign' });
 }
 
-export async function publishDesign(input: { document: DesignDocument; name: string; author: string; preset: string | null; styles: string[] }): Promise<OwnGalleryItem> {
+export async function publishDesign(input: { document: DesignDocument; name: string; preset: string | null; styles: string[] }): Promise<OwnGalleryItem> {
   return (await request<{ design: OwnGalleryItem }>('/api/gallery', { method: 'POST', body: input, auth: true, fallback: 'errors.publish' })).design;
 }
 

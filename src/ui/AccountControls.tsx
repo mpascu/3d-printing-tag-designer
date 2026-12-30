@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { track } from '../analytics';
 import {
@@ -23,8 +23,11 @@ import { loadLikes } from '../state/likes';
 import { openInWorkshop } from '../state/opening';
 import { goTo } from '../state/route';
 import { useStore } from '../state/store';
+import { loadUsername } from '../state/username';
 import { AuthModal } from './AuthModal';
 import { Dialog } from './Dialog';
+
+const UsernameDialog = lazy(() => import('./UsernameDialog'));
 
 function errorMessage(err: unknown, fallback: string): string {
   return err instanceof Error && err.message ? err.message : fallback;
@@ -50,11 +53,13 @@ function resumeTrip(): void {
  */
 export default function AccountControls() {
   const { t } = useTranslation();
-  const accountLabel = (account: AuthUser) => account.name || account.email || t('account.fallbackName');
+  const accountLabel = (account: AuthUser) => username || account.name || account.email || t('account.fallbackName');
   const { setDesignId, setNotice } = useStore.getState();
 
   const user = useAccount((s) => s.user);
   const isSignedIn = useAccount(signedIn);
+  const username = useAccount((s) => s.username);
+  const askForName = useAccount((s) => s.naming && s.username === null && !s.publishing && s.modal === null);
   const modal = useAccount((s) => s.modal);
   const then = useAccount((s) => s.then);
   const revision = useAccount((s) => s.revision);
@@ -153,7 +158,10 @@ export default function AccountControls() {
       if (current && !current.anonymous) {
         await finishPendingClaim();
         void syncDrawings().catch(() => {});
-        if (hadAuthParams && !isRecovery) resumeTrip();
+        if (hadAuthParams && !isRecovery) {
+          resumeTrip();
+          useAccount.setState({ naming: true });
+        }
       }
     })();
   }, [attachAuthListener, finishPendingClaim, setNotice]);
@@ -173,6 +181,14 @@ export default function AccountControls() {
   // The hearts follow whoever is signed in, and a sign-in that brings likes along.
   const userId = user?.id;
   useEffect(() => void loadLikes(), [userId, revision]);
+
+  // The username belongs to the account, so it is asked for again whenever another one is signed in.
+  const accountId = isSignedIn ? userId : undefined;
+  useEffect(() => {
+    useAccount.setState({ username: undefined });
+    // Unknown is fine for now: publishing asks again.
+    if (accountId) loadUsername().catch(() => {});
+  }, [accountId]);
 
   // Check for a `?d=<shareId>` link once on startup.
   useEffect(() => {
@@ -228,7 +244,7 @@ export default function AccountControls() {
     setUser(signedInUser);
     await finishPendingClaim();
     track('user_signed_in', { provider });
-    if (then === 'publish') useAccount.setState({ publishing: true });
+    useAccount.setState({ naming: true, ...(then === 'publish' ? { publishing: true } : {}) });
   };
 
   const onSignOut = async () => {
@@ -292,7 +308,7 @@ export default function AccountControls() {
             <div className="account-menu" role="menu" aria-label={t('account.menuLabel')}>
               <div className="account-menu-header">
                 <span className="account-menu-name">{accountLabel(user)}</span>
-                {user.name && user.email && <span className="hint">{user.email}</span>}
+                {(username || user.name) && user.email && <span className="hint">{user.email}</span>}
               </div>
               <p className="hint account-privacy">{t('auth.deleteAnytime')}</p>
               <button type="button" role="menuitem" className="ghost" onClick={() => void onSignOut()}>
@@ -340,6 +356,12 @@ export default function AccountControls() {
           onSignedIn={onSignedIn}
           onPasswordUpdated={() => setNotice(t('auth.passwordUpdated'))}
         />
+      )}
+
+      {askForName && isSignedIn && (
+        <Suspense fallback={null}>
+          <UsernameDialog />
+        </Suspense>
       )}
 
       {deleteAccountOpen && (
