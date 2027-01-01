@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}} er et verktøy for å designe skilt til 3D-printing. Å designe et skilt, forhåndsvise det og laste ned filen skjer alt sammen i nettleseren din.",
       "static": "Ingenting av det du designer, sendes til oss.",
-      "online": "Det du lager, kommer bare til oss når du velger å sende det: ved å lagre eller dele et design, eller ved å lage en form med KI."
+      "online": "Det du lager, kommer bare til oss når du velger å sende det: ved å lagre eller dele et design, eller ved å lage en form med KI.",
+      "recorded": "Det finnes ett unntak: analysetjenesten vår tar opp skjermen mens du bruker nettstedet, som beskrevet nedenfor."
     },
     "who": {
       "title": "Hvem som er ansvarlig",
@@ -845,6 +846,7 @@
       "title": "Informasjonskapsler og analyse",
       "none": "Dette nettstedet setter ingen informasjonskapsler og bruker ingen analyseverktøy.",
       "what": "Vi bruker PostHog, en analysetjeneste, for å forstå hvordan appen brukes, og for å finne feil. Den registrerer hvilke sider du åpner, hva du klikker på, hvilke valg du gjør (for eksempel form, skrifttype, filformat og språk), og hvilke feil som oppstår. Den mottar også tekniske opplysninger om nettleseren og enheten din (for eksempel nettlesertype og skjermstørrelse), siden du kom fra, og IP-adressen din, som en omtrentlig plassering beregnes ut fra.",
+      "replay": "Den tar også opp besøk, slik at vi kan se hvordan nettstedet brukes: det som vises på skjermen, hvor du beveger deg og klikker, skiltet i 3D-forhåndsvisningen, og det du skriver på et skilt eller ber KI-en om. Passordet ditt, e-postadressen din, kontomenyen og bilder du velger, er utelatt. Opptakene slettes etter 30 dager.",
       "cookie": "For å kjenne igjen den samme nettleseren ved et senere besøk lagrer PostHog en tilfeldig identifikator i en informasjonskapsel og i lokal lagring, under navn som begynner med <code>ph_</code>. Den settes så snart du åpner nettstedet, og beholdes i opptil ett år.",
       "limits": "Vi kobler ikke analysedata til navnet ditt, e-postadressen din eller kontoen din, og vi bruker dem ikke til reklame.",
       "refuse": "Hvis du vil hindre at analysen kjører, kan du slå på sporingsbeskyttelsen i nettleseren eller bruke en innholdsblokkerer. Appen fungerer på samme måte uten den."

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { track } from '../analytics';
 import type { AuthUser } from '../backend/auth';
 import type { SitePage } from './route';
 
@@ -29,7 +30,12 @@ export const useAccount = create<AccountState>()(() => ({ user: null, username: 
 export const isSignedIn = (s: AccountState): boolean => s.user !== null && !s.user.anonymous;
 export const askToSignIn = (then: AccountState['then'] = null): void => useAccount.setState({ modal: 'signin', then });
 /** Opens the publishing form, by way of signing in for someone who has not. */
-export const startPublishing = (): void => (isSignedIn(useAccount.getState()) ? useAccount.setState({ publishing: true }) : askToSignIn('publish'));
+export function startPublishing(): void {
+  const signedIn = isSignedIn(useAccount.getState());
+  track('publish_started', { signed_in: signedIn });
+  if (signedIn) useAccount.setState({ publishing: true });
+  else askToSignIn('publish');
+}
 
 /** The sign-in service always comes back to the site's own address, so where the visitor was is remembered for the trip. */
 const RETURN_KEY = 'tag-generator:return:v1';

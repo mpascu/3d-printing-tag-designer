@@ -49,7 +49,7 @@ function BedTag({ tag, text, own }: { tag: ShowcaseTag; text: string; own: boole
         aria-label={t('home.openNamed', { name: text })}
         onClick={() => {
           track('showcase_tag_opened', { tag: tag.id, own_text: own });
-          openInWorkshop({ kind: 'design', document: toDocument(worded.spec, worded.colours) });
+          openInWorkshop({ kind: 'design', document: toDocument(worded.spec, worded.colours), from: 'home' });
         }}
       >
         <DesignPicture design={worded} />
@@ -91,7 +91,7 @@ export default function HomePage() {
       <section className="bed">
         <div className="bed-head">
           <h1>{t('home.title')}</h1>
-          <label className="bed-input">
+          <label className="bed-input" data-replay="show">
             <span>{t('home.textLabel')}</span>
             <input type="text" value={typed} maxLength={24} autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
           </label>

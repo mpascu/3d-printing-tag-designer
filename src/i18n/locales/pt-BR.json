@@ -832,7 +832,8 @@
     "intro": {
       "local": "O {{name}} é uma ferramenta para criar etiquetas para impressão 3D. Criar uma etiqueta, ver a prévia e baixar o arquivo: tudo isso acontece no seu navegador.",
       "static": "Nada do que você cria é enviado para nós.",
-      "online": "O que você faz só chega até nós quando você decide enviar: ao salvar ou compartilhar um projeto, ou ao criar uma forma com IA."
+      "online": "O que você faz só chega até nós quando você decide enviar: ao salvar ou compartilhar um projeto, ou ao criar uma forma com IA.",
+      "recorded": "Há uma exceção: nossa análise de uso grava a tela enquanto você usa o site, como descrito abaixo."
     },
     "who": {
       "title": "Quem é o responsável",
@@ -857,6 +858,7 @@
       "title": "Cookies e análise de uso",
       "none": "Este site não grava cookies e não usa análise de uso.",
       "what": "Usamos o PostHog, um serviço de análise de uso, para entender como o app é usado e para encontrar erros. Ele registra as páginas que você abre, onde você clica, as opções que você escolhe (como a forma, a fonte, o formato do arquivo e o idioma) e os erros que acontecem. Ele também recebe detalhes técnicos do seu navegador e do seu dispositivo (como o tipo de navegador e o tamanho da tela), a página de onde você veio e seu endereço IP, a partir do qual é calculada uma localização aproximada.",
+      "replay": "Ele também grava as visitas, para podermos rever como o site é usado: o que está na tela, por onde você se move e onde clica, a etiqueta na prévia 3D e o que você escreve em uma etiqueta ou pede ao criador com IA. Sua senha, seu e-mail, o menu da conta e as fotos que você escolhe ficam de fora. As gravações são excluídas após 30 dias.",
       "cookie": "Para reconhecer o mesmo navegador em uma visita posterior, o PostHog guarda um identificador aleatório em um cookie e no armazenamento local, com nomes que começam com <code>ph_</code>. Ele é gravado assim que você abre o site e fica guardado por até um ano.",
       "limits": "Não vinculamos a análise de uso ao seu nome, ao seu endereço de e-mail nem à sua conta, e não a usamos para publicidade.",
       "refuse": "Para impedir que a análise de uso seja executada, ative a proteção contra rastreamento do seu navegador ou use um bloqueador de conteúdo. O app funciona do mesmo jeito sem ela."

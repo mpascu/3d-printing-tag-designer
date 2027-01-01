@@ -832,7 +832,8 @@
     "intro": {
       "local": "{{name}} es una herramienta para diseñar etiquetas para imprimir en 3D. Diseñar una etiqueta, previsualizarla y descargar su archivo: todo eso ocurre en tu navegador.",
       "static": "No se nos envía nada de lo que diseñas.",
-      "online": "Lo que haces solo nos llega cuando decides enviarlo: al guardar o compartir un diseño, o al crear una forma con IA."
+      "online": "Lo que haces solo nos llega cuando decides enviarlo: al guardar o compartir un diseño, o al crear una forma con IA.",
+      "recorded": "Hay una excepción: nuestra analítica graba la pantalla mientras usas el sitio, como se explica más abajo."
     },
     "who": {
       "title": "Quién es el responsable",
@@ -857,6 +858,7 @@
       "title": "Cookies y analítica",
       "none": "Este sitio no instala cookies ni usa analítica.",
       "what": "Usamos PostHog, un servicio de analítica, para entender cómo se usa la aplicación y para encontrar errores. Registra las páginas que abres, dónde haces clic, las opciones que eliges (como la forma, la fuente, el formato de archivo y el idioma) y los errores que se producen. También recibe datos técnicos de tu navegador y de tu dispositivo (como el tipo de navegador y el tamaño de la pantalla), la página desde la que has llegado y tu dirección IP, a partir de la cual se calcula una ubicación aproximada.",
+      "replay": "También graba las visitas, para que podamos ver cómo se usa el sitio: lo que hay en la pantalla, por dónde te mueves y dónde haces clic, la etiqueta de la vista previa en 3D y lo que escribes en una etiqueta o pides al creador con IA. Tu contraseña, tu correo electrónico, el menú de la cuenta y las fotos que eliges quedan fuera. Las grabaciones se eliminan a los 30 días.",
       "cookie": "Para reconocer el mismo navegador en una visita posterior, PostHog guarda un identificador aleatorio en una cookie y en el almacenamiento local, con nombres que empiezan por <code>ph_</code>. Se guarda en cuanto abres el sitio y se conserva durante un año como máximo.",
       "limits": "No vinculamos la analítica con tu nombre, tu dirección de correo electrónico ni tu cuenta, y no la usamos para publicidad.",
       "refuse": "Para que la analítica no se ejecute, activa la protección contra el rastreo de tu navegador o usa un bloqueador de contenido. La aplicación funciona igual sin la analítica."

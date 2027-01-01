@@ -52,7 +52,7 @@ export default function Workshop() {
 
   return (
     <main className="workspace">
-      <aside className="sidebar" aria-label={t('layout.settings')}>
+      <aside className="sidebar" data-replay="show" aria-label={t('layout.settings')}>
         <h1 className="sr-only">{t('nav.workshop')}</h1>
         {origin && (
           <p className="origin">

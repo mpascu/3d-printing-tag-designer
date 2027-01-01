@@ -53,7 +53,8 @@ interface Stage {
 }
 
 function createStage(canvas: HTMLCanvasElement): Stage {
-  const renderer = new WebGLRenderer({ canvas, antialias: true });
+  // A session replay can only copy a picture that is still there after it was drawn.
+  const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: Boolean(import.meta.env.VITE_POSTHOG_KEY) });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;

@@ -8,7 +8,7 @@ import { defaultParams } from '../shapes/registry';
 import { presetOf } from './catalogue';
 import { FRESH_COLOURS } from './fresh';
 import { goTo } from './route';
-import { isEdited, useStore, type DesignOrigin } from './store';
+import { isEdited, useStore, type DesignOrigin, type StartedFrom } from './store';
 
 /**
  * Bringing something into the Workshop: a design, a drawing or a new tag. It
@@ -16,7 +16,7 @@ import { isEdited, useStore, type DesignOrigin } from './store';
  * first (see `OpeningDialogs`).
  */
 export type Opening =
-  | { kind: 'design'; document: DesignDocument; designId?: string; origin?: DesignOrigin; onAnswer?(result: 'opened' | 'declined' | 'failed'): void }
+  | { kind: 'design'; document: DesignDocument; from: StartedFrom; designId?: string; origin?: DesignOrigin; onAnswer?(result: 'opened' | 'declined' | 'failed'): void }
   /** A drawing, made into a tag with a preset's values. `room` says it has a place for a name. */
   | { kind: 'shape'; shapeId: string; room: boolean; preset: string | null }
   | { kind: 'new'; preset: string | null };
@@ -44,7 +44,7 @@ export function tagFromDrawing(shapeId: string, room: boolean, preset: string | 
 function open(what: Opening, onCurrent: boolean): void {
   const store = useStore.getState();
   if (what.kind === 'design') {
-    const opened = store.loadDocument(what.document, { designId: what.designId ?? null, origin: what.origin ?? null });
+    const opened = store.loadDocument(what.document, { designId: what.designId ?? null, origin: what.origin ?? null, from: what.from });
     if (!opened.ok) {
       store.setNotice(documentProblemText(i18n.t, opened));
       what.onAnswer?.('failed');
@@ -53,11 +53,12 @@ function open(what: Opening, onCurrent: boolean): void {
     what.onAnswer?.('opened');
   } else if (what.kind === 'new') {
     const preset = presetOf(what.preset);
-    store.startTag(specFromPreset(preset?.defaults ?? {}, { text: sample() }), { colours: FRESH_COLOURS, preset: what.preset });
+    store.startTag(specFromPreset(preset?.defaults ?? {}, { text: sample() }), { colours: FRESH_COLOURS, preset: what.preset, from: what.preset ? 'preset' : 'blank' });
   } else if (onCurrent) {
     store.setShape(what.shapeId);
+    useStore.setState({ startedFrom: 'ai' });
   } else {
-    store.startTag(tagFromDrawing(what.shapeId, what.room, what.preset), { preset: what.preset });
+    store.startTag(tagFromDrawing(what.shapeId, what.room, what.preset), { preset: what.preset, from: 'ai' });
   }
   goTo('workshop');
 }

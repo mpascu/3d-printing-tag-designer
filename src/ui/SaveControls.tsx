@@ -69,7 +69,7 @@ export default function SaveControls() {
       }
       useAccount.setState((s) => ({ revision: s.revision + 1 }));
       say(t('designs.savedPrivately', { name: saved.name }), { label: t('publish.seeMine'), page: 'gallery', query: { show: 'mine' } });
-      track('design_saved', { ...design, is_new: designId === null });
+      track('design_saved', { ...design, is_new: designId === null, started_from: useStore.getState().startedFrom });
     } catch (err) {
       setNotice(err instanceof Error && err.message ? err.message : t('errors.save'));
       track('design_save_failed', { reason: err instanceof ApiError ? err.code : 'network' });

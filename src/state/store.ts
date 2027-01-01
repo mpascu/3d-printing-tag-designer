@@ -24,6 +24,10 @@ export interface DesignOrigin {
   author: string;
 }
 
+/** What the open design began as. `first` is the one everybody finds on their first visit. */
+const STARTS = ['first', 'blank', 'preset', 'home', 'gallery', 'ai', 'saved', 'shared', 'file'] as const;
+export type StartedFrom = (typeof STARTS)[number];
+
 interface AppState {
   spec: LabelSpec;
   /** Last-used dimensions per shape, so switching back restores them. */
@@ -44,6 +48,7 @@ interface AppState {
   origin: DesignOrigin | null;
   /** The preset this one started from. */
   preset: string | null;
+  startedFrom: StartedFrom;
   /** Something the user should be told, such as why a file could not be opened. Not saved. */
   notice: Notice | null;
 
@@ -67,9 +72,9 @@ interface AppState {
    * design file. The input is untrusted. Nothing changes when it is refused.
    * Clears `designId` unless one is given (e.g. when opening a saved design).
    */
-  loadDocument(input: unknown, options?: { designId?: string | null; origin?: DesignOrigin | null }): ParsedDocument;
+  loadDocument(input: unknown, options?: { designId?: string | null; origin?: DesignOrigin | null; from?: StartedFrom }): ParsedDocument;
   /** Begins a new design, such as from a preset or an AI drawing. */
-  startTag(spec: LabelSpec, options?: { colours?: DesignColours; preset?: string | null }): void;
+  startTag(spec: LabelSpec, options?: { colours?: DesignColours; preset?: string | null; from?: StartedFrom }): void;
   setDesignId(id: string | null): void;
   /** The design has just been stored somewhere it can be had back from. */
   markSaved(): void;
@@ -120,6 +125,7 @@ export const useStore = create<AppState>()(
       designId: null,
       origin: null,
       preset: null,
+      startedFrom: 'first',
       notice: null,
       batch: { enabled: false, raw: '' },
       theme: 'light',
@@ -186,6 +192,7 @@ export const useStore = create<AppState>()(
           designId: options?.designId ?? null,
           origin: options?.origin ?? null,
           preset: null,
+          startedFrom: options?.from ?? 'file',
           holeBeforePreset: null,
           batch: { ...s.batch, enabled: false },
           notice: parsed.shapeMissing ? SHAPE_MISSING_NOTICE : null,
@@ -196,7 +203,7 @@ export const useStore = create<AppState>()(
         set((s) => {
           holdShape(input.shape.id);
           const design = { spec: clean(input), colours: options?.colours ?? { plate: null, text: null } };
-          return { ...design, baseline: markOf(design), designId: null, origin: null, preset: options?.preset ?? null, holeBeforePreset: null, notice: null, batch: { ...s.batch, enabled: false } };
+          return { ...design, baseline: markOf(design), designId: null, origin: null, preset: options?.preset ?? null, startedFrom: options?.from ?? 'blank', holeBeforePreset: null, notice: null, batch: { ...s.batch, enabled: false } };
         }),
       setDesignId: (designId) => set({ designId }),
       markSaved: () => set((s) => ({ baseline: markOf(s) })),
@@ -204,11 +211,11 @@ export const useStore = create<AppState>()(
       setColour: (part, value) => set((s) => ({ colours: { ...s.colours, [part]: hexColour(value) } })),
       setExportFormat: (exportFormat) => set({ exportFormat }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })),
-      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, origin: null, preset: null, notice: null, batch: { enabled: false, raw: '' } }),
+      reset: () => set({ ...fresh(), shapeMemory: {}, holeBeforePreset: null, designId: null, origin: null, preset: null, startedFrom: 'first', notice: null, batch: { enabled: false, raw: '' } }),
     }),
     {
       name: STORE_KEY,
-      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, baseline, origin, preset, batch, theme, colours, exportFormat }) => ({
+      partialize: ({ spec, shapeMemory, holeBeforePreset, designId, baseline, origin, preset, startedFrom, batch, theme, colours, exportFormat }) => ({
         spec,
         shapeMemory,
         holeBeforePreset,
@@ -216,6 +223,7 @@ export const useStore = create<AppState>()(
         baseline,
         origin,
         preset,
+        startedFrom,
         batch,
         theme,
         colours,
@@ -238,6 +246,7 @@ export const useStore = create<AppState>()(
           designId,
           origin: originFrom(s.origin),
           preset: typeof s.preset === 'string' ? s.preset : null,
+          startedFrom: STARTS.find((start) => start === s.startedFrom) ?? 'first',
           notice: shapeMissing ? SHAPE_MISSING_NOTICE : null,
           shapeMemory: typeof s.shapeMemory === 'object' && s.shapeMemory ? s.shapeMemory : {},
           holeBeforePreset: s.holeBeforePreset

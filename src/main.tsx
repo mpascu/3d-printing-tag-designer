@@ -9,6 +9,7 @@ import { createRoot } from 'react-dom/client';
 import posthog from 'posthog-js';
 import { markInternalVisitor } from './analytics';
 import { App } from './App';
+import { REPLAY } from './replay';
 import { settleAddress } from './state/route';
 import i18n, { currentPage, initI18n, wantedLanguage } from './i18n';
 import './styles/app.css';
@@ -24,6 +25,9 @@ const posthogHost = import.meta.env.VITE_POSTHOG_HOST;
 if (posthogKey && posthogHost) {
   posthog.init(posthogKey, {
     api_host: posthogHost,
+    // Signing in comes back with the user's keys behind the # of the address. They are nobody else's business.
+    disable_capture_url_hashes: true,
+    session_recording: REPLAY,
     capture_exceptions: {
       capture_unhandled_errors: true,
       capture_unhandled_rejections: true,

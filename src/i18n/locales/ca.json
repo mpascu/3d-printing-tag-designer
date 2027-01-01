@@ -832,7 +832,8 @@
     "intro": {
       "local": "{{name}} és una eina per dissenyar etiquetes per imprimir en 3D. Dissenyar una etiqueta, previsualitzar-la i baixar-ne el fitxer: tot això es fa al teu navegador.",
       "static": "No se'ns envia res del que dissenyes.",
-      "online": "El que fas només ens arriba quan tries enviar-ho: en desar o compartir un disseny, o en crear una forma amb IA."
+      "online": "El que fas només ens arriba quan tries enviar-ho: en desar o compartir un disseny, o en crear una forma amb IA.",
+      "recorded": "Hi ha una excepció: la nostra analítica enregistra la pantalla mentre fas servir el lloc, tal com s'explica més avall."
     },
     "who": {
       "title": "Qui n'és el responsable",
@@ -857,6 +858,7 @@
       "title": "Galetes i analítica",
       "none": "Aquest lloc no instal·la cap galeta ni fa servir analítica.",
       "what": "Fem servir PostHog, un servei d'analítica, per entendre com es fa servir l'aplicació i per trobar errors. Registra les pàgines que obres, on fas clic, les opcions que tries (com ara la forma, el tipus de lletra, el format de fitxer i l'idioma) i els errors que es produeixen. També rep dades tècniques del teu navegador i del teu dispositiu (com ara el tipus de navegador i la mida de la pantalla), la pàgina des de la qual has arribat i la teva adreça IP, a partir de la qual es calcula una ubicació aproximada.",
+      "replay": "També enregistra les visites, perquè puguem veure com es fa servir el lloc: el que hi ha a la pantalla, per on et mous i on fas clic, l'etiqueta de la previsualització 3D i el que escrius en una etiqueta o demanes al creador amb IA. La contrasenya, l'adreça electrònica, el menú del compte i les fotos que tries en queden fora. Els enregistraments s'eliminen al cap de 30 dies.",
       "cookie": "Per reconèixer el mateix navegador en una visita posterior, PostHog desa un identificador aleatori en una galeta i a l'emmagatzematge local, amb noms que comencen per <code>ph_</code>. Es desa tan bon punt obres el lloc i es conserva durant un any com a màxim.",
       "limits": "No vinculem l'analítica amb el teu nom, la teva adreça electrònica ni el teu compte, i no la fem servir per a publicitat.",
       "refuse": "Perquè l'analítica no s'executi, activa la protecció contra el seguiment del teu navegador o fes servir un bloquejador de contingut. L'aplicació funciona igual sense l'analítica."

@@ -142,6 +142,21 @@ files.
 
 The page is a description of what the code does, not legal advice.
 
+## Analytics
+
+With `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` set, the app reports to PostHog.
+
+- **Events** are all listed in `src/analytics.ts`. None carries what a visitor
+  wrote.
+- **Session replays** do show it, along with the 3D preview: `src/replay.ts`
+  has the settings. A text box is hidden in a replay unless it is inside
+  something marked `data-replay="show"`. Put `ph-no-capture` on anything that
+  must not be recorded at all, and `ph-mask` on text to be hidden.
+- **Addresses** are sent without what follows the `#`, because signing in comes
+  back with the user's keys there.
+
+The privacy page describes all of this, so change the two together.
+
 ## Google Ads
 
 Set `VITE_GOOGLE_TAG_ID` (`AW-...`) when building, and the Google tag is put in

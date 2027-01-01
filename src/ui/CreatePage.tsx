@@ -6,7 +6,7 @@ import { formatDate } from '../i18n/format';
 import { presetName, styleName } from '../i18n/text';
 import { askToSignIn, isSignedIn, useAccount } from '../state/account';
 import { useCatalogue } from '../state/catalogue';
-import { change, chooseVersion, draw, MAX_PROMPT, MAX_TAGS, newDrawing, openThread, readPhoto, refreshCreator, removeThread, setBrief, shapeOf, toggleKept, useCreator } from '../state/creator';
+import { change, chooseVersion, draw, MAX_PROMPT, MAX_TAGS, newDrawing, openThread, readPhoto, refreshCreator, removeThread, setBrief, shapeOf, toggleKept, useCreator, type Suggestion } from '../state/creator';
 import { openInWorkshop } from '../state/opening';
 import { drawingShape, drawingSpec, INK, type DrawingId } from '../state/showcase';
 import { Bubbles, Segmented, Switch } from './controls';
@@ -88,7 +88,7 @@ function PhotoField() {
             void take(e.dataTransfer.files[0]);
           }}
         >
-          {photo ? <img src={photo} alt={t('ai.photo.alt')} /> : <Icon name="image" />}
+          {photo ? <img className="ph-no-capture" src={photo} alt={t('ai.photo.alt')} /> : <Icon name="image" />}
           <button type="button" className="ghost" onClick={() => input.current?.click()}>
             {photo ? t('ai.photo.again') : t('ai.photo.choose')}
           </button>
@@ -235,7 +235,7 @@ function BriefForm() {
 }
 
 /** What can be asked with one click. Anything about room for a name also says so to the server, which checks for it. */
-function suggestions(version: GeneratedArtwork): { key: 'simpler' | 'detail' | 'thicker' | 'rounder' | 'room' | 'noRoom'; textRoom?: boolean }[] {
+function suggestions(version: GeneratedArtwork): { key: Suggestion; textRoom?: boolean }[] {
   return [{ key: 'simpler' }, { key: 'detail' }, { key: 'thicker' }, { key: 'rounder' }, version.textRoom ? { key: 'noRoom', textRoom: false } : { key: 'room', textRoom: true }];
 }
 
@@ -254,7 +254,7 @@ function Conversation() {
 
   const said = (key: string, text: string, notes: string[], picture?: string | null) => (
     <div key={key} className="said">
-      {picture && <img src={picture} alt={t('ai.photo.alt')} />}
+      {picture && <img className="ph-no-capture" src={picture} alt={t('ai.photo.alt')} />}
       {text && <p>{text}</p>}
       {notes.length > 0 && <p className="said-notes">{notes.join(' · ')}</p>}
     </div>
@@ -319,7 +319,7 @@ function Conversation() {
           {canAsk && (
             <div className="bubbles" role="group" aria-label={t('ai.suggestions')}>
               {suggestions(base).map(({ key, textRoom }) => (
-                <button key={key} type="button" className="bubble" onClick={() => change(t(`ai.suggest.${key}`), textRoom)}>
+                <button key={key} type="button" className="bubble" onClick={() => change(t(`ai.suggest.${key}`), { textRoom, suggestion: key })}>
                   {t(`ai.suggest.${key}`)}
                 </button>
               ))}
@@ -353,7 +353,7 @@ function Ideas() {
         <h2>{t(photo ? 'ai.photoIdea' : 'ai.ideas')}</h2>
         {photo ? (
           <div className="ideas-photo">
-            {brief.photo && <img src={brief.photo} alt="" />}
+            {brief.photo && <img className="ph-no-capture" src={brief.photo} alt="" />}
             {brief.photo && <Icon name="arrow" />}
             <DesignPicture design={{ spec: drawingSpec(drawingShape(brief.result === 'silhouette' ? 'dogSolid' : 'dog')), colours: { plate: '#f5cf66', text: '#2a1a12' } }} />
           </div>
@@ -406,7 +406,7 @@ export default function CreatePage() {
 
   return (
     <main className={talking ? 'studio talking' : 'studio'}>
-      <section className="studio-side" aria-label={t('nav.create')}>
+      <section className="studio-side" data-replay="show" aria-label={t('nav.create')}>
         <h1 className="sr-only">{t('nav.create')}</h1>
         {talking ? <Conversation /> : <BriefForm />}
       </section>

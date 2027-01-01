@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { secondsSince, track } from '../analytics';
+import { secondsSince, track, type AiRequest } from '../analytics';
 import {
   ApiError,
   changeArtwork,
@@ -82,7 +82,7 @@ export function refreshCreator(): void {
   );
 }
 
-async function ask(text: string, from: GeneratedArtwork | null, about: { kind: 'text' | 'photo' | 'change'; style: ArtworkStyle; text_room: boolean; tags: number }, work: () => Promise<Drawn>): Promise<void> {
+async function ask(text: string, from: GeneratedArtwork | null, about: AiRequest, work: () => Promise<Drawn>): Promise<void> {
   if (get().asking) return;
   set({ asking: { text, from: from?.id ?? null }, error: null });
   const startedAt = Date.now();
@@ -108,20 +108,23 @@ export function draw(): void {
     const { photo, result } = brief;
     if (!photo) return set({ error: i18n.t('ai.photo.missing') });
     set({ photo });
-    void ask(prompt, null, { kind: 'photo', style: brief.lines, text_room: brief.room, tags: 0 }, () => drawPhoto({ image: photo, result, note: prompt, style: brief.lines, textRoom: brief.room }));
+    void ask(prompt, null, { kind: 'photo', style: brief.lines, text_room: brief.room, tags: 0, style_tags: [], suggestion: null }, () => drawPhoto({ image: photo, result, note: prompt, style: brief.lines, textRoom: brief.room }));
     return;
   }
   if (prompt.length < MIN_PROMPT) return set({ error: i18n.t('ai.promptTooShort', { count: MIN_PROMPT }) });
   set({ photo: null });
-  void ask(prompt, null, { kind: 'text', style: brief.lines, text_room: brief.room, tags: brief.tags.length }, () => generateArtwork(prompt, { style: brief.lines, textRoom: brief.room, tags: brief.tags }));
+  void ask(prompt, null, { kind: 'text', style: brief.lines, text_room: brief.room, tags: brief.tags.length, style_tags: brief.tags, suggestion: null }, () => generateArtwork(prompt, { style: brief.lines, textRoom: brief.room, tags: brief.tags }));
 }
 
+/** The changes that can be asked for with one click. */
+export type Suggestion = 'simpler' | 'detail' | 'thicker' | 'rounder' | 'room' | 'noRoom';
+
 /** Asks for a change to the version being looked at. `textRoom` is given when the change is about room for a name. */
-export function change(request: string, textRoom?: boolean): void {
+export function change(request: string, { textRoom, suggestion = null }: { textRoom?: boolean; suggestion?: Suggestion | null } = {}): void {
   const text = request.trim();
   const from = get().versions.find((v) => v.id === get().current);
   if (!text || !from) return;
-  void ask(text, from, { kind: 'change', style: from.style ?? 'line', text_room: textRoom ?? from.textRoom ?? false, tags: from.tags.length }, () =>
+  void ask(text, from, { kind: 'change', style: from.style ?? 'line', text_room: textRoom ?? from.textRoom ?? false, tags: from.tags.length, style_tags: from.tags, suggestion }, () =>
     changeArtwork(from.id, { request: text, ...(textRoom === undefined ? {} : { textRoom }) }),
   );
 }

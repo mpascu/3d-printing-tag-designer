@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}} is a tool for designing tags to 3D print. Designing a tag, previewing it and downloading its file all happen in your browser.",
       "static": "Nothing you design is sent to us.",
-      "online": "What you make reaches us only when you choose to send it: by saving or sharing a design, or by creating a shape with AI."
+      "online": "What you make reaches us only when you choose to send it: by saving or sharing a design, or by creating a shape with AI.",
+      "recorded": "There is one exception: our analytics record the screen while you use the site, as described below."
     },
     "who": {
       "title": "Who is responsible",
@@ -845,6 +846,7 @@
       "title": "Cookies and analytics",
       "none": "This site sets no cookies and uses no analytics.",
       "what": "We use PostHog, an analytics service, to understand how the app is used and to find errors. It records the pages you open, what you click, the options you choose (such as the shape, font, file format and language) and the errors that happen. It also receives technical details about your browser and device (such as the browser type and screen size), the page you came from and your IP address, from which an approximate location is worked out.",
+      "replay": "It also records visits, so that we can watch back how the site is used: what is on the screen, where you move and click, the tag in the 3D preview, and what you write on a tag or ask the AI creator for. Your password, your email address, the account menu and photos you choose are left out. Recordings are deleted after 30 days.",
       "cookie": "To recognise the same browser on a later visit, PostHog stores a random identifier in a cookie and in local storage, under names that begin with <code>ph_</code>. It is set as soon as you open the site and is kept for up to one year.",
       "limits": "We do not link analytics to your name, your email address or your account, and we do not use them for advertising.",
       "refuse": "To keep analytics from running, turn on your browser's tracking protection or use a content blocker. The app works the same without them."

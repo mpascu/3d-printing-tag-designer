@@ -201,7 +201,7 @@ export default function AccountControls() {
     window.history.replaceState({}, '', url.pathname + url.search + url.hash);
 
     getSharedDesign(shareId).then(
-      (document) => openInWorkshop({ kind: 'design', document, onAnswer: (result) => track('share_link_visited', { result }) }),
+      (document) => openInWorkshop({ kind: 'design', document, from: 'shared', onAnswer: (result) => track('share_link_visited', { result }) }),
       (err: unknown) => {
         setNotice(errorMessage(err, t('share.notFound')));
         track('share_link_visited', { result: 'failed' });
@@ -278,7 +278,7 @@ export default function AccountControls() {
   return (
     <>
       {isSignedIn && user ? (
-        <div className="account-menu-wrap" ref={accountMenuRef}>
+        <div className="account-menu-wrap ph-no-capture" ref={accountMenuRef}>
           <button
             ref={accountButtonRef}
             type="button"

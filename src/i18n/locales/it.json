@@ -832,7 +832,8 @@
     "intro": {
       "local": "{{name}} è uno strumento per creare targhette da stampare in 3D. La creazione di una targhetta, l'anteprima e il download del file avvengono tutti nel tuo browser.",
       "static": "Niente di ciò che crei viene inviato a noi.",
-      "online": "Ciò che crei ci arriva solo quando scegli di inviarlo: salvando o condividendo un progetto, oppure creando una forma con l'IA."
+      "online": "Ciò che crei ci arriva solo quando scegli di inviarlo: salvando o condividendo un progetto, oppure creando una forma con l'IA.",
+      "recorded": "C'è un'eccezione: i nostri strumenti di analisi registrano lo schermo mentre usi il sito, come descritto più avanti."
     },
     "who": {
       "title": "Chi è responsabile",
@@ -857,6 +858,7 @@
       "title": "Cookie e strumenti di analisi",
       "none": "Questo sito non imposta cookie e non usa strumenti di analisi.",
       "what": "Usiamo PostHog, un servizio di analisi, per capire come viene usata l'app e per trovare gli errori. Registra le pagine che apri, gli elementi su cui fai clic, le opzioni che scegli (come forma, font, formato del file e lingua) e gli errori che si verificano. Riceve anche dati tecnici sul tuo browser e sul tuo dispositivo (come il tipo di browser e le dimensioni dello schermo), la pagina da cui arrivi e il tuo indirizzo IP, da cui viene ricavata una posizione approssimativa.",
+      "replay": "Registra anche le visite, così possiamo rivedere come viene usato il sito: ciò che appare sullo schermo, dove ti muovi e fai clic, la targhetta nell'anteprima 3D e ciò che scrivi su una targhetta o chiedi al creatore IA. La password, l'indirizzo email, il menu dell'account e le foto che scegli sono esclusi. Le registrazioni vengono eliminate dopo 30 giorni.",
       "cookie": "Per riconoscere lo stesso browser in una visita successiva, PostHog salva un identificatore casuale in un cookie e nell'archiviazione locale, con nomi che iniziano per <code>ph_</code>. Viene impostato non appena apri il sito e viene conservato per un massimo di un anno.",
       "limits": "Non colleghiamo i dati di analisi al tuo nome, al tuo indirizzo email o al tuo account, e non li usiamo per la pubblicità.",
       "refuse": "Per impedire il funzionamento degli strumenti di analisi, attiva la protezione antitracciamento del browser o usa uno strumento di blocco dei contenuti. L'app funziona allo stesso modo anche senza."

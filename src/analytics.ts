@@ -5,6 +5,8 @@ import type { DesignColours, DocumentProblem } from './model/document';
 import type { LabelSpec, TextMode } from './model/spec';
 import { categoryOfShape, type ShapeCategory } from './shapes/category';
 import { artworkOf, getShape } from './shapes/registry';
+import type { Suggestion } from './state/creator';
+import type { StartedFrom } from './state/store';
 import type { TourStepId, TourTrigger } from './state/tour';
 import type { Side } from './viewer/Viewer';
 
@@ -14,7 +16,8 @@ import type { Side } from './viewer/Viewer';
  * so renaming one empties the charts that use it.
  *
  * What a visitor writes is never part of an event: not the text of a tag, not
- * the name of a design, not the description given to the AI creator.
+ * the name of a design, not the description given to the AI creator. A session
+ * replay does show what is written on a tag: `src/replay.ts` says what it hides.
  */
 
 /** Whether this build sends analytics: the same test as the one that starts them in `src/main.tsx`. */
@@ -57,12 +60,16 @@ interface TourPosition {
   trigger: TourTrigger;
 }
 
-interface AiRequest {
+export interface AiRequest {
   /** A new drawing from words or from a photo, or a change to one. */
   kind: 'text' | 'photo' | 'change';
   style: ArtworkStyle;
   text_room: boolean;
   tags: number;
+  /** Which ones: names of ours, such as 'cute'. */
+  style_tags: string[];
+  /** The ready-made change that was clicked, or null for one in the visitor's own words. */
+  suggestion: Suggestion | null;
 }
 
 interface Events {
@@ -90,7 +97,7 @@ interface Events {
   preview_interacted: { action: PreviewAction };
 
   export_format_selected: { format: ExportFormat };
-  design_downloaded: DesignProperties & { format: ExportFormat; is_batch: boolean; tag_count: number; file_count: number; file_size_bytes: number };
+  design_downloaded: DesignProperties & { started_from: StartedFrom; preset: string | null; format: ExportFormat; is_batch: boolean; tag_count: number; file_count: number; file_size_bytes: number };
   design_download_failed: DesignProperties & { format: ExportFormat; is_batch: boolean };
   /** A new tag was begun, blank (null) or from a preset. One that was added later is 'other'. */
   new_tag_started: { preset: string | null };
@@ -98,7 +105,7 @@ interface Events {
   design_file_imported: OpenedDesign;
   design_file_import_failed: { reason: DocumentProblem | 'too-large' };
 
-  design_saved: DesignProperties & { is_new: boolean };
+  design_saved: DesignProperties & { is_new: boolean; started_from: StartedFrom };
   design_save_failed: { reason: string };
   my_designs_opened: undefined;
   design_opened: OpenedDesign;
@@ -113,12 +120,16 @@ interface Events {
 
   /** A tag on the first page was taken into the Workshop. `own_text` says whether the visitor had typed something. */
   showcase_tag_opened: { tag: string; own_text: boolean };
-  gallery_filtered: { by: 'search' | 'style' | 'preset' | 'sort' };
-  gallery_design_viewed: { design_id: string };
+  /** `value` is the style, preset or order that was picked. What was searched for is not sent. */
+  gallery_filtered: { by: 'search' } | { by: 'style' | 'preset' | 'sort'; value: string | null };
+  gallery_design_viewed: { design_id: string; mine: boolean };
+  gallery_link_copied: { design_id: string };
   gallery_design_opened: { design_id: string };
   gallery_design_liked: { design_id: string; liked: boolean };
   gallery_design_reported: { design_id: string };
-  design_published: { has_preset: boolean; styles: number; text_hidden: boolean };
+  /** Publish was clicked. Someone who is not signed in is asked to do that first. */
+  publish_started: { signed_in: boolean };
+  design_published: { has_preset: boolean; styles: number; style_tags: string[]; text_hidden: boolean; started_from: StartedFrom };
   design_publish_failed: { reason: string };
   design_unpublished: undefined;
 

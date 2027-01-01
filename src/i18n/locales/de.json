@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}} ist ein Werkzeug zum Gestalten von Schildern für den 3D-Druck. Ein Schild gestalten, es in der Vorschau ansehen und seine Datei herunterladen: All das geschieht in deinem Browser.",
       "static": "Nichts von dem, was du gestaltest, wird an uns gesendet.",
-      "online": "Was du erstellst, gelangt nur dann zu uns, wenn du dich entscheidest, es zu senden: indem du ein Design speicherst oder teilst oder eine Form mit KI erstellst."
+      "online": "Was du erstellst, gelangt nur dann zu uns, wenn du dich entscheidest, es zu senden: indem du ein Design speicherst oder teilst oder eine Form mit KI erstellst.",
+      "recorded": "Es gibt eine Ausnahme: Unsere Analyse zeichnet den Bildschirm auf, während du die Website nutzt, wie unten beschrieben."
     },
     "who": {
       "title": "Wer verantwortlich ist",
@@ -845,6 +846,7 @@
       "title": "Cookies und Nutzungsanalyse",
       "none": "Diese Website setzt keine Cookies und verwendet keine Nutzungsanalyse.",
       "what": "Wir verwenden PostHog, einen Analysedienst, um zu verstehen, wie die App genutzt wird, und um Fehler zu finden. Er erfasst, welche Seiten du öffnest, worauf du klickst, welche Optionen du wählst (etwa Form, Schriftart, Dateiformat und Sprache) und welche Fehler auftreten. Außerdem erhält er technische Angaben zu deinem Browser und Gerät (etwa Browsertyp und Bildschirmgröße), die Seite, von der du gekommen bist, und deine IP-Adresse, aus der ein ungefährer Standort ermittelt wird.",
+      "replay": "Er zeichnet auch Besuche auf, damit wir uns ansehen können, wie die Website genutzt wird: was auf dem Bildschirm zu sehen ist, wohin du dich bewegst und klickst, das Schild in der 3D-Vorschau und was du auf ein Schild schreibst oder dir von der KI wünschst. Dein Passwort, deine E-Mail-Adresse, das Kontomenü und Fotos, die du auswählst, werden ausgelassen. Aufzeichnungen werden nach 30 Tagen gelöscht.",
       "cookie": "Um denselben Browser bei einem späteren Besuch wiederzuerkennen, speichert PostHog eine zufällige Kennung in einem Cookie und im lokalen Speicher, unter Namen, die mit <code>ph_</code> beginnen. Sie wird gesetzt, sobald du die Website öffnest, und bis zu einem Jahr aufbewahrt.",
       "limits": "Wir verknüpfen die Analysedaten nicht mit deinem Namen, deiner E-Mail-Adresse oder deinem Konto, und wir verwenden sie nicht für Werbung.",
       "refuse": "Wenn du verhindern möchtest, dass die Nutzungsanalyse läuft, schalte den Tracking-Schutz deines Browsers ein oder verwende einen Inhaltsblocker. Die App funktioniert ohne die Analyse genauso."

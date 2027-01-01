@@ -71,7 +71,7 @@ export default function PublishDialog() {
       const design = await publishDesign({ document: toDocument(shown, colours), name: name.trim(), preset: preset || null, styles: picked });
       useAccount.setState((s) => ({ publishing: false, revision: s.revision + 1 }));
       say(t('publish.sent', { name: design.name }), { label: t('publish.seeMine'), page: 'gallery', query: { show: 'mine' } });
-      track('design_published', { has_preset: preset !== '', styles: picked.length, text_hidden: words !== '' && hideText });
+      track('design_published', { has_preset: preset !== '', styles: picked.length, style_tags: picked, text_hidden: words !== '' && hideText, started_from: useStore.getState().startedFrom });
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : t('errors.publish'));
       setSending(false);
@@ -99,7 +99,7 @@ export default function PublishDialog() {
           </div>
           <div className="field">
             <span className="field-label">{t('publish.author')}</span>
-            <strong>{username}</strong>
+            <strong className="ph-mask">{username}</strong>
           </div>
           <div className="field">
             <label htmlFor="publish-preset">{t('presets.label')}</label>

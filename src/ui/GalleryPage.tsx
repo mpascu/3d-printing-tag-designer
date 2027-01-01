@@ -108,7 +108,7 @@ export default function GalleryPage() {
           />
           {whose !== 'mine' && (
             <>
-              <label className="search">
+              <label className="search" data-replay="show">
                 <span className="sr-only">{t('gallery.search')}</span>
                 <Icon name="search" />
                 <input type="text" value={typed} maxLength={80} placeholder={t('gallery.search')} onChange={(e) => setTyped(e.target.value)} />
@@ -119,7 +119,7 @@ export default function GalleryPage() {
                   value={preset}
                   onChange={(e) => {
                     setPreset(e.target.value);
-                    track('gallery_filtered', { by: 'preset' });
+                    track('gallery_filtered', { by: 'preset', value: e.target.value || null });
                   }}
                 >
                   <option value="">{t('presets.any')}</option>
@@ -136,7 +136,7 @@ export default function GalleryPage() {
                   value={by}
                   onChange={(e) => {
                     setSort(e.target.value as GallerySort);
-                    track('gallery_filtered', { by: 'sort' });
+                    track('gallery_filtered', { by: 'sort', value: e.target.value });
                   }}
                 >
                   <option value="popular">{t('gallery.sorts.popular')}</option>
@@ -151,7 +151,9 @@ export default function GalleryPage() {
                   picked={picked}
                   onChange={(next) => {
                     setPicked(next);
-                    track('gallery_filtered', { by: 'style' });
+                    // The one just added, if one was: taking one away says little.
+                    const added = next.find((slug) => !picked.includes(slug));
+                    if (added) track('gallery_filtered', { by: 'style', value: added });
                   }}
                 />
               )}

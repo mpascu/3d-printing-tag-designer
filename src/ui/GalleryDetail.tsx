@@ -76,7 +76,7 @@ export default function GalleryDetail({ id, onClose }: { id: string; onClose(): 
       (result) => {
         if (!live) return;
         setFound(result);
-        track('gallery_design_viewed', { design_id: id });
+        track('gallery_design_viewed', { design_id: id, mine: 'status' in result.design });
       },
       (err: unknown) => live && setError(err instanceof Error && err.message ? err.message : t('errors.openDesign')),
     );
@@ -116,6 +116,7 @@ export default function GalleryDetail({ id, onClose }: { id: string; onClose(): 
     openInWorkshop({
       kind: 'design',
       document,
+      from: mine ? 'saved' : 'gallery',
       origin: mine ? undefined : { id: d.id, name: d.name, author: d.author },
       onAnswer: (result) => {
         if (result !== 'opened') return;
@@ -129,6 +130,7 @@ export default function GalleryDetail({ id, onClose }: { id: string; onClose(): 
       try {
         await navigator.clipboard.writeText(new URL(hrefOf('gallery', { design: id }), window.location.origin).toString());
         say(t('share.copied'));
+        track('gallery_link_copied', { design_id: id });
       } catch {
         // The address bar holds the same link.
         setError(t('share.copyManually'));

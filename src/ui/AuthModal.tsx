@@ -175,7 +175,7 @@ export function AuthModal({ mode, then, onModeChange, onClose, onSignedIn, onPas
         {confirmationEmail ? (
           <div className="auth-status" role="status">
             <p>
-              <Trans i18nKey="auth.confirmSent" values={{ email: confirmationEmail }} components={{ strong: <strong /> }} />
+              <Trans i18nKey="auth.confirmSent" values={{ email: confirmationEmail }} components={{ strong: <strong className="ph-mask" /> }} />
             </p>
             <p className="hint">{t('auth.confirmHint')}</p>
             <div className="modal-footer">

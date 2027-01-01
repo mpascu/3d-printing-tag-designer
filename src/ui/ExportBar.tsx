@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import posthog from 'posthog-js';
+import { BUILT_IN_PRESETS } from '../model/presets';
 import { analyticsEnabled, designProperties, track } from '../analytics';
 import { brand } from '../brand';
 import { downloadBatch, downloadModel, type ExportFormat, type ExportOptions, type ExportResult } from '../export/download';
@@ -43,7 +44,7 @@ export function ExportBar({ preview }: { preview: Preview }) {
 
   const onDownload = async () => {
     // Read the latest design and colours at click time rather than the deferred preview copy.
-    const { spec, theme, colours } = useStore.getState();
+    const { spec, theme, colours, startedFrom, preset } = useStore.getState();
     const options: ExportOptions = {
       format,
       application: brand.name,
@@ -70,6 +71,8 @@ export function ExportBar({ preview }: { preview: Preview }) {
       if (import.meta.env.VITE_API_URL && origin) void import('../backend/client').then(({ countUse }) => countUse(origin.id, 'download'));
       track('design_downloaded', {
         ...design,
+        started_from: startedFrom,
+        preset: BUILT_IN_PRESETS.some((p) => p.slug === preset) ? preset : preset && 'other',
         format,
         is_batch: many,
         tag_count: batch?.entries.length ?? 1,

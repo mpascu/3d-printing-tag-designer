@@ -31,6 +31,15 @@ describe('work that is nowhere else', () => {
     useStore.getState().setBatch({ enabled: true, raw: 'Salt, Pepper' });
     expect(edited()).toBe(true);
   });
+  it('remembers what it began as', () => {
+    const began = () => useStore.getState().startedFrom;
+    expect(began()).toBe('first');
+    useStore.getState().startTag(specFromPreset({}), { from: 'ai' });
+    useStore.getState().setText({ content: 'Changed' });
+    expect(began()).toBe('ai');
+    useStore.getState().loadDocument(toDocument(specFromPreset({}), { plate: null, text: null }));
+    expect(began()).toBe('file');
+  });
   it('remembers the gallery design it started from until another is opened', () => {
     const document = toDocument(specFromPreset({}), { plate: null, text: null });
     useStore.getState().loadDocument(document, { origin: { id: '1', name: 'Star', author: 'Mia' } });

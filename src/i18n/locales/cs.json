@@ -844,7 +844,8 @@
     "intro": {
       "local": "{{name}} je nástroj k navrhování štítků pro 3D tisk. Navrhování štítku, jeho náhled i stažení souboru probíhají ve vašem prohlížeči.",
       "static": "Nic z toho, co navrhnete, se nám neodesílá.",
-      "online": "To, co vytvoříte, se k nám dostane jen tehdy, když se to rozhodnete odeslat: uložením nebo sdílením návrhu nebo vytvořením tvaru pomocí AI."
+      "online": "To, co vytvoříte, se k nám dostane jen tehdy, když se to rozhodnete odeslat: uložením nebo sdílením návrhu nebo vytvořením tvaru pomocí AI.",
+      "recorded": "Je tu jedna výjimka: naše analytika během používání webu zaznamenává obrazovku, jak je popsáno níže."
     },
     "who": {
       "title": "Kdo za to odpovídá",
@@ -869,6 +870,7 @@
       "title": "Cookies a analytika",
       "none": "Tento web nenastavuje žádné cookies a nepoužívá žádnou analytiku.",
       "what": "Používáme analytickou službu PostHog, abychom porozuměli tomu, jak se aplikace používá, a nacházeli chyby. Zaznamenává stránky, které otevřete, na co kliknete, možnosti, které zvolíte (například tvar, písmo, formát souboru a jazyk), a chyby, ke kterým dojde. Dostává také technické údaje o vašem prohlížeči a zařízení (například typ prohlížeče a velikost obrazovky), stránku, ze které jste přišli, a vaši IP adresu, ze které se určuje přibližná poloha.",
+      "replay": "Zaznamenává také průběh návštěv, abychom si mohli zpětně přehrát, jak se web používá: co je na obrazovce, kudy se pohybujete a kam klikáte, štítek ve 3D náhledu a to, co na štítek napíšete nebo o co požádáte tvůrce s AI. Vaše heslo, e-mailová adresa, nabídka účtu a fotky, které vyberete, se nezaznamenávají. Záznamy se po 30 dnech mažou.",
       "cookie": "Aby PostHog při další návštěvě poznal stejný prohlížeč, ukládá náhodný identifikátor do souboru cookie a do místního úložiště pod názvy, které začínají na <code>ph_</code>. Nastaví se hned, jak web otevřete, a uchovává se nejdéle jeden rok.",
       "limits": "Analytiku nespojujeme s vaším jménem, e-mailovou adresou ani účtem a nepoužíváme ji k reklamě.",
       "refuse": "Aby se analytika nespouštěla, zapněte v prohlížeči ochranu proti sledování nebo použijte blokovač obsahu. Aplikace funguje stejně i bez ní."

@@ -10,7 +10,7 @@ import { useStore } from '../state/store';
 import { LanguageMenu } from './LanguageMenu';
 
 /** The day the page last changed what it says. Move it on whenever its meaning changes. */
-const UPDATED = '2026-12-30';
+const UPDATED = '2027-01-01';
 /** Whether this build sends analytics: the same test as the one that starts them in `src/main.tsx`. */
 const analytics = Boolean(import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_HOST);
 /** Whether this build loads the Google tag: the same test as the one that puts it in the page in `vite.config.ts`. */
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
 
         <section>
           <p>
-            {t('privacy.intro.local', { name: brand.name })} {t(connected ? 'privacy.intro.online' : 'privacy.intro.static')}
+            {t('privacy.intro.local', { name: brand.name })} {t(connected ? 'privacy.intro.online' : 'privacy.intro.static')} {analytics && t('privacy.intro.recorded')}
           </p>
         </section>
 
@@ -106,6 +106,7 @@ export default function PrivacyPage() {
             {analytics ? (
               <>
                 <p>{t('privacy.analytics.what')}</p>
+                <p>{t('privacy.analytics.replay')}</p>
                 <p>
                   <Trans i18nKey="privacy.analytics.cookie" components={{ code: <code /> }} />
                 </p>

@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}}, 3D baskı için etiket tasarlamaya yarayan bir araçtır. Etiketin tasarlanması, önizlenmesi ve dosyasının indirilmesi tamamen tarayıcınızda gerçekleşir.",
       "static": "Tasarladığınız hiçbir şey bize gönderilmez.",
-      "online": "Yaptıklarınız yalnızca siz göndermeyi seçtiğinizde bize ulaşır: bir tasarımı kaydettiğinizde veya paylaştığınızda ya da AI ile bir şekil oluşturduğunuzda."
+      "online": "Yaptıklarınız yalnızca siz göndermeyi seçtiğinizde bize ulaşır: bir tasarımı kaydettiğinizde veya paylaştığınızda ya da AI ile bir şekil oluşturduğunuzda.",
+      "recorded": "Bir istisna var: analitik hizmetimiz, aşağıda açıklandığı gibi, siteyi kullanırken ekranı kaydeder."
     },
     "who": {
       "title": "Kim sorumlu",
@@ -845,6 +846,7 @@
       "title": "Çerezler ve analitik",
       "none": "Bu site çerez yerleştirmez ve analitik kullanmaz.",
       "what": "Uygulamanın nasıl kullanıldığını anlamak ve hataları bulmak için PostHog adlı analitik hizmetini kullanıyoruz. Bu hizmet; açtığınız sayfaları, tıkladığınız yerleri, seçtiğiniz seçenekleri (şekil, yazı tipi, dosya biçimi ve dil gibi) ve oluşan hataları kaydeder. Ayrıca tarayıcınız ve cihazınızla ilgili teknik bilgileri (tarayıcı türü ve ekran boyutu gibi), geldiğiniz sayfayı ve yaklaşık konumun belirlendiği IP adresinizi de alır.",
+      "replay": "Ayrıca sitenin nasıl kullanıldığını sonradan izleyebilmemiz için ziyaretleri kaydeder: ekranda görünenleri, nerede gezinip nereye tıkladığınızı, 3D önizlemedeki etiketi ve bir etikete yazdıklarınızı veya yapay zekâdan istediklerinizi. Şifreniz, e-posta adresiniz, hesap menüsü ve seçtiğiniz fotoğraflar kaydedilmez. Kayıtlar 30 gün sonra silinir.",
       "cookie": "PostHog, aynı tarayıcıyı sonraki bir ziyarette tanımak için rastgele bir tanımlayıcıyı bir çerezde ve yerel depolamada, <code>ph_</code> ile başlayan adlarla saklar. Bu tanımlayıcı, siteyi açar açmaz yerleştirilir ve en fazla bir yıl saklanır.",
       "limits": "Analitik verilerini adınızla, e-posta adresinizle veya hesabınızla ilişkilendirmeyiz ve reklam amacıyla kullanmayız.",
       "refuse": "Analitiğin çalışmasını engellemek için tarayıcınızın izleme korumasını açın veya bir içerik engelleyici kullanın. Uygulama analitik olmadan da aynı şekilde çalışır."

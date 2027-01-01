@@ -832,7 +832,8 @@
     "intro": {
       "local": "{{name}} est un outil pour créer des étiquettes à imprimer en 3D. La création d’une étiquette, son aperçu et le téléchargement de son fichier se font tous dans votre navigateur.",
       "static": "Rien de ce que vous créez ne nous est envoyé.",
-      "online": "Ce que vous créez ne nous parvient que si vous choisissez de l’envoyer : en enregistrant ou en partageant un projet, ou en créant une forme avec l’IA."
+      "online": "Ce que vous créez ne nous parvient que si vous choisissez de l’envoyer : en enregistrant ou en partageant un projet, ou en créant une forme avec l’IA.",
+      "recorded": "Il y a une exception : notre mesure d’audience enregistre l’écran pendant que vous utilisez le site, comme décrit plus bas."
     },
     "who": {
       "title": "Qui est responsable",
@@ -857,6 +858,7 @@
       "title": "Cookies et mesure d’audience",
       "none": "Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.",
       "what": "Nous utilisons PostHog, un service de mesure d’audience, pour comprendre comment l’application est utilisée et pour repérer les erreurs. Il enregistre les pages que vous ouvrez, ce sur quoi vous cliquez, les options que vous choisissez (comme la forme, la police, le format de fichier et la langue) et les erreurs qui se produisent. Il reçoit aussi des informations techniques sur votre navigateur et votre appareil (comme le type de navigateur et la taille de l’écran), la page d’où vous venez et votre adresse IP, à partir de laquelle une localisation approximative est déterminée.",
+      "replay": "Il enregistre aussi les visites, afin que nous puissions revoir comment le site est utilisé : ce qui est à l’écran, vos déplacements et vos clics, l’étiquette dans l’aperçu 3D, et ce que vous écrivez sur une étiquette ou demandez au créateur IA. Votre mot de passe, votre adresse e-mail, le menu du compte et les photos que vous choisissez en sont exclus. Les enregistrements sont supprimés après 30 jours.",
       "cookie": "Pour reconnaître le même navigateur lors d’une visite ultérieure, PostHog stocke un identifiant aléatoire dans un cookie et dans le stockage local, sous des noms qui commencent par <code>ph_</code>. Il est déposé dès que vous ouvrez le site et conservé pendant un an au maximum.",
       "limits": "Nous ne relions les données de mesure d’audience ni à votre nom, ni à votre adresse e-mail, ni à votre compte, et nous ne les utilisons pas pour la publicité.",
       "refuse": "Pour empêcher la mesure d’audience de fonctionner, activez la protection contre le pistage de votre navigateur ou utilisez un bloqueur de contenu. L’application fonctionne de la même façon sans elle."

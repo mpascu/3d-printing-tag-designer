@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}} is een tool om labels te ontwerpen voor 3D-printen. Een label ontwerpen, het voorbeeld bekijken en het bestand downloaden gebeurt allemaal in je browser.",
       "static": "Niets van wat je ontwerpt wordt naar ons verstuurd.",
-      "online": "Wat je maakt, komt alleen bij ons terecht als je ervoor kiest het te versturen: door een ontwerp op te slaan of te delen, of door een vorm te maken met AI."
+      "online": "Wat je maakt, komt alleen bij ons terecht als je ervoor kiest het te versturen: door een ontwerp op te slaan of te delen, of door een vorm te maken met AI.",
+      "recorded": "Er is één uitzondering: onze analyticsdienst neemt het scherm op terwijl je de site gebruikt, zoals hieronder beschreven."
     },
     "who": {
       "title": "Wie verantwoordelijk is",
@@ -845,6 +846,7 @@
       "title": "Cookies en analytics",
       "none": "Deze site plaatst geen cookies en gebruikt geen analytics.",
       "what": "We gebruiken PostHog, een analyticsdienst, om te begrijpen hoe de app wordt gebruikt en om fouten op te sporen. PostHog legt vast welke pagina’s je opent, waar je op klikt, welke opties je kiest (zoals de vorm, het lettertype, het bestandsformaat en de taal) en welke fouten er optreden. De dienst ontvangt ook technische gegevens over je browser en apparaat (zoals het type browser en de schermgrootte), de pagina waar je vandaan kwam en je IP-adres, waaruit een locatie bij benadering wordt afgeleid.",
+      "replay": "De dienst neemt ook bezoeken op, zodat we kunnen terugkijken hoe de site wordt gebruikt: wat er op het scherm staat, waar je beweegt en klikt, het label in het 3D-voorbeeld en wat je op een label schrijft of aan de AI vraagt. Je wachtwoord, je e-mailadres, het accountmenu en foto’s die je kiest blijven erbuiten. Opnamen worden na 30 dagen verwijderd.",
       "cookie": "Om dezelfde browser bij een later bezoek te herkennen, slaat PostHog een willekeurige identificatiecode op in een cookie en in de lokale opslag, onder namen die beginnen met <code>ph_</code>. Die wordt geplaatst zodra je de site opent en wordt maximaal één jaar bewaard.",
       "limits": "We koppelen analyticsgegevens niet aan je naam, je e-mailadres of je account, en we gebruiken ze niet voor reclame.",
       "refuse": "Wil je niet dat analytics wordt uitgevoerd, zet dan de bescherming tegen volgen van je browser aan of gebruik een contentblocker. De app werkt zonder analytics precies hetzelfde."

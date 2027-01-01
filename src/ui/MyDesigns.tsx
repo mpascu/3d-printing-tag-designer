@@ -165,6 +165,7 @@ function SavedDesignDialog({ design, onChange, onDeleted, onClose }: { design: D
       openInWorkshop({
         kind: 'design',
         document: saved.document,
+        from: 'saved',
         designId: saved.id,
         onAnswer: (result) => {
           if (result !== 'opened') return;

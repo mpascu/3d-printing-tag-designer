@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}}: eszköz 3D nyomtatható címkék tervezéséhez. A címke tervezése, előnézete és a fájl letöltése mind a böngésződben történik.",
       "static": "Amit tervezel, abból semmi sem jut el hozzánk.",
-      "online": "Amit készítesz, csak akkor jut el hozzánk, ha úgy döntesz, hogy elküldöd: ha mentesz vagy megosztasz egy tervet, vagy ha MI-vel készítesz formát."
+      "online": "Amit készítesz, csak akkor jut el hozzánk, ha úgy döntesz, hogy elküldöd: ha mentesz vagy megosztasz egy tervet, vagy ha MI-vel készítesz formát.",
+      "recorded": "Van egy kivétel: az analitikánk rögzíti a képernyőt, amíg az oldalt használod, az alább leírtak szerint."
     },
     "who": {
       "title": "Ki a felelős",
@@ -845,6 +846,7 @@
       "title": "Sütik és analitika",
       "none": "Ez a weboldal nem állít be sütiket, és nem használ analitikát.",
       "what": "A PostHog analitikai szolgáltatást használjuk, hogy megértsük, hogyan használják az alkalmazást, és megtaláljuk a hibákat. Rögzíti, hogy mely oldalakat nyitod meg, mire kattintasz, milyen beállításokat választasz (például formát, betűtípust, fájlformátumot és nyelvet), és milyen hibák történnek. Megkapja a böngésződ és az eszközöd technikai adatait is (például a böngésző típusát és a képernyő méretét), azt az oldalt, ahonnan érkeztél, valamint az IP-címedet, amelyből hozzávetőleges helyet határoz meg.",
+      "replay": "A látogatásokat is rögzíti, hogy visszanézhessük, hogyan használják az oldalt: mi látható a képernyőn, merre mozogsz és hova kattintasz, a címkét a 3D előnézetben, valamint azt, amit a címkére írsz vagy az MI-től kérsz. A jelszavad, az e-mail-címed, a fiókmenü és a kiválasztott fotók kimaradnak. A felvételeket 30 nap után töröljük.",
       "cookie": "Hogy egy későbbi látogatáskor felismerje ugyanazt a böngészőt, a PostHog véletlenszerű azonosítót tárol egy sütiben és a helyi tárolóban, <code>ph_</code> kezdetű neveken. Ezt azonnal beállítja, amint megnyitod a weboldalt, és legfeljebb egy évig őrzi meg.",
       "limits": "Az analitikát nem kapcsoljuk össze a neveddel, az e-mail-címeddel vagy a fiókoddal, és nem használjuk hirdetésre.",
       "refuse": "Ha nem szeretnéd, hogy az analitika fusson, kapcsold be a böngésződ követés elleni védelmét, vagy használj tartalomblokkolót. Az alkalmazás nélküle is ugyanúgy működik."

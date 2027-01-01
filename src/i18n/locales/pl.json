@@ -844,7 +844,8 @@
     "intro": {
       "local": "{{name}} to narzędzie do projektowania plakietek do druku 3D. Projektowanie plakietki, jej podgląd i pobieranie pliku odbywają się w Twojej przeglądarce.",
       "static": "Nic z tego, co projektujesz, nie jest do nas wysyłane.",
-      "online": "To, co tworzysz, trafia do nas tylko wtedy, gdy zdecydujesz się to wysłać: zapisując lub udostępniając projekt albo tworząc kształt z AI."
+      "online": "To, co tworzysz, trafia do nas tylko wtedy, gdy zdecydujesz się to wysłać: zapisując lub udostępniając projekt albo tworząc kształt z AI.",
+      "recorded": "Jest jeden wyjątek: nasza usługa analityczna nagrywa ekran podczas korzystania z witryny, jak opisano poniżej."
     },
     "who": {
       "title": "Kto za to odpowiada",
@@ -869,6 +870,7 @@
       "title": "Pliki cookie i analityka",
       "none": "Ta witryna nie ustawia żadnych plików cookie i nie korzysta z analityki.",
       "what": "Korzystamy z usługi analitycznej PostHog, aby rozumieć, jak aplikacja jest używana, i znajdować błędy. Rejestruje ona otwierane przez Ciebie strony, to, co klikasz, wybierane opcje (takie jak kształt, czcionka, format pliku i język) oraz występujące błędy. Otrzymuje też dane techniczne o Twojej przeglądarce i urządzeniu (takie jak typ przeglądarki i rozmiar ekranu), stronę, z której przychodzisz, oraz Twój adres IP, na podstawie którego ustalana jest przybliżona lokalizacja.",
+      "replay": "Nagrywa też przebieg wizyt, abyśmy mogli zobaczyć, jak witryna jest używana: to, co widać na ekranie, ruchy i kliknięcia, plakietkę w podglądzie 3D oraz to, co wpisujesz na plakietce lub o co prosisz AI. Hasło, adres e-mail, menu konta i wybrane przez Ciebie zdjęcia są pomijane. Nagrania są usuwane po 30 dniach.",
       "cookie": "Aby rozpoznać tę samą przeglądarkę przy kolejnej wizycie, PostHog zapisuje losowy identyfikator w pliku cookie i w pamięci lokalnej, pod nazwami zaczynającymi się od <code>ph_</code>. Jest on ustawiany od razu po otwarciu witryny i przechowywany nie dłużej niż jeden rok.",
       "limits": "Nie łączymy danych analitycznych z Twoim imieniem i nazwiskiem, adresem e-mail ani kontem i nie używamy ich do celów reklamowych.",
       "refuse": "Aby analityka nie działała, włącz w przeglądarce ochronę przed śledzeniem albo użyj blokera treści. Aplikacja działa bez niej tak samo."

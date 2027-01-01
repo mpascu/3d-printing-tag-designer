@@ -820,7 +820,8 @@
     "intro": {
       "local": "{{name}} är ett verktyg för att designa skyltar för 3D-utskrift. Att designa en skylt, förhandsgranska den och ladda ner filen sker alltihop i din webbläsare.",
       "static": "Inget av det du designar skickas till oss.",
-      "online": "Det du skapar når oss bara när du väljer att skicka det: genom att spara eller dela en design, eller genom att skapa en form med AI."
+      "online": "Det du skapar når oss bara när du väljer att skicka det: genom att spara eller dela en design, eller genom att skapa en form med AI.",
+      "recorded": "Det finns ett undantag: vår analystjänst spelar in skärmen medan du använder webbplatsen, enligt beskrivningen nedan."
     },
     "who": {
       "title": "Vem som är ansvarig",
@@ -845,6 +846,7 @@
       "title": "Kakor och analys",
       "none": "Den här webbplatsen sätter inga kakor och använder inga analysverktyg.",
       "what": "Vi använder PostHog, en analystjänst, för att förstå hur appen används och för att hitta fel. Den registrerar vilka sidor du öppnar, vad du klickar på, vilka alternativ du väljer (till exempel form, typsnitt, filformat och språk) och vilka fel som uppstår. Den får också tekniska uppgifter om din webbläsare och enhet (till exempel webbläsartyp och skärmstorlek), sidan du kom från och din IP-adress, som en ungefärlig plats räknas ut från.",
+      "replay": "Den spelar också in besök, så att vi kan se hur webbplatsen används: det som visas på skärmen, var du rör dig och klickar, skylten i 3D-förhandsvisningen och det du skriver på en skylt eller ber AI:n om. Ditt lösenord, din e-postadress, kontomenyn och foton du väljer utelämnas. Inspelningarna raderas efter 30 dagar.",
       "cookie": "För att känna igen samma webbläsare vid ett senare besök sparar PostHog en slumpmässig identifierare i en kaka och i den lokala lagringen, under namn som börjar med <code>ph_</code>. Den sätts så fort du öppnar webbplatsen och sparas i upp till ett år.",
       "limits": "Vi kopplar inte analysdata till ditt namn, din e-postadress eller ditt konto, och vi använder dem inte för reklam.",
       "refuse": "Om du vill hindra att analysen körs kan du slå på webbläsarens spårningsskydd eller använda en innehållsblockerare. Appen fungerar likadant utan den."
